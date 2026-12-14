@@ -14,6 +14,7 @@ import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {elevatorRecipe} from './qa/elevator-fixture.mjs';
 import {resolveUnreal,autoViews} from './unreal-check.mjs';
+import {shopRecipe} from './qa/compiled-feedback-fixture.mjs';
 import {readGlb} from './qa/glb-reader.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url));
 if(!process.env.UNREAL_BIN)throw new Error('Set UNREAL_BIN for the Unreal engine suite');
@@ -101,6 +102,17 @@ try{
   assert.deepEqual(placed.roots[0].location.map(Math.round),[5000,2000,0]);assert.ok(Math.abs(placed.roots[0].yaw-90)<1e-3);
   assert.ok(placed.assets>0&&placed.hinges>0&&placed.hinges_movable,'saved meshes and Movable door hinges');
   console.log(`PASS unreal-import: into a saved level at (5000, 2000, 0) cm, yaw 90; --replace leaves one copy (${again.removed} actors removed), keeps the level's actors, ${placed.assets} assets saved`);
+
+  // The import script's --no-save: the result lists what is left to save; the main entrance is tagged.
+  fs.writeFileSync(path.join(temp,'shop.edit.json'),JSON.stringify({version:1,operations:shopRecipe}));
+  cli(['new','--ops','shop.edit.json','--out','shop.json']);cli(['export','shop.json','--format','glb','--out','shop']);
+  const shopGlb=path.join(temp,'shop',fs.readdirSync(path.join(temp,'shop')).find(f=>f.endsWith('.glb'))),unsavedReport=path.join(town,'unsaved.json');
+  const u=spawnSync(unreal.cmd,[townProject,'-run=pythonscript',`-script=${path.join(root,'qa','unreal-import-unsaved.py').split(path.sep).join('/')}`,'-unattended','-nop4','-nosplash','-stdout'],{env:{...process.env,BUILDING_UNREAL_GLB:shopGlb.split(path.sep).join('/'),BUILDING_UNREAL_CONTENT:'/Game/Buildings/shop',BUILDING_UNREAL_LEVEL:'/Game/Maps/Town',BUILDING_UNREAL_REPORT:unsavedReport},encoding:'utf8',timeout:1800000,maxBuffer:256*1024*1024});
+  assert.ok(fs.existsSync(unsavedReport),(u.stdout||'').split('\n').filter(l=>/LogPython: Error/.test(l)).join('\n'));
+  const unsaved=JSON.parse(fs.readFileSync(unsavedReport,'utf8'));
+  assert.equal(unsaved.saved,false);assert.ok(unsaved.unsaved.includes('/Game/Maps/Town')&&unsaved.unsaved.filter(p=>p.startsWith('/Game/Buildings/shop/')).length>5,JSON.stringify(unsaved.unsaved));
+  assert.equal(unsaved.main_entrance.length,2,JSON.stringify(unsaved.main_entrance));assert.deepEqual(first.unsaved,[]);
+  console.log(`PASS unreal import --no-save: ${unsaved.unsaved.length} packages left to save are listed (the level and its assets); the main entrance door and its marker are tagged main_entrance`);
 
   // unreal-check --render: every default view of a building with labelled rooms.
   cli(['export',path.join(root,'examples/courtyard_regions.building.json'),'--format','glb','--out','render-in']);

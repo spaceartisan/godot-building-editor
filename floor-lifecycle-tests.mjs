@@ -54,7 +54,7 @@ assert.deepEqual(explicit,source,'Explicit entity deletion needs no blanket flag
 
 for(const [op,pattern] of [
   [{...add,id:'floor_1'},/already exists/],[{...add,aboveFloorId:'floor_1'},/current top/],[{...add,aboveFloorId:undefined},/text/],
-  [{...add,floorId:'floor_9'},/Unknown field/],[{...add,value:{walls:[]}},/Unknown field/],[{...add,value:null},/object/],
+  [{...add,floorId:'floor_8'},/names its floor once/],[{...add,value:{walls:[]}},/Unknown field/],[{...add,value:null},/object/],
   [{...add,value:{autoFloor:1}},/boolean/],[{...add,value:{autoCeiling:null}},/boolean/],[{...add,value:{label:''}},/nonempty/],
   [{...add,value:{elevation:-1}},/above the preceding/],[{...add,value:{floorThickness:0}},/finite/],[{...add,value:{wallHeight:1001}},/finite/],
   [{...remove,id:'floor_1',removeContents:true,removeAffectedStairs:true},/current top/],

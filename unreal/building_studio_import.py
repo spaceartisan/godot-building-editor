@@ -19,6 +19,7 @@
 # --game-layer FILE   Apply the game layer's "unreal" block (validate it with the CLI first).
 # --light-scale K     Multiply point-light intensities by K.
 # --no-save           Leave the level and assets unsaved (the default saves them).
+#                     The result's "unsaved" lists their packages, for a tool that saves them itself.
 # --report FILE       Write a JSON summary.
 import argparse, importlib.util, json, os, sys
 import unreal
@@ -89,8 +90,11 @@ def run(args):
     report = bs.setup(args.glb, root, layer, args.light_scale)
     if not args.no_save:
         unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+    # Packages still dirty after the import: what a caller that saves for itself has to save.
+    loading = unreal.EditorLoadingAndSavingUtils
+    unsaved = sorted(set(p.get_name() for p in list(loading.get_dirty_content_packages()) + list(loading.get_dirty_map_packages()))) if args.no_save else []
     result = {"root": root.get_actor_label(), "content": args.content, "level": args.level, "removed": removed,
-              "actors": len(new), "location": [args.location.x, args.location.y, args.location.z], "yaw": args.yaw, "setup": report, "saved": not args.no_save}
+              "actors": len(new), "location": [args.location.x, args.location.y, args.location.z], "yaw": args.yaw, "setup": report, "saved": not args.no_save, "unsaved": unsaved}
     unreal.log("Building Studio import: " + json.dumps(result))
     if args.report:
         with open(args.report, "w") as fh:

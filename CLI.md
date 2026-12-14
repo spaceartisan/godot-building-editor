@@ -46,6 +46,19 @@ Wall types and doorway shapes are shared building-level definitions: `wallType.a
 
 `stair.update` edits existing stair definitions within their owning `floorId`, preserving the adjacent upper-floor connection. `inspect --entities` includes authored `stairs`, and `inspection.floors[].stairs` reports connected levels, slope, step dimensions and footprints. Edit results include `stairChanges` for final before/after reviews, including effects from combined floor edits. See [TRANSACTIONS.md](TRANSACTIONS.md) for accepted fields and limits.
 
+`inspect --json` returns one object per input under `results`, with the summary in `inspection` (not `inspections`):
+
+```json
+{"command": "inspect", "ok": true, "results": [{"file": "shop.building.json", "ok": true, "inspection": {
+  "name": "Shop", "counts": {"walls": 4, "doors": 2},
+  "floors": [{"id": "floor_1", "index": 1, "elevation": 0.7, "wallHeight": 4.2, "floorThickness": 0.18, "wallTop": 4.9, "stairs": [], "platforms": []}],
+  "entrances": [{"id": "front", "floorId": "floor_1", "label": "Shop door", "width": 1.6, "height": 2.2, "mainEntrance": true,
+                 "threshold": {"x": 0, "y": 0.7, "z": 4.09}, "outwardNormal": {"x": 0, "y": 0, "z": 1}}],
+  "lights": [{"id": "lamp", "floorId": "floor_1", "position": {"x": 1, "y": 3.1, "z": 0}, "energy": 2.35, "range": 8}]}}]}
+```
+
+So a floor's elevation is `results[0].inspection.floors[i].elevation`. Other fields are left out here; stop on a missing field rather than falling back to a default.
+
 Transactions support `floor.update` for existing labels and elevation/wall-height/slab-thickness overrides. `inspect --entities` includes `overrides` (`null` means automatic/default); `inspection.floors` includes resolved `elevation`, `wallHeight`, `floorThickness` and `wallTop`. Edit reports include `structuralChanges` for derived floor dimensions, connected stair elevations/rises and independent surfaces needing alignment review. See [TRANSACTIONS.md](TRANSACTIONS.md).
 
 `release-check` consolidates syntax, infrastructure, catalog, preview, Godot and Unreal gates in an isolated source copy. Use `--canvas auto|required|skip`, `--engine auto|required|skip`, `--godot PATH`, `--unreal-engine auto|required|skip`, `--unreal PATH`, `--timeout SECONDS`, and optional `--out NEW.json` outside the source tree. `--json` prints the structured report. Skips are explicit; a configured broken dependency fails. See [RELEASE_CHECKS.md](RELEASE_CHECKS.md). `test --suite release` runs runner-specific regressions.
@@ -154,6 +167,8 @@ Godot is version-probed before execution. It must be Godot 4 and must already be
 `--assets` accepts an unzipped directory containing Building Studio format-3 TSCNs and their relative PackedScene dependencies. It accepts the editor's built-in node/resource types, including empty material slots or embedded StandardMaterial3D placeholders. This is deliberately not a general loader for edited Godot projects, scripts, shaders or external textures.
 
 Preflight rejects missing/cyclic dependencies, external paths that leave the supplied directory, absolute/resource-URL dependencies, symlinks in the checked tree, unsupported types, scripts, object constructors, duplicate IDs and noncanonical/multiline section headers. Budgets are 1,000 scenes, 64 MiB per scene and 256 MiB total. Hidden entries and node_modules are skipped. Ordinary non-scene files, including an existing project.godot, are not copied or loaded.
+
+`--project GODOT_PROJECT_DIR` accepts a `--game-layer` export: its `res://` materials, scripts and door children must exist in that project with the exact spelling, and are then left out of the checked copy ([GAME_LAYER.md](GAME_LAYER.md#checking)). The JSON result lists them under `preflight.projectResources`.
 
 Only the preflighted scene text and the checker's own runner/configuration enter the temporary project. Original files are unchanged and receive no .godot imports. Preflight is a format restriction, not an operating-system sandbox for untrusted third-party content.
 

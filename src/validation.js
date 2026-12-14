@@ -11,7 +11,7 @@ import { manualRoofOutlineProblem, roofPolygonBounds } from './roof-outline.js';
 import { REGION_KINDS, REGION_EFFECTS, sceneNameProblem, platformStepsProblem, floorElevation, floorWallHeight, floorSlabThickness, floorView, structuralFloorRectangles, exteriorFootprintIssue, stairFootprint, stairOpeningFootprint, wallLength, wallHeightFor, projectToWall, validateOpeningLayout, openingInterval, rectValid } from './model.js';
 import { roofAttachmentDiagnostics, attachmentWarnings } from './roof-diagnostics.js';
 import {markerProblem} from './markers.js';
-import {openingShapeProblem,shapedOpeningProblem,doorLeavesProblem,rollupDoorProblem} from './opening-shapes.js';
+import {openingShapeProblem,shapedOpeningProblem,doorLeavesProblem,rollupDoorProblem,mainEntranceProblem} from './opening-shapes.js';
 
 // Non-mutating validation shared by JSON import, the editor and direct export.
 // Warnings leave incomplete/custom architecture editable; errors protect output.
@@ -257,6 +257,7 @@ export function validateBuilding(building,{roofDiagnostics=false}={}){
       if(deck&&(Number(rail.elevation)||0)<(Number(deck.height)||0)-.05)warn(p,`railing ${rail.label||rail.id} lies on raised platform ${deck.label||deck.id} but stands on the floor; set its elevation to ${Number(deck.height)} m`,[{type:'railing',id:rail.id,floorId:f.id}]);
     }
     for(const issue of validateOpeningLayout(view))if(['overlap','missing_wall'].includes(issue.type))error(p,issue.message,[issue.opening,issue.other].filter(Boolean).map(q=>({type:'opening',id:q.id,floorId:f.id})));
+    for(const o of f.openings||[]){const problem=mainEntranceProblem(o);if(problem)error(p,`${o.label||o.type} ${o.id}: ${problem}`,[{type:'opening',id:o.id,floorId:f.id}]);}
     // An opening across a T-junction: another wall ends on its host wall inside the opening's span,
     // so that wall's end stands in the hole (MegaCorp: a window over a partition's end).
     for(const o of f.openings||[]){
@@ -352,6 +353,12 @@ export function validateBuilding(building,{roofDiagnostics=false}={}){
       if(walls.some(w=>Math.max(w.a.x,w.b.x)>h.minX&&Math.min(w.a.x,w.b.x)<h.maxX&&Math.max(w.a.z,w.b.z)>h.minZ&&Math.min(w.a.z,w.b.z)<h.maxZ))warn(p,`${s.label||s.id}: wall intersects stair footprint; check clearance`,targets);
     }
   });
+  // Games look for one main entrance, in an outside wall.
+  {
+    const main=floors.flatMap((f,i)=>(f.openings||[]).filter(o=>o.mainEntrance===true&&o.type==='door').map(o=>({o,f,i}))),target=({o,f})=>({type:'opening',id:o.id,floorId:f.id});
+    if(main.length>1)warn('Building',`${main.length} doors are marked as the main entrance (${main.map(m=>m.o.label||m.o.id).join(', ')}); mark one`,main.map(target));
+    for(const m of main){const view=floorView(building,m.i),wall=(m.f.walls||[]).find(w=>w.id===m.o.wallId);if(wall&&!isExteriorWall(view,wall))warn(`Floor ${m.i+1}`,`main entrance ${m.o.label||m.o.id} is in an interior wall`,[target(m)]);}
+  }
   // Godot stores vertices as 32-bit floats: far from the origin, exported
   // positions round to whole millimetres or worse (Halcyon H13).
   {

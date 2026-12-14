@@ -2,6 +2,7 @@
 
 ## Current direction: cleanup
 
+- [x] Compiled feedback round (notes from seven games, each item checked against the current code): openings stacked on one wall, platform steps down to grade (`steps.base`), `mainEntrance`, entrances and lights in `inspect`, `godot-check --project` for game-layer exports, `floorId` on floor operations, porch beam clearance, `--no-save` package list. Most other items were already fixed; what is left is under **Deferred from the Dirtscape round**.
 - [x] NOBODY CAME round (14 Godot building plans): game-layer `collision` rules by part (Godot bodies per layer; Unreal profiles through the same rules, `.glb` collision carried by part), `door` filters on `nodeMaterials` and `doorChildren`, route check `--walker-radius` and per-floor `unreachableOk`, clearer ID and stair errors.
 - [x] Clowning Around round (the Party Palace): porch posts clear of the wall and the doorway, porches from the wall's centre line or outer face, lean-to `roofHeight`, scripted Unreal import into an existing level (`unreal-import`); cottage: glass meshes off Nanite, roof names, `roof.ridgeAxis`; MegaCorp tower: collision names at 10+ storeys, Unreal door probes and per-file isolation, skipped floors, T-junction windows.
 - [x] Dirtscape round (a keep and a five-building village built through the CLI): roof slabs thicken with thick walls, lean-to porch roofs (`roofStyle`, `roofPitch`), `floor.insert` spaced by its own value, `building_floor_id` on `Floor_NN`, `sceneName`, `building_part` metadata with game-layer `part` rules, exterior door `Threshold` markers; afterwards a basement keeps touching the ground floor when its wall height or a slab changes. Deferred wishes are listed under **Deferred from the Dirtscape round**.
@@ -31,9 +32,10 @@
 Requested by the Dirtscape build and agreed to wait; architectural additions, so they need an explicit go-ahead.
 
 - [ ] `RevealFaces`: window and door reveals as their own surface, split from wall tops and free ends in `EdgeFaces`, so reveals can take a trim material.
-- [ ] Mirrored plan variants: export a building mirrored on X or Z (with door hinges and stairs kept correct) instead of authoring a second blueprint.
+- [ ] Mirrored plan variants (also a `--mirror` wish in the compiled feedback): export a building mirrored on X or Z (with door hinges and stairs kept correct) instead of authoring a second blueprint.
 - [ ] A simple roof-collision option: one box or convex hull per roof plane instead of trimmed triangle collision, for cheaper physics.
 - [ ] The route graph as data: export the `--reachability` rooms, doors, stairs and lift links as JSON for game AI and level tools.
+- [ ] Cheaper exteriors for open worlds (StormBreakers: about 60 meshes a house, hundreds of houses): an exterior-only or merged per-material export beside the normal one.
 - [ ] Multi-building site validation: check several buildings placed on one site together (overlaps, clearances between buildings, shared access).
 
 Focus on web/CLI usability, reproducible defects, consistency, maintainability and documentation. Architectural additions below are deferred until explicitly requested. [AGENTS.md](AGENTS.md) and [LLM_GUIDE.md](LLM_GUIDE.md) guide automated use of existing capabilities. Reproduce historical findings against current source: openings/walls already precede filled-area picking, and overlapping stairs already use distance ranking.

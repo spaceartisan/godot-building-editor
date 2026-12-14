@@ -40,7 +40,7 @@ export const fileBase = name => (name || 'building').replace(/[^A-Za-z0-9]+/g,'_
 // game-layer.js): games can style a building by part without matching node
 // names, which contain authored labels.
 const partMeta = part => `\nmetadata/building_part = "${part}"`;
-const openingMeta = o => `${o?.id?`\nmetadata/building_opening_id = ${JSON.stringify(String(o.id))}`:''}${o?.label?`\nmetadata/building_opening_label = ${JSON.stringify(String(o.label))}`:''}`;
+const openingMeta = o => `${o?.id?`\nmetadata/building_opening_id = ${JSON.stringify(String(o.id))}`:''}${o?.label?`\nmetadata/building_opening_label = ${JSON.stringify(String(o.label))}`:''}${o?.type==='door'&&o.mainEntrance===true?'\nmetadata/main_entrance = true':''}`;
 const fileSlug = name => (name || 'door').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'').toLowerCase() || 'door';
 
 export function isExteriorWall(building, wall) {
@@ -641,6 +641,21 @@ export function pointInExteriorFootprint(building, point) {
   return inside;
 }
 
+// Doors in outside walls: where the Threshold marker stands (the door's foot
+// on the wall's outer face, building metres) and which way is out. For games
+// that place ramps, steps, door markers or AI goals at the entrances.
+export function exteriorDoors(building){
+  return (building.floors||[]).flatMap((f,i)=>{
+    const view=floorView(building,i),y=floorElevation(building,i);
+    return view.openings.flatMap(raw=>{
+      if(raw.type!=='door')return [];
+      const o=constrainedOpening(view,raw),wall=findWall(view,o.wallId),L=wall?wallLength(wall):0;
+      if(L<=EPS||!isExteriorWall(view,wall))return [];
+      const out=exteriorWallOutsideSign(view,wall),n={x:-out*(wall.b.z-wall.a.z)/L,z:out*(wall.b.x-wall.a.x)/L},c=openingAnchor(view,o),half=(Number(view.wallThickness)||.18)/2,r=v=>Math.round(v*1e6)/1e6+0;
+      return [{id:o.id,floorId:f.id,label:o.label||'',doorStyle:o.doorStyle||'room',width:o.width,height:o.height,mainEntrance:o.mainEntrance===true,threshold:{x:r(c.x+n.x*half),y:r(y),z:r(c.z+n.z*half)},outwardNormal:{x:r(n.x),y:0,z:r(n.z)}}];
+    });
+  });
+}
 export function exteriorWallOutsideSign(building, wall) {
   const L=wallLength(wall);
   if(L<EPS) return 1;
@@ -2141,7 +2156,7 @@ shape = SubResource("${shapeId}")`);
           }
         }
       }
-      // Optional steps from the floor up to the deck (platform.steps).
+      // Optional steps up to the deck, from the floor or from steps.base (platform.steps).
       platformStepBoxes(plat).forEach((step,si)=>addBoxNode(`${floorName}/Geometry/Platforms`,`${name}_Step_${String(si+1).padStart(2,'0')}`,step.size,step.pos,{x:0,y:0,z:0},matPlatform,options.collision?`${floorName}/Collision`:null,'step'));
     }
 

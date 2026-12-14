@@ -6,6 +6,7 @@ import { roofBoxParts, roofWithSupport, roofPartPoints } from './roof-geometry.j
 // starts at the wall below the main eave and slopes away from the building.
 // The exporter, preview and validation all use these helpers.
 export const PLATFORM_ROOF_STYLES=['extend','lean-to'];
+export const PORCH_BEAM_DEPTH=.16; // the beam along each open edge, under the roof
 export const LEAN_TO_THICKNESS=.12, LEAN_TO_OVERHANG=.25, LEAN_TO_GAP=.03, LEAN_TO_MIN_HEADROOM=2;
 const EPS=1e-5, DEG=Math.PI/180, POST=.12;
 const overlap=(a0,a1,b0,b1)=>Math.max(0,Math.min(a1,b1)-Math.max(a0,b0));
@@ -159,7 +160,7 @@ export function leanToRoof(building,floorIndex,view,plat){
     return postTop(axis==='x'?{x:postLine,z:0}:{x:0,z:postLine});
   };
   // undersideAt/topAt take the coordinate along the slope axis (x or z).
-  return {part,highSide:high,attached,axis,pitch,highY,eaveY,capped,lowY:highY-run*tan,headroom:underside(postLine)-deck,undersideAt:underside,topAt:a=>underside(a)+T/Math.cos(p),postTop,beamTop};
+  return {part,highSide:high,attached,axis,pitch,highY,eaveY,capped,lowY:highY-run*tan,headroom:underside(postLine)-deck,beamClearance:beamTop(axis==='x'?{axis:'z',x:postLine}:{axis:'x',z:postLine})-PORCH_BEAM_DEPTH-deck,undersideAt:underside,topAt:a=>underside(a)+T/Math.cos(p),postTop,beamTop};
 }
 
 // Validation and inspection: a lean-to too low to walk under, or a roofHeight above the main eave.

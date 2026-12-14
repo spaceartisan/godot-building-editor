@@ -19,7 +19,8 @@
 # - moving parts (Hinge, Hinge2, Panel, Curtain, Car, car and landing door
 #   leaves) and everything attached below them become Movable;
 # - Godot groups (building_lights, sight_transparent, ...) become actor tags,
-#   including groups of the collision shapes a mesh carries;
+#   including groups of the collision shapes a mesh carries; the door (and its
+#   opening marker) set as the main entrance is tagged main_entrance;
 # - each door InteractionArea (GET PROBED) becomes a TriggerBox child actor;
 # - Nanite is turned off on meshes that end up with a translucent material
 #   (the glTF Glass placeholder, or a translucent game-layer material):
@@ -227,6 +228,9 @@ def setup(glb, root=None, layer=None, light_scale=None):
             report["movable"] += make_movable(actor)
         # Groups on the node, and on the collision shapes this mesh carries (window sight_transparent, ...).
         tags = list(extras.get("godot_groups", [])) + list(extras.get("collision_groups", []))
+        # The main entrance's door and its opening marker, so a game finds the front door by tag.
+        if extras.get("main_entrance"):
+            tags.append("main_entrance")
         for rule in unreal_layer.get("tags", []):
             if selects(rule, node):
                 tags += rule["tags"]

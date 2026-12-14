@@ -87,10 +87,21 @@ Always, as the Godot export does:
 
 - moving parts (`Hinge`, `Hinge2`, `Panel`, `Curtain`, `Car`, `CarDoorLeft/Right`, `DoorLeft/Right`) and everything attached below them become **Movable**, so a game script can rotate a `Hinge` or move `Car` (they carry no logic, as in Godot);
 - Godot groups (`building_lights`, `sight_transparent`, profile groups, groups of carried collision shapes) become **actor tags**;
+- the door marked `mainEntrance`, and its opening marker, are tagged **`main_entrance`**;
 - each GET PROBED door `InteractionArea` becomes a **`TriggerBox`** child actor of its size;
 - **Nanite is turned off on meshes with a translucent material** (window glass, or a translucent material from the game layer). Interchange imports every mesh as Nanite, and Nanite cannot draw translucency: Unreal logs "Invalid material [Glass] used on Nanite static mesh" and a cooked build shows the default material. Game-layer materials on the other meshes must have **Used with Nanite** enabled (GAME_LAYER.md). Godot has no Nanite: nothing to do there.
 
 From the game layer's `unreal` block ([GAME_LAYER.md](GAME_LAYER.md)): slot materials, `nodeMaterials` rules, `tags` rules, `collisionProfiles` rules (by node, or by collision layer: the one the game layer's top-level `collision` rules give the carrier's part, else the exported Godot layer), `scripts` (a component class added to the building, door and elevator roots) and `doorChildren` (actors attached to each door root). Each import otherwise creates its own grey placeholder materials. `--root LABEL` picks the imported root actor when the name is ambiguous; `--materials FILE` is a shorthand for `{"slot": "/Game/…"}`. `--light-scale K` multiplies point-light intensities: Unreal reads Godot's light energy as candelas and its own default point light is 8 cd, so `--light-scale 8` maps Godot's default energy to Unreal's default as a starting point. Running it again adds nothing twice. Validate the game layer with the CLI first (`node cli.mjs export FILE --out DIR --game-layer FILE`).
+
+### Baking the meshes into your own data
+
+A tool that turns the import into data assets can read everything from the `.glb`'s JSON chunk (as `building_studio_setup.py` does), without guessing from names:
+
+- **What a mesh is:** `extras.building_part` on every mesh node (`exterior_wall`, `interior_wall`, `floor`, `roof`, `ceiling`, `post`, …, the list in [LLM_GUIDE.md](LLM_GUIDE.md#exported-node-and-file-names)). This is the structural role to drive progressive damage by.
+- **Lights:** nodes with `KHR_lights_punctual`; their transforms, colours and ranges are on the node and its light.
+- **Entrances:** `Threshold` nodes under `Openings`, with `outward_normal` and `main_entrance` on their parent.
+
+Or ask the CLI: `inspect BUILDING.json --json` lists `entrances` and `lights` in building metres (Godot axes; see **Units and axes**).
 
 ## Importing into an existing project from a script
 
@@ -104,6 +115,7 @@ node cli.mjs unreal-import party_palace.glb --project C:/Games/Town/Town.uprojec
 - `--level` is the level to import into (a saved `/Game/…` level; required).
 - `--replace` first removes earlier copies of this building from the level (the actors under each root with its name, from Interchange's `<file>_scene_0` actor down) and deletes the `--content` folder, so re-running after a re-export leaves one copy. Without it a second import adds a second copy. Other actors in the level are kept.
 - `--game-layer` is validated by the CLI before Unreal starts and applied as by the setup script.
+- A bake tool that saves for itself can run `unreal/building_studio_import.py` in the editor with `--no-save`: the result (the log line and `--report FILE`) lists the packages left to save under `unsaved`, the level included.
 - It needs `--unreal PATH` or `UNREAL_BIN`, as `unreal-check`. The JSON result (`--json`) has the root actor, actor count, removed count and the setup report; exit 1 if the setup reports missing materials or classes.
 
 The same script runs from the editor's Output Log on the open project, where it imports into the level that is open unless `--level` is given:

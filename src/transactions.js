@@ -10,7 +10,7 @@ import {proposeFloorStackEdit,keepFloorContacts} from './floor-stack.js';
 import {markerProblem} from './markers.js';
 import {proposeGroupMove} from './group-edit.js';
 import {wallTypeProblem,followWallThickness} from './wall-types.js';
-import {openingShapeProblem,doorLeavesProblem,rollupDoorProblem} from './opening-shapes.js';
+import {openingShapeProblem,doorLeavesProblem,rollupDoorProblem,mainEntranceProblem} from './opening-shapes.js';
 import {MANUAL_ROOF_TYPES,manualRoofOutlineProblem} from './roof-outline.js';
 
 // Versioned authoring commands, not arbitrary JSON patches. All work is done on
@@ -50,7 +50,7 @@ const fields={
   // Independent building-level slabs with absolute top heights (web Manual Floor/Ceiling).
   manualFloor:['label',...rectKeys,'topY','thickness'],
   manualCeiling:['label',...rectKeys,'topY','thickness'],
-  opening:['label','type','wallId','t','at','width','height','sill','doorStyle','windowStyle','shapeId','leaves','openFraction'],
+  opening:['label','type','wallId','t','at','width','height','sill','doorStyle','windowStyle','shapeId','leaves','openFraction','mainEntrance'],
   roof:['label',...rectKeys,'polygon','type','direction','baseY','pitch','overhang','gableEnds','hostRoofId','edgeModes','flatTopHeight'],
   region:['label',...rectKeys,'kind','effect','polygon'],
   // Not an operation family: wall.crenellate value fields.
@@ -76,7 +76,7 @@ function checkValue(kind,value,action,where){
       else if(key==='roofStyle'){if(v!==null)choice(v,['extend','lean-to'],p);}
       else if(key==='roofPitch'){if(v!==null)number(v,p,3,45);}
       else if(key==='roofHeight'){if(v!==null)number(v,p,.5,100);}
-      else if(key==='steps'){if(v!==null){keys(v,['edge','at','width'],p);if(v.edge===undefined)fail('Missing required field: edge',p);choice(v.edge,['minX','maxX','minZ','maxZ'],`${p}/edge`);for(const k of ['at','width'])if(v[k]!==undefined)number(v[k],`${p}/${k}`);}}
+      else if(key==='steps'){if(v!==null){keys(v,['edge','at','width','base'],p);if(v.edge===undefined)fail('Missing required field: edge',p);choice(v.edge,['minX','maxX','minZ','maxZ'],`${p}/edge`);for(const k of ['at','width','base'])if(v[k]!==undefined)number(v[k],`${p}/${k}`);}}
       else number(v,p,key==='height'?-10000:-1e6,key==='height'?10000:1e6);
     }
     else if(kind==='stair'){
@@ -148,6 +148,7 @@ function checkValue(kind,value,action,where){
     else if(key==='doorStyle')choice(v,['exterior','room','closet','rollup','empty'],p);
     else if(key==='openFraction'){if(v!==null)number(v,p,0,1);}
     else if(key==='leaves')choice(v,[1,2],p);
+    else if(key==='mainEntrance'){if(typeof v!=='boolean')fail('Expected a boolean',p);}
     else if(key==='windowStyle')choice(v,['plain','double_hung','four_pane','empty'],p);
     else if(key==='wallId')text(v,p);
     else if(key==='hostRoofId'||key==='shapeId'){if(v!==null)text(v,p);}
@@ -194,7 +195,19 @@ export function resolveNamedPoints(transaction){
   return {...rest,operations:Array.isArray(rest.operations)?rest.operations.map((op,i)=>resolve(op,`operations/${i}`)):rest.operations};
 }
 
+// Floor operations name their floor in id. Reports and every other operation
+// call it floorId, so that is accepted too (not both, unless they agree).
+function floorIdAlias(transaction){
+  if(!Array.isArray(transaction?.operations)||!transaction.operations.some(op=>object(op)&&/^floor\./.test(op.op)&&op.floorId!==undefined))return transaction;
+  return {...transaction,operations:transaction.operations.map((op,i)=>{
+    if(!object(op)||!/^floor\./.test(op.op)||op.floorId===undefined)return op;
+    if(op.id!==undefined&&op.id!==op.floorId)fail('A floor operation names its floor once: give id or floorId (the same thing here), not two different values',`operations/${i}/floorId`);
+    const {floorId,...rest}=op;return {...rest,id:floorId};
+  })};
+}
+
 export function validateTransaction(transaction){
+  transaction=floorIdAlias(transaction);
   keys(transaction,['version','expectedSourceSha256','operations'],'transaction');
   if(transaction.version!==1)fail('Unsupported transaction version; expected 1');
   if(transaction.expectedSourceSha256!==undefined&&(typeof transaction.expectedSourceSha256!=='string'||!/^[a-f0-9]{64}$/.test(transaction.expectedSourceSha256)))fail('expectedSourceSha256 must be 64 lowercase hexadecimal characters');
@@ -226,6 +239,7 @@ export function validateTransaction(transaction){
     }
     if(kind==='stair'&&action==='guard'){
       // stair.guard: the web stair panel's Guard opening above.
+      if(op.value?.stairId!==undefined)fail('stair.guard names its stair in the operation\'s own id ({"op": "stair.guard", "floorId": ..., "id": "<stair id>"}), not in value.stairId',`${p}/value/stairId`);
       keys(op,['op','id','floorId','value'],p);text(op.id,`${p}/id`);text(op.floorId,`${p}/floorId`);
       if(op.value!==undefined){
         keys(op.value,['idPrefix','height','style','label'],`${p}/value`);
@@ -507,10 +521,11 @@ function applyOperation(building,op,index){
   if(kind==='opening'){
     if(updated.shapeId===null)delete updated.shapeId;
     if(updated.type==='door'&&('sill' in value||'windowStyle' in value))fail('Door edits cannot set window fields',p);
-    if(updated.type==='window'&&('doorStyle' in value||'leaves' in value||'openFraction' in value))fail('Window edits cannot set door fields',p);
+    if(updated.type==='window'&&('doorStyle' in value||'leaves' in value||'openFraction' in value||'mainEntrance' in value))fail('Window edits cannot set door fields',p);
     if(!updated.openFraction)delete updated.openFraction;
-    {const problem=doorLeavesProblem(updated)||rollupDoorProblem(updated);if(problem)fail(problem,p);}
+    {const problem=doorLeavesProblem(updated)||rollupDoorProblem(updated)||mainEntranceProblem(updated);if(problem)fail(problem,p);}
     if(updated.leaves===1)delete updated.leaves;
+    if(updated.mainEntrance===false)delete updated.mainEntrance;
   }
 }
 
@@ -602,7 +617,7 @@ function structuralChanges(before,after){
 export function applyTransaction(source,transaction,{warningsAsErrors=false,sourceSha256}={}){
   const report={ok:false,building:null,errors:[],warnings:[],normalizationChanges:[],changes:[],operations:[],floorStackChanges:[],stairChanges:[],platformChanges:[],floorCoverageChanges:[],structuralChanges:{floors:[],stairs:[],independentSurfaces:[]}};
   try{
-    transaction=resolveNamedPoints(transaction);
+    transaction=floorIdAlias(resolveNamedPoints(transaction));
     validateTransaction(transaction);
     if(transaction.expectedSourceSha256&&transaction.expectedSourceSha256!==sourceSha256)fail('Source SHA-256 mismatch; inspect the current source and review the transaction again');
     const prepared=prepareDocument(source);

@@ -54,7 +54,7 @@ assert.deepEqual(explicit,source,'Explicit entity deletion needs no blanket flag
 
 for(const [op,pattern] of [
   [{...add,id:'floor_1'},/already exists/],[{...add,aboveFloorId:'floor_1'},/current top/],[{...add,aboveFloorId:undefined},/text/],
-  [{...add,floorId:'floor_9'},/Unknown field/],[{...add,value:{walls:[]}},/Unknown field/],[{...add,value:null},/object/],
+  [{...add,floorId:'floor_8'},/names its floor once/],[{...add,value:{walls:[]}},/Unknown field/],[{...add,value:null},/object/],
   [{...add,value:{autoFloor:1}},/boolean/],[{...add,value:{autoCeiling:null}},/boolean/],[{...add,value:{label:''}},/nonempty/],
   [{...add,value:{elevation:-1}},/above the preceding/],[{...add,value:{floorThickness:0}},/finite/],[{...add,value:{wallHeight:1001}},/finite/],
   [{...remove,id:'floor_1',removeContents:true,removeAffectedStairs:true},/current top/],
@@ -77,6 +77,14 @@ const manual=structuredClone(source);manual.manualFloors=[{id:'independent',kind
 const kept=edit([add],manual);valid(kept);assert.deepEqual(kept.building.manualFloors,manual.manualFloors);assert.ok(kept.warnings.some(w=>/absolute heights/.test(w.message)));
 const strict=edit([add],manual,{warningsAsErrors:true});assert.equal(strict.ok,false);assert.equal(strict.building,null);assert.equal(strict.floorStackChanges[0].action,'added');
 assert.equal(edit([add,remove],manual,{warningsAsErrors:true}).ok,true,'Net-zero stack change needs no independent-height warning');
+{
+  // MegaCorp: stack shifts store rounded elevations (6.3, not 6.300000000000001), on the CLI and the web.
+  const anchored=structuredClone(added);anchored.wallHeight=3;anchored.floorThickness=0.2;anchored.floors.forEach((f,i)=>{f.elevation=[0,3.1,6.3][i];f.stairs=[];delete f.wallHeight;delete f.floorThickness;});
+  const cli=valid(edit([{op:'floor.insert',id:'mid',aboveFloorId:anchored.floors[0].id}],anchored));
+  assert.deepEqual(cli.floors.map(f=>f.elevation),[0,undefined,6.3,9.5]);
+  const web=await createEditorHarness();await web.loadBuildingData(structuredClone(anchored));
+  await web.$('#add-floor-btn').dispatch('click');assert.deepEqual(web.snapshot().floors.map(f=>f.elevation),cli.floors.map(f=>f.elevation),'web Add above equals floor.insert');assert.deepEqual(web.errors,[]);
+}
 console.log('PASS floor stack: shared web defaults/removal, identities, atomic validation, explicit content/stair guards, nullable reports, orphans and independent surfaces');
 
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'floor-lifecycle-'));let calls=0;

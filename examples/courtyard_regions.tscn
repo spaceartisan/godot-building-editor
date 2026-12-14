@@ -207,7 +207,7 @@ metadata/building_part = "exterior_wall"
 
 [node name="EdgeFaces" type="MeshInstance3D" parent="Floor_01/Geometry/Walls/ExteriorWalls"]
 mesh = SubResource("F01_ExteriorEdgeMesh")
-editor_description = "Window/door reveals and wall-thickness faces."
+editor_description = "Surfaces: EdgeFaces (wall tops and free ends), RevealFaces (the sides, top and sill of door and window openings)."
 metadata/building_part = "exterior_wall"
 
 [node name="ExteriorCollision_001" type="CollisionShape3D" parent="Floor_01/Collision"]

@@ -53,7 +53,7 @@ Two consequences worth knowing:
 | [CLI.md](CLI.md) | Every command and flag |
 | [QUICKSTART.md](QUICKSTART.md) | Web workflow, Godot import, CLI recipes |
 | [GAME_LAYER.md](GAME_LAYER.md) | Per-game materials, render layers, door scripts and door children applied at export |
-| [GLTF.md](GLTF.md) | The same building as one `.glb` for Unreal Engine and other engines (`--format glb`, web **Export .glb**) |
+| [GLTF.md](GLTF.md) | Unreal Engine 5: the `.glb` export, the Unreal setup script, scripted import into an existing level (`unreal-import`), `unreal-check` and **Render in Unreal** |
 | [AUTHORING_REVIEW.md](AUTHORING_REVIEW.md) | How to review an AI-authored building before delivering it |
 | [VALIDATION.md](VALIDATION.md), [PREVIEWS.md](PREVIEWS.md), [RELEASE_CHECKS.md](RELEASE_CHECKS.md) | Checks, previews and release gates |
 | [CHANGELOG.md](CHANGELOG.md), [ROADMAP.md](ROADMAP.md) | History and future work |
@@ -78,7 +78,7 @@ Choose an **Export profile** in the Godot Export panel. **New** buildings use Ge
 Explicit custom light groups survive profile changes. Empty window openings export no fixture collision. Neither profile attaches gameplay scripts. Both profiles preserve door hinge paths. Generic doors use layer/mask 1 and omit the game-specific interaction area. GET PROBED retains door layer 4/mask 2 and the stationary interaction area. Collision nodes remain editable in Godot.
 
 
-For Unreal Engine and other engines, **Export .glb** (CLI `export --format glb`) writes the same building as one glTF binary: named material slots, Unreal `UBX_`/`UCX_` collision, door hinge pivots, lights and the `building_*` metadata as extras. See [GLTF.md](GLTF.md).
+For Unreal Engine 5, **Export .glb** (CLI `export --format glb`) writes the same building as one glTF binary: named material slots, Unreal `UBX_`/`UCX_` collision, door hinge pivots, lights and the `building_*` metadata as extras. `unreal/building_studio_setup.py` does in Unreal what the export and a game layer do in Godot (Movable doors and lifts, tags, triggers, materials, collision profiles, components), `unreal-import` imports, places and sets up a building in an existing project's level from a script, `unreal-check` checks the import as `godot-check` does, and **Render in Unreal** renders it. See [GLTF.md](GLTF.md).
 
 **Export .tscn ZIP** downloads a ZIP containing:
 
@@ -163,7 +163,7 @@ Staircase_001
     └── CollisionShape3D
 ```
 
-`WalkableRamp` uses collision layer `1`; its mask is `1` in Generic and `2` in GET PROBED. Ramp style uses a thin sloped slab; stepped style uses visible treads and risers with smooth ramp walking collision. **Block below** optionally fills and collides with the under-stair volume. The upper automatic floor is split around the stair footprint, retaining side clearance while meeting the upper landing without a gap. Diagonal drags select a cardinal direction while keeping the clicked lower centerline.
+`WalkableRamp` uses collision layer `1`; its mask is `1` in Generic and `2` in GET PROBED. A game layer's `collision` rules set other layers by part, for stairs and for walls, floors and the rest ([GAME_LAYER.md](GAME_LAYER.md)). Ramp style uses a thin sloped slab; stepped style uses visible treads and risers with smooth ramp walking collision. **Block below** optionally fills and collides with the under-stair volume. The upper automatic floor is split around the stair footprint, retaining side clearance while meeting the upper landing without a gap. Diagonal drags select a cardinal direction while keeping the clicked lower centerline.
 
 Manual floors remain explicitly authored objects: arrange their rectangles around the stair opening yourself (see `examples/manual_upper_stairwell.building.json`).
 
@@ -198,7 +198,7 @@ Nothing moves on its own: a game script moves `Car` on Y between the `Stop_NN` m
 
 ## Per-floor dimensions and edit behavior
 
-Floor elevation, wall height and slab thickness may be overridden in **Floors**. Leave an override blank to inherit the building default or automatic elevation. Automatic elevation = preceding floor elevation + preceding wall height + this floor's slab thickness. Explicit elevations are absolute, including negative elevations, and must increase in floor order. Walls, slabs, ceilings, roof bases, stair rise, UV continuity and collision share these values. Stair flights connect adjacent floors; arbitrary intermediate landings and multi-flight stair layouts remain future work.
+Floor elevation, wall height and slab thickness may be overridden in **Floors**. Leave an override blank to inherit the building default or automatic elevation. Automatic elevation = preceding floor elevation + preceding wall height + this floor's slab thickness. Explicit elevations are absolute, including negative elevations, and must increase in floor order. Changing a wall height or slab thickness (a floor's own, or the building default) keeps floors that touched still touching: in each run of touching floors, the highest one with an explicit elevation stays put and the floors below it move to meet it (so after inserting a basement, changing its wall height moves the basement, not the ground floor); with no explicit elevation in the run, its bottom stays and the floors above follow. An explicit elevation set in the same edit is applied as given. Walls, slabs, ceilings, roof bases, stair rise, UV continuity and collision share these values. Stair flights connect adjacent floors; arbitrary intermediate landings and multi-flight stair layouts remain future work.
 
 Deleting the top floor also removes the flight leading to that deleted floor. Undo restores both. Independent roofs and manual floors/ceilings keep their authored absolute positions. Changes to story dimensions or deletion of floors show an alignment warning when independent surfaces exist; they are never silently deleted or moved.
 

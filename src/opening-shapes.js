@@ -54,6 +54,13 @@ export function doorLeafCount(opening){
   if(opening.doorStyle==='closet')return 2;
   return opening.leaves===2&&DOOR_LEAF_STYLES.includes(opening.doorStyle||'room')&&!opening.shapeId?2:1;
 }
+// The building's main entrance, for games that place a door marker or send bots
+// to the front door: true on one door, exported as metadata/main_entrance.
+export function mainEntranceProblem(opening){
+  if(opening?.mainEntrance===undefined)return null;
+  if(typeof opening.mainEntrance!=='boolean')return 'mainEntrance must be true or false.';
+  return opening.mainEntrance&&opening.type!=='door'?'Only doors can be the main entrance.':null;
+}
 export function doorLeavesProblem(opening){
   if(opening?.leaves===undefined)return null;
   if(opening.type!=='door')return 'Only doors have leaves.';

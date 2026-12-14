@@ -2,9 +2,11 @@ import {roofWallDiagnostics} from './roof-wall-diagnostics.js';
 import { areaSize } from './polygon-areas.js';
 import { normalizeBuilding } from './document.js';
 import { validateBuilding } from './validation.js';
-import { floorView, floorElevation, footprintInfo, stairFootprint, stairOpeningFootprint, manualFloorRectanglesAtLevel, subtractRectAreas } from './model.js';
-import { exportGodotFiles, isExteriorWall, floorRectanglesForView } from './exporter.js';
+import { roofSectionsForFloor, floorView, floorElevation, footprintInfo, stairFootprint, stairOpeningFootprint, manualFloorRectanglesAtLevel, subtractRectAreas } from './model.js';
+import { exportGodotFiles, isExteriorWall, floorRectanglesForView, exteriorDoors } from './exporter.js';
+import { leanToRoof } from './platform-roof.js';
 import { roofAttachmentDiagnostics } from './roof-diagnostics.js';
+import { elevatorFloorRange, elevatorSize } from './elevators.js';
 
 // Browser-safe, non-mutating document preparation. Missing imported IDs are
 // deterministic and collision-free; newly drawn UI objects still use uid().
@@ -39,9 +41,12 @@ export function inspectStair(building,index,stair){
 
 export function inspectPlatform(building,index,platform){
   const view=floorView(building,index),topY=floorElevation(building,index)+platform.height;
-  const {id,label,kind,covered,height,minX,maxX,minZ,maxZ}=platform;
-  return {id,floorId:building.floors[index].id,label,kind,covered,...(platform.roofStyle?{roofStyle:platform.roofStyle}:{}),...(platform.roofPitch!=null?{roofPitch:platform.roofPitch}:{}),height,minX,maxX,minZ,maxZ,
-    width:maxX-minX,depth:maxZ-minZ,area:(maxX-minX)*(maxZ-minZ),topY,bottomY:topY-view.floorThickness};
+  const {id,label,kind,covered,height,minX,maxX,minZ,maxZ}=platform,lean=leanToRoof(building,index,view,platform);
+  return {id,floorId:building.floors[index].id,label,kind,covered,...(platform.roofStyle?{roofStyle:platform.roofStyle}:{}),...(platform.roofPitch!=null?{roofPitch:platform.roofPitch}:{}),...(platform.roofHeight!=null?{roofHeight:platform.roofHeight}:{}),height,minX,maxX,minZ,maxZ,
+    width:maxX-minX,depth:maxZ-minZ,area:(maxX-minX)*(maxZ-minZ),topY,bottomY:topY-view.floorThickness,
+    // Clear height at the outer edge of a lean-to porch: under the roof slab, and under the beam below it.
+    ...(lean?{leanTo:{pitch:lean.pitch,highY:lean.highY,headroom:lean.headroom,beamClearance:lean.beamClearance}}:{}),
+    ...(platform.steps?{steps:structuredClone(platform.steps)}:{})};
 }
 
 // Actual automatic slab coverage, using export cuts and the same manual-floor
@@ -66,12 +71,20 @@ export function inspectBuilding(building,options={}){
         doors:f.openings.filter(o=>o.type==='door').length,windows:f.openings.filter(o=>o.type==='window').length,stairs:f.stairs.length,lights:f.lights.length,markers:(f.markers||[]).length,platforms:f.platforms.length,regions:f.regions.length}};
   });
   const counts=Object.fromEntries(Object.keys(floors[0].counts).map(k=>[k,floors.reduce((n,f)=>n+f.counts[k],0)]));
+  // Elevators are building-level, so they are summarised here rather than per floor.
+  const elevators=(building.elevators||[]).map(e=>{const {served}=elevatorFloorRange(building,e),{width,depth,doorSide,doorWidth,doorHeight}=elevatorSize(e);
+    return {id:e.id,label:e.label||e.id,x:e.x,z:e.z,width,depth,doorSide,doorWidth,doorHeight,bottomFloorId:e.bottomFloorId,topFloorId:e.topFloorId,stops:served.map(i=>building.floors[i].id),skipFloorIds:e.skipFloorIds||[]};});
+  counts.elevators=elevators.length;
+  // Placed lights in building metres, as exported (per-floor light positions are relative to their floor).
+  const lights=building.floors.flatMap((f,i)=>f.lights.map(l=>({id:l.id,floorId:f.id,label:l.label||'Light',position:{x:l.position.x,y:Math.round((resolvedFloorDimensions(building,i).elevation+l.position.y)*1e9)/1e9,z:l.position.z},color:l.color,energy:l.energy,range:l.range})));
   const count=pattern=>scenes.reduce((n,s)=>n+[...s.matchAll(pattern)].length,0);
   const shellNames=['OutsideFaces','InsideFaces','SideAFaces','SideBFaces','EdgeFaces'];
   const shells=Object.fromEntries(shellNames.map(name=>[name,[...files.tscn.matchAll(new RegExp(`\\[node name="${name}" type="MeshInstance3D" parent="([^"]+)"`,'g'))].map(m=>m[1]+'/'+name)]));
   return {name:building.name,schemaVersion:building.version,profile:options.profile||building.exportProfile,floors,counts,
-    manualFloors:building.manualFloors.length,manualCeilings:building.manualCeilings.length,
-    roofs:{automaticType:building.roof.type,...(building.wallTypes?.length?{wallContacts:roofWallDiagnostics(building)}:{}),attachments:roofAttachmentDiagnostics(building),manual:building.roofSections.map(r=>({id:r.id,label:r.label,type:r.type,baseY:r.baseY,hostRoofId:r.hostRoofId||null,flushEdges:Object.entries(r.edgeModes||{}).filter(([,v])=>v==='flush').map(([k])=>k)}))},
+    manualFloors:building.manualFloors.length,manualCeilings:building.manualCeilings.length,elevators,entrances:exteriorDoors(building),lights,
+    roofs:{automaticType:building.roof.type,ridgeAxis:building.roof.ridgeAxis||'auto',
+      // Each automatic gable/shed section's ridge (slope) axis: slabs are Roof_NNN_North/_South for x, _West/_East for z.
+      automatic:building.floors.flatMap((f,i)=>building.roof.type==='hip'?[]:roofSectionsForFloor(building,i).filter(r=>!r.polygon).map(r=>({floorId:f.id,type:r.type,ridgeAxis:r.direction,minX:r.minX,maxX:r.maxX,minZ:r.minZ,maxZ:r.maxZ}))),...(building.wallTypes?.length?{wallContacts:roofWallDiagnostics(building)}:{}),attachments:roofAttachmentDiagnostics(building),manual:building.roofSections.map(r=>({id:r.id,label:r.label,type:r.type,baseY:r.baseY,hostRoofId:r.hostRoofId||null,flushEdges:Object.entries(r.edgeModes||{}).filter(([,v])=>v==='flush').map(([k])=>k)}))},
     export:{buildingFile:files.tscnName,doorScenes:files.doors.length,collisionEnabled:options.collision!==false,
       meshInstances:count(/\[node [^\n]*type="MeshInstance3D"/g),collisionShapes:count(/\[node [^\n]*type="CollisionShape3D"/g),
       placeholderMaterialResources:count(/\[sub_resource type="StandardMaterial3D"/g),shells,

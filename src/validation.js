@@ -8,13 +8,16 @@ import {wallTypeProblem,wallTypeFor,wallTypeOpeningProblem,sampleWallType} from 
 import { regionPolygonProblem, regionBounds } from './regions.js';
 import { containsArea } from './polygon-areas.js';
 import { manualRoofOutlineProblem, roofPolygonBounds } from './roof-outline.js';
-import { REGION_KINDS, REGION_EFFECTS, sceneNameProblem, platformStepsProblem, floorElevation, floorWallHeight, floorSlabThickness, floorView, structuralFloorRectangles, exteriorFootprintIssue, stairFootprint, stairOpeningFootprint, wallLength, wallHeightFor, projectToWall, validateOpeningLayout, rectValid } from './model.js';
+import { REGION_KINDS, REGION_EFFECTS, sceneNameProblem, platformStepsProblem, floorElevation, floorWallHeight, floorSlabThickness, floorView, structuralFloorRectangles, exteriorFootprintIssue, stairFootprint, stairOpeningFootprint, wallLength, wallHeightFor, projectToWall, validateOpeningLayout, openingInterval, rectValid } from './model.js';
 import { roofAttachmentDiagnostics, attachmentWarnings } from './roof-diagnostics.js';
 import {markerProblem} from './markers.js';
-import {openingShapeProblem,shapedOpeningProblem,doorLeavesProblem,rollupDoorProblem} from './opening-shapes.js';
+import {openingShapeProblem,shapedOpeningProblem,doorLeavesProblem,rollupDoorProblem,mainEntranceProblem} from './opening-shapes.js';
 
 // Non-mutating validation shared by JSON import, the editor and direct export.
 // Warnings leave incomplete/custom architecture editable; errors protect output.
+// Half the horizontal thickness of a wall (its wall type's thickest level, else the building's).
+const wallHalfThickness=(building,wall)=>{const type=wallTypeFor(building,wall);return (type?Math.max(...type.stations.map(s=>s.thickness)):Math.max(0,Number(building.wallThickness)||.18))/2;};
+
 export function validateBuilding(building,{roofDiagnostics=false}={}){
   const errors=[],warnings=[];
   const error=(path,message,targets)=>errors.push({path,message:`${path}: ${message}`,...(targets?{targets}: {})});
@@ -45,6 +48,7 @@ export function validateBuilding(building,{roofDiagnostics=false}={}){
     if(typeof cfg!=='object'||Array.isArray(cfg)){error(k,'must be an object');continue;}
     for(const dim of ['thickness','frameWidth','frameDepth','glassThickness','panelThickness','detailDepth'])number(cfg[dim],`${k}.${dim}`,.001,100);
     number(cfg.pitch,`${k}.pitch`,0,80);number(cfg.overhang,`${k}.overhang`,0,100);
+    if(k==='roof'&&cfg.ridgeAxis!=null&&!['x','z'].includes(cfg.ridgeAxis))error('roof.ridgeAxis','roof ridgeAxis must be x or z (or absent for the longer side)');
   }
   if(building.wallTypes!==undefined){
     if(!Array.isArray(building.wallTypes)||building.wallTypes.length>64)error('wallTypes','Use an array of at most 64 wall types.');
@@ -55,7 +59,8 @@ export function validateBuilding(building,{roofDiagnostics=false}={}){
     else {const ids=new Set();for(const shape of building.openingShapes){const problem=openingShapeProblem(shape);if(problem)error('openingShapes',problem);else if(ids.has(shape.id))error('openingShapes','Duplicate doorway shape ID');else ids.add(shape.id);}}
   }
   const collections=(owner,names,path)=>{
-    const seen=new Set();
+    // One ID namespace across all of an owner's lists (a floor's walls, openings, markers, ...).
+    const seen=new Map();
     for(const name of names){
       const list=owner[name];if(list==null)continue;
       if(!Array.isArray(list)){error(`${path}.${name}`,'must be an array');continue;}
@@ -63,7 +68,7 @@ export function validateBuilding(building,{roofDiagnostics=false}={}){
         const p=`${path}.${name}[${i}]`;
         if(!obj||typeof obj!=='object'||Array.isArray(obj)){error(p,'must be an object');return;}
         // Missing IDs are migrated on import; export does not invent identity.
-        if(obj.id!=null){if(typeof obj.id!=='string'||!obj.id)error(p,'invalid ID');else if(seen.has(obj.id))error(p,`duplicate ID ${obj.id}`);seen.add(obj.id);}
+        if(obj.id!=null){if(typeof obj.id!=='string'||!obj.id)error(p,'invalid ID');else if(seen.has(obj.id))error(p,`duplicate ID ${obj.id}${seen.get(obj.id)!==name?` (already used in ${seen.get(obj.id)}; ${names.join(', ')} share one set of IDs here)`:''}`);else seen.set(obj.id,name);}
         else warn(p,'missing ID; JSON import will assign one');
         if(obj.label!=null&&typeof obj.label!=='string')error(p,'label must be text');
         if(name==='markers'){const problem=markerProblem(obj);if(problem)error(p,problem);}
@@ -94,6 +99,7 @@ export function validateBuilding(building,{roofDiagnostics=false}={}){
           if(obj.covered!=null&&typeof obj.covered!=='boolean')error(p,'platform roof coverage must be boolean');
           if(obj.roofStyle!=null&&!['extend','lean-to'].includes(obj.roofStyle))error(p,'platform roofStyle must be extend or lean-to');
           if(obj.roofPitch!=null&&!(typeof obj.roofPitch==='number'&&obj.roofPitch>=3&&obj.roofPitch<=45))error(p,'platform roofPitch must be 3 to 45 degrees');
+          if(obj.roofHeight!=null&&!(typeof obj.roofHeight==='number'&&obj.roofHeight>=.5&&obj.roofHeight<=100))error(p,'platform roofHeight must be 0.5 to 100 m above the floor');
         }
         if(name==='regions'){
           if(obj.kind!=null&&!REGION_KINDS.includes(obj.kind))error(p,'unknown region kind');
@@ -251,6 +257,21 @@ export function validateBuilding(building,{roofDiagnostics=false}={}){
       if(deck&&(Number(rail.elevation)||0)<(Number(deck.height)||0)-.05)warn(p,`railing ${rail.label||rail.id} lies on raised platform ${deck.label||deck.id} but stands on the floor; set its elevation to ${Number(deck.height)} m`,[{type:'railing',id:rail.id,floorId:f.id}]);
     }
     for(const issue of validateOpeningLayout(view))if(['overlap','missing_wall'].includes(issue.type))error(p,issue.message,[issue.opening,issue.other].filter(Boolean).map(q=>({type:'opening',id:q.id,floorId:f.id})));
+    for(const o of f.openings||[]){const problem=mainEntranceProblem(o);if(problem)error(p,`${o.label||o.type} ${o.id}: ${problem}`,[{type:'opening',id:o.id,floorId:f.id}]);}
+    // An opening across a T-junction: another wall ends on its host wall inside the opening's span,
+    // so that wall's end stands in the hole (MegaCorp: a window over a partition's end).
+    for(const o of f.openings||[]){
+      const host=(f.walls||[]).find(w=>w.id===o.wallId),span=host&&openingInterval(view,o);if(!span)continue;
+      const L=wallLength(host),hostHalf=wallHalfThickness(building,host);
+      for(const w of f.walls||[]){
+        if(w.id===host.id)continue;
+        for(const end of [w.a,w.b]){
+          const q=projectToWall(host,end),s=q.t*L,half=wallHalfThickness(building,w);
+          if(q.distance>hostHalf+.01||s<=1e-3||s>=L-1e-3||span.start>=s+half||span.end<=s-half)continue;
+          warn(p,`${o.label||o.type} ${o.id} spans the junction where wall ${w.label||w.id} meets ${host.label||host.id} (${s.toFixed(2)} m along it, ${(2*half).toFixed(2)} m wide): that wall's end stands in the opening; move one of them`,[{type:'opening',id:o.id,floorId:f.id},{type:'wall',id:w.id,floorId:f.id}]);
+        }
+      }
+    }
     const walls=f.walls||[];
     for(let a=0;a<walls.length;a++){
       const u=walls[a],dx=u.b.x-u.a.x,dz=u.b.z-u.a.z,L=wallLength(u);
@@ -332,6 +353,12 @@ export function validateBuilding(building,{roofDiagnostics=false}={}){
       if(walls.some(w=>Math.max(w.a.x,w.b.x)>h.minX&&Math.min(w.a.x,w.b.x)<h.maxX&&Math.max(w.a.z,w.b.z)>h.minZ&&Math.min(w.a.z,w.b.z)<h.maxZ))warn(p,`${s.label||s.id}: wall intersects stair footprint; check clearance`,targets);
     }
   });
+  // Games look for one main entrance, in an outside wall.
+  {
+    const main=floors.flatMap((f,i)=>(f.openings||[]).filter(o=>o.mainEntrance===true&&o.type==='door').map(o=>({o,f,i}))),target=({o,f})=>({type:'opening',id:o.id,floorId:f.id});
+    if(main.length>1)warn('Building',`${main.length} doors are marked as the main entrance (${main.map(m=>m.o.label||m.o.id).join(', ')}); mark one`,main.map(target));
+    for(const m of main){const view=floorView(building,m.i),wall=(m.f.walls||[]).find(w=>w.id===m.o.wallId);if(wall&&!isExteriorWall(view,wall))warn(`Floor ${m.i+1}`,`main entrance ${m.o.label||m.o.id} is in an interior wall`,[target(m)]);}
+  }
   // Godot stores vertices as 32-bit floats: far from the origin, exported
   // positions round to whole millimetres or worse (Halcyon H13).
   {

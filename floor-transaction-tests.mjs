@@ -56,7 +56,9 @@ try{
   reject([op('missing',{label:'No'})],/Unknown floor/);
   // floor.remove (any floor) is supported since 1.4.0; see parity-transaction-tests.mjs.
   for(const action of ['add','move-endpoint'])reject([{op:`floor.${action}`,id:lower}],/Unknown operation/);
-  reject([{...op(lower,{label:'No'}),floorId:lower}],/Unknown field/);
+  // floorId means the same as id on floor operations; two different values are refused.
+  reject([{...op(lower,{label:'No'}),floorId:upper}],/names its floor once/);
+  {const alias=edit([{op:'floor.update',floorId:lower,value:{label:'Aliased'}}]);assert.equal(alias.ok,true);assert.deepEqual(alias.building,edit([op(lower,{label:'Aliased'})]).building);}
   reject([op(upper,{elevation:0})],/above the preceding/);
   reject([op(lower,{wallHeight:1})],/exceeds|out.of.bounds|fit/i);
   const customWall=structuredClone(source);customWall.floors[0].walls[0].height=3.9;

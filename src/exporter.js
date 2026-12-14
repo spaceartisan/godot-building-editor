@@ -10,6 +10,7 @@ import { regionAreaCells } from './regions.js';
 import { coveredPlatformSupports, leanToRoof } from './platform-roof.js';
 import { roofBoxParts, roofWithSupport, roofInteriorBlockers, roofAttachmentBlockers, trimRoofBox, trimmedGableEnds } from './roof-geometry.js';
 import { higherFloorBlockerRectangles, exteriorFootprintRectangles, unionRectAreas, automaticRoofRectangles, automaticRoofSections, boundsOfAutomaticRoof, boundsOfBuilding, boundsOfStructuralFloor, constrainedOpening, floorElevation, floorView, findWall, manualCeilingRectanglesAtLevel, manualFloorRectanglesAtLevel, pointOnWall, rectValid, roofSectionsForFloor, stairFootprint, storyHeight, structuralFloorRectangles, subtractRectAreas, splitWallIntoSolidSegments, validateOpeningLayout, wallLength } from './model.js';
+import { splitRevealFaces } from './reveal-faces.js';
 import { wallSolidPlanes, unionFaceWriter, junctionMiters } from './wall-union.js';
 import { stairOpeningFootprint, platformStepBoxes } from './model.js';
 import { assertValidBuilding } from './validation.js';
@@ -40,7 +41,7 @@ export const fileBase = name => (name || 'building').replace(/[^A-Za-z0-9]+/g,'_
 // game-layer.js): games can style a building by part without matching node
 // names, which contain authored labels.
 const partMeta = part => `\nmetadata/building_part = "${part}"`;
-const openingMeta = o => `${o?.id?`\nmetadata/building_opening_id = ${JSON.stringify(String(o.id))}`:''}${o?.label?`\nmetadata/building_opening_label = ${JSON.stringify(String(o.label))}`:''}`;
+const openingMeta = o => `${o?.id?`\nmetadata/building_opening_id = ${JSON.stringify(String(o.id))}`:''}${o?.label?`\nmetadata/building_opening_label = ${JSON.stringify(String(o.label))}`:''}${o?.type==='door'&&o.mainEntrance===true?'\nmetadata/main_entrance = true':''}`;
 const fileSlug = name => (name || 'door').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'').toLowerCase() || 'door';
 
 export function isExteriorWall(building, wall) {
@@ -641,6 +642,21 @@ export function pointInExteriorFootprint(building, point) {
   return inside;
 }
 
+// Doors in outside walls: where the Threshold marker stands (the door's foot
+// on the wall's outer face, building metres) and which way is out. For games
+// that place ramps, steps, door markers or AI goals at the entrances.
+export function exteriorDoors(building){
+  return (building.floors||[]).flatMap((f,i)=>{
+    const view=floorView(building,i),y=floorElevation(building,i);
+    return view.openings.flatMap(raw=>{
+      if(raw.type!=='door')return [];
+      const o=constrainedOpening(view,raw),wall=findWall(view,o.wallId),L=wall?wallLength(wall):0;
+      if(L<=EPS||!isExteriorWall(view,wall))return [];
+      const out=exteriorWallOutsideSign(view,wall),n={x:-out*(wall.b.z-wall.a.z)/L,z:out*(wall.b.x-wall.a.x)/L},c=openingAnchor(view,o),half=(Number(view.wallThickness)||.18)/2,r=v=>Math.round(v*1e6)/1e6+0;
+      return [{id:o.id,floorId:f.id,label:o.label||'',doorStyle:o.doorStyle||'room',width:o.width,height:o.height,mainEntrance:o.mainEntrance===true,threshold:{x:r(c.x+n.x*half),y:r(y),z:r(c.z+n.z*half)},outwardNormal:{x:r(n.x),y:0,z:r(n.z)}}];
+    });
+  });
+}
 export function exteriorWallOutsideSign(building, wall) {
   const L=wallLength(wall);
   if(L<EPS) return 1;
@@ -1175,20 +1191,26 @@ function arrayMeshResource(mesh, materialId, resourceId, surfaceName){
   return { packed:result.packed[0], text:result.text };
 }
 
+// Wall edges export as one mesh with two slots: EdgeFaces (wall tops and free
+// ends) and RevealFaces (the lining of door and window openings).
+function edgeMeshResource(building,mesh,materialId,resourceId){
+  const {edges,reveals}=splitRevealFaces(building,mesh);
+  return multiSurfaceArrayMeshResource([{mesh:edges,materialId,surfaceName:'EdgeFaces'},{mesh:reveals,materialId,surfaceName:'RevealFaces'}],resourceId);
+}
 function exteriorArrayMeshResources(building, outsideMaterialId, insideMaterialId, edgeMaterialId, prefix=''){
   const data=buildExteriorMeshData(building);
   return {
     data,
     outside:arrayMeshResource(data.outside,outsideMaterialId,`${prefix}ExteriorOutsideMesh`,'OutsideFaces'),
     inside:arrayMeshResource(data.inside,insideMaterialId,`${prefix}ExteriorInsideMesh`,'InsideFaces'),
-    edges:arrayMeshResource(data.edges,edgeMaterialId,`${prefix}ExteriorEdgeMesh`,'EdgeFaces'),
+    edges:edgeMeshResource(building,data.edges,edgeMaterialId,`${prefix}ExteriorEdgeMesh`),
     ids:{outside:`${prefix}ExteriorOutsideMesh`,inside:`${prefix}ExteriorInsideMesh`,edges:`${prefix}ExteriorEdgeMesh`}
   };
 }
 
 function interiorArrayMeshResources(building, sideAMaterialId, sideBMaterialId, edgeMaterialId, prefix=''){
   const data=buildInteriorSplitMeshData(building);
-  return {data,sideA:arrayMeshResource(data.sideA,sideAMaterialId,`${prefix}InteriorSideAMesh`,'SideAFaces'),sideB:arrayMeshResource(data.sideB,sideBMaterialId,`${prefix}InteriorSideBMesh`,'SideBFaces'),edges:arrayMeshResource(data.edges,edgeMaterialId,`${prefix}InteriorEdgeMesh`,'EdgeFaces'),ids:{sideA:`${prefix}InteriorSideAMesh`,sideB:`${prefix}InteriorSideBMesh`,edges:`${prefix}InteriorEdgeMesh`}};
+  return {data,sideA:arrayMeshResource(data.sideA,sideAMaterialId,`${prefix}InteriorSideAMesh`,'SideAFaces'),sideB:arrayMeshResource(data.sideB,sideBMaterialId,`${prefix}InteriorSideBMesh`,'SideBFaces'),edges:edgeMeshResource(building,data.edges,edgeMaterialId,`${prefix}InteriorEdgeMesh`),ids:{sideA:`${prefix}InteriorSideAMesh`,sideB:`${prefix}InteriorSideBMesh`,edges:`${prefix}InteriorEdgeMesh`}};
 }
 
 function windowArrayMeshResource(building, opening, frameMaterialId, glassMaterialId, resourceId){
@@ -1943,7 +1965,7 @@ export function exportGodotTscn(building, options={collision:true, markers:true}
           nodes.push(`[node name="InsideFaces${piece.suffix}" type="MeshInstance3D" parent="${floorName}/Geometry/Walls/ExteriorWalls"]\nmesh = SubResource("${id}")\neditor_description = "${piece.room?`Inward-facing exterior faces in ${piece.room}.`:'Inward-facing faces of the exterior shell.'}"${piece.meta||''}${partMeta('exterior_wall')}`);
         }
       }else if(exteriorResources.inside)nodes.push(`[node name="InsideFaces" type="MeshInstance3D" parent="${floorName}/Geometry/Walls/ExteriorWalls"]\nmesh = SubResource("${exteriorResources.ids.inside}")\neditor_description = "Inward-facing faces of the exterior shell."${partMeta('exterior_wall')}`);
-      if(exteriorResources.edges)nodes.push(`[node name="EdgeFaces" type="MeshInstance3D" parent="${floorName}/Geometry/Walls/ExteriorWalls"]\nmesh = SubResource("${exteriorResources.ids.edges}")\neditor_description = "Window/door reveals and wall-thickness faces."${partMeta('exterior_wall')}`);
+      if(exteriorResources.edges)nodes.push(`[node name="EdgeFaces" type="MeshInstance3D" parent="${floorName}/Geometry/Walls/ExteriorWalls"]\nmesh = SubResource("${exteriorResources.ids.edges}")\neditor_description = "Surfaces: EdgeFaces (wall tops and free ends), RevealFaces (the sides, top and sill of door and window openings)."${partMeta('exterior_wall')}`);
     }
     if(interiorResources){
       if(interiorResources.sideA)resources.push(interiorResources.sideA.text);
@@ -1961,7 +1983,7 @@ export function exportGodotTscn(building, options={collision:true, markers:true}
       }
       if(interiorResources.edges)nodes.push(`[node name="EdgeFaces" type="MeshInstance3D" parent="${floorName}/Geometry/Walls/InteriorWalls"]
 mesh = SubResource("${interiorResources.ids.edges}")
-editor_description = "Interior wall tops, bottoms, jambs, and exposed ends."${partMeta('interior_wall')}`);
+editor_description = "Surfaces: EdgeFaces (wall tops, bottoms and exposed ends), RevealFaces (the sides and top of openings)."${partMeta('interior_wall')}`);
     }
 
     const windowCfg=building.windowMesh||{enabled:true};
@@ -2141,7 +2163,7 @@ shape = SubResource("${shapeId}")`);
           }
         }
       }
-      // Optional steps from the floor up to the deck (platform.steps).
+      // Optional steps up to the deck, from the floor or from steps.base (platform.steps).
       platformStepBoxes(plat).forEach((step,si)=>addBoxNode(`${floorName}/Geometry/Platforms`,`${name}_Step_${String(si+1).padStart(2,'0')}`,step.size,step.pos,{x:0,y:0,z:0},matPlatform,options.collision?`${floorName}/Collision`:null,'step'));
     }
 
@@ -2330,6 +2352,44 @@ shape = SubResource("${shapeId}")`);}
   const header=`[gd_scene load_steps=${loadSteps} format=3]\n\n`;
   const extBlock=extResources.length?extResources.join('\n')+'\n\n':'';
   return finalizeScene(header+extBlock+resources.join('\n\n')+'\n\n'+nodes.join('\n\n')+'\n',options);
+}
+
+// Bodies that hold the collision of many parts: each floor's Collision and the
+// building-level manual surface bodies. Every other body belongs to one part.
+export const SHARED_COLLISION_BODY=/^(?:Floor_\d+\/Collision|ManualRoofCollision|ManualFloorCollision|ManualCeilingCollision)$/;
+const SHAPE_PARTS=[[/^ExteriorCollision_|^ShapedWallCollision$/,'exterior_wall'],[/^WallCollision_/,'interior_wall'],[/^(?:Manual)?FloorCollision_/,'floor'],[/^(?:Manual)?CeilingCollision_/,'ceiling'],[/^(?:Manual)?GableCollision_/,'gable']];
+// Part of a shared-body shape that is not named after a mesh.
+export const sharedShapePart=name=>SHAPE_PARTS.find(([re])=>re.test(name))?.[1]||null;
+const BODY_PARTS={WalkableRamp:'stair',UnderStairBlocker:'stair_blocker',FrameBody:'door_frame',ShaftBody:'elevator_shaft',Car:'elevator_car'};
+// The building part (metadata/building_part values) of every collision shape in
+// a shared body and of every other collision body in an exported scene, by node
+// path. Shapes and bodies carry no part metadata of their own, so exports are
+// unchanged; game-layer collision rules and the glTF collision carriers use this.
+// A "<mesh>_Collision" shape takes that mesh's part; shaped-wall collision is
+// one shape for all shaped walls on a floor and counts as exterior_wall.
+export function collisionParts(text){
+  const nodes=String(text).split('\n\n').flatMap(block=>{
+    const h=/^\[node name="([^"]+)"(?: type="([^"]+)")?(?: parent="([^"]+)")?/.exec(block);if(!h)return [];
+    const [,name,type,parent]=h;
+    return [{name,type,parent:parent??null,path:parent===undefined?'.':parent==='.'?name:`${parent}/${name}`,part:/^metadata\/building_part = "([^"]+)"$/m.exec(block)?.[1]||null}];
+  });
+  const meshes=nodes.filter(n=>n.type==='MeshInstance3D'&&n.part),parts={};
+  const isBody=n=>/^(?:StaticBody3D|AnimatableBody3D|RigidBody3D|CharacterBody3D)$/.test(n.type||'');
+  for(const body of nodes.filter(isBody)){
+    if(SHARED_COLLISION_BODY.test(body.path)){
+      const scope=body.path.startsWith('Floor_')?body.path.split('/')[0]+'/':null;
+      for(const shape of nodes.filter(n=>n.type==='CollisionShape3D'&&n.parent===body.path)){
+        const named=/^(.+)_Collision$/.exec(shape.name)?.[1];
+        const mesh=named&&meshes.find(m=>m.name===named&&(scope?m.path.startsWith(scope):!m.path.startsWith('Floor_')));
+        parts[shape.path]=mesh?.part||sharedShapePart(shape.name);
+      }
+      continue;
+    }
+    // A dedicated body: by name, else the part of a mesh beside or inside it (door leaf bodies sit next to DoorMesh).
+    const near=meshes.find(m=>m.parent===body.path)||meshes.find(m=>m.parent===body.parent);
+    parts[body.path]=BODY_PARTS[body.name]||near?.part||null;
+  }
+  return parts;
 }
 
 // Colors in the browser are an authoring aid. Named surfaces stay available

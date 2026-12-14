@@ -33,7 +33,8 @@ func check(condition: bool, message: String) -> void:
 
 func ray(world: World3D, origin: Vector3, end: Vector3) -> Dictionary:
 	ray_checks += 1
-	var query := PhysicsRayQueryParameters3D.create(origin, end, 1)
+	# Exports may put parts on other layers (game-layer collision rules), so asset checks see them all.
+	var query := PhysicsRayQueryParameters3D.create(origin, end, 0xFFFFFFFF if generic_mode else 1)
 	return world.direct_space_state.intersect_ray(query)
 
 func check_collision(shape_node: CollisionShape3D) -> void:

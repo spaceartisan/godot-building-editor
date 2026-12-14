@@ -6,11 +6,11 @@ import { sceneNameProblem, makeOmniLight, makeManualSurface, makeRectArea, floor
 import { proposeEndpointMove, proposeWallSplit } from './wall-edit.js';
 import { stairGuardRailings } from './stair-guards.js';
 import { wallSegmentProblem, proposePlatformUpdate, proposeCrenellation } from './authoring.js';
-import {proposeFloorStackEdit} from './floor-stack.js';
+import {proposeFloorStackEdit,keepFloorContacts} from './floor-stack.js';
 import {markerProblem} from './markers.js';
 import {proposeGroupMove} from './group-edit.js';
 import {wallTypeProblem,followWallThickness} from './wall-types.js';
-import {openingShapeProblem,doorLeavesProblem,rollupDoorProblem} from './opening-shapes.js';
+import {openingShapeProblem,doorLeavesProblem,rollupDoorProblem,mainEntranceProblem} from './opening-shapes.js';
 import {MANUAL_ROOF_TYPES,manualRoofOutlineProblem} from './roof-outline.js';
 
 // Versioned authoring commands, not arbitrary JSON patches. All work is done on
@@ -32,8 +32,8 @@ const rectKeys=['minX','maxX','minZ','maxZ'];
 const GROUP_TYPES=['wall','opening','light','marker','stair','railing','region','slab','platform','manualFloor','manualCeiling','roofSection','elevator'];
 const fields={
   building:['name','sceneName','exportProfile','wallHeight','wallThickness','floorThickness','gridSize','roof','ceiling','doorMesh','windowMesh','slabsByRoom'],
-  floor:['label','elevation','wallHeight','floorThickness','autoFloor','autoCeiling','boundaryMode'],
-  platform:['label',...rectKeys,'kind','height','covered','roofStyle','roofPitch','steps'],
+  floor:['label','elevation','wallHeight','floorThickness','autoFloor','autoCeiling','boundaryMode','unreachableOk'],
+  platform:['label',...rectKeys,'kind','height','covered','roofStyle','roofPitch','roofHeight','steps'],
   elevator:['label','x','z','width','depth','doorSide','doorWidth','doorHeight','bottomFloorId','topFloorId','skipFloorIds'],
   stair:['label','x','z','width','run','direction','style','steps','blockBelow'],
   wall:['label','role','height','a','b','wallTypeId','inwardSide','inwardToward'],
@@ -50,7 +50,7 @@ const fields={
   // Independent building-level slabs with absolute top heights (web Manual Floor/Ceiling).
   manualFloor:['label',...rectKeys,'topY','thickness'],
   manualCeiling:['label',...rectKeys,'topY','thickness'],
-  opening:['label','type','wallId','t','at','width','height','sill','doorStyle','windowStyle','shapeId','leaves','openFraction'],
+  opening:['label','type','wallId','t','at','width','height','sill','doorStyle','windowStyle','shapeId','leaves','openFraction','mainEntrance'],
   roof:['label',...rectKeys,'polygon','type','direction','baseY','pitch','overhang','gableEnds','hostRoofId','edgeModes','flatTopHeight'],
   region:['label',...rectKeys,'kind','effect','polygon'],
   // Not an operation family: wall.crenellate value fields.
@@ -75,7 +75,8 @@ function checkValue(kind,value,action,where){
       else if(key==='covered'){if(typeof v!=='boolean')fail('Expected a boolean',p);}
       else if(key==='roofStyle'){if(v!==null)choice(v,['extend','lean-to'],p);}
       else if(key==='roofPitch'){if(v!==null)number(v,p,3,45);}
-      else if(key==='steps'){if(v!==null){keys(v,['edge','at','width'],p);if(v.edge===undefined)fail('Missing required field: edge',p);choice(v.edge,['minX','maxX','minZ','maxZ'],`${p}/edge`);for(const k of ['at','width'])if(v[k]!==undefined)number(v[k],`${p}/${k}`);}}
+      else if(key==='roofHeight'){if(v!==null)number(v,p,.5,100);}
+      else if(key==='steps'){if(v!==null){keys(v,['edge','at','width','base'],p);if(v.edge===undefined)fail('Missing required field: edge',p);choice(v.edge,['minX','maxX','minZ','maxZ'],`${p}/edge`);for(const k of ['at','width','base'])if(v[k]!==undefined)number(v[k],`${p}/${k}`);}}
       else number(v,p,key==='height'?-10000:-1e6,key==='height'?10000:1e6);
     }
     else if(kind==='stair'){
@@ -92,8 +93,9 @@ function checkValue(kind,value,action,where){
       else if(key==='exportProfile')choice(v,['generic','get_probed'],p);
       else if(key==='slabsByRoom'){if(typeof v!=='boolean')fail('Expected a boolean',p);}
       else if(key==='roof'){
-        keys(v,['type','pitch','overhang','flatTopHeight'],p);if(!Object.keys(v).length)fail('Provide at least one roof field',p);
+        keys(v,['type','pitch','overhang','flatTopHeight','ridgeAxis'],p);if(!Object.keys(v).length)fail('Provide at least one roof field',p);
         if(v.flatTopHeight!==undefined&&v.flatTopHeight!==null)number(v.flatTopHeight,`${p}/flatTopHeight`,0,100);
+        if(v.ridgeAxis!==undefined&&v.ridgeAxis!==null)choice(v.ridgeAxis,['x','z'],`${p}/ridgeAxis`);
         if(v.type!==undefined)choice(v.type,['gable','hip','flat','none'],`${p}/type`);
         if(v.pitch!==undefined)number(v.pitch,`${p}/pitch`,5,70);
         if(v.overhang!==undefined)number(v.overhang,`${p}/overhang`,0,100);
@@ -108,6 +110,7 @@ function checkValue(kind,value,action,where){
     }
     else if(kind==='floor'){
       if(['autoFloor','autoCeiling'].includes(key)){if(typeof v!=='boolean')fail('Expected a boolean',p);}
+      else if(key==='unreachableOk'){if(v!==null&&typeof v!=='boolean')fail('Expected a boolean, or null to remove it',p);}
       else if(key==='boundaryMode')choice(v,['closed','intentional_open'],p);
       else if(v!==null)number(v,p,key==='elevation'?-1e6:key==='wallHeight'?.2:.001,key==='elevation'?1e6:key==='wallHeight'?1000:100);
     }
@@ -145,6 +148,7 @@ function checkValue(kind,value,action,where){
     else if(key==='doorStyle')choice(v,['exterior','room','closet','rollup','empty'],p);
     else if(key==='openFraction'){if(v!==null)number(v,p,0,1);}
     else if(key==='leaves')choice(v,[1,2],p);
+    else if(key==='mainEntrance'){if(typeof v!=='boolean')fail('Expected a boolean',p);}
     else if(key==='windowStyle')choice(v,['plain','double_hung','four_pane','empty'],p);
     else if(key==='wallId')text(v,p);
     else if(key==='hostRoofId'||key==='shapeId'){if(v!==null)text(v,p);}
@@ -191,7 +195,19 @@ export function resolveNamedPoints(transaction){
   return {...rest,operations:Array.isArray(rest.operations)?rest.operations.map((op,i)=>resolve(op,`operations/${i}`)):rest.operations};
 }
 
+// Floor operations name their floor in id. Reports and every other operation
+// call it floorId, so that is accepted too (not both, unless they agree).
+function floorIdAlias(transaction){
+  if(!Array.isArray(transaction?.operations)||!transaction.operations.some(op=>object(op)&&/^floor\./.test(op.op)&&op.floorId!==undefined))return transaction;
+  return {...transaction,operations:transaction.operations.map((op,i)=>{
+    if(!object(op)||!/^floor\./.test(op.op)||op.floorId===undefined)return op;
+    if(op.id!==undefined&&op.id!==op.floorId)fail('A floor operation names its floor once: give id or floorId (the same thing here), not two different values',`operations/${i}/floorId`);
+    const {floorId,...rest}=op;return {...rest,id:floorId};
+  })};
+}
+
 export function validateTransaction(transaction){
+  transaction=floorIdAlias(transaction);
   keys(transaction,['version','expectedSourceSha256','operations'],'transaction');
   if(transaction.version!==1)fail('Unsupported transaction version; expected 1');
   if(transaction.expectedSourceSha256!==undefined&&(typeof transaction.expectedSourceSha256!=='string'||!/^[a-f0-9]{64}$/.test(transaction.expectedSourceSha256)))fail('expectedSourceSha256 must be 64 lowercase hexadecimal characters');
@@ -223,6 +239,7 @@ export function validateTransaction(transaction){
     }
     if(kind==='stair'&&action==='guard'){
       // stair.guard: the web stair panel's Guard opening above.
+      if(op.value?.stairId!==undefined)fail('stair.guard names its stair in the operation\'s own id ({"op": "stair.guard", "floorId": ..., "id": "<stair id>"}), not in value.stairId',`${p}/value/stairId`);
       keys(op,['op','id','floorId','value'],p);text(op.id,`${p}/id`);text(op.floorId,`${p}/floorId`);
       if(op.value!==undefined){
         keys(op.value,['idPrefix','height','style','label'],`${p}/value`);
@@ -313,14 +330,17 @@ function applyOperation(building,op,index){
   if(kind==='building'){
     // Nested settings merge field by field; numeric changes are checked by
     // final validation (opening fit, stair rise, junction clearance).
+    const before=structuredClone(building);
     for(const [key,value] of Object.entries(op.value)){
-      if(['roof','ceiling','doorMesh','windowMesh'].includes(key)){building[key]={...(building[key]||{}),...value};if(key==='roof'&&!building.roof.flatTopHeight)delete building.roof.flatTopHeight;}
+      if(['roof','ceiling','doorMesh','windowMesh'].includes(key)){building[key]={...(building[key]||{}),...value};if(key==='roof'&&!building.roof.flatTopHeight)delete building.roof.flatTopHeight;if(key==='roof'&&building.roof.ridgeAxis==null)delete building.roof.ridgeAxis;}
       else{
         // Profile stations at the old wall thickness follow the new one (shared with the web setting).
         if(key==='wallThickness')followWallThickness(building,building.wallThickness,value);
         building[key]=value;if(key==='slabsByRoom'&&value===false)delete building.slabsByRoom;if(key==='sceneName'&&value===null)delete building.sceneName;
       }
     }
+    // Default heights and slabs reach floors without their own; touching floors stay touching.
+    if('wallHeight' in op.value||'floorThickness' in op.value)keepFloorContacts(before,building);
     return;
   }
   if(kind==='floor'){
@@ -349,10 +369,17 @@ function applyOperation(building,op,index){
     if(['insert','duplicate','move','remove'].includes(action))return applyFloorStack(building,op,action,p);
     const floor=building.floors.find(f=>f.id===op.id);
     if(!floor)fail(`Unknown floor ID: ${op.id}`,p);
+    // Height and slab changes keep touching floors touching (as in the web
+    // Floors panel); an explicit elevation in the same operation applies last.
+    const before=structuredClone(building);
     for(const [key,value] of Object.entries(op.value)){
       if(['autoFloor','autoCeiling','boundaryMode'].includes(key)&&value===null)fail(`${key} does not accept null`,`${p}/value/${key}`);
-      if(value===null||(key==='boundaryMode'&&value==='closed'))delete floor[key];else floor[key]=value;
+      if(key==='elevation')continue;
+      // unreachableOk is stored only when true (the web checkbox does the same).
+      if(value===null||(key==='boundaryMode'&&value==='closed')||(key==='unreachableOk'&&value===false))delete floor[key];else floor[key]=value;
     }
+    if('wallHeight' in op.value||'floorThickness' in op.value)keepFloorContacts(before,building);
+    if('elevation' in op.value){if(op.value.elevation===null)delete floor.elevation;else floor.elevation=op.value.elevation;}
     return;
   }
   if(kind==='wallType'||kind==='openingShape')return applySharedDefinition(building,op,kind,action,p);
@@ -395,7 +422,11 @@ function applyOperation(building,op,index){
   const floor=building.floors[fi],collection={marker:'markers',slab:'slabs',light:'lights',wall:'walls',railing:'railings',opening:'openings',roof:'roofSections',region:'regions',stair:'stairs',platform:'platforms'}[kind];
   const list=kind==='roof'?building.roofSections:(floor[collection] ||= []),item=list.find(v=>v.id===op.id);
   if(action==='add'&&item)fail(`ID already exists: ${op.id}`,p);
-  if(action!=='add'&&!item)fail(`Unknown ${kind} ID: ${op.id}`,p);
+  if(action!=='add'&&!item){
+    // Say where an entity with that ID does live: a stair belongs to its lower floor.
+    const elsewhere=kind==='roof'?null:building.floors.find(f=>(f[collection]||[]).some(v=>v.id===op.id));
+    fail(`Unknown ${kind} ID on floor ${op.floorId}: ${op.id}${elsewhere?` (it is on floor ${elsewhere.id}${kind==='stair'?'; a stair belongs to its lower floor':''})`:''}`,p);
+  }
   if(kind==='platform'){
     if(action==='remove'){list.splice(list.indexOf(item),1);return;}
     const value=op.value;
@@ -405,7 +436,7 @@ function applyOperation(building,op,index){
     if(action==='add')list.push(result.platform);else{for(const key of Object.keys(item))if(!(key in result.platform))delete item[key];Object.assign(item,result.platform);}
     return;
   }
-  if(kind==='stair'&&action!=='remove'&&!building.floors[fi+1])fail('Stair add/update requires an adjacent upper floor',p);
+  if(kind==='stair'&&action!=='remove'&&!building.floors[fi+1])fail('Stair add/update requires an adjacent upper floor: add the floor above first (floor.add-top or floor.insert), then the stair on the lower floor',p);
   if(action==='remove'){list.splice(list.indexOf(item),1);return;}
   if(action==='crenellate'){
     const result=proposeCrenellation(item,item.height??floorView(building,fi).wallHeight,floor.openings,op.value);
@@ -490,10 +521,11 @@ function applyOperation(building,op,index){
   if(kind==='opening'){
     if(updated.shapeId===null)delete updated.shapeId;
     if(updated.type==='door'&&('sill' in value||'windowStyle' in value))fail('Door edits cannot set window fields',p);
-    if(updated.type==='window'&&('doorStyle' in value||'leaves' in value||'openFraction' in value))fail('Window edits cannot set door fields',p);
+    if(updated.type==='window'&&('doorStyle' in value||'leaves' in value||'openFraction' in value||'mainEntrance' in value))fail('Window edits cannot set door fields',p);
     if(!updated.openFraction)delete updated.openFraction;
-    {const problem=doorLeavesProblem(updated)||rollupDoorProblem(updated);if(problem)fail(problem,p);}
+    {const problem=doorLeavesProblem(updated)||rollupDoorProblem(updated)||mainEntranceProblem(updated);if(problem)fail(problem,p);}
     if(updated.leaves===1)delete updated.leaves;
+    if(updated.mainEntrance===false)delete updated.mainEntrance;
   }
 }
 
@@ -536,6 +568,8 @@ function applyFloorStack(building,op,action,p){
   const result=proposeFloorStackEdit(building,index,action==='move'?op.direction:'remove',{removeAffectedStairs,validateResult:false});if(!result.ok)fail(cliReason(result.reason),p);
   const removedEntities=action==='remove'?['walls','openings','lights','markers','stairs','regions','slabs','platforms','railings','roofSections'].flatMap(kind=>(building.floors[index][kind]||[]).map(item=>({kind,id:item.id,label:item.label||item.id}))):[];
   building.floors=result.building.floors;
+  // Removal also drops the floor from lifts' skipFloorIds.
+  if(result.building.elevators)building.elevators=result.building.elevators;
   return {action:action==='move'?`moved-${op.direction}`:'removed',floorId:op.id,removedEntities,removedIncomingStairs:result.affectedStairs};
 }
 
@@ -583,7 +617,7 @@ function structuralChanges(before,after){
 export function applyTransaction(source,transaction,{warningsAsErrors=false,sourceSha256}={}){
   const report={ok:false,building:null,errors:[],warnings:[],normalizationChanges:[],changes:[],operations:[],floorStackChanges:[],stairChanges:[],platformChanges:[],floorCoverageChanges:[],structuralChanges:{floors:[],stairs:[],independentSurfaces:[]}};
   try{
-    transaction=resolveNamedPoints(transaction);
+    transaction=floorIdAlias(resolveNamedPoints(transaction));
     validateTransaction(transaction);
     if(transaction.expectedSourceSha256&&transaction.expectedSourceSha256!==sourceSha256)fail('Source SHA-256 mismatch; inspect the current source and review the transaction again');
     const prepared=prepareDocument(source);
@@ -618,7 +652,7 @@ export function applyTransaction(source,transaction,{warningsAsErrors=false,sour
         if(JSON.stringify(previous)===JSON.stringify(next))continue;
         // Conservative context inventory, not inferred ownership. These pieces
         // are retained, and may need a separate alignment edit after a change.
-        const geometryChanged=!previous||!next||['minX','maxX','minZ','maxZ','topY','bottomY','kind','covered','roofStyle','roofPitch'].some(k=>previous[k]!==next[k]);
+        const geometryChanged=!previous||!next||['minX','maxX','minZ','maxZ','topY','bottomY','kind','covered','roofStyle','roofPitch','roofHeight'].some(k=>previous[k]!==next[k]);
         const independentPieces=geometryChanged?[
           ...(nextFloor?.railings||[]).map(r=>({kind:'railing',id:r.id,floorId})),
           ...['manualFloors','manualCeilings','roofSections'].flatMap(kind=>building[kind].map(r=>({kind,id:r.id})))

@@ -244,15 +244,18 @@ export function makePlatform(a, b, kind = 'porch', height = 0, label = '') {
 }
 
 // Porch/deck steps (feedback: Pine Hollow porch): platform.steps = {edge, at,
-// width} runs steps from the floor up to the deck top, leaving the deck on one
-// edge. Each step is a solid block from the floor (geometry and collision).
+// width, base} runs steps up to the deck top, leaving the deck on one edge.
+// They start at base (metres relative to the floor; default 0), so a building
+// on piers sets a negative base to bring them down to grade. Each step is a
+// solid block from the base (geometry and collision).
 export const PLATFORM_STEP_EDGES=['minX','maxX','minZ','maxZ'];
 export function platformStepsProblem(plat){
   const s=plat?.steps;if(s==null)return null;
   if(typeof s!=='object'||Array.isArray(s))return 'Platform steps must be an object {edge, at, width}.';
-  for(const key of Object.keys(s))if(!['edge','at','width'].includes(key))return `Unknown platform steps field: ${key}.`;
+  for(const key of Object.keys(s))if(!['edge','at','width','base'].includes(key))return `Unknown platform steps field: ${key}.`;
   if(!PLATFORM_STEP_EDGES.includes(s.edge))return 'Platform steps edge must be minX, maxX, minZ or maxZ.';
-  const h=Number(plat.height)||0;if(h<.15)return 'Platform steps need a platform at least 0.15 m above the floor.';
+  if(s.base!==undefined&&(typeof s.base!=='number'||!Number.isFinite(s.base)||Math.abs(s.base)>100))return 'Platform steps base must be a number of metres relative to the floor, within ±100.';
+  const h=(Number(plat.height)||0)-(Number(s.base)||0);if(h<.15-1e-9)return s.base===undefined?'Platform steps need a platform at least 0.15 m above the floor. For steps down to the ground beside a raised floor, set steps.base to the ground height relative to the floor (for example -0.7).':'Platform steps need a platform at least 0.15 m above their base.';
   const along=s.edge.endsWith('X')?['minZ','maxZ']:['minX','maxX'],lo=plat[along[0]],hi=plat[along[1]];
   const width=s.width===undefined?Math.min(1.2,hi-lo):Number(s.width),at=s.at===undefined?(lo+hi)/2:Number(s.at);
   if(!Number.isFinite(width)||width<.5)return 'Platform steps need a width of at least 0.5 m.';
@@ -261,13 +264,13 @@ export function platformStepsProblem(plat){
 }
 export function platformStepBoxes(plat){
   if(!plat?.steps||platformStepsProblem(plat))return [];
-  const s=plat.steps,h=Number(plat.height)||0,risers=Math.max(2,Math.round(h/.18)),rise=h/risers,tread=.28;
+  const s=plat.steps,base=Number(s.base)||0,h=(Number(plat.height)||0)-base,risers=Math.max(2,Math.round(h/.18)),rise=h/risers,tread=.28;
   const alongX=!s.edge.endsWith('X'),lo=alongX?plat.minX:plat.minZ,hi=alongX?plat.maxX:plat.maxZ;
   const width=s.width===undefined?Math.min(1.2,hi-lo):Number(s.width),at=s.at===undefined?(lo+hi)/2:Number(s.at);
   const outward=s.edge.startsWith('min')?-1:1,edge=plat[s.edge],out=[];
   for(let j=1;j<risers;j++){
     const top=j*rise,offset=edge+outward*(risers-j-.5)*tread;
-    out.push(alongX?{size:{x:width,y:top,z:tread},pos:{x:at,y:top/2,z:offset}}:{size:{x:tread,y:top,z:width},pos:{x:offset,y:top/2,z:at}});
+    out.push(alongX?{size:{x:width,y:top,z:tread},pos:{x:at,y:base+top/2,z:offset}}:{size:{x:tread,y:top,z:width},pos:{x:offset,y:base+top/2,z:at}});
   }
   return out;
 }
@@ -344,9 +347,10 @@ export function makeFarmhousePreset() {
     O('door', hallR, 0.82, 0.9, 2.1, 0, 'Rest Room Door', 'room'),
     O('window', n, 0.20, 1.5, 1.15, 0.85, 'Living Window'),
     O('window', n, 0.80, 1.5, 1.15, 0.85, 'Bedroom Window'),
-    O('window', w, 0.28, 1.4, 1.0, 0.95, 'Living Side Window'),
-    O('window', e, 0.30, 1.2, 1.0, 0.95, 'Bedroom Side Window'),
-    O('window', e, 0.76, 1.0, 0.9, 1.05, 'Rest Side Window')
+    // Side windows sit inside their rooms, clear of the partitions' ends.
+    O('window', w, 0.80, 1.4, 1.0, 0.95, 'Living Side Window'),
+    O('window', e, 0.18, 1.2, 1.0, 0.95, 'Bedroom Side Window'),
+    O('window', e, 0.85, 1.0, 0.9, 1.05, 'Rest Side Window')
   );
   return b;
 }
@@ -432,29 +436,44 @@ export function openingInterval(building, opening) {
   return {start:center-o.width/2,end:center+o.width/2,width:o.width,t:o.t};
 }
 
+// Height range of an opening above the floor (a door starts at the floor).
+export function openingHeights(building, opening) {
+  const o=constrainedOpening(building,opening),bottom=o.type==='door'?0:Number(o.sill)||0;
+  return {bottom,top:bottom+o.height};
+}
+
+// Openings may share a stretch of wall when one is above the other (a row of
+// windows over a shopfront): they conflict only when they meet both along the
+// wall and in height.
 export function findOpeningConflict(building, opening, ignoreId=opening.id) {
   const a=openingInterval(building,opening);
   if(!a) return null;
+  const ah=openingHeights(building,opening);
   for(const other of openingsForWall(building,opening.wallId)){
     if(other.id===ignoreId) continue;
     const b=openingInterval(building,other);
     if(!b) continue;
-    if(a.start < b.end + OPENING_MIN_GAP && a.end > b.start - OPENING_MIN_GAP) return other;
+    if(!(a.start < b.end + OPENING_MIN_GAP && a.end > b.start - OPENING_MIN_GAP)) continue;
+    const bh=openingHeights(building,other);
+    if(ah.bottom < bh.top + OPENING_MIN_GAP - 1e-9 && ah.top > bh.bottom - OPENING_MIN_GAP + 1e-9) return other;
   }
   return null;
 }
 
 export function validateOpeningLayout(building) {
-  const issues=[];
-  for(const o of scopeOpenings(building)){
+  const issues=[],all=scopeOpenings(building),count=new Map();
+  for(const o of all){const n=o.label||o.type;count.set(n,(count.get(n)||0)+1);}
+  // Shared labels ("Office front" on every window) get the ID, so two overlaps never read the same.
+  const name=o=>{const n=o.label||o.type;return count.get(n)>1?`${n} (${o.id})`:n;};
+  for(const o of all){
     const wall=findWall(building,o.wallId);
-    if(!wall){issues.push({type:'missing_wall',opening:o,message:`${o.label||o.type} references a missing wall.`});continue;}
+    if(!wall){issues.push({type:'missing_wall',opening:o,message:`${name(o)} references a missing wall.`});continue;}
     const c=constrainedOpening(building,o);
     if(Math.abs((Number(o.width)||0)-c.width)>1e-5 || Math.abs((Number(o.height)||0)-c.height)>1e-5 || Math.abs((Number(o.t)||0)-c.t)>1e-5 || (o.type==='window'&&Math.abs((Number(o.sill)||0)-c.sill)>1e-5)){
-      issues.push({type:'out_of_bounds',opening:o,message:`${o.label||o.type} exceeds its host wall bounds.`});
+      issues.push({type:'out_of_bounds',opening:o,message:`${name(o)} exceeds its host wall bounds.`});
     }
     const conflict=findOpeningConflict(building,o,o.id);
-    if(conflict && String(o.id)<String(conflict.id)) issues.push({type:'overlap',opening:o,other:conflict,message:`${o.label||o.type} overlaps ${conflict.label||conflict.type}.`});
+    if(conflict && String(o.id)<String(conflict.id)) issues.push({type:'overlap',opening:o,other:conflict,message:`${name(o)} overlaps ${name(conflict)}.`});
   }
   return issues;
 }
@@ -476,18 +495,16 @@ export function splitWallIntoSolidSegments(building, wall) {
     const x0=unique[i], x1=unique[i+1];
     if (x1-x0 < 1e-5) continue;
     const mid=(x0+x1)/2;
-    const o = openings.find(q => mid > q.start+1e-6 && mid < q.end-1e-6);
-    if (!o) {
-      out.push({start:x0,end:x1,bottom:0,top:wallHeightFor(building,wall)});
-    } else if (o.type === 'door') {
-      const wallHeight=wallHeightFor(building,wall);
-      if (o.height < wallHeight) out.push({start:x0,end:x1,bottom:o.height,top:wallHeight});
-    } else {
-      if (o.sill > 0) out.push({start:x0,end:x1,bottom:0,top:o.sill});
-      const topStart = o.sill + o.height;
-      const wallHeight=wallHeightFor(building,wall);
-      if (topStart < wallHeight) out.push({start:x0,end:x1,bottom:topStart,top:wallHeight});
+    // Openings at this stretch, bottom up: the wall fills the heights between them.
+    const wallHeight=wallHeightFor(building,wall);
+    const holes = openings.filter(q => mid > q.start+1e-6 && mid < q.end-1e-6)
+      .map(q => q.type==='door' ? [0,q.height] : [q.sill,q.sill+q.height]).sort((a,b)=>a[0]-b[0]);
+    let from=0;
+    for (const [bottom,top] of holes) {
+      if (bottom > from) out.push({start:x0,end:x1,bottom:from,top:bottom});
+      from=Math.max(from,top);
     }
+    if (from < wallHeight) out.push({start:x0,end:x1,bottom:from,top:wallHeight});
   }
   return out;
 }
@@ -675,7 +692,8 @@ function roofSectionsFromRectangles(building, sourceRects=[]) {
   const rects=bases.map((r,i)=>({
     ...r,
     type: building.roof?.type || 'gable',
-    direction: (r.maxX-r.minX) >= (r.maxZ-r.minZ) ? 'x' : 'z',
+    // The ridge (a shed's slope axis) runs along the longer side, X when square, unless roof.ridgeAxis sets it.
+    direction: building.roof?.ridgeAxis==='x'||building.roof?.ridgeAxis==='z' ? building.roof.ridgeAxis : (r.maxX-r.minX) >= (r.maxZ-r.minZ) ? 'x' : 'z',
     label: `Auto Roof ${i+1}`,
     suppressMin: false,
     suppressMax: false

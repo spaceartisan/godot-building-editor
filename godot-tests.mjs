@@ -9,7 +9,7 @@ const executable=process.env.GODOT_BIN;
 if(!executable)throw new Error('Set GODOT_BIN to your Godot 4 executable');
 const source=path.dirname(fileURLToPath(import.meta.url));
 const assetInput=process.env.BUILDING_ASSET_DIR;
-const prepared=assetInput?prepareAssetDirectory(assetInput):null;
+const prepared=assetInput?prepareAssetDirectory(assetInput,{project:process.env.BUILDING_PROJECT_DIR||null}):null;
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'building-godot-'));
 try{
   function copyScenes(dir,relative=''){

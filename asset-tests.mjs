@@ -23,7 +23,7 @@ try{
     [{},/No .tscn/],
     [{'main.tscn':linked('missing.tscn')},/missing dependency/],
     [{'main.tscn':linked('../outside.tscn')},/escapes/],
-    [{'main.tscn':linked('res:\/\/some.tscn')},/relative/],
+    [{'main.tscn':linked('res:\/\/some.tscn')},/game-layer export.*--project/],
     [{'a.tscn':linked('b.tscn'),'b.tscn':linked('a.tscn')},/cycle/],
     [{'a.tscn':header+node+'\nmesh = SubResource("Missing")\n'},/unresolved/],
     [{'a.tscn':header+'[sub_resource type="GDScript" id="Bad"]\n'+node},/unsupported resource/],

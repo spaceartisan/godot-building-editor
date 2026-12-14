@@ -85,7 +85,8 @@ Usage: node cli.mjs COMMAND [FILES...] [OPTIONS]
     --surface-colors    With --render: colour surfaces by type (OutsideFaces
                         grey, InsideFaces pink, exterior EdgeFaces teal,
                         interior SideA/B orange/yellow, interior EdgeFaces
-                        red, slab tops/bottoms green/blue, roofs brown)
+                        red, RevealFaces (opening linings) navy, slab
+                        tops/bottoms green/blue, roofs brown)
 
 Global: --json (one result on stdout), --quiet, --verbose, --help, --version
 Validate/inspect/export/package/edit: --warnings-as-errors

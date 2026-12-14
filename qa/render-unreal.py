@@ -15,7 +15,7 @@ import unreal
 JOB_FILE = os.environ.get("BUILDING_UNREAL_RENDER_JOB")
 
 SURFACE_COLORS = {
-    "OutsideFaces": (0.55, 0.55, 0.57), "InsideFaces": (0.95, 0.45, 0.75), "EdgeFaces": (0.1, 0.85, 0.85),
+    "OutsideFaces": (0.55, 0.55, 0.57), "InsideFaces": (0.95, 0.45, 0.75), "EdgeFaces": (0.1, 0.85, 0.85), "RevealFaces": (0.15, 0.2, 0.75),
     "SideAFaces": (1.0, 0.6, 0.2), "SideBFaces": (0.95, 0.9, 0.25), "TopFaces": (0.35, 0.8, 0.35),
     "BottomFaces": (0.3, 0.45, 0.95), "RoofFaces": (0.6, 0.35, 0.2), "RoofSideFaces": (0.75, 0.5, 0.3),
     "RoomFaces": (0.55, 0.4, 0.85), "InteriorEdgeFaces": (0.9, 0.15, 0.2), "roof": (0.6, 0.35, 0.2), "ridge": (0.75, 0.5, 0.3),

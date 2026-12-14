@@ -53,7 +53,9 @@ try{
   // building_studio_setup.py with a full unreal block, run twice.
   // The top-level collision rules (NOBODY CAME) put exterior walls on layer 2 and floors on layer 8, which the
   // collisionProfiles layer rules then see; a door filter adds a Pair child to double doors only.
-  const layer={version:1,collision:[{part:'exterior_wall',layer:2},{part:'floor',layer:8}],unreal:{materials:{OutsideFaces:'/Engine/BasicShapes/BasicShapeMaterial'},nodeMaterials:[{part:'door_leaf',material:'/Engine/EngineMaterials/WorldGridMaterial'}],tags:[{part:'roof',tags:['roofs']}],
+  const layer={version:1,collision:[{part:'exterior_wall',layer:2},{part:'floor',layer:8}],unreal:{materials:{OutsideFaces:'/Engine/BasicShapes/BasicShapeMaterial',EdgeFaces:'/Engine/BasicShapes/BasicShapeMaterial'},
+    // Interior reveals get their own material, exterior ones fall back to EdgeFaces; the first matching rule wins, as in Godot.
+    nodeMaterials:[{part:'door_leaf',material:'/Engine/EngineMaterials/WorldGridMaterial'},{part:'door_leaf',material:'/Engine/BasicShapes/BasicShapeMaterial'},{part:'interior_wall',surface:'RevealFaces',material:'/Engine/EngineMaterials/WorldGridMaterial'}],tags:[{part:'roof',tags:['roofs']}],
     collisionProfiles:[{layer:4,profile:'BlockAllDynamic'},{layer:2,profile:'InvisibleWall'},{layer:8,profile:'OverlapAllDynamic'}],scripts:{door:'/Script/Engine.ArrowComponent',elevator:'/Script/Engine.BillboardComponent'},
     doorChildren:[{name:'Use',actor:'/Script/Engine.TargetPoint'},{name:'Pair',actor:'/Script/Engine.TargetPoint',door:{leaves:2}}]}};
   fs.writeFileSync(path.join(temp,'layer.json'),JSON.stringify(layer));
@@ -71,6 +73,7 @@ try{
   for(const [name,x] of Object.entries(b)){
     assert.equal(x.moving_static,0,`${name}: moving parts Movable`);assert.equal(x.group_tagged,x.group_nodes,`${name}: groups become tags`);
     assert.equal(x.outside_bound,x.outside_slots,`${name}: slot materials`);assert.equal(x.door_leaves_bound,x.door_leaves,`${name}: part materials`);
+    assert.equal(x.reveal_bound,x.reveal_slots,`${name}: reveals take their own material, else the EdgeFaces one`);
     assert.equal(x.roof_tagged,x.roofs,`${name}: tag rules`);assert.equal(x.door_components,x.door_roots,`${name}: door components`);assert.equal(x.door_children,x.door_roots,`${name}: door children`);
     assert.equal(x.elevator_components,x.elevator_roots,`${name}: elevator components`);assert.equal(x.triggers,x.trigger_nodes,`${name}: trigger boxes`);
     assert.equal(x.layer4_profiled,x.layer4_carriers,`${name}: collision profiles by layer`);
@@ -78,6 +81,7 @@ try{
     assert.equal(x.pair_children,x.double_roots,`${name}: double doors get the Pair child`);assert.equal(x.pair_on_single,0,`${name}: single doors do not`);
     assert.deepEqual([x.second.movable,x.second.tags,x.second.triggers,x.second.components,x.second.children],[0,0,0,0,0],`${name}: running again adds nothing`);
   }
+  assert.equal(farm.reveal_slots,2,'the one-story farmhouse has exterior and interior reveals');
   assert.ok(farm.group_nodes>=10&&farm.trigger_nodes>0&&farm.layer4_carriers>0&&farm.door_roots>0,'GET PROBED farmhouse: window groups, door triggers, door-layer carriers');
   assert.ok(farm.wall_carriers>0&&farm.floor_carriers>0&&farm.double_roots>0,'the farmhouse has wall and floor carriers and a double door');
   assert.ok(ramp.first.lights>0&&lift.elevator_roots===1&&lift.moving>10);

@@ -68,13 +68,23 @@ blend_shape_mode = 0
 [sub_resource type="ArrayMesh" id="F01_InteriorEdgeMesh"]
 _surfaces = [{
 "aabb": AABB(-2.91, 0, -0.09, 5.82, 2.8, 0.18),
-"attribute_data": PackedByteArray("7FG4PQAAAACamRlAAAAAAJqZGUAAAAAA7FG4PQAAAADsUbg9AAAAAJqZGUAAAAAAmpkZQAAAAACamRlAQmDlPpqZGUAAAAAAmpkZQAAAAACamRlAQmDlPpqZGUBCYOU+mpkZQEJg5T6amRlAKVwPP5qZGUApXA8/mpkZQEJg5T6amRlAQmDlPpqZGUApXA8/mpkZQClcDz+amRlAZmYGQJqZGUBmZgZAmpkZQClcDz+amRlAKVwPP5qZGUBmZgZA7FG4PTMzM0CamRlAMzMzQJqZGUAzMzNA7FG4PTMzM0DsUbg9MzMzQJqZGUAzMzNAmpkZQGZmBkBmZmZAZmYGQGZmZkBmZgZAmpkZQGZmBkCamRlAZmYGQGZmZkBmZgZAmpkZQDMzM0BmZmZAMzMzQGZmZkAzMzNAmpkZQDMzM0CamRlAMzMzQGZmZkAzMzNAZmZmQAAAAAC4Hr1AAAAAAGZmZkAAAAAAZmZmQAAAAAC4Hr1AAAAAALgevUAAAAAAZmZmQAAAAABmZmZAQmDlPmZmZkBCYOU+ZmZmQAAAAABmZmZAAAAAAGZmZkBCYOU+ZmZmQEJg5T5mZmZAKVwPP2ZmZkApXA8/ZmZmQEJg5T5mZmZAQmDlPmZmZkApXA8/ZmZmQClcDz9mZmZAZmYGQGZmZkBmZgZAZmZmQClcDz9mZmZAKVwPP2ZmZkBmZgZAZmZmQDMzM0C4Hr1AMzMzQLgevUAzMzNAZmZmQDMzM0BmZmZAMzMzQLgevUAzMzNA"),
+"attribute_data": PackedByteArray("7FG4PQAAAACamRlAAAAAAJqZGUAAAAAA7FG4PQAAAADsUbg9AAAAAJqZGUAAAAAA7FG4PTMzM0CamRlAMzMzQJqZGUAzMzNA7FG4PTMzM0DsUbg9MzMzQJqZGUAzMzNAmpkZQDMzM0BmZmZAMzMzQGZmZkAzMzNAmpkZQDMzM0CamRlAMzMzQGZmZkAzMzNAZmZmQAAAAAC4Hr1AAAAAAGZmZkAAAAAAZmZmQAAAAAC4Hr1AAAAAALgevUAAAAAAZmZmQDMzM0C4Hr1AMzMzQLgevUAzMzNAZmZmQDMzM0BmZmZAMzMzQLgevUAzMzNA"),
 "format": 34359738391,
 "name": "EdgeFaces",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 72,
-"vertex_data": PackedByteArray("cT06wAAAAADsUbi9mpkZvwAAAADsUbg9mpkZvwAAAADsUbi9cT06wAAAAADsUbi9cT06wAAAAADsUbg9mpkZvwAAAADsUbg9mpkZvwAAAADsUbg9mpkZv0Jg5T7sUbi9mpkZvwAAAADsUbi9mpkZvwAAAADsUbg9mpkZv0Jg5T7sUbg9mpkZv0Jg5T7sUbi9mpkZv0Jg5T7sUbi9mpkZvylcDz/sUbg9mpkZvylcDz/sUbi9mpkZv0Jg5T7sUbi9mpkZv0Jg5T7sUbg9mpkZvylcDz/sUbg9mpkZvylcDz/sUbi9mpkZv2ZmBkDsUbg9mpkZv2ZmBkDsUbi9mpkZvylcDz/sUbi9mpkZvylcDz/sUbg9mpkZv2ZmBkDsUbg9cT06wDMzM0DsUbg9mpkZvzMzM0DsUbi9mpkZvzMzM0DsUbg9cT06wDMzM0DsUbg9cT06wDMzM0DsUbi9mpkZvzMzM0DsUbi9mpkZv2ZmBkDsUbi9mpkZP2ZmBkDsUbg9mpkZP2ZmBkDsUbi9mpkZv2ZmBkDsUbi9mpkZv2ZmBkDsUbg9mpkZP2ZmBkDsUbg9mpkZvzMzM0DsUbg9mpkZPzMzM0DsUbi9mpkZPzMzM0DsUbg9mpkZvzMzM0DsUbg9mpkZvzMzM0DsUbi9mpkZPzMzM0DsUbi9mpkZPwAAAADsUbg9cT06QAAAAADsUbi9mpkZPwAAAADsUbi9mpkZPwAAAADsUbg9cT06QAAAAADsUbg9cT06QAAAAADsUbi9mpkZPwAAAADsUbg9mpkZP0Jg5T7sUbi9mpkZP0Jg5T7sUbg9mpkZPwAAAADsUbg9mpkZPwAAAADsUbi9mpkZP0Jg5T7sUbi9mpkZP0Jg5T7sUbg9mpkZPylcDz/sUbi9mpkZPylcDz/sUbg9mpkZP0Jg5T7sUbg9mpkZP0Jg5T7sUbi9mpkZPylcDz/sUbi9mpkZPylcDz/sUbg9mpkZP2ZmBkDsUbi9mpkZP2ZmBkDsUbg9mpkZPylcDz/sUbg9mpkZPylcDz/sUbi9mpkZP2ZmBkDsUbi9mpkZPzMzM0DsUbg9cT06QDMzM0DsUbi9cT06QDMzM0DsUbg9mpkZPzMzM0DsUbg9mpkZPzMzM0DsUbi9cT06QDMzM0DsUbi9/38AAP//AAD/fwAA//8AAP9/AAD//wAA/38AAP//AAD/fwAA//8AAP9/AAD//wAA////f///AAD///9///8AAP///3///wAA////f///AAD///9///8AAP///3///wAA////f///AAD///9///8AAP///3///wAA////f///AAD///9///8AAP///3///wAA////f///AAD///9///8AAP///3///wAA////f///AAD///9///8AAP///3///wAA/3////9/AED/f////38AQP9/////fwBA/3////9/AED/f////38AQP9/////fwBA/38AAP//AAD/fwAA//8AAP9/AAD//wAA/38AAP//AAD/fwAA//8AAP9/AAD//wAA/3////9/AED/f////38AQP9/////fwBA/3////9/AED/f////38AQP9/////fwBA/38AAP//AAD/fwAA//8AAP9/AAD//wAA/38AAP//AAD/fwAA//8AAP9/AAD//wAAAAD/f/9/AEAAAP9//38AQAAA/3//fwBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBA/3////9/AED/f////38AQP9/////fwBA/3////9/AED/f////38AQP9/////fwBA")
+"vertex_count": 30,
+"vertex_data": PackedByteArray("cT06wAAAAADsUbi9mpkZvwAAAADsUbg9mpkZvwAAAADsUbi9cT06wAAAAADsUbi9cT06wAAAAADsUbg9mpkZvwAAAADsUbg9cT06wDMzM0DsUbg9mpkZvzMzM0DsUbi9mpkZvzMzM0DsUbg9cT06wDMzM0DsUbg9cT06wDMzM0DsUbi9mpkZvzMzM0DsUbi9mpkZvzMzM0DsUbg9mpkZPzMzM0DsUbi9mpkZPzMzM0DsUbg9mpkZvzMzM0DsUbg9mpkZvzMzM0DsUbi9mpkZPzMzM0DsUbi9mpkZPwAAAADsUbg9cT06QAAAAADsUbi9mpkZPwAAAADsUbi9mpkZPwAAAADsUbg9cT06QAAAAADsUbg9cT06QAAAAADsUbi9mpkZPzMzM0DsUbg9cT06QDMzM0DsUbi9cT06QDMzM0DsUbg9mpkZPzMzM0DsUbg9mpkZPzMzM0DsUbi9cT06QDMzM0DsUbi9/38AAP//AAD/fwAA//8AAP9/AAD//wAA/38AAP//AAD/fwAA//8AAP9/AAD//wAA/3////9/AED/f////38AQP9/////fwBA/3////9/AED/f////38AQP9/////fwBA/3////9/AED/f////38AQP9/////fwBA/3////9/AED/f////38AQP9/////fwBA/38AAP//AAD/fwAA//8AAP9/AAD//wAA/38AAP//AAD/fwAA//8AAP9/AAD//wAA/3////9/AED/f////38AQP9/////fwBA/3////9/AED/f////38AQP9/////fwBA")
+},
+{
+"aabb": AABB(-0.6, 0, -0.09, 1.2, 2.1, 0.18),
+"attribute_data": PackedByteArray("mpkZQAAAAACamRlAQmDlPpqZGUBCYOU+mpkZQAAAAACamRlAQmDlPpqZGUAAAAAAmpkZQEJg5T6amRlAQmDlPpqZGUApXA8/mpkZQEJg5T6amRlAKVwPP5qZGUApXA8/mpkZQClcDz+amRlAKVwPP5qZGUBmZgZAmpkZQClcDz+amRlAZmYGQJqZGUBmZgZAmpkZQGZmBkCamRlAZmYGQGZmZkBmZgZAmpkZQGZmBkBmZmZAZmYGQGZmZkBmZgZAZmZmQAAAAABmZmZAAAAAAGZmZkBCYOU+ZmZmQAAAAABmZmZAQmDlPmZmZkBCYOU+ZmZmQEJg5T5mZmZAQmDlPmZmZkApXA8/ZmZmQEJg5T5mZmZAKVwPP2ZmZkApXA8/ZmZmQClcDz9mZmZAKVwPP2ZmZkBmZgZAZmZmQClcDz9mZmZAZmYGQGZmZkBmZgZA"),
+"format": 34359738391,
+"name": "RevealFaces",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 42,
+"vertex_data": PackedByteArray("mpkZvwAAAADsUbg9mpkZv0Jg5T7sUbg9mpkZv0Jg5T7sUbi9mpkZvwAAAADsUbg9mpkZv0Jg5T7sUbi9mpkZvwAAAADsUbi9mpkZv0Jg5T7sUbi9mpkZv0Jg5T7sUbg9mpkZvylcDz/sUbg9mpkZv0Jg5T7sUbi9mpkZvylcDz/sUbg9mpkZvylcDz/sUbi9mpkZvylcDz/sUbi9mpkZvylcDz/sUbg9mpkZv2ZmBkDsUbg9mpkZvylcDz/sUbi9mpkZv2ZmBkDsUbg9mpkZv2ZmBkDsUbi9mpkZv2ZmBkDsUbi9mpkZv2ZmBkDsUbg9mpkZP2ZmBkDsUbg9mpkZv2ZmBkDsUbi9mpkZP2ZmBkDsUbg9mpkZP2ZmBkDsUbi9mpkZPwAAAADsUbg9mpkZPwAAAADsUbi9mpkZP0Jg5T7sUbi9mpkZPwAAAADsUbg9mpkZP0Jg5T7sUbi9mpkZP0Jg5T7sUbg9mpkZP0Jg5T7sUbg9mpkZP0Jg5T7sUbi9mpkZPylcDz/sUbi9mpkZP0Jg5T7sUbg9mpkZPylcDz/sUbi9mpkZPylcDz/sUbg9mpkZPylcDz/sUbg9mpkZPylcDz/sUbi9mpkZP2ZmBkDsUbi9mpkZPylcDz/sUbg9mpkZP2ZmBkDsUbi9mpkZP2ZmBkDsUbg9////f///AAD///9///8AAP///3///wAA////f///AAD///9///8AAP///3///wAA////f///AAD///9///8AAP///3///wAA////f///AAD///9///8AAP///3///wAA////f///AAD///9///8AAP///3///wAA////f///AAD///9///8AAP///3///wAA/38AAP//AAD/fwAA//8AAP9/AAD//wAA/38AAP//AAD/fwAA//8AAP9/AAD//wAAAAD/f/9/AEAAAP9//38AQAAA/3//fwBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBA")
 } ]
 blend_shape_mode = 0
 
@@ -147,7 +157,7 @@ metadata/building_part = "exterior_wall"
 
 [node name="EdgeFaces" type="MeshInstance3D" parent="Floor_01/Geometry/Walls/ExteriorWalls"]
 mesh = SubResource("F01_ExteriorEdgeMesh")
-editor_description = "Window/door reveals and wall-thickness faces."
+editor_description = "Surfaces: EdgeFaces (wall tops and free ends), RevealFaces (the sides, top and sill of door and window openings)."
 metadata/building_part = "exterior_wall"
 
 [node name="InteriorWalls" type="Node3D" parent="Floor_01/Geometry/Walls"]
@@ -164,7 +174,7 @@ metadata/building_part = "interior_wall"
 
 [node name="EdgeFaces" type="MeshInstance3D" parent="Floor_01/Geometry/Walls/InteriorWalls"]
 mesh = SubResource("F01_InteriorEdgeMesh")
-editor_description = "Interior wall tops, bottoms, jambs, and exposed ends."
+editor_description = "Surfaces: EdgeFaces (wall tops, bottoms and exposed ends), RevealFaces (the sides and top of openings)."
 metadata/building_part = "interior_wall"
 
 [node name="ShapedWallCollision" type="CollisionShape3D" parent="Floor_01/Collision"]

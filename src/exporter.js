@@ -10,6 +10,7 @@ import { regionAreaCells } from './regions.js';
 import { coveredPlatformSupports, leanToRoof } from './platform-roof.js';
 import { roofBoxParts, roofWithSupport, roofInteriorBlockers, roofAttachmentBlockers, trimRoofBox, trimmedGableEnds } from './roof-geometry.js';
 import { higherFloorBlockerRectangles, exteriorFootprintRectangles, unionRectAreas, automaticRoofRectangles, automaticRoofSections, boundsOfAutomaticRoof, boundsOfBuilding, boundsOfStructuralFloor, constrainedOpening, floorElevation, floorView, findWall, manualCeilingRectanglesAtLevel, manualFloorRectanglesAtLevel, pointOnWall, rectValid, roofSectionsForFloor, stairFootprint, storyHeight, structuralFloorRectangles, subtractRectAreas, splitWallIntoSolidSegments, validateOpeningLayout, wallLength } from './model.js';
+import { splitRevealFaces } from './reveal-faces.js';
 import { wallSolidPlanes, unionFaceWriter, junctionMiters } from './wall-union.js';
 import { stairOpeningFootprint, platformStepBoxes } from './model.js';
 import { assertValidBuilding } from './validation.js';
@@ -1190,20 +1191,26 @@ function arrayMeshResource(mesh, materialId, resourceId, surfaceName){
   return { packed:result.packed[0], text:result.text };
 }
 
+// Wall edges export as one mesh with two slots: EdgeFaces (wall tops and free
+// ends) and RevealFaces (the lining of door and window openings).
+function edgeMeshResource(building,mesh,materialId,resourceId){
+  const {edges,reveals}=splitRevealFaces(building,mesh);
+  return multiSurfaceArrayMeshResource([{mesh:edges,materialId,surfaceName:'EdgeFaces'},{mesh:reveals,materialId,surfaceName:'RevealFaces'}],resourceId);
+}
 function exteriorArrayMeshResources(building, outsideMaterialId, insideMaterialId, edgeMaterialId, prefix=''){
   const data=buildExteriorMeshData(building);
   return {
     data,
     outside:arrayMeshResource(data.outside,outsideMaterialId,`${prefix}ExteriorOutsideMesh`,'OutsideFaces'),
     inside:arrayMeshResource(data.inside,insideMaterialId,`${prefix}ExteriorInsideMesh`,'InsideFaces'),
-    edges:arrayMeshResource(data.edges,edgeMaterialId,`${prefix}ExteriorEdgeMesh`,'EdgeFaces'),
+    edges:edgeMeshResource(building,data.edges,edgeMaterialId,`${prefix}ExteriorEdgeMesh`),
     ids:{outside:`${prefix}ExteriorOutsideMesh`,inside:`${prefix}ExteriorInsideMesh`,edges:`${prefix}ExteriorEdgeMesh`}
   };
 }
 
 function interiorArrayMeshResources(building, sideAMaterialId, sideBMaterialId, edgeMaterialId, prefix=''){
   const data=buildInteriorSplitMeshData(building);
-  return {data,sideA:arrayMeshResource(data.sideA,sideAMaterialId,`${prefix}InteriorSideAMesh`,'SideAFaces'),sideB:arrayMeshResource(data.sideB,sideBMaterialId,`${prefix}InteriorSideBMesh`,'SideBFaces'),edges:arrayMeshResource(data.edges,edgeMaterialId,`${prefix}InteriorEdgeMesh`,'EdgeFaces'),ids:{sideA:`${prefix}InteriorSideAMesh`,sideB:`${prefix}InteriorSideBMesh`,edges:`${prefix}InteriorEdgeMesh`}};
+  return {data,sideA:arrayMeshResource(data.sideA,sideAMaterialId,`${prefix}InteriorSideAMesh`,'SideAFaces'),sideB:arrayMeshResource(data.sideB,sideBMaterialId,`${prefix}InteriorSideBMesh`,'SideBFaces'),edges:edgeMeshResource(building,data.edges,edgeMaterialId,`${prefix}InteriorEdgeMesh`),ids:{sideA:`${prefix}InteriorSideAMesh`,sideB:`${prefix}InteriorSideBMesh`,edges:`${prefix}InteriorEdgeMesh`}};
 }
 
 function windowArrayMeshResource(building, opening, frameMaterialId, glassMaterialId, resourceId){
@@ -1958,7 +1965,7 @@ export function exportGodotTscn(building, options={collision:true, markers:true}
           nodes.push(`[node name="InsideFaces${piece.suffix}" type="MeshInstance3D" parent="${floorName}/Geometry/Walls/ExteriorWalls"]\nmesh = SubResource("${id}")\neditor_description = "${piece.room?`Inward-facing exterior faces in ${piece.room}.`:'Inward-facing faces of the exterior shell.'}"${piece.meta||''}${partMeta('exterior_wall')}`);
         }
       }else if(exteriorResources.inside)nodes.push(`[node name="InsideFaces" type="MeshInstance3D" parent="${floorName}/Geometry/Walls/ExteriorWalls"]\nmesh = SubResource("${exteriorResources.ids.inside}")\neditor_description = "Inward-facing faces of the exterior shell."${partMeta('exterior_wall')}`);
-      if(exteriorResources.edges)nodes.push(`[node name="EdgeFaces" type="MeshInstance3D" parent="${floorName}/Geometry/Walls/ExteriorWalls"]\nmesh = SubResource("${exteriorResources.ids.edges}")\neditor_description = "Window/door reveals and wall-thickness faces."${partMeta('exterior_wall')}`);
+      if(exteriorResources.edges)nodes.push(`[node name="EdgeFaces" type="MeshInstance3D" parent="${floorName}/Geometry/Walls/ExteriorWalls"]\nmesh = SubResource("${exteriorResources.ids.edges}")\neditor_description = "Surfaces: EdgeFaces (wall tops and free ends), RevealFaces (the sides, top and sill of door and window openings)."${partMeta('exterior_wall')}`);
     }
     if(interiorResources){
       if(interiorResources.sideA)resources.push(interiorResources.sideA.text);
@@ -1976,7 +1983,7 @@ export function exportGodotTscn(building, options={collision:true, markers:true}
       }
       if(interiorResources.edges)nodes.push(`[node name="EdgeFaces" type="MeshInstance3D" parent="${floorName}/Geometry/Walls/InteriorWalls"]
 mesh = SubResource("${interiorResources.ids.edges}")
-editor_description = "Interior wall tops, bottoms, jambs, and exposed ends."${partMeta('interior_wall')}`);
+editor_description = "Surfaces: EdgeFaces (wall tops, bottoms and exposed ends), RevealFaces (the sides and top of openings)."${partMeta('interior_wall')}`);
     }
 
     const windowCfg=building.windowMesh||{enabled:true};

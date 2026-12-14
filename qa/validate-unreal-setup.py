@@ -24,7 +24,7 @@ for index, path in enumerate(job["files"]):
     actors = bs.actors_under(nodes[0]["label"])
     c = {"first": first, "second": second, "group_nodes": 0, "group_tagged": 0, "moving": 0, "moving_static": 0, "door_roots": 0, "door_components": 0,
          "door_children": 0, "elevator_roots": 0, "elevator_components": 0, "trigger_nodes": 0, "triggers": 0, "outside_slots": 0, "outside_bound": 0,
-         "door_leaves": 0, "door_leaves_bound": 0, "layer4_carriers": 0, "layer4_profiled": 0, "roof_tagged": 0, "roofs": 0,
+         "door_leaves": 0, "door_leaves_bound": 0, "reveal_slots": 0, "reveal_bound": 0, "layer4_carriers": 0, "layer4_profiled": 0, "roof_tagged": 0, "roofs": 0,
          "wall_carriers": 0, "wall_profiled": 0, "floor_carriers": 0, "floor_profiled": 0, "double_roots": 0, "pair_children": 0, "pair_on_single": 0}
     material = lambda comp, i: comp.get_material(i).get_path_name() if comp.get_material(i) else ""
     for n in nodes:
@@ -70,6 +70,10 @@ for index, path in enumerate(job["files"]):
                 if slot == "OutsideFaces":
                     c["outside_slots"] += 1
                     c["outside_bound"] += material(comp, i).startswith(layer["unreal"]["materials"]["OutsideFaces"])
+                if slot == "RevealFaces":
+                    c["reveal_slots"] += 1
+                    own = extras.get("building_part") == "interior_wall"
+                    c["reveal_bound"] += material(comp, i).startswith("/Engine/EngineMaterials/WorldGridMaterial" if own else "/Engine/BasicShapes/BasicShapeMaterial")
             if extras.get("building_part") == "door_leaf":
                 c["door_leaves"] += 1
                 c["door_leaves_bound"] += all(material(comp, i).startswith("/Engine/EngineMaterials/WorldGridMaterial") for i in range(len(slots)))

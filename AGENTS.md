@@ -12,7 +12,7 @@ Focus on cleanup of the web builder and Linux CLI: reproducible bugs, usability,
 
 - Preserve the editable building JSON and authored IDs/references. Use supported CLI transactions, inspect their dry runs, and save to new paths.
 - Export building `.tscn` assets and relative door scenes; the optional `.glb` ([GLTF.md](GLTF.md)) is written from those scenes, never from separate geometry. Keep the web editor as the visual authoring interface.
-- Preserve exterior OutsideFaces/InsideFaces/EdgeFaces, interior SideAFaces/SideBFaces/EdgeFaces, and per-story separation for lighting.
+- Preserve exterior OutsideFaces/InsideFaces/EdgeFaces, interior SideAFaces/SideBFaces/EdgeFaces (both EdgeFaces meshes with EdgeFaces and RevealFaces slots), and per-story separation for lighting.
 - Keep materials empty by default. Preserve geometry/collision parity, stair and multi-story seam behavior, supplied examples and intentional openings.
 - Keep the barn's large ground-floor entrance and closed upper gable.
 - Scope: the tool makes the building shell (walls, floors, ceilings, roofs, stairs, elevators, platforms, railings, openings and door and elevator scenes, collision, light and marker placement; exported lights are placeholders). Materials, navigation/navmesh, door and elevator scripts and animation, gameplay nodes, lighting setup, furniture and props, terrain and performance settings are left to Godot or the game; see the README's **Scope** section. Do not add them to the tool, and do not treat their absence as a reason to bypass it.

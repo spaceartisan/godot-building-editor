@@ -204,7 +204,7 @@ function applyToScene(text,layer,kind){
   const out=blocks.map(original=>{
     let block=original;
     if(block.startsWith('[sub_resource type="ArrayMesh"'))
-      return block.replace(/^"name": "([^"]+)",$/gm,(line,surface)=>layer.materials[surface]?`"material": ExtResource("${resource('Material',layer.materials[surface])}"),\n${line}`:line);
+      return block.replace(/^"name": "([^"]+)",$/gm,(line,surface)=>{const path=layer.materials[surface]??layer.materials[SURFACE_FALLBACK[surface]];return path?`"material": ExtResource("${resource('Material',path)}"),\n${line}`:line;});
     const header=/^\[node name="([^"]+)"(?: type="([^"]+)")?(?: parent="([^"]+)")?/.exec(block);
     if(!header)return block;
     const [,name,type,parent]=header;
@@ -225,6 +225,10 @@ function applyToScene(text,layer,kind){
         if(rule.surface===null){if(!done.has('node')){done.add('node');result+=`\nmaterial_override = ExtResource("${resource('Material',rule.material)}")`;}continue;}
         const index=names.indexOf(rule.surface);if(index<0||done.has(index))continue;done.add(index);
         result+=`\nsurface_material_override/${index} = ExtResource("${resource('Material',rule.material)}")`;
+      }
+      for(const [surface,base] of Object.entries(SURFACE_FALLBACK)){
+        const index=names.indexOf(surface),rule=index<0||done.has(index)||layer.materials[surface]?null:(layer.nodeMaterials||[]).filter(scope).find(r=>r.surface===base);
+        if(rule)result+=`\nsurface_material_override/${index} = ExtResource("${resource('Material',rule.material)}")`;
       }
       const rule=layer.layers.find(scope);
       if(rule)result+=`\nlayers = ${rule.layers}`;
@@ -250,6 +254,11 @@ function applyToScene(text,layer,kind){
   return result.replace(/load_steps=\d+/,`load_steps=${(result.match(/^\[(?:sub_resource|ext_resource) /gm)||[]).length+1}`);
 }
 
+// A surface split off another one takes that one's material until a layer names
+// it, so layers written before the split keep their look. The Unreal setup
+// script has the same table.
+const SURFACE_FALLBACK={RevealFaces:'EdgeFaces'};
+
 // files: the result of exportGodotFiles. Returns a copy with the layer applied.
 export function applyGameLayer(files,layer){
   if(!layer)return files;
@@ -263,5 +272,6 @@ export function gameLayerSurfaceGaps(files,layer){
   if(!layer||!Object.keys(layer.materials||{}).length)return [];
   const named=new Set((layer.nodeMaterials||[]).map(r=>r.surface).filter(Boolean)),found=new Set();
   for(const text of [files.tscn,...(files.doors||[]).map(d=>d.tscn)])for(const m of String(text||'').matchAll(/^"name": "([^"]+)",$/gm))found.add(m[1]);
-  return [...found].filter(name=>!Object.hasOwn(layer.materials,name)&&!named.has(name)).sort();
+  const covered=name=>Object.hasOwn(layer.materials,name)||named.has(name);
+  return [...found].filter(name=>!covered(name)&&!covered(SURFACE_FALLBACK[name])).sort();
 }

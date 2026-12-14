@@ -103,6 +103,27 @@ def selects(rule, node):
         return False
     return True
 
+# A slot split off another one takes that one's material until a layer names it,
+# as the Godot export does (SURFACE_FALLBACK in src/game-layer.js).
+SLOT_FALLBACK = {"RevealFaces": "EdgeFaces"}
+
+# The material of one slot, with the Godot export's precedence: the first
+# whole-node rule, then the first rule naming the slot, then the slot's entry in
+# materials, then the same for the slot it was split off.
+def slot_material(slot, materials, rules):
+    for rule in rules:
+        if rule.get("surface") is None:
+            return rule["material"]
+    for name in (slot, SLOT_FALLBACK.get(slot)):
+        if name is None:
+            continue
+        for rule in rules:
+            if rule["surface"] == name:
+                return rule["material"]
+        if name in materials:
+            return materials[name]
+    return None
+
 def carrier_layer(layer, node):
     # The game layer's top-level collision rules (shared with the Godot export)
     # set the layer of a collision carrier by its part; otherwise the layer the
@@ -238,17 +259,12 @@ def setup(glb, root=None, layer=None, light_scale=None):
         component = actor.get_component_by_class(unreal.StaticMeshComponent) if node["mesh"] else None
         if component:
             slots = [str(s) for s in component.get_material_slot_names()]
+            rules = [rule for rule in unreal_layer.get("nodeMaterials", []) if selects(rule, node)]
             for index, slot in enumerate(slots):
-                path = unreal_layer.get("materials", {}).get(slot)
+                path = slot_material(slot, unreal_layer.get("materials", {}), rules)
                 if path:
                     component.set_material(index, load_material(path, materials))
                     report["slots"] += 1
-            for rule in unreal_layer.get("nodeMaterials", []):
-                if selects(rule, node):
-                    for index, slot in enumerate(slots):
-                        if rule.get("surface") in (None, slot):
-                            component.set_material(index, load_material(rule["material"], materials))
-                            report["slots"] += 1
             if "collision_pieces" in extras:
                 for rule in unreal_layer.get("collisionProfiles", []):
                     by_layer = "layer" not in rule or (rule["layer"] & carrier_layer(layer, node))

@@ -15,6 +15,7 @@ Keep a short evidence table. For each item record **verified**, **failed**, **un
 | Review item | Required evidence |
 | --- | --- |
 | Entrance to usable interior | Opening and door clearance, floor under the entrance, route into the intended interior |
+| Door choices | Each door's `doorStyle` fits its place (sliding for shopfronts, patios and tight rooms, roll-up for garages, hinged elsewhere, `empty` for open passages) rather than every door left at the default; the main entrance is marked |
 | Each occupied upper level | Connected stair/ramp route with usable lower/upper landings, opening and headroom, or a lift stop with a clear landing |
 | Lifts | A stop on every floor the brief needs it (check `skipFloorIds`), no `elevator-landing-blocked` route warning, and `godot-check --assets` elevator probes with 0 failures |
 | Separate towers, wings and keep | Explicit horizontal and vertical connections; no sealed occupied volumes |

@@ -36,7 +36,7 @@ The export is the building shell. These are done in Godot or by the game, not by
 
 - materials and textures (or a [game layer](GAME_LAYER.md) that assigns them on every export);
 - navigation: bake a navmesh from the exported collision, and link lift landings (for example with `NavigationLink3D`), since a navmesh cannot ride a lift;
-- door scripts and animation (the hinge, `Hinge2` and `Curtain` pivots are ready for them);
+- door scripts and animation (the `Hinge`/`Hinge2` pivots, sliding `Slide`/`Slide2` leaves with `leaf_travel`, and the roll-up `Curtain` are ready for them);
 - elevator scripts: moving `Car` between the `Stop_NN` markers and sliding the car and landing door leaves by `leaf_travel`; the `CallButton`, `Indicator` and `CarPanel` markers are anchors for the controls;
 - lighting: exported lights are placeholders marking positions; replace or tune them, and set up environment, GI and lightmaps;
 - gameplay nodes, furniture and props, terrain and placement.
@@ -58,7 +58,7 @@ node cli.mjs godot-check --assets ../third-floor-assets --godot /absolute/path/t
 
 The engine command needs an existing Godot 4 executable; replace the placeholder path. PNG previews need the optional canvas dependency described in [CLI.md](CLI.md). Neither is needed for basic CLI editing/exporting. Input files are never rewritten and existing outputs are never silently overwritten.
 
-The CLI creates/removes **top floors only**. Basement/middle insertion, floor duplication and reordering remain web controls. Saved doorway shapes can be assigned through transactions; use the web shape editor or JSON to define the shapes. Read [TRANSACTIONS.md](TRANSACTIONS.md) for operation fields, limits and report meanings.
+The CLI edits the whole floor stack: `floor.add-top`/`remove-top`, `floor.insert` (basements and middle floors), `floor.duplicate`, `floor.move` and `floor.remove`, as the web Floor panel does. For tested recipes of features that are easy to miss (sliding doors, windows over a door, steps to the ground, roof terraces, split levels, a full game layer), copy from [demos/](demos/README.md). Saved doorway shapes can be assigned through transactions; use the web shape editor or JSON to define the shapes. Read [TRANSACTIONS.md](TRANSACTIONS.md) for operation fields, limits and report meanings.
 
 ## Shipped recipe index
 
@@ -86,7 +86,7 @@ The v1 audit exercises every recipe through CLI authoring, web reload and exact 
 
 Tested environments: release gates on Linux (Node 22.22.2, Godot 4.5.1) and Windows 10 (Node 22.19.0, Godot 4.7 stable), and both browser suites in Chromium 141; macOS is unverified. The included software previews are not browser or Godot screenshots. Test the exported building with your game's character and lights.
 
-The v1 scope is complete for the available checks. Remaining expansion includes CLI middle/basement stack edits, continuous concave hip-roof valleys, additional shaped-wall junctions and shaped paired doors/windows. See [ROADMAP.md](ROADMAP.md); these are not implied by the v1 label.
+The v1 scope is complete for the available checks. Remaining expansion includes continuous concave hip-roof valleys, additional shaped-wall junctions and shaped paired doors/windows. See [ROADMAP.md](ROADMAP.md); these are not implied by the v1 label.
 
 ### Sharing a check result
 

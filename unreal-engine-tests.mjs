@@ -74,7 +74,7 @@ try{
   assert.ok(fs.existsSync(report),(r.stdout||'').split('\n').filter(l=>/LogPython: Error/.test(l)).join('\n'));
   const b=JSON.parse(fs.readFileSync(report,'utf8')).buildings;
   const farm=b['farmhouse.glb'],ramp=b['stair_ramp_north.glb'],lift=b['new_building.glb'],sliders=b['sliders.glb'];
-  assert.equal(sliders.moving,3,'one Slide and a Slide/Slide2 pair are Movable');
+  assert.equal(sliders.moving,6,'one Slide and a Slide/Slide2 pair, each with its DoorMesh, are Movable');
   for(const [name,x] of Object.entries(b)){
     assert.equal(x.moving_static,0,`${name}: moving parts Movable`);assert.equal(x.group_tagged,x.group_nodes,`${name}: groups become tags`);
     assert.equal(x.outside_bound,x.outside_slots,`${name}: slot materials`);assert.equal(x.door_leaves_bound,x.door_leaves,`${name}: part materials`);

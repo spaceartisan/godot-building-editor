@@ -128,6 +128,11 @@ func _run() -> void:
 	report["partition_mask2"] = _hit(space, Vector3(3, 1, -2), Vector3(-1, 1, -2), 2)
 	var ramp: StaticBody3D = house.find_children("WalkableRamp", "StaticBody3D", true, false)[0]
 	report["ramp_layer"] = ramp.collision_layer
+	var moved := {}
+	for shape in house.find_children("*", "CollisionShape3D", true, false):
+		if str(shape.get_parent().name).begins_with("Collision_Layer"):
+			moved[str(shape.get_meta("building_part", "(none)"))] = true
+	report["moved_parts"] = moved.keys()
 	var parts := house.find_children("Parts", "Node3D", true, false)
 	report["parts"] = parts.map(func(n): return str(n.get_meta("kind")) + ":" + str(n.get_parent().get_meta("door_leaves")))
 	print("COLLISION_LAYER " + JSON.stringify(report))
@@ -141,7 +146,8 @@ func _run() -> void:
     assert.equal(c.floor_mask1,'Collision_Layer1','the floor is on layer 1');assert.equal(c.floor_mask2,'','a layer-2 ray passes through the floor');
     assert.equal(c.wall_mask2,'Collision_Layer2','walls are on layer 2');assert.equal(c.wall_mask1,'','a layer-1 ray passes through the walls');
     assert.equal(c.partition_mask2,'Collision_Layer2','partitions too');assert.equal(c.ramp_layer,8);
+    assert.ok(c.moved_parts.length&&!c.moved_parts.includes('(none)')&&c.moved_parts.includes('floor')&&c.moved_parts.includes('exterior_wall'),'every moved shape carries building_part: '+c.moved_parts);
     assert.deepEqual(c.parts.sort(),['double:2','single:1'],'each door gets the child scene for its leaf count');
-    console.log('PASS game layer collision in Godot: physics rays hit walls only on layer 2 and floors only on layer 1; stair ramp on layer 8; single and double doors get their own child');
+    console.log('PASS game layer collision in Godot: physics rays hit walls only on layer 2 and floors only on layer 1; stair ramp on layer 8; single and double doors get their own child; moved shapes keep building_part');
   }
 }finally{fs.rmSync(temp,{recursive:true,force:true});}

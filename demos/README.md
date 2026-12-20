@@ -1,0 +1,55 @@
+# Demos: features that game builds keep missing
+
+Small, working recipes to copy from. Each one uses features that the game projects' reports said were missing, but that were already there. Each recipe builds with no warnings, passes the route check (`validate --reachability`), and is tested in the CLI, the web editor and Godot (`demos-tests.mjs`, `demos-engine-tests.mjs`).
+
+```powershell
+node cli.mjs new --ops demos/storefront.edit.json --out storefront.json --warnings-as-errors
+```
+
+```powershell
+node cli.mjs godot-check storefront.json --require-collision --render --out renders
+```
+
+```powershell
+node cli.mjs export storefront.json --out MyGame/buildings/storefront --game-layer demos/game.layer.json
+```
+
+In the web editor, run the first command and open the result with **Open**.
+
+## [storefront.edit.json](storefront.edit.json)
+
+A shop raised 0.54 m off the ground, with an office behind it.
+
+| Feature | How | Often done instead |
+| --- | --- | --- |
+| Place openings by world point | `"at": {"x": 0, "z": 5}`, or a named point `"at": "frontDoor"` from the recipe's `points` | Computing `t` fractions in a generator script |
+| A rectangle of walls in one operation | `room.add` gives walls `<id>-north`, `-south`, `-east`, `-west` | Four `wall.add` operations |
+| **Sliding doors** | `doorStyle: "sliding"`: one pocket leaf, or `leaves: 2` for a pair that parts in the middle | Hinged doors everywhere, because sliding was not known |
+| Windows above a door in the same wall | Transom windows with `sill: 2.9` over the 2.3 m doors. Openings may share a wall span when they are apart in height | Adding a second storey to get upper windows |
+| Main entrance | `mainEntrance: true` exports `metadata/main_entrance` on that door; `inspect` lists it | Searching for the front door by name in game code |
+| Steps down to the ground from a raised floor | `platform.add` with `steps: {"edge": "maxZ", "base": -0.54}` (`base` is relative to the floor) | Stacking blocks by hand, or a dummy ground floor |
+| A marker with a facing | `marker.add` `y` is above the floor; markers have no yaw, so the facing goes in `details` | Absolute heights |
+
+## [roof_terrace.edit.json](roof_terrace.edit.json)
+
+A house with a walkable roof terrace, a stair house and a raised lookout.
+
+| Feature | How | Often done instead |
+| --- | --- | --- |
+| A walkable roof | `building.update` `roof: {"type": "none"}`, then a top floor whose Floor Footprint (`slab.add`) covers the whole house | Fighting the automatic roof, which covers every exposed floor |
+| A roof over part of a floor | `roof.add` `type: "flat"` over the stair house. A flat roof is a 0.12 m slab with its underside at `baseY` (here the wall top, 3.18 + 2.6 m) | Guessing the height, so walls poke through |
+| A stair that arrives inside a room | `stair.add` `direction` is the way it climbs (`south`: toward +Z); `x`, `z` is the flight's centre. Leave clear floor past the top and before the bottom | A flight that ends against a wall; `validate --reachability` reports it |
+| Split levels on one floor | Two `platform.add` decks, 0.54 m and 0.18 m up, touching along one edge; `steps` on the lookout; `railing.add` with `elevation: 0.54` so the rail stands on the deck | A dummy floor per level |
+| A wide sliding patio door | `doorStyle: "sliding"`, `leaves: 2`, 2.4 m wide | A hinged double door that swings into furniture |
+
+## [game.layer.json](game.layer.json)
+
+A game layer covering every surface both demos export, so `export` prints no "without a material" note. It shows:
+
+- `RevealFaces` (the lining of door and window openings) with its own trim material, so `EdgeFaces` can stay the wall material;
+- the stair surfaces `Steps` and `UnderStairFill`, which are easy to miss;
+- a `nodeMaterials` rule for sliding double doors only (`"door": {"style": "sliding", "leaves": 2}`);
+- `collision` rules by part, door leaves on layer 4. The moved shapes keep their names and gain `metadata/building_part`;
+- the `unreal` block for the same setup after a `.glb` import.
+
+The `res://materials/...` files are placeholders: point them at your own. `godot-check FILE --game-layer demos/game.layer.json --project YOUR_PROJECT` checks that every one exists before you export.

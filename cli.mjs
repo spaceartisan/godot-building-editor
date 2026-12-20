@@ -33,7 +33,7 @@ function profileInward(building,floor){
   const i=building.floors.indexOf(floor),view=floorView(building,i);
   return (view.walls||[]).filter(w=>w.wallTypeId).map(w=>{const n=profileWallState(view,w,exteriorWallOutsideSign,isExteriorWall).n;return {wallId:w.id,inwardSide:w.inwardSide||'auto',inward:{x:Math.round(n.x*1e6)/1e6+0,z:Math.round(n.z*1e6)/1e6+0}};});
 }
-const specs={new:['out','name','ops','dry-run','warnings-as-errors','replace'],edit:['ops','out','dry-run','warnings-as-errors','replace'],validate:['warnings-as-errors','out','reachability','from','walker-radius'],inspect:['warnings-as-errors','entities','reachability','from','walker-radius'],export:['out','format','profile','no-collision','no-markers','placeholders','share-door-scenes','game-layer','warnings-as-errors','replace'],package:['out','format','profile','no-collision','no-markers','placeholders','share-door-scenes','game-layer','warnings-as-errors','include-json','replace'],examples:['check'],test:['suite'],'release-check':['godot','canvas','engine','unreal','unreal-engine','timeout','out'], 'godot-check':['godot','assets','project','allow-materials','require-collision','render','views','out','surface-colors','replace'],'unreal-check':['unreal','assets','require-collision','render','views','out','surface-colors','replace'],'unreal-import':['unreal','project','content','level','location','yaw','replace','game-layer','light-scale'],preview:['out','yaw','pitch','distance','floor','view','compare','overlay','roof','godot']};
+const specs={new:['out','name','ops','dry-run','warnings-as-errors','replace'],edit:['ops','out','dry-run','warnings-as-errors','replace'],validate:['warnings-as-errors','out','reachability','from','walker-radius'],inspect:['warnings-as-errors','entities','reachability','from','walker-radius'],export:['out','format','profile','no-collision','no-markers','placeholders','share-door-scenes','game-layer','warnings-as-errors','replace'],package:['out','format','profile','no-collision','no-markers','placeholders','share-door-scenes','game-layer','warnings-as-errors','include-json','replace'],examples:['check'],test:['suite'],'release-check':['godot','canvas','engine','unreal','unreal-engine','timeout','out'], 'godot-check':['godot','assets','project','game-layer','profile','timeout','allow-materials','require-collision','render','views','out','surface-colors','replace'],'unreal-check':['unreal','assets','require-collision','render','views','out','surface-colors','replace'],'unreal-import':['unreal','project','content','level','location','yaw','replace','game-layer','light-scale'],preview:['out','yaw','pitch','distance','floor','view','compare','overlay','roof','godot']};
 const values=new Set(['walker-radius','project','content','level','location','yaw','light-scale','unreal-engine','unreal','format','from','name','views','ops','out','profile','suite','godot','game-layer','assets','yaw','pitch','distance','floor','view','compare','overlay','roof','canvas','engine','timeout']);
 class CliError extends Error{constructor(message,code=2){super(message);this.code=code;}}
 const help=`Building Studio ${version}
@@ -54,7 +54,8 @@ Usage: node cli.mjs COMMAND [FILES...] [OPTIONS]
     --replace (new/edit) overwrite an existing building JSON output (never an input)
   export FILE... --out DIR   Export TSCNs and doors to a NEW directory
   package FILE... --out ZIP  Package those assets in a NEW ZIP
-    --replace (export/package) replace a previous export folder or .zip (refuses other folders and files)
+    --replace (export/package) replace a previous export folder or .zip; the
+                        folder's own files are replaced, others (markers.json) kept
   preview FILE --out PNG     Software 3D preview (optional canvas dependency;
                         without it, --godot PATH or GODOT_BIN renders in Godot)
   release-check          Check an isolated source copy; optionally --out NEW.json
@@ -75,6 +76,11 @@ Usage: node cli.mjs COMMAND [FILES...] [OPTIONS]
                         [--replace: re-render into a previous render folder]
   godot-check [--godot PATH] Run bundled scene/physics checks; or set GODOT_BIN
     --assets DIR        Check new exported scenes (resource checks, plus elevator probes)
+  godot-check FILE.building.json...  Export the buildings to a temporary folder and
+                        check them the same way (--game-layer FILE with --project
+                        DIR, --profile; the options below apply too)
+    --timeout S         Seconds Godot may take for the checks and for the render
+                        (default 90 and 300)
     --allow-materials --require-collision   Optional asset-set expectations
     --project DIR       With --assets: check a --game-layer export; every res://
                         reference must exist in this Godot project (the game's
@@ -128,7 +134,7 @@ function parse(args){
   if(options.quiet&&(options.json||options.verbose))throw new CliError('--quiet cannot be combined with --json or --verbose');
   const needsFiles=['validate','inspect','export','package','preview','edit','unreal-import'].includes(command);
   if(needsFiles&&!files.length)throw new CliError(`${command} requires an input file`);
-  if(!needsFiles&&files.length)throw new CliError(`${command} does not accept input files`);
+  if(!needsFiles&&files.length&&command!=='godot-check')throw new CliError(`${command} does not accept input files`);
   if(['export','package','preview'].includes(command)&&!options.out)throw new CliError(`${command} requires --out`);
   if(command==='new'){
     if((options['dry-run']||options['warnings-as-errors'])&&!options.ops)throw new CliError('--dry-run and --warnings-as-errors with new need --ops RECIPE');
@@ -139,6 +145,14 @@ function parse(args){
   if(command==='preview'&&files.length!==1)throw new CliError('preview accepts exactly one input');
   if(options.format&&!['tscn','glb'].includes(options.format))throw new CliError('Unknown --format; use tscn or glb');
   if(options.format==='glb'&&options['game-layer'])throw new CliError('--game-layer is applied in Godot at export; for Unreal, run unreal/building_studio_setup.py with it after import (see GLTF.md)');
+  if(command==='godot-check'){
+    // Building files are exported to a temporary folder and checked like --assets.
+    if(files.length&&options.assets)throw new CliError('godot-check takes building files or --assets DIR, not both');
+    if((options['game-layer']||options.profile)&&!files.length)throw new CliError('--game-layer and --profile apply to building files given to godot-check (an --assets folder is checked as exported)');
+    if(options['game-layer']&&!options.project)throw new CliError('--game-layer needs --project GODOT_PROJECT_DIR: the res:// files it names must exist there');
+    if((options['allow-materials']||options['require-collision']||options.project)&&!options.assets&&!files.length)throw new CliError('--allow-materials, --require-collision and --project require --assets or building files');
+    if(options.timeout!==undefined&&(!/^\d+$/.test(options.timeout)||Number(options.timeout)<1||Number(options.timeout)>3600))throw new CliError('--timeout must be an integer from 1 through 3600 seconds');
+  }
   if(options['game-layer']){
     let text;try{text=fs.readFileSync(path.resolve(options['game-layer']),'utf8');}catch(e){throw new CliError(`--game-layer: ${e.message}`,2);}
     try{options.gameLayer=parseGameLayer(text);}catch(e){throw new CliError(`--game-layer: ${e.message}`,2);}
@@ -159,7 +173,6 @@ function parse(args){
   }
   if(options.profile&&!['generic','get_probed'].includes(options.profile))throw new CliError('Unknown export profile');
   if(options.suite&&!Object.hasOwn(suites,options.suite))throw new CliError(`Unknown test suite: ${options.suite}`);
-  if(command==='godot-check'&&(options['allow-materials']||options['require-collision']||options.project)&&!options.assets)throw new CliError('--allow-materials, --require-collision and --project require --assets');
   if(command==='unreal-import'){
     if(files.length!==1)throw new CliError('unreal-import takes exactly one .glb file');
     if(!options.project||!options.content||!options.level)throw new CliError('unreal-import requires --project PATH.uproject, --content /Game/... and --level /Game/... (a saved level)');
@@ -173,7 +186,7 @@ function parse(args){
   }
   if(command==='godot-check'&&(options.render||options.views||options.out||options['surface-colors']||options.replace)){
     if(!options.render)throw new CliError('--views, --out, --surface-colors and --replace require --render');
-    if(!options.assets||!options.out)throw new CliError('--render requires --assets and --out');
+    if(!(options.assets||files.length)||!options.out)throw new CliError('--render requires --out and --assets or building files');
   }
   return {command,options,files:[...new Set(files)]};
 }
@@ -254,8 +267,10 @@ function writeNewFile(out,data){
 }
 // --replace (new/edit): overwrite an existing building JSON output, never an
 // input, a directory or a file that is not a building document.
-// export/package --replace: only a previous export (a folder of .tscn scenes,
-// optionally with the building JSON from --include-json) or a .zip package.
+// export/package --replace: only a previous export (a folder with .tscn scenes
+// or .glb files) or a .zip package. The tool's own files (.tscn, .glb, the
+// building JSON) are replaced; anything else the game keeps there (markers.json,
+// Godot's .import files, notes) stays where it was.
 function replaceableExport(value,command,inputs=[]){
   const out=path.resolve(value);let stat;
   try{stat=fs.lstatSync(out);}catch(e){if(e.code==='ENOENT')return out;throw e;}
@@ -267,12 +282,19 @@ function replaceableExport(value,command,inputs=[]){
   if(!stat.isDirectory())throw new CliError(`--replace only replaces a previous export folder: ${out}`,3);
   const files=[],walk=dir=>{for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else files.push({p,link:e.isSymbolicLink(),name:e.name});}};walk(out);
   const top=fs.readdirSync(out).filter(n=>/\.(tscn|glb)$/i.test(n));
-  if(!top.length||files.some(f=>f.link||!/\.(tscn|glb|building\.json)$/i.test(f.name)))throw new CliError(`--replace only replaces a previous export folder (only .tscn scenes, door/elevator subfolders, .glb files and an optional building JSON); this one holds other files: ${out}`,3);
+  if(!top.length)throw new CliError(`--replace only replaces a previous export folder (one with .tscn scenes or .glb files); this one has none: ${out}`,3);
+  if(files.some(f=>f.link))throw new CliError(`--replace does not replace a folder holding links: ${out}`,3);
   return out;
 }
-function replaceDirectory(out,entries){
+// Files in a previous export folder that the tool did not write, relative to it.
+function keptFiles(out){
+  const kept=[],walk=(dir,rel)=>{for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name),r=rel?rel+'/'+e.name:e.name;if(e.isDirectory())walk(p,r);else if(!/\.(tscn|glb|building\.json)$/i.test(e.name))kept.push(r);}};
+  walk(out,'');return kept.sort();
+}
+function replaceDirectory(out,entries,keep=[]){
   // Write the new export beside the old one, then swap, so a failed write leaves the old export intact.
   const fresh=out+'.building-new-'+process.pid;writeDirectory(fresh,entries);
+  for(const rel of keep){const to=path.join(fresh,...rel.split('/'));fs.mkdirSync(path.dirname(to),{recursive:true});fs.copyFileSync(path.join(out,...rel.split('/')),to,fs.constants.COPYFILE_EXCL);}
   const old=out+'.building-old-'+process.pid;fs.renameSync(out,old);
   try{fs.renameSync(fresh,out);}catch(e){fs.renameSync(old,out);throw e;}
   fs.rmSync(old,{recursive:true,force:true});
@@ -284,6 +306,7 @@ function renderDestination(value,replace){
   const out=path.resolve(value);let stat;
   try{stat=fs.lstatSync(out);}catch(e){if(e.code==='ENOENT')return out;throw e;}
   const names=stat.isDirectory()?fs.readdirSync(out,{withFileTypes:true}):null;
+  if(names&&!names.length)return out; // an empty folder, such as one made for the first render
   if(!names||!names.some(e=>e.name==='renders.json')||names.some(e=>!e.isFile()||!/^(renders\.json|.+\.png)$/i.test(e.name)))throw new CliError(`--replace only replaces a previous render folder (PNG images and renders.json only): ${out}`,3);
   return out;
 }
@@ -314,10 +337,10 @@ function writeEditFile(out,data){
   }finally{fs.rmSync(stage,{recursive:true,force:true});}
 }
 
-function runScript(script,env={}){
+function runScript(script,env={},seconds=null){
   // Generous per-file limit: the infrastructure test regenerates every example
   // (about 90 s idle) and slows down on a busy machine.
-  const limit=600000,child=spawnSync(process.execPath,[path.join(root,script)],{cwd:root,env:{...process.env,...env},encoding:'utf8',timeout:limit,maxBuffer:16*1024*1024});
+  const limit=Math.max(600,(seconds||0)+60)*1000,child=spawnSync(process.execPath,[path.join(root,script)],{cwd:root,env:{...process.env,...env},encoding:'utf8',timeout:limit,maxBuffer:16*1024*1024});
   const timedOut=child.error?.code==='ETIMEDOUT';
   return {name:script,ok:child.status===0&&!child.error,exitCode:child.status,signal:child.signal||null,stdout:child.stdout||'',stderr:child.stderr||'',error:timedOut?`timed out after ${limit/1000} s`:child.error?.message};
 }
@@ -332,7 +355,7 @@ async function preview(docs,options,out){
   const require=createRequire(import.meta.url);let createCanvas;
   const godot=options.godot||process.env.GODOT_BIN;
   try{({createCanvas}=require(process.env.CANVAS_MODULE||'@napi-rs/canvas'));}catch{
-    if(godot&&docs.length===1)return godotPreview(docs[0],godot,yaw,out);
+    if(godot&&docs.length===1&&!options.compare&&!options.overlay)return godotPreview(docs[0],godot,{view:options.view||'building',floor,yaw,pitch},out);
     throw new CliError('Preview needs @napi-rs/canvas, or a Godot executable (--godot PATH or GODOT_BIN) for a Godot aerial render instead. Install it (for example: npm install --prefix ../canvas-backend @napi-rs/canvas) and set CANVAS_MODULE to the installed package directory (../canvas-backend/node_modules/@napi-rs/canvas).',3);}
   const {renderReview}=await import('./src/preview-review.js');
   const {canvas,report}=renderReview(docs.map(d=>d.building),createCanvas,{view:options.view||'building',floor,yaw,pitch,distance,overlay:options.overlay||'none',roof:options.roof});
@@ -340,22 +363,66 @@ async function preview(docs,options,out){
   return {...report,floor,inputs:docs.map(d=>d.file)};
 }
 
-// Without the canvas backend, preview falls back to one Godot aerial render of
-// the exported scene (same safety preparation as godot-check --render).
-function godotPreview(doc,executable,yaw,out){
+// Without the canvas backend, preview falls back to one Godot render of the
+// exported scene (same safety preparation as godot-check --render): the aerial
+// view, or with --view floor a cutaway of that floor (the floors above, its
+// ceiling and roofs hidden) seen from --yaw and --pitch.
+function godotPreviewView(building,{view='building',floor=1,yaw=.6,pitch}={}){
+  const n=building.floors.length,cut=view==='floor'?floor-1:n-1;
+  const top=floorElevation(building,cut)+(Number(floorView(building,cut).wallHeight)||0),box=boundsOfBuilding(building);
+  const base=view==='floor'?floorElevation(building,cut):0,c=[(box.minX+box.maxX)/2,view==='floor'?base:top/2,(box.minZ+box.maxZ)/2];
+  const r=Math.max(4,Math.hypot(box.maxX-box.minX,box.maxZ-box.minZ,view==='floor'?0:top)/2);
+  if(view!=='floor')return {name:'aerial',eye:[c[0]+Math.sin(yaw)*r*1.9,c[1]+r*1.1,c[2]+Math.cos(yaw)*r*1.9],look:c,fov:45};
+  const p=pitch??-1.1,d=r*2.4,nn=k=>`Floor_${String(k).padStart(2,'0')}`;
+  return {name:`floor-${String(floor).padStart(2,'0')}`,eye:[c[0]+Math.sin(yaw)*Math.cos(p)*d,c[1]-Math.sin(p)*d,c[2]+Math.cos(yaw)*Math.cos(p)*d],look:c,fov:45,
+    hide:[...Array.from({length:n-floor},(_,i)=>nn(floor+1+i)),`${nn(floor)}/Geometry/Ceiling*`,`${nn(floor)}/Geometry/Roof`,`${nn(floor)}/Geometry/Platforms/*_Roof`,'ManualRoofs','ManualCeilings']};
+}
+function godotPreview(doc,executable,shot,out){
   const temp=fs.mkdtempSync(path.join(os.tmpdir(),'building-preview-'));
   try{
     const result=exportGodotFiles(doc.building,{});
     fs.writeFileSync(path.join(temp,result.tscnName),result.tscn);
     for(const door of result.doors){const target=path.join(temp,...door.filename.split('/'));fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,door.tscn);}
-    const b=doc.building,last=b.floors.length-1,top=floorElevation(b,last)+(Number(floorView(b,last).wallHeight)||0),box=boundsOfBuilding(b);
-    const c=[(box.minX+box.maxX)/2,top/2,(box.minZ+box.maxZ)/2],r=Math.max(4,Math.hypot(box.maxX-box.minX,box.maxZ-box.minZ,top)/2);
-    const views=parseViews(JSON.stringify({views:[{name:'aerial',eye:[c[0]+Math.sin(yaw)*r*1.9,c[1]+r*1.1,c[2]+Math.cos(yaw)*r*1.9],look:c,fov:45}]}));
+    const views=parseViews(JSON.stringify({views:[godotPreviewView(doc.building,shot)]}));
     let prepared;try{prepared=prepareAssetDirectory(temp);}catch(e){throw new CliError(e.message,1);}
     let render;try{render=renderPreparedScenes({executable,prepared,views});}catch(e){throw new CliError(e.message,e.code||3);}
     writeNewFile(out,render.entries[0].data);
-    return {renderer:'godot',note:'Godot aerial render (@napi-rs/canvas is not installed); software-preview options other than --yaw do not apply.',engineRenderer:render.renderer,virtualDisplay:render.virtualDisplay,inputs:[doc.file]};
+    return {renderer:'godot',view:shot.view==='floor'?'floor':'building',floor:shot.view==='floor'?shot.floor:null,note:shot.view==='floor'?`Godot cutaway of floor ${shot.floor} (@napi-rs/canvas is not installed): the floors above, its ceiling and roofs are hidden; --yaw and --pitch set the camera.`:'Godot aerial render (@napi-rs/canvas is not installed); --view floor --floor N gives a cutaway, --yaw turns the camera.',engineRenderer:render.renderer,virtualDisplay:render.virtualDisplay,inputs:[doc.file]};
   }finally{fs.rmSync(temp,{recursive:true,force:true});}
+}
+
+// godot-check: bundled fixtures, an --assets folder, or building files exported to `exported`.
+async function godotCheck(command,options,exported){
+  const assets=exported||options.assets,timeoutSeconds=options.timeout===undefined?null:Number(options.timeout);
+    const prepared=assets?prepareAssetDirectory(assets,{project:options.project||null}):null;
+    const renderOut=options.render?renderDestination(options.out,options.replace):null;
+    const views=options.views?parseViews(load(path.resolve(options.views)).source):null;
+    const executable=options.godot||process.env.GODOT_BIN;
+    if(!executable)throw new CliError('Set GODOT_BIN or pass --godot /path/to/godot. No executable is downloaded automatically.',3);
+    const probe=spawnSync(executable,['--version'],{encoding:'utf8',timeout:10000});
+    if(probe.error||probe.status!==0)throw new CliError(`Cannot run Godot: ${probe.error?.message||probe.stderr||probe.signal||probe.status}`,3);
+    const engineVersion=probe.stdout.trim();if(!/^4\./.test(engineVersion))throw new CliError(`Godot 4 required, found ${engineVersion}`,3);
+    const result=runScript('godot-tests.mjs',{GODOT_BIN:executable.includes('/')||executable.includes('\\')?path.resolve(executable):executable,BUILDING_ASSET_DIR:prepared?.root||'',BUILDING_PROJECT_DIR:prepared?.project||'',BUILDING_ALLOW_MATERIALS:options['allow-materials']?'1':'0',BUILDING_REQUIRE_COLLISION:options['require-collision']?'1':'0',...(timeoutSeconds?{BUILDING_GODOT_TIMEOUT:String(timeoutSeconds)}:{})},timeoutSeconds);
+    if(prepared){
+      const line=/^ASSET_RESULT: (.+)$/m.exec(result.stdout);
+      const checks=line?JSON.parse(line[1]):null;
+      const ok=result.ok&&!!checks&&checks.scenes===prepared.sceneCount&&checks.failures===0;
+      let render=null;
+      // Render only scenes that passed the resource checks.
+      if(renderOut&&ok){
+        const rendered=renderPreparedScenes({executable:executable.includes('/')||executable.includes('\\')?path.resolve(executable):executable,prepared,views,colorMode:options['surface-colors']?'surfaces':'materials',...(timeoutSeconds?{timeoutSeconds}:{})});
+        const manifest={engineVersion,colorMode:rendered.colorMode,renderer:rendered.renderer,virtualDisplay:rendered.virtualDisplay,scenes:rendered.roots,views:rendered.manifest,
+          note:(prepared.project?'Game-layer materials, scripts and child scenes were left out; empty ':'Scenes loaded unmodified (empty ')+'materials render as default grey'+(prepared.project?'':')')+'; only camera, sky, sun, ambient light and a camera headlamp were added; exported Glass surfaces render with a clear material. Lighting in a game scene will differ.'};
+        writeRenders(renderOut,[...rendered.entries,{name:'renders.json',data:JSON.stringify(manifest,null,2)+'\n'}]);
+        render={output:renderOut,images:rendered.entries.length,renderer:rendered.renderer,virtualDisplay:rendered.virtualDisplay,files:rendered.manifest.map(v=>v.file)};
+      }
+      if(renderOut&&!ok)render={skipped:'checks failed; nothing was rendered or written',output:renderOut};
+      return {command,ok,engineVersion,checks,...(render?{render}:{}),mode:'assets',scope:'Exported asset resource checks only; no building-specific walking/headroom probes',preflight:{root:prepared.root,scenes:prepared.sceneCount,dependencies:prepared.dependencyCount,bytes:prepared.bytes,...(prepared.project?{project:prepared.project,projectResources:prepared.projectResources}:{})},results:[result],exitCode:ok?0:1};
+    }
+    const counts=/RESULT: (\d+) scenes; (\d+) physics rays; (\d+) trimmed mesh\/collision comparisons; (\d+) failures/.exec(result.stdout);
+    const checks=counts?{scenes:Number(counts[1]),physicsRays:Number(counts[2]),trimmedMeshComparisons:Number(counts[3]),failures:Number(counts[4])}:null;
+    const ok=result.ok&&!!checks&&checks.scenes>0&&checks.failures===0;
+    return {command,ok,engineVersion,checks,mode:'fixtures',scope:'Bundled example scenes and authored collision probes',results:[result],exitCode:ok?0:1};
 }
 
 async function execute({command,options,files}){
@@ -453,35 +520,14 @@ async function execute({command,options,files}){
     }catch(e){if(e instanceof UnrealError)throw new CliError(e.message,e.code);throw e;}
   }
   if(command==='godot-check'){
-    const prepared=options.assets?prepareAssetDirectory(options.assets,{project:options.project||null}):null;
-    const renderOut=options.render?renderDestination(options.out,options.replace):null;
-    const views=options.views?parseViews(load(path.resolve(options.views)).source):null;
-    const executable=options.godot||process.env.GODOT_BIN;
-    if(!executable)throw new CliError('Set GODOT_BIN or pass --godot /path/to/godot. No executable is downloaded automatically.',3);
-    const probe=spawnSync(executable,['--version'],{encoding:'utf8',timeout:10000});
-    if(probe.error||probe.status!==0)throw new CliError(`Cannot run Godot: ${probe.error?.message||probe.stderr||probe.signal||probe.status}`,3);
-    const engineVersion=probe.stdout.trim();if(!/^4\./.test(engineVersion))throw new CliError(`Godot 4 required, found ${engineVersion}`,3);
-    const result=runScript('godot-tests.mjs',{GODOT_BIN:executable.includes('/')||executable.includes('\\')?path.resolve(executable):executable,BUILDING_ASSET_DIR:prepared?.root||'',BUILDING_PROJECT_DIR:prepared?.project||'',BUILDING_ALLOW_MATERIALS:options['allow-materials']?'1':'0',BUILDING_REQUIRE_COLLISION:options['require-collision']?'1':'0'});
-    if(prepared){
-      const line=/^ASSET_RESULT: (.+)$/m.exec(result.stdout);
-      const checks=line?JSON.parse(line[1]):null;
-      const ok=result.ok&&!!checks&&checks.scenes===prepared.sceneCount&&checks.failures===0;
-      let render=null;
-      // Render only scenes that passed the resource checks.
-      if(renderOut&&ok){
-        const rendered=renderPreparedScenes({executable:executable.includes('/')||executable.includes('\\')?path.resolve(executable):executable,prepared,views,colorMode:options['surface-colors']?'surfaces':'materials'});
-        const manifest={engineVersion,colorMode:rendered.colorMode,renderer:rendered.renderer,virtualDisplay:rendered.virtualDisplay,scenes:rendered.roots,views:rendered.manifest,
-          note:(prepared.project?'Game-layer materials, scripts and child scenes were left out; empty ':'Scenes loaded unmodified (empty ')+'materials render as default grey'+(prepared.project?'':')')+'; only camera, sky, sun, ambient light and a camera headlamp were added; exported Glass surfaces render with a clear material. Lighting in a game scene will differ.'};
-        writeRenders(renderOut,[...rendered.entries,{name:'renders.json',data:JSON.stringify(manifest,null,2)+'\n'}]);
-        render={output:renderOut,images:rendered.entries.length,renderer:rendered.renderer,virtualDisplay:rendered.virtualDisplay,files:rendered.manifest.map(v=>v.file)};
-      }
-      if(renderOut&&!ok)render={skipped:'checks failed; nothing was rendered or written',output:renderOut};
-      return {command,ok,engineVersion,checks,...(render?{render}:{}),mode:'assets',scope:'Exported asset resource checks only; no building-specific walking/headroom probes',preflight:{root:prepared.root,scenes:prepared.sceneCount,dependencies:prepared.dependencyCount,bytes:prepared.bytes,...(prepared.project?{project:prepared.project,projectResources:prepared.projectResources}:{})},results:[result],exitCode:ok?0:1};
+    let exported=null;
+    if(files.length){
+      const {loaded,exitCode}=documents(files,false);
+      if(exitCode)return {command,ok:false,results:loaded.map(publicDocument),exitCode};
+      exported=fs.mkdtempSync(path.join(os.tmpdir(),'building-godot-check-'));
+      fs.rmSync(exported,{recursive:true});writeDirectory(exported,artifacts(loaded,{...options,format:'tscn'}));
     }
-    const counts=/RESULT: (\d+) scenes; (\d+) physics rays; (\d+) trimmed mesh\/collision comparisons; (\d+) failures/.exec(result.stdout);
-    const checks=counts?{scenes:Number(counts[1]),physicsRays:Number(counts[2]),trimmedMeshComparisons:Number(counts[3]),failures:Number(counts[4])}:null;
-    const ok=result.ok&&!!checks&&checks.scenes>0&&checks.failures===0;
-    return {command,ok,engineVersion,checks,mode:'fixtures',scope:'Bundled example scenes and authored collision probes',results:[result],exitCode:ok?0:1};
+    try{return await godotCheck(command,options,exported);}finally{if(exported)fs.rmSync(exported,{recursive:true,force:true});}
   }
   let {loaded,exitCode}=documents(command==='preview'&&options.compare?[...files,path.resolve(options.compare)]:files,options['warnings-as-errors']);
   if(options.from&&!options.reachability)throw new CliError('--from requires --reachability');
@@ -523,7 +569,7 @@ async function execute({command,options,files}){
       const buffer=Buffer.from(await makeStoredZip(entries,{date:new Date(1980,0,1)}).arrayBuffer());
       if(options.replace&&fs.existsSync(out))fs.writeFileSync(out,buffer);else writeNewFile(out,buffer);
       response.bytes=buffer.length;response.sha256=createHash('sha256').update(buffer).digest('hex');
-    }else if(options.replace&&fs.existsSync(out))replaceDirectory(out,entries);else writeDirectory(out,entries);
+    }else if(options.replace&&fs.existsSync(out)){const kept=keptFiles(out);replaceDirectory(out,entries,kept);if(kept.length)response.kept=kept;}else writeDirectory(out,entries);
     response.generated=entries.map(e=>e.name);if(notes.length)response.notes=notes;
   }
   response.output=out;return response;
@@ -554,6 +600,8 @@ function human(result,verbose){
       const shape=Array.isArray(v)?`[${v.length} items]`:`{${Object.entries(v).map(([k,x])=>Array.isArray(x)?`${k}: ${x.length}`:`${k}${x!==null&&typeof x==='object'?': {…}':`: ${JSON.stringify(x).slice(0,40)}`}`).join(', ')}}`;
       return `${shape} (${text.length.toLocaleString('en-US')} characters; --json shows it in full)`;};
     const show=d=>lines.push(`  ${d.op} ${d.path||'/'}${d.id!==undefined?` [${d.id} @ ${d.index}]`:''}: ${Object.hasOwn(d,'before')?value(d.before):'(absent)'} → ${Object.hasOwn(d,'after')?value(d.after):'(absent)'}`);
+    // new --ops: every line would be a difference from a blank building, so only the summary unless --verbose.
+    const details=lines.length;
     for(const d of result.changes||[])show(d);
     const metres=n=>Number(n.toFixed(4))+' m';
     const level=v=>v===null?'(absent)':`base ${metres(v.elevation)}, walls ${metres(v.wallHeight)}, slab ${metres(v.floorThickness)}, wall top ${metres(v.wallTop)}`;
@@ -576,6 +624,7 @@ function human(result,verbose){
     }
     const coverage=(value,key)=>value===null?'absent':Number(value[key].toFixed(4));
     for(const f of result.floorCoverageChanges||[])lines.push(`  Automatic floor ${f.floorId}: ${coverage(f.before,'area')} → ${coverage(f.after,'area')} m²; platform cutouts ${coverage(f.before,'platformCutoutArea')} → ${coverage(f.after,'platformCutoutArea')} m² (not walkable area)`);
+    if(result.command==='new'&&!verbose&&lines.length>details){lines.splice(details);lines.push('  (--verbose lists every difference from the blank building; --json has them all)');}
     if(verbose)for(const d of result.normalizationChanges||[])show(d);
     if(result.resultSha256)lines.push('Result SHA-256: '+result.resultSha256);
     if(result.dryRun)lines.push('Dry run: no files written.');
@@ -631,6 +680,7 @@ function human(result,verbose){
   if(result.output)lines.push('Output: '+result.output);
   for(const note of result.notes||[])lines.push('NOTE '+note);
   if(result.generated)lines.push(`${result.generated.length} files`,...(verbose?result.generated:[]));
+  if(result.kept)lines.push(`Kept ${result.kept.length} files the export does not write: ${result.kept.slice(0,8).join(', ')}${result.kept.length>8?', …':''}`);
   if(result.sha256)lines.push('SHA-256: '+result.sha256);
   return lines.join('\n')+'\n';
 }

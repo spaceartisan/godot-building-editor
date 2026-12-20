@@ -247,6 +247,8 @@ export class Preview3D{
         addObj(objs,{x:fw,y:o.height,z:t*.95},at(-(o.width-fw)/2,o.height/2),{x:0,y:ry,z:0},frameColor,{strokeAlpha:.35});
         addObj(objs,{x:fw,y:o.height,z:t*.95},at((o.width-fw)/2,o.height/2),{x:0,y:ry,z:0},frameColor,{strokeAlpha:.35});
         addObj(objs,{x:o.width,y:fw,z:t*.95},at(0,o.height-fw/2),{x:0,y:ry,z:0},frameColor,{strokeAlpha:.35});
+        // Sliding doors: slim vertical pulls at the leading edges instead of knobs.
+        if(o.doorStyle==='sliding'){for(const kx of pair?[-.06,.06]:[inner/2-.06])addObj(objs,{x:.022,y:Math.min(.32,o.height*.16),z:.02},at(kx,o.height*0.48,t/2+.01),{x:0,y:ry,z:0},'#8a8f94',{strokeAlpha:.15,castShadow:false});continue;}
         const knobSide=o.doorStyle==='closet'?0.2:0.36;
         for(const kx of pair?[-.1,.1]:[inner*knobSide])addObj(objs,{x:.045,y:.045,z:.025},at(kx, o.height*0.48, t/2+.012),{x:0,y:ry,z:0},'#d2b57b',{strokeAlpha:.15,castShadow:false});
       }

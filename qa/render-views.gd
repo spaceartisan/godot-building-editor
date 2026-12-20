@@ -18,6 +18,8 @@ var wait := -10
 var camera: Camera3D
 var current: Node3D
 var current_path := ""
+# Nodes a view's "hide" patterns made invisible, shown again for the next view.
+var hidden := []
 var manifest := []
 
 func _initialize() -> void:
@@ -171,6 +173,24 @@ func _apply_glass(root: Node) -> void:
 				if (mi.mesh as ArrayMesh).surface_get_name(i) == "Glass":
 					mi.set_surface_override_material(i, glass)
 
+# Plain renders: doors and frames without a material get a slight tint, so a
+# door flush with a shadowed grey wall still shows (render-only).
+const DOOR_TINTS := {"door_leaf": Color(0.50, 0.42, 0.34), "door_frame": Color(0.36, 0.34, 0.32), "door_housing": Color(0.36, 0.34, 0.32)}
+func _tint_doors(root: Node) -> void:
+	var materials := {}
+	for key in DOOR_TINTS:
+		var m := StandardMaterial3D.new()
+		m.albedo_color = DOOR_TINTS[key]
+		materials[key] = m
+	for node in root.find_children("*", "MeshInstance3D", true, false):
+		var mi := node as MeshInstance3D
+		var part := str(mi.get_meta("building_part", ""))
+		if mi.mesh == null or not materials.has(part) or mi.material_override != null:
+			continue
+		for i in mi.mesh.get_surface_count():
+			if mi.get_active_material(i) == null:
+				mi.set_surface_override_material(i, materials[part])
+
 func _load_job() -> void:
 	if current:
 		current.queue_free()
@@ -180,6 +200,8 @@ func _load_job() -> void:
 	if cfg.get("colorMode", "") == "surfaces":
 		_apply_surface_colors(current)
 	_apply_glass(current)
+	if cfg.get("colorMode", "") != "surfaces":
+		_tint_doors(current)
 	current_path = job["scene"]
 	job["views"] = (cfg["views"] if cfg["views"] != null else _auto_views(current)) + cfg.get("extraViews", [])
 	job["view"] = 0
@@ -193,7 +215,19 @@ func _blocked(p: Vector3) -> bool:
 			return true
 	return false
 
+func _hide(view) -> void:
+	for node in hidden:
+		if is_instance_valid(node):
+			node.visible = true
+	hidden.clear()
+	for pattern in view.get("hide", []):
+		for node in current.find_children("*", "Node3D", true, false):
+			if node.visible and str(current.get_path_to(node)).match(pattern):
+				node.visible = false
+				hidden.append(node)
+
 func _aim(view) -> void:
+	_hide(view)
 	if view.has("candidates"):
 		for c in view["candidates"]:
 			var p := Vector3(c[0], c[1], c[2])
@@ -227,7 +261,10 @@ func _process(_delta: float) -> bool:
 	var name: String = job["prefix"] + str(view["name"]) + ".png"
 	DirAccess.make_dir_recursive_absolute("res://out/" + name.get_base_dir())
 	get_root().get_texture().get_image().save_png("res://out/" + name)
-	manifest.append({"scene": job["scene"], "file": name, "eye": view["eye"], "look": view["look"], "fov": view.get("fov", 60.0)})
+	var entry := {"scene": job["scene"], "file": name, "eye": view["eye"], "look": view["look"], "fov": view.get("fov", 60.0)}
+	if view.has("hide"):
+		entry["hide"] = view["hide"]
+	manifest.append(entry)
 	job["view"] += 1
 	if job["view"] >= job["views"].size():
 		index += 1

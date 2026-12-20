@@ -430,7 +430,7 @@ export function buildDoorMeshData(building, opening) {
   const cfg=building.doorMesh || {};
   const width=Math.max(.02,Number(safe.width)||.9);
   const height=Math.max(.02,Number(safe.height)||2.1);
-  const style=['exterior','room','closet'].includes(safe.doorStyle)?safe.doorStyle:'room';
+  const style=['exterior','room','closet','sliding'].includes(safe.doorStyle)?safe.doorStyle:'room';
   const styleFrameScale=style==='exterior'?1.15:style==='closet'?.78:.9;
   const stylePanelScale=style==='exterior'?1.18:style==='closet'?.72:1;
   const frameWidth=Math.min(Math.max(.03,(Number(cfg.frameWidth)||.09)*styleFrameScale),width*.28,height*.18);
@@ -449,7 +449,9 @@ export function buildDoorMeshData(building, opening) {
   const panel=meshWriter();
   const frontZ=panelThickness/2+detailDepth/2;
   const backZ=-frontZ;
-  if(style==='closet'){
+  if(style==='sliding'){
+    for(const leaf of slidingLeaves({innerWidth,innerHeight,panelThickness,panelCenterY},doorLeafCount(safe)))addSlidingLeaf(panel,null,leaf,{innerHeight,panelThickness,detailDepth,panelCenterY},leaf.x);
+  }else if(style==='closet'){
     const centerGap=Math.min(.025,innerWidth*.04);
     const leafWidth=Math.max(.03,(innerWidth-centerGap)/2);
     addLocalBoxToMesh(panel,{x:leafWidth,y:innerHeight,z:panelThickness},{x:-(leafWidth+centerGap)/2,y:panelCenterY,z:0});
@@ -483,7 +485,9 @@ export function buildDoorMeshData(building, opening) {
   }
 
   const hardware=meshWriter();
-  if(style==='closet'){
+  if(style==='sliding'){
+    for(const leaf of slidingLeaves({innerWidth},doorLeafCount(safe)))addSlidingLeaf(null,hardware,leaf,{innerHeight,panelThickness,detailDepth,panelCenterY},leaf.x);
+  }else if(style==='closet'){
     const handleX=Math.min(.08,innerWidth*.12),handleY=panelCenterY;
     const handleZ=panelThickness/2+.02;
     for(const z of [handleZ,-handleZ]){
@@ -543,6 +547,26 @@ function addStyledDoorLeaf(panel,hardware,style,{leafWidth,innerHeight,panelThic
 }
 // Double exterior/room doors (leaves: 2) export like closet pairs: each leaf in
 // its own hinge's local coordinates.
+// Sliding (pocket) doors: one leaf, or two that part in the middle. Each leaf
+// slides along the wall (local X) by `travel` toward `dir`, into the wall.
+export function slidingLeaves({innerWidth},count){
+  if(count!==2)return [{x:0,width:innerWidth,travel:innerWidth,dir:-1}];
+  const gap=Math.min(.012,innerWidth*.02),width=Math.max(.03,(innerWidth-gap)/2),travel=width+gap/2;
+  return [{x:-(width+gap)/2,width,travel,dir:-1},{x:(width+gap)/2,width,travel,dir:1}];
+}
+// A flat leaf with a recessed-pull look: a slim vertical bar on both faces at the leading edge.
+function addSlidingLeaf(panel,hardware,leaf,{innerHeight,panelThickness,detailDepth,panelCenterY},cx=0){
+  if(panel){
+    addLocalBoxToMesh(panel,{x:leaf.width,y:innerHeight,z:panelThickness},{x:cx,y:panelCenterY,z:0});
+    const railH=Math.max(.03,Math.min(.06,innerHeight*.03));
+    for(const z of [panelThickness/2+detailDepth/2,-(panelThickness/2+detailDepth/2)])addLocalBoxToMesh(panel,{x:leaf.width*.9,y:railH,z:detailDepth},{x:cx,y:panelCenterY,z});
+  }
+  if(hardware){
+    const pullX=cx-leaf.dir*(leaf.width/2-Math.min(.06,leaf.width*.12)),pullZ=panelThickness/2+.008;
+    for(const z of [pullZ,-pullZ])addLocalBoxToMesh(hardware,{x:.022,y:Math.min(.32,innerHeight*.16),z:.016},{x:pullX,y:panelCenterY,z});
+  }
+}
+
 export function buildDoubleDoorLeafMeshData(building,opening){
   const base=buildDoorMeshData(building,opening);
   if(!base||base.custom||doorLeafCount(opening)!==2)return null;
@@ -1544,8 +1568,8 @@ export function exportDoorTscn(building, opening, options={}) {
 
   const nodes=[];
   const isDouble=!data.custom&&doorLeafCount(opening)===2;
-  const styleName=data.style==='rollup'?'Roll-up':(data.style==='exterior'?'Exterior':data.style==='closet'?'Closet':'Room')+(isDouble&&data.style!=='closet'?' double':'');
-  const hingeHint=data.style==='rollup'?` Curtain is pivoted at the opening top and hangs ${data.closed.toFixed(2)} m (open fraction ${data.openFraction}); to animate, scale Curtain on Y and resize Curtain/AnimatableBody3D/CollisionShape3D. Housing is fixed.`:data.custom?' Custom outline: Panel is the movable pivot. Add sliding or other movement in Godot; no movement script is included.':exportProfile(building,options).windowGroup==='scare_sight_transparent'
+  const styleName=data.style==='rollup'?'Roll-up':(data.style==='exterior'?'Exterior':data.style==='closet'?'Closet':data.style==='sliding'?'Sliding':'Room')+(isDouble&&data.style!=='closet'?' double':'');
+  const hingeHint=data.style==='sliding'?` To open, move ${isDouble?'Slide and Slide2':'Slide'} along local X by slide_direction × leaf_travel (their metadata); the leaf slides into the wall.`:data.style==='rollup'?` Curtain is pivoted at the opening top and hangs ${data.closed.toFixed(2)} m (open fraction ${data.openFraction}); to animate, scale Curtain on Y and resize Curtain/AnimatableBody3D/CollisionShape3D. Housing is fixed.`:data.custom?' Custom outline: Panel is the movable pivot. Add sliding or other movement in Godot; no movement script is included.':exportProfile(building,options).windowGroup==='scare_sight_transparent'
     ? (isDouble?' Set double_hinge = true; expected hinge paths: $Hinge and $Hinge2.':' Default single hinge; expected hinge path: $Hinge.')
     : (isDouble?' Two independent hinge pivots: Hinge and Hinge2.':' Single hinge pivot: Hinge.');
   // Get Probed doors use a stationary Area3D at the doorway root so the
@@ -1579,6 +1603,19 @@ export function exportDoorTscn(building, opening, options={}) {
     addRes('BoxShape3D','HousingShape',[`size = ${v3(data.housing.x,data.housing.y,data.housing.z)}`]);
     nodes.push(`[node name="FrameBody" type="StaticBody3D" parent="."]\ncollision_layer = ${profile.doorLayer}\ncollision_mask = ${profile.bodyMask}`);
     nodes.push(`[node name="CollisionShape3D" type="CollisionShape3D" parent="FrameBody"]\nposition = ${v3(data.housingPos.x,data.housingPos.y,data.housingPos.z)}\nshape = SubResource("HousingShape")`);
+  }else if(data.style==='sliding'){
+    // Pocket leaves: Slide (and Slide2) move along X; sync_to_physics off as for hinged leaves.
+    const leafY=data.height/2,collisionY=data.height/2+data.panelCenterY;interactionY=collisionY;
+    slidingLeaves(data,isDouble?2:1).forEach((leaf,i)=>{
+      const node=i?'Slide2':'Slide',panel=meshWriter(),hardware=meshWriter(),meshId=`DoorLeaf${i?'Right':''}Mesh`,shapeId=`DoorShape${i?'Right':''}`;
+      addSlidingLeaf(panel,hardware,leaf,data);
+      const res=multiSurfaceArrayMeshResource([{mesh:panel,materialId:matDoor,surfaceName:'Door'},{mesh:hardware,materialId:matHardware,surfaceName:'Hardware'}],meshId);if(res)resources.push(res.text);
+      addRes('BoxShape3D',shapeId,[`size = ${v3(leaf.width,data.innerHeight,data.panelThickness)}`]);
+      nodes.push(`[node name="${node}" type="Node3D" parent="."]\nposition = ${v3(leaf.x,0,0)}\neditor_description = "Slides along local ${leaf.dir<0?'-':'+'}X by leaf_travel to open."\nmetadata/leaf_travel = ${fmt(leaf.travel)}\nmetadata/slide_direction = ${leaf.dir}`);
+      if(res)nodes.push(`[node name="DoorMesh" type="MeshInstance3D" parent="${node}"]\nposition = ${v3(0,leafY,0)}\nmesh = SubResource("${meshId}")${partMeta('door_leaf')}`);
+      nodes.push(`[node name="AnimatableBody3D" type="AnimatableBody3D" parent="${node}"]\nsync_to_physics = false\ncollision_layer = ${profile.doorLayer}\ncollision_mask = ${profile.bodyMask}`);
+      nodes.push(`[node name="CollisionShape3D" type="CollisionShape3D" parent="${node}/AnimatableBody3D"]\nposition = ${v3(0,collisionY,0)}\nshape = SubResource("${shapeId}")`);
+    });
   }else if(data.custom){
     const leafRes=arrayMeshResource(data.panel,matDoor,'DoorLeafMesh','Door');if(leafRes)resources.push(leafRes.text);
     nodes.push(`[node name="Panel" type="Node3D" parent="."]`);

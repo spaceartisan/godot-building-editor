@@ -24,7 +24,7 @@ export function prepareProject(input){
     if(parts.some(p=>!p||p==='.'||p==='..'||p.includes('\\')||p.includes(':')))return 'is not a plain res:// path';
     let dir=root;
     for(const [i,part] of parts.entries()){
-      if(!list(dir).has(part)){const near=[...list(dir)].find(n=>n.toLowerCase()===part.toLowerCase());return near?`is spelled differently in the project (${near}); exported games are case-sensitive`:'does not exist in the project';}
+      if(!list(dir).has(part)){const near=[...list(dir)].find(n=>n.toLowerCase()===part.toLowerCase());return near?`is spelled differently in the project (${near}); exported games are case-sensitive`:`does not exist in the project (looked for ${path.join(root,...parts)})`;}
       dir=path.join(dir,part);
       if(fs.statSync(dir).isDirectory()!==(i<parts.length-1))return 'is not a file in the project';
     }

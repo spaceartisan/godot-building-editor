@@ -1,0 +1,24 @@
+{"version": 1,
+ "points": {
+  "frontDoor": {"x": 0, "z": 5},
+  "officeDoor": {"x": 2, "z": 0}
+ },
+ "operations": [
+  {"op": "building.update", "value": {"name": "Storefront demo", "sceneName": "storefront_demo"}},
+  {"op": "floor.update", "floorId": "floor_1", "value": {"elevation": 0.54, "wallHeight": 4.2}},
+  {"op": "room.add", "floorId": "floor_1", "id": "shop", "value": {"label": "Shop", "minX": -6, "maxX": 6, "minZ": -5, "maxZ": 5}},
+  {"op": "wall.add", "floorId": "floor_1", "id": "office-wall", "value": {"a": {"x": -6, "z": 0}, "b": {"x": 6, "z": 0}, "role": "interior", "label": "Office wall"}},
+  {"op": "opening.add", "floorId": "floor_1", "id": "front", "value": {"type": "door", "wallId": "shop-south", "at": "frontDoor", "width": 1.8, "height": 2.3, "doorStyle": "sliding", "leaves": 2, "label": "Front doors", "mainEntrance": true}},
+  {"op": "opening.add", "floorId": "floor_1", "id": "transom-west", "value": {"type": "window", "wallId": "shop-south", "at": {"x": -0.55, "z": 5}, "width": 0.9, "height": 0.8, "sill": 2.9, "label": "Transom west"}},
+  {"op": "opening.add", "floorId": "floor_1", "id": "transom-east", "value": {"type": "window", "wallId": "shop-south", "at": {"x": 0.55, "z": 5}, "width": 0.9, "height": 0.8, "sill": 2.9, "label": "Transom east"}},
+  {"op": "opening.add", "floorId": "floor_1", "id": "display-west", "value": {"type": "window", "wallId": "shop-south", "at": {"x": -3.5, "z": 5}, "width": 3, "height": 2.2, "sill": 0.5, "label": "Display window west"}},
+  {"op": "opening.add", "floorId": "floor_1", "id": "display-east", "value": {"type": "window", "wallId": "shop-south", "at": {"x": 3.5, "z": 5}, "width": 3, "height": 2.2, "sill": 0.5, "label": "Display window east"}},
+  {"op": "opening.add", "floorId": "floor_1", "id": "office", "value": {"type": "door", "wallId": "office-wall", "at": "officeDoor", "width": 0.9, "height": 2.1, "doorStyle": "sliding", "label": "Office pocket door"}},
+  {"op": "opening.add", "floorId": "floor_1", "id": "back", "value": {"type": "door", "wallId": "shop-north", "at": {"x": -3, "z": -5}, "width": 1, "height": 2.1, "doorStyle": "exterior", "label": "Back door"}},
+  {"op": "platform.add", "floorId": "floor_1", "id": "stoop", "value": {"label": "Stoop", "kind": "deck", "minX": -2, "maxX": 2, "minZ": 5, "maxZ": 6.6, "steps": {"edge": "maxZ", "base": -0.54}}},
+  {"op": "platform.add", "floorId": "floor_1", "id": "dock", "value": {"label": "Loading dock", "kind": "deck", "minX": -5, "maxX": -1, "minZ": -7, "maxZ": -5, "steps": {"edge": "minX", "base": -0.54}}},
+  {"op": "railing.add", "floorId": "floor_1", "id": "dock-rail", "value": {"a": {"x": -4.4, "z": -7}, "b": {"x": -1, "z": -7}, "label": "Dock rail"}},
+  {"op": "light.add", "floorId": "floor_1", "id": "shop-light", "value": {"label": "Shop light", "position": {"x": 0, "y": 3.6, "z": 2.5}}},
+  {"op": "light.add", "floorId": "floor_1", "id": "office-light", "value": {"label": "Office light", "position": {"x": 0, "y": 3.6, "z": -2.5}}},
+  {"op": "marker.add", "floorId": "floor_1", "id": "till", "value": {"label": "Till", "position": {"x": 3, "y": 0, "z": 2}, "details": "Faces the front doors (+Z)."}}
+ ]}

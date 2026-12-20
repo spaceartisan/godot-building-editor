@@ -38,6 +38,13 @@ Requested by the Dirtscape build and agreed to wait; architectural additions, so
 - [ ] Cheaper exteriors for open worlds (StormBreakers: about 60 meshes a house, hundreds of houses): an exterior-only or merged per-material export beside the normal one.
 - [ ] Multi-building site validation: check several buildings placed on one site together (overlaps, clearances between buildings, shared access).
 
+Also waiting for a go-ahead, from GeminiGame:
+
+- [ ] Platform `steps` on more than one edge (an array), and freestanding exterior ramps or a raised plinth without a dummy floor.
+- [ ] Capsule walking and headroom probes in `godot-check` for building scenes (today only elevators get physics probes there).
+- [ ] `roof.topY` (place a roof by its top), a `default` material key in game layers, and a facing (`yaw`) on markers.
+- [ ] An opening allowed to span a wall junction on purpose, and a lintel warning for wide openings.
+
 Focus on web/CLI usability, reproducible defects, consistency, maintainability and documentation. Architectural additions below are deferred until explicitly requested. [AGENTS.md](AGENTS.md) and [LLM_GUIDE.md](LLM_GUIDE.md) guide automated use of existing capabilities. Reproduce historical findings against current source: openings/walls already precede filled-area picking, and overlapping stairs already use distance ranking.
 
 ## Custom doorway outlines (0.31)

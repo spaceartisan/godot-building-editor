@@ -24,7 +24,7 @@ try{
   }else copyScenes(source);
   fs.copyFileSync(path.join(source,'qa/validate-scenes.gd'),path.join(temp,'validate.gd'));
   fs.writeFileSync(path.join(temp,'project.godot'),'config_version=5\n[application]\nconfig/name="Temporary building validation"\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n[debug]\ngdscript/warnings/treat_warnings_as_errors=true\n');
-  const result=spawnSync(executable,['--headless','--path',temp,'--script','validate.gd'],{encoding:'utf8',timeout:90000,maxBuffer:16*1024*1024,env:{...process.env,BUILDING_CHECK_MODE:prepared?'assets':'fixtures'}});
+  const result=spawnSync(executable,['--headless','--path',temp,'--script','validate.gd'],{encoding:'utf8',timeout:(Number(process.env.BUILDING_GODOT_TIMEOUT)||90)*1000,maxBuffer:16*1024*1024,env:{...process.env,BUILDING_CHECK_MODE:prepared?'assets':'fixtures'}});
   process.stdout.write(result.stdout||'');process.stderr.write(result.stderr||'');
   if(result.error)throw result.error;
   if(result.status!==0||/SCRIPT ERROR|ERROR:/.test(result.stderr||''))throw new Error(`Godot scene/physics validation failed (exit ${result.status}, signal ${result.signal||'none'})`);

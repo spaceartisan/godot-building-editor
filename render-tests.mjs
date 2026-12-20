@@ -16,12 +16,22 @@ for(const [bad,pattern] of [
   ['{',/invalid JSON/],[{views:[]},/1–200/],[{views:[{name:'../x',eye:[0,0,1],look:[0,0,0]}]},/slug/],
   [{views:[{name:'a',eye:[0,0,1],look:[0,0,0]},{name:'A',eye:[0,0,1],look:[0,0,0]}]},/unique/],
   [{views:[{name:'a',eye:[0,0],look:[0,0,0]}]},/finite/],[{views:[{name:'a',eye:[0,0,0],look:[0,0,0]}]},/must differ/],
-  [{views:[{name:'a',eye:[0,0,1],look:[0,0,0],fov:5}]},/10–120/],[{views:[{name:'a',eye:[0,0,1],look:[0,0,0],size:1}]},/unknown field/]
+  [{views:[{name:'a',eye:[0,0,1],look:[0,0,0],fov:5}]},/10–120/],[{views:[{name:'a',eye:[0,0,1],look:[0,0,0],hide:'Floor_02'}]},/hide/],[{views:[{name:'a',eye:[0,0,1],look:[0,0,0],hide:['']}]},/hide/],[{views:[{name:'a',eye:[0,0,1],look:[0,0,0],size:1}]},/unknown field/]
 ])assert.throws(()=>parseViews(typeof bad==='string'?bad:JSON.stringify(bad)),pattern);
+assert.deepEqual(parseViews(JSON.stringify({views:[{name:'cut',eye:[0,9,1],look:[0,0,0],hide:['Floor_02','*/Roof']}]}))[0].hide,['Floor_02','*/Roof'],'hide patterns pass through');
+assert.equal('hide' in parseViews(JSON.stringify({views:[{name:'cut',eye:[0,9,1],look:[0,0,0],hide:[]}]}))[0],false,'an empty hide list is dropped');
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'building-render-usage-'));
 const run=(args,expected)=>{const r=spawnSync(process.execPath,[cli,...args,'--json'],{cwd:temp,encoding:'utf8',timeout:30000});assert.equal(r.status,expected,r.stdout+r.stderr);return JSON.parse(r.stdout);};
 try{
-  assert.match(run(['godot-check','--render'],2).error,/requires --assets and --out/);
+  assert.match(run(['godot-check','--render'],2).error,/requires --out and --assets or building files/);
+  // GeminiGame: building files go straight to godot-check; their own options are checked first.
+  const two=path.join(root,'examples/twostory.building.json');
+  assert.match(run(['godot-check',two,'--assets','x'],2).error,/building files or --assets/);
+  assert.match(run(['godot-check',two,'--game-layer','x.json'],2).error,/needs --project/);
+  assert.match(run(['godot-check','--assets','x','--profile','generic'],2).error,/apply to building files/);
+  for(const t of ['0','3601','1.5'])assert.match(run(['godot-check',two,'--timeout',t],2).error,/--timeout must be an integer from 1 through 3600/);
+  const bad=path.join(temp,'bad.building.json');fs.writeFileSync(bad,'{');
+  assert.equal(run(['godot-check',bad,'--godot','/nonexistent/godot'],1).ok,false,'an invalid building is reported before Godot runs');
   assert.match(run(['godot-check','--assets','x','--out','y'],2).error,/require --render/);
   assert.match(run(['godot-check','--assets','x','--views','v.json'],2).error,/require --render/);
   assert.match(run(['godot-check','--assets','x','--surface-colors'],2).error,/require --render/);

@@ -145,7 +145,7 @@ function checkValue(kind,value,action,where){
     else if(key==='gableEnds')choice(v,['both','min','max','none'],p);
     else if(key==='kind')choice(v,REGION_KINDS,p);
     else if(key==='effect')choice(v,REGION_EFFECTS,p);
-    else if(key==='doorStyle')choice(v,['exterior','room','closet','rollup','empty'],p);
+    else if(key==='doorStyle')choice(v,['exterior','room','closet','sliding','rollup','empty'],p);
     else if(key==='openFraction'){if(v!==null)number(v,p,0,1);}
     else if(key==='leaves')choice(v,[1,2],p);
     else if(key==='mainEntrance'){if(typeof v!=='boolean')fail('Expected a boolean',p);}

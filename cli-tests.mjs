@@ -97,6 +97,10 @@ try{
     json(['new','--out',path.join(temp,'recipe/blank.json')]);json(['edit',path.join(temp,'recipe/blank.json'),'--ops',recipe,'--out',path.join(temp,'recipe/two-step.json')]);
     assert.deepEqual(fs.readFileSync(path.join(temp,'recipe/shop.json')),fs.readFileSync(path.join(temp,'recipe/two-step.json')),'new --ops equals new + edit');
     assert.equal(json(['new','--ops',recipe,'--dry-run']).dryRun,true);
+    // GeminiGame: new --ops prints a summary; every difference from the blank building only with --verbose.
+    const brief=spawnSync(process.execPath,[cli,'new','--ops',recipe,'--dry-run'],{encoding:'utf8'}).stdout,full=spawnSync(process.execPath,[cli,'new','--ops',recipe,'--dry-run','--verbose'],{encoding:'utf8'}).stdout;
+    assert.match(brief,/1 operations processed/);assert.match(brief,/--verbose lists every difference/);assert.doesNotMatch(brief,/^  (?:add|replace) \//m);
+    assert.match(full,/^  (?:add|replace) \//m);assert.ok(full.split('\n').length>brief.split('\n').length);
     json(['new','--ops',recipe,'--out',path.join(temp,'recipe/shop.json')],3);
     const changed=write('recipe/shop2.edit.json',{version:1,operations:[{op:'room.add',floorId:'floor_1',id:'shop',value:{minX:-5,maxX:5,minZ:-3,maxZ:3}}]});
     assert.equal(json(['new','--ops',changed,'--out',path.join(temp,'recipe/shop.json'),'--replace']).ok,true);

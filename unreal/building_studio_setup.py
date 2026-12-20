@@ -16,7 +16,7 @@
 # --light-scale K    Multiply imported point-light intensities by K.
 #
 # Always, as in the Godot export:
-# - moving parts (Hinge, Hinge2, Panel, Curtain, Car, car and landing door
+# - moving parts (Hinge, Hinge2, Slide, Slide2, Panel, Curtain, Car, car and landing door
 #   leaves) and everything attached below them become Movable;
 # - Godot groups (building_lights, sight_transparent, ...) become actor tags,
 #   including groups of the collision shapes a mesh carries; the door (and its
@@ -34,7 +34,7 @@
 import argparse, fnmatch, json, re, struct, sys
 import unreal
 
-MOVING = re.compile(r"^(Hinge2?|Panel|Curtain|Car|CarDoorLeft|CarDoorRight|DoorLeft|DoorRight)$")
+MOVING = re.compile(r"^(Hinge2?|Slide2?|Panel|Curtain|Car|CarDoorLeft|CarDoorRight|DoorLeft|DoorRight)$")
 
 def read_glb(path):
     with open(path, "rb") as fh:

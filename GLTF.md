@@ -26,7 +26,7 @@ Both call the same code (`src/gltf-export.js`). It reads the exporter's own buil
 
 | Godot export | In the .glb |
 | --- | --- |
-| Node tree (`Floor_NN/Geometry/Walls/ExteriorWalls/OutsideFaces`, …) | The same tree and transforms, in metres, Y-up. Door and elevator scenes are inlined at their instances; hinge pivots (`Hinge`, `Hinge2`), `Panel`, `Curtain`, elevator `Car` and landing door nodes stay separate nodes, so they can be animated. |
+| Node tree (`Floor_NN/Geometry/Walls/ExteriorWalls/OutsideFaces`, …) | The same tree and transforms, in metres, Y-up. Door and elevator scenes are inlined at their instances; hinge pivots (`Hinge`, `Hinge2`), sliding leaves (`Slide`, `Slide2`), `Panel`, `Curtain`, elevator `Car` and landing door nodes stay separate nodes, so they can be animated. |
 | Node names | Unique within the file (a repeat gets `_2`, `_3`, … in traversal order; the original is in `extras.godot_name`), because Unreal matches collision to meshes by node name. See **Re-exporting**: these suffixes are not stable. |
 | ArrayMesh surfaces (`OutsideFaces`, `TopFaces`, `Door`, …) | One primitive each, with normals, tangents and UV0 in metres. Each gets a material **named after the surface**, so slots can be bound by name. `Glass` is translucent; the rest are plain grey, or the Godot placeholder colours with `--placeholders`. Untrimmed box parts (roof slabs, ridge caps, posts, beams, steps) get a material named after their `building_part` (`roof`, `post`, …). |
 | `metadata/*` (`building_part`, `building_opening_id`, `building_floor_id`, `building_regions`, `outward_normal`, `door_width`, `leaf_travel`, …) | glTF `extras` on the same node, **with their Godot values unchanged** (metres, Godot axes; see **Units and axes**). Groups are `extras.godot_groups`; non-plain node types are `extras.godot_type` (for example `AnimatableBody3D` on an elevator car). |
@@ -68,7 +68,7 @@ So, in Unreal terms:
 
 - `outward_normal` `[x, y, z]` is the Unreal direction `(x, z, y)`: a door in a south wall has `[0, 0, 1]` and faces out along Unreal +Y.
 - The `Threshold` marker faces outward along its own local **−Y** (Godot's local −Z).
-- Door and elevator door leaves slide along their own local **X** by `leaf_travel` (metres × 100 in Unreal).
+- Sliding door leaves (`Slide`, `Slide2`, by `slide_direction`) and elevator door leaves slide along their own local **X** by `leaf_travel` (metres × 100 in Unreal).
 - The elevator `Car` moves along Unreal **Z** between the `Stop_NN` actors.
 - `building_regions` bounds `minX/maxX` are Unreal X and `minZ/maxZ` are Unreal Y, in metres; `shaft_size` `[width, height, depth]` is local X, Z, Y in metres; `trigger_center` and `trigger_size` follow the same swap.
 - `door_width`, `door_height` and other lengths in `extras` are metres.
@@ -85,7 +85,7 @@ py "C:/path/to/godot-building-editor/unreal/building_studio_setup.py" --glb C:/p
 
 Always, as the Godot export does:
 
-- moving parts (`Hinge`, `Hinge2`, `Panel`, `Curtain`, `Car`, `CarDoorLeft/Right`, `DoorLeft/Right`) and everything attached below them become **Movable**, so a game script can rotate a `Hinge` or move `Car` (they carry no logic, as in Godot);
+- moving parts (`Hinge`, `Hinge2`, `Slide`, `Slide2`, `Panel`, `Curtain`, `Car`, `CarDoorLeft/Right`, `DoorLeft/Right`) and everything attached below them become **Movable**, so a game script can rotate a `Hinge` or move `Car` (they carry no logic, as in Godot);
 - Godot groups (`building_lights`, `sight_transparent`, profile groups, groups of carried collision shapes) become **actor tags**;
 - the door marked `mainEntrance`, and its opening marker, are tagged **`main_entrance`**;
 - each GET PROBED door `InteractionArea` becomes a **`TriggerBox`** child actor of its size;

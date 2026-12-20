@@ -61,7 +61,11 @@ try{
   fs.writeFileSync(path.join(temp,'layer.json'),JSON.stringify(layer));
   cli(['export',path.join(root,'examples/farmhouse.building.json'),'--out','layer-check','--game-layer',path.join(temp,'layer.json')]);// the same file is valid for Godot too
   const work=path.join(temp,'setup');fs.mkdirSync(work);
-  const files=['good/farmhouse/farmhouse.glb','good/ramp/stair_ramp_north.glb','good/lift/new_building.glb'].map(f=>path.join(temp,f));
+  // Sliding doors: Slide and Slide2 are moving parts too.
+  const slideDoor=(id,x,extra)=>({op:'opening.add',floorId:'floor_1',id,value:{type:'door',wallId:'r-north',at:{x,z:-4},width:1,height:2.1,doorStyle:'sliding',...extra}});
+  fs.writeFileSync(path.join(temp,'slide.edit.json'),JSON.stringify({version:1,operations:[{op:'building.update',value:{name:'Sliders'}},{op:'room.add',floorId:'floor_1',id:'r',value:{minX:-6,maxX:6,minZ:-4,maxZ:4}},slideDoor('one',-3),slideDoor('two',2,{width:1.8,leaves:2})]}));
+  cli(['new','--ops','slide.edit.json','--out','slide.json']);cli(['export','slide.json','--format','glb','--out','slide']);
+  const files=['good/farmhouse/farmhouse.glb','good/ramp/stair_ramp_north.glb','good/lift/new_building.glb','slide/sliders.glb'].map(f=>path.join(temp,f));
   const uproject=path.join(work,'SetupCheck.uproject');
   fs.writeFileSync(uproject,JSON.stringify({FileVersion:3,Plugins:[{Name:'PythonScriptPlugin',Enabled:true},{Name:'Interchange',Enabled:true},{Name:'InterchangeEditor',Enabled:true}]}));
   fs.writeFileSync(path.join(work,'job.json'),JSON.stringify({files,layer,setup:path.join(root,'unreal','building_studio_setup.py')}));
@@ -69,7 +73,8 @@ try{
   const r=spawnSync(unreal.cmd,[uproject,'-run=pythonscript',`-script=${path.join(root,'qa','validate-unreal-setup.py')}`,'-unattended','-nop4','-nosplash','-stdout'],{env:{...process.env,BUILDING_UNREAL_JOB:path.join(work,'job.json'),BUILDING_UNREAL_REPORT:report},encoding:'utf8',timeout:1800000,maxBuffer:256*1024*1024});
   assert.ok(fs.existsSync(report),(r.stdout||'').split('\n').filter(l=>/LogPython: Error/.test(l)).join('\n'));
   const b=JSON.parse(fs.readFileSync(report,'utf8')).buildings;
-  const farm=b['farmhouse.glb'],ramp=b['stair_ramp_north.glb'],lift=b['new_building.glb'];
+  const farm=b['farmhouse.glb'],ramp=b['stair_ramp_north.glb'],lift=b['new_building.glb'],sliders=b['sliders.glb'];
+  assert.equal(sliders.moving,3,'one Slide and a Slide/Slide2 pair are Movable');
   for(const [name,x] of Object.entries(b)){
     assert.equal(x.moving_static,0,`${name}: moving parts Movable`);assert.equal(x.group_tagged,x.group_nodes,`${name}: groups become tags`);
     assert.equal(x.outside_bound,x.outside_slots,`${name}: slot materials`);assert.equal(x.door_leaves_bound,x.door_leaves,`${name}: part materials`);
@@ -121,10 +126,12 @@ try{
   // unreal-check --render: every default view of a building with labelled rooms.
   cli(['export',path.join(root,'examples/courtyard_regions.building.json'),'--format','glb','--out','render-in']);
   const expected=autoViews(readGlb(fs.readFileSync(path.join(temp,'render-in','courtyard_regions.glb'))).json).length;
-  fs.writeFileSync(path.join(temp,'one-view.json'),JSON.stringify({views:[{name:'aerial',eye:[20,25,20],look:[0,0,0]}]}));
+  fs.writeFileSync(path.join(temp,'one-view.json'),JSON.stringify({views:[{name:'aerial',eye:[20,25,20],look:[0,0,0]},{name:'cut',eye:[20,25,20],look:[0,0,0],hide:['Floor_01']}]}));
   const rendered=cli(['unreal-check','--assets','render-in','--render','--out','render-out']);
   assert.equal(rendered.render.images,expected);assert.ok(fs.readdirSync(path.join(temp,'render-out')).filter(f=>f.endsWith('.png')).length===expected);
   const rerun=cli(['unreal-check','--assets','render-in','--render','--out','render-out','--replace','--views',path.join(temp,'one-view.json')]);
-  assert.equal(rerun.render.images,1);assert.equal(fs.readdirSync(path.join(temp,'render-out')).filter(f=>f.endsWith('.png')).length,1,'--replace swaps the whole folder');
-  console.log(`PASS unreal-check --render: ${expected} views (exterior diagonals, aerial, labelled regions); --replace re-renders into the folder`);
+  assert.equal(rerun.render.images,2);assert.equal(fs.readdirSync(path.join(temp,'render-out')).filter(f=>f.endsWith('.png')).length,2,'--replace swaps the whole folder');
+  const shots=fs.readdirSync(path.join(temp,'render-out')).filter(f=>f.endsWith('.png')).sort(),shot=n=>fs.readFileSync(path.join(temp,'render-out',shots.find(f=>f.endsWith(n))));
+  assert.notDeepEqual(shot('__cut.png'),shot('__aerial.png'),'a view hide pattern hides the floor in Unreal too');
+  console.log(`PASS unreal-check --render: ${expected} views (exterior diagonals, aerial, labelled regions); --replace re-renders into the folder; a view's hide patterns hide nodes`);
 }finally{fs.rmSync(temp,{recursive:true,force:true});}

@@ -39,6 +39,31 @@ func run_checks() -> void:
 				continue
 			var shape := hinge.get_node("AnimatableBody3D/CollisionShape3D") as CollisionShape3D
 			hinges.append({"name": name, "node": hinge, "x": hinge.position.x, "offset": shape.position.x, "y": shape.position.y})
+		# Sliding doors: Slide/Slide2 move along X by slide_direction * leaf_travel.
+		var slides: Array[Dictionary] = []
+		for name in ["Slide", "Slide2"]:
+			var slide := door.get_node_or_null(name) as Node3D
+			if slide != null:
+				var shape := slide.get_node("AnimatableBody3D/CollisionShape3D") as CollisionShape3D
+				slides.append({"name": name, "node": slide, "x": slide.position.x, "y": shape.position.y, "move": float(slide.get_meta("slide_direction")) * float(slide.get_meta("leaf_travel"))})
+		if not slides.is_empty():
+			check(slides.size() == int(door.get_meta("door_leaves")), "%s: door_leaves metadata does not match the slides" % scene)
+			for s in slides:
+				leaves += 1
+				check(hit(world, Vector3(s.x, s.y, 1), Vector3(s.x, s.y, -1)) == s.name, "%s closed: %s leaf missing" % [scene, s.name])
+			for s in slides:
+				(s.node as Node3D).position.x = s.x + s.move
+			await settle()
+			for s in slides:
+				check(hit(world, Vector3(s.x, s.y, 1), Vector3(s.x, s.y, -1)) == "", "%s open: the doorway at %s is still blocked" % [scene, s.name])
+				check(hit(world, Vector3(s.x + s.move, s.y, 1), Vector3(s.x + s.move, s.y, -1)) == s.name, "%s open: %s collision did not slide with the leaf" % [scene, s.name])
+			for s in slides:
+				(s.node as Node3D).position.x = s.x
+			await settle()
+			for s in slides:
+				check(hit(world, Vector3(s.x, s.y, 1), Vector3(s.x, s.y, -1)) == s.name, "%s re-closed: %s leaf does not block" % [scene, s.name])
+			door.free()
+			continue
 		check(hinges.size() == int(door.get_meta("door_leaves")), "%s: door_leaves metadata does not match the hinges" % scene)
 		for h in hinges:
 			leaves += 1

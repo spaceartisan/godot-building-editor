@@ -39,7 +39,7 @@ function nameList(value,where,what){
 }
 // door: {leaves, style, minWidth, maxWidth}, all optional: the rule applies only
 // in door scenes whose root metadata (door_leaves, door_style, door_width) fits.
-export const DOOR_FILTER_STYLES=['exterior','room','closet','rollup','custom'];
+export const DOOR_FILTER_STYLES=['exterior','room','closet','sliding','rollup','custom'];
 function doorFilter(value,where){
   if(value===undefined)return null;
   if(!isObject(value)||!Object.keys(value).length)fail('door must be {leaves, style, minWidth, maxWidth} (at least one)',where);
@@ -161,7 +161,8 @@ function addGroups(block,path,part,layer,kind){
 
 // collision rules: shapes of a matching part leave a shared body (a floor's
 // Collision, ManualRoofCollision, ...) for a sibling body <Body>_Layer<N> with
-// the rule's layer and mask; any other body of a matching part (stair ramps,
+// the rule's layer and mask (each moved shape gains metadata/building_part);
+// any other body of a matching part (stair ramps,
 // door leaves, elevator cars, ...) gets the layer and mask in place.
 function applyCollision(blocks,layer,kind){
   const rules=(layer.collision||[]).filter(r=>!r.in||r.in===(kind==='door'?'doors':'building'));
@@ -180,7 +181,9 @@ function applyCollision(blocks,layer,kind){
     if(h[2]==='CollisionShape3D'&&SHARED_COLLISION_BODY.test(h[3]||'')){
       const body=h[3],made=added.get(body)||new Map(),key=`${r.layer}/${r.mask??''}`;added.set(body,made);
       if(!made.has(key)){const base=`${body.split('/').pop()}_Layer${r.layer}`;made.set(key,{rule:r,name:[...made.values()].some(m=>m.name===base)?`${base}_Mask${r.mask??'Default'}`:base});}
-      return block.replace(`parent="${body}"`,`parent="${[...body.split('/').slice(0,-1),made.get(key).name].join('/')}"`);
+      // The moved shape says what it is, so a game's own probes can tell a window shape from a wall.
+      const moved=block.replace(`parent="${body}"`,`parent="${[...body.split('/').slice(0,-1),made.get(key).name].join('/')}"`);
+      return /^metadata\/building_part = /m.test(moved)?moved:`${moved}\nmetadata/building_part = "${parts[pathOf(h)]}"`;
     }
     return /^(?:StaticBody3D|AnimatableBody3D|RigidBody3D|CharacterBody3D)$/.test(h[2]||'')?setLayers(block,r):block;
   });

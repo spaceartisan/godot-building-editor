@@ -9,7 +9,7 @@
 # space (metres, Y up) and Godot's vertical field of view; eye-level views try
 # their candidate eye points and use the first one not inside collision.
 # Writes a manifest and quits the editor.
-import importlib.util, json, math, os
+import fnmatch, importlib.util, json, math, os
 import unreal
 
 JOB_FILE = os.environ.get("BUILDING_UNREAL_RENDER_JOB")
@@ -58,6 +58,18 @@ if JOB_FILE and not getattr(unreal, "_building_render_registered", False):
                 if key in SURFACE_COLORS:
                     component.set_material(i, color_material(key, SURFACE_COLORS[key]))
 
+    # Plain renders: doors and frames get a slight tint over the import's grey placeholders, as in Godot.
+    DOOR_TINTS = {"door_leaf": (0.50, 0.42, 0.34), "door_frame": (0.36, 0.34, 0.32), "door_housing": (0.36, 0.34, 0.32)}
+
+    def tint_doors(nodes, by_label):
+        for node in nodes:
+            part = node["extras"].get("building_part")
+            actor = by_label.get(node["label"])
+            component = actor.get_component_by_class(unreal.StaticMeshComponent) if actor and node["mesh"] and part in DOOR_TINTS else None
+            if component:
+                for i in range(len(component.get_material_slot_names())):
+                    component.set_material(i, color_material("Tint_" + part, DOOR_TINTS[part]))
+
     def load_job():
         current = job["jobs"][state["job"]]
         # No new_level here: in the visible editor it can raise a modal save prompt.
@@ -81,8 +93,11 @@ if JOB_FILE and not getattr(unreal, "_building_render_registered", False):
         gltf = bs.read_glb(current["glb"])
         nodes = bs.glb_nodes(gltf)
         bs.setup(current["glb"], nodes[0]["label"])
+        state["nodes"], state["by_label"], state["hidden"] = nodes, bs.actors_under(nodes[0]["label"]), []
         if job["colorMode"] == "surfaces":
             apply_surface_colors(nodes, bs.actors_under(nodes[0]["label"]))
+        else:
+            tint_doors(nodes, bs.actors_under(nodes[0]["label"]))
         sun = actors.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0, 0, 2000), unreal.Rotator(roll=0, pitch=-40, yaw=-35))
         sun.light_component.set_editor_property("intensity", 6.0)
         sun.light_component.set_editor_property("atmosphere_sun_light", True)  # lights the sky, as Godot's sun and sky do
@@ -115,7 +130,26 @@ if JOB_FILE and not getattr(unreal, "_building_render_registered", False):
                 return True
         return False
 
+    def hide(view):
+        # A view's "hide" patterns (Godot node paths): the matching actors and everything attached below them.
+        for actor in state.get("hidden", []):
+            if unreal.SystemLibrary.is_valid(actor):
+                actor.set_is_temporarily_hidden_in_editor(False)
+        state["hidden"] = []
+        patterns = view.get("hide", [])
+        if not patterns:
+            return
+        stack = [state["by_label"][n["label"]] for n in state["nodes"] if n["kind"] == "building" and n["label"] in state["by_label"] and any(fnmatch.fnmatchcase(n["path"], p.replace("[", "[[]")) for p in patterns)]
+        while stack:
+            actor = stack.pop()
+            if actor in state["hidden"]:
+                continue
+            actor.set_is_temporarily_hidden_in_editor(True)
+            state["hidden"].append(actor)
+            stack.extend(actor.get_attached_actors())
+
     def aim(view):
+        hide(view)
         eye = view["eye"]
         for c in view.get("candidates", []):
             if not blocked(c):
@@ -180,6 +214,8 @@ if JOB_FILE and not getattr(unreal, "_building_render_registered", False):
                 state["pending"] = os.path.join(job["out"], name)
                 unreal.AutomationLibrary.take_high_res_screenshot(job["width"], job["height"], state["pending"], state["camera"])
                 state["entry"] = {"scene": current["name"], "file": name, "eye": state["eye"], "look": view["look"], "fov": view.get("fov", 60)}
+                if view.get("hide"):
+                    state["entry"]["hide"] = view["hide"]
                 state["phase"] = "saving"
                 state["deadline"] = state["tick"] + 3600
                 state["next"] = state["tick"] + 2

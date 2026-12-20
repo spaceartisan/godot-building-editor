@@ -19,12 +19,14 @@ export function parseViews(text){
   return views.map((v,i)=>{
     const where=`views[${i}]`;
     if(!v||typeof v!=='object')throw new RenderError(`${where}: expected an object`,2);
-    for(const key of Object.keys(v))if(!['name','eye','look','fov'].includes(key))throw new RenderError(`${where}: unknown field ${key}`,2);
+    for(const key of Object.keys(v))if(!['name','eye','look','fov','hide'].includes(key))throw new RenderError(`${where}: unknown field ${key}`,2);
     if(typeof v.name!=='string'||!/^[a-z0-9][a-z0-9_-]{0,63}$/i.test(v.name)||names.has(v.name.toLowerCase()))throw new RenderError(`${where}: name must be a unique 1–64 character slug`,2);
     names.add(v.name.toLowerCase());vec(v.eye,`${where}.eye`);vec(v.look,`${where}.look`);
     if(v.fov!==undefined&&(typeof v.fov!=='number'||v.fov<10||v.fov>120))throw new RenderError(`${where}.fov: expected 10–120 degrees`,2);
     if(Math.hypot(...v.eye.map((n,k)=>n-v.look[k]))<1e-3)throw new RenderError(`${where}: eye and look must differ`,2);
-    return {name:v.name,eye:v.eye,look:v.look,fov:v.fov??60};
+    // hide: node path patterns (relative to the scene root, * matches anything) left out of this view, for cutaways.
+    if(v.hide!==undefined&&(!Array.isArray(v.hide)||v.hide.length>64||v.hide.some(p=>typeof p!=='string'||!p||p.length>200)))throw new RenderError(`${where}.hide: expected up to 64 node path patterns such as "Floor_03" or "*/Roof"`,2);
+    return {name:v.name,eye:v.eye,look:v.look,fov:v.fov??60,...(v.hide?.length?{hide:v.hide}:{})};
   });
 }
 

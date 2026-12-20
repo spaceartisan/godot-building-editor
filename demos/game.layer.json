@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "materials": {
+    "OutsideFaces": "res://materials/render.tres",
+    "InsideFaces": "res://materials/plaster.tres",
+    "SideAFaces": "res://materials/plaster.tres",
+    "SideBFaces": "res://materials/plaster.tres",
+    "EdgeFaces": "res://materials/render.tres",
+    "RevealFaces": "res://materials/trim.tres",
+    "TopFaces": "res://materials/floorboards.tres",
+    "BottomFaces": "res://materials/plaster.tres",
+    "RoomFaces": "res://materials/plaster.tres",
+    "RoofSideFaces": "res://materials/render.tres",
+    "Steps": "res://materials/concrete.tres",
+    "UnderStairFill": "res://materials/plaster.tres",
+    "Railing": "res://materials/steel.tres",
+    "Glass": "res://materials/glass.tres",
+    "Frame": "res://materials/trim.tres",
+    "Door": "res://materials/door.tres",
+    "Hardware": "res://materials/steel.tres"
+  },
+  "nodeMaterials": [
+    {"part": "door_leaf", "material": "res://materials/glass_door.tres", "door": {"style": "sliding", "leaves": 2}},
+    {"part": "step", "material": "res://materials/concrete.tres"},
+    {"part": "roof", "material": "res://materials/roof_membrane.tres"}
+  ],
+  "collision": [
+    {"part": "floor", "layer": 1},
+    {"part": "exterior_wall", "layer": 2},
+    {"part": "interior_wall", "layer": 2},
+    {"part": "door_leaf", "layer": 4, "in": "doors"}
+  ],
+  "groups": [
+    {"part": "door_leaf", "groups": ["doors"]}
+  ],
+  "unreal": {
+    "materials": {
+      "OutsideFaces": "/Game/Materials/M_Render",
+      "RevealFaces": "/Game/Materials/M_Trim",
+      "Glass": "/Game/Materials/M_Glass",
+      "Door": "/Game/Materials/M_Door"
+    },
+    "nodeMaterials": [{"part": "door_leaf", "material": "/Game/Materials/M_GlassDoor", "door": {"style": "sliding", "leaves": 2}}],
+    "tags": [{"part": "door_leaf", "tags": ["door"]}],
+    "collisionProfiles": [{"layer": 2, "profile": "BlockAll"}]
+  }
+}

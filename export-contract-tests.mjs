@@ -69,6 +69,12 @@ const building=tx(contractRecipe),files=exportGodotFiles(building);
     fs.mkdirSync(path.join(temp,'mine'));fs.writeFileSync(path.join(temp,'mine','notes.txt'),'keep');
     r=run(['export','b.json','--out','mine','--replace']);assert.equal(r.status,3);assert.match(r.stdout+r.stderr,/only replaces a previous export folder/);
     assert.equal(fs.readFileSync(path.join(temp,'mine','notes.txt'),'utf8'),'keep');
+    // A game's own files beside the export (GeminiGame: markers.json) stay; the tool's own files are replaced.
+    fs.writeFileSync(path.join(temp,'out','markers.json'),'{"m":1}');fs.mkdirSync(path.join(temp,'out','doors'),{recursive:true});fs.writeFileSync(path.join(temp,'out','doors','x.tscn.import'),'i');fs.writeFileSync(path.join(temp,'out','old.tscn'),'old');
+    r=run(['export','b.json','--out','out','--replace','--json']);assert.equal(r.status,0,r.stdout+r.stderr);
+    assert.deepEqual(JSON.parse(r.stdout).kept,['doors/x.tscn.import','markers.json']);assert.equal(fs.readFileSync(path.join(temp,'out','markers.json'),'utf8'),'{"m":1}');
+    assert.equal(fs.existsSync(path.join(temp,'out','old.tscn')),false,'scenes from the earlier export are removed');
+    assert.match(run(['export','b.json','--out','out','--replace']).stdout,/Kept 2 files the export does not write: doors\/x.tscn.import, markers.json/);
     r=run(['package','b.json','--out','p.zip']);assert.equal(r.status,0);r=run(['package','b.json','--out','p.zip','--replace']);assert.equal(r.status,0,r.stderr);
     r=run(['package','b.json','--out','b.json','--replace']);assert.equal(r.status,3);assert.match(r.stdout+r.stderr,/cannot overwrite an input|only replaces a \.zip/);
     console.log('PASS export/package --replace replace only previous exports; game-layer surface note in CLI output');

@@ -57,6 +57,24 @@ try{
   const again=run(['godot-check','--assets','assets','--render','--out','custom','--views','views.json','--replace']);
   assert.equal(again.render.images,custom.render.images);assert.deepEqual(fs.readdirSync(path.join(temp,'custom')).sort(),before);
   console.log(`PASS render engine: ${names.length} automatic views and 1 custom view rendered by ${auto.engineVersion}; --replace re-renders a render folder`);
+  // GeminiGame: a building file straight into godot-check, rendered into an empty folder with --replace;
+  // a view's hide patterns cut away the upper floor; doors are tinted in plain renders.
+  {
+    fs.mkdirSync(path.join(temp,'made'));
+    fs.writeFileSync(path.join(temp,'cut.json'),JSON.stringify({views:[{name:'whole',eye:[0,18,6],look:[0,2,0],fov:50},{name:'cut',eye:[0,18,6],look:[0,2,0],fov:50,hide:['Floor_02','ManualRoofs','*/Geometry/Roof']},{name:'whole-again',eye:[0,18,6],look:[0,2,0],fov:50}]}));
+    const direct=run(['godot-check',path.join(root,'examples/twostory.building.json'),'--render','--out','made','--replace','--views','cut.json','--timeout','400','--require-collision']);
+    assert.equal(direct.ok,true);assert.equal(direct.render.images,3);
+    const pic=n=>fs.readFileSync(path.join(temp,'made',n));
+    assert.notDeepEqual(pic('cut.png'),pic('whole.png'),'hiding the upper floor changes the picture');
+    assert.deepEqual(pic('whole-again.png'),pic('whole.png'),'hidden nodes come back for the next view');
+    assert.deepEqual(JSON.parse(fs.readFileSync(path.join(temp,'made/renders.json'),'utf8')).views[1].hide,['Floor_02','ManualRoofs','*/Geometry/Roof']);
+    for(const view of ['building','floor']){
+      const r=spawnSync(process.execPath,[cli,'preview',path.join(root,'examples/twostory.building.json'),'--view',view,'--floor','1','--out',`preview-${view}.png`,'--json'],{cwd:temp,env:{...process.env,CANVAS_MODULE:path.join(temp,'no-canvas')},encoding:'utf8',timeout:600000,maxBuffer:32e6});
+      assert.equal(r.status,0,r.stdout+r.stderr);const p=JSON.parse(r.stdout).preview;assert.equal(p.renderer,'godot');assert.equal(p.view,view);
+    }
+    assert.notDeepEqual(fs.readFileSync(path.join(temp,'preview-floor.png')),fs.readFileSync(path.join(temp,'preview-building.png')),'preview --view floor renders a cutaway, not the aerial');
+    console.log('PASS godot-check FILE.building.json --render into an empty folder; view hide patterns cut away a floor and restore it; preview --godot --view floor');
+  }
   // Web editor route: the local server renders the web export with the same views.
   const { spawn } = await import('node:child_process');
   const { createEditorHarness } = await import('./qa/editor-harness.mjs');

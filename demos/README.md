@@ -1,6 +1,6 @@
 # Demos: features that game builds keep missing
 
-Small, working recipes to copy from. Each one uses features that the game projects' reports said were missing, but that were already there. Each recipe builds with no warnings, passes the route check (`validate --reachability`), and is tested in the CLI, the web editor and Godot (`demos-tests.mjs`, `demos-engine-tests.mjs`).
+Small, working recipes to copy from. Each one uses features that the game projects' reports said were missing. Most were already there; turning stairs and ladders are new. Each recipe builds with no warnings, passes the route check (`validate --reachability`), and is tested in the CLI, the web editor and Godot (`demos-tests.mjs`, `demos-engine-tests.mjs`).
 
 ```powershell
 node cli.mjs new --ops demos/storefront.edit.json --out storefront.json --warnings-as-errors
@@ -42,12 +42,25 @@ A house with a walkable roof terrace, a stair house and a raised lookout.
 | Split levels on one floor | Two `platform.add` decks, 0.54 m and 0.18 m up, touching along one edge; `steps` on the lookout; `railing.add` with `elevation: 0.54` so the rail stands on the deck | A dummy floor per level |
 | A wide sliding patio door | `doorStyle: "sliding"`, `leaves: 2`, 2.4 m wide | A hinged double door that swings into furniture |
 
+## [stairwell.edit.json](stairwell.edit.json)
+
+A three-storey house with a roof terrace and one of every kind of stair, each with its opening guarded.
+
+| Feature | How | Often done instead |
+| --- | --- | --- |
+| An L stair in a hall | `stair.add` `shape: "l"`, `turn`; `run` and `crossRun` include the landing | Two flights and a platform at half height, or a dummy floor |
+| A U stair in a stairwell | `shape: "u"`; it arrives beside its entrance | A long straight flight that does not fit |
+| A spiral stair | `shape: "spiral"`; `width` is the diameter, no `run` | Rotated boxes in the game engine |
+| A ladder through a roof hatch | `style: "ladder"`; `ClimbBottom`/`ClimbTop` markers for the game's climbing | A very steep ramp |
+| Placing a stair by its first step | `"entrance": "hallStair"` (a named point) or `{"x", "z"}` | Working out the footprint's centre |
+| Guards around any opening | `stair.guard` with the stair's `id` | Railings by hand |
+
 ## [game.layer.json](game.layer.json)
 
-A game layer covering every surface both demos export, so `export` prints no "without a material" note. It shows:
+A game layer covering every surface the demos export, so `export` prints no "without a material" note. It shows:
 
 - `RevealFaces` (the lining of door and window openings) with its own trim material, so `EdgeFaces` can stay the wall material;
-- the stair surfaces `Steps` and `UnderStairFill`, which are easy to miss;
+- the stair surfaces `Steps`, `UnderStairFill` and `Ladder`, which are easy to miss;
 - a `nodeMaterials` rule for sliding double doors only (`"door": {"style": "sliding", "leaves": 2}`);
 - `collision` rules by part, door leaves on layer 4. The moved shapes keep their names and gain `metadata/building_part`;
 - the `unreal` block for the same setup after a `.glb` import.

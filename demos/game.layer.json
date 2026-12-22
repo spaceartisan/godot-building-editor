@@ -13,6 +13,7 @@
     "RoofSideFaces": "res://materials/render.tres",
     "Steps": "res://materials/concrete.tres",
     "UnderStairFill": "res://materials/plaster.tres",
+    "Ladder": "res://materials/steel.tres",
     "Railing": "res://materials/steel.tres",
     "Glass": "res://materials/glass.tres",
     "Frame": "res://materials/trim.tres",

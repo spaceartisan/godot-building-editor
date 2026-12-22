@@ -28,12 +28,14 @@ try{
   cli(['export',path.join(root,'examples/stair_ramp_north.building.json'),'--format','glb','--out','good/ramp']);
   cli(['export',path.join(root,'examples/shaped_walls.building.json'),'--format','glb','--out','good/shaped']);
   cli(['export','lift.json','--format','glb','--out','good/lift']);
+  // L, U and spiral stairs and a ladder: each convex piece must arrive as one in Unreal.
+  cli(['new','--ops',path.join(root,'demos/stairwell.edit.json'),'--out','stairwell.json']);cli(['export','stairwell.json','--format','glb','--out','good/stairwell']);
   // 2.2 m landing doors: a probe along the seam between the leaves missed them (MegaCorp).
   fs.writeFileSync(path.join(temp,'lift22.edit.json'),JSON.stringify({version:1,operations:elevatorRecipe.map(o=>o.op==='elevator.add'?{...o,value:{...o.value,doorHeight:2.2}}:o)}));
   cli(['new','--ops','lift22.edit.json','--out','lift22.json']);cli(['export','lift22.json','--format','glb','--out','good/lift22']);
   const ok=cli(['unreal-check','--assets','good','--require-collision']);
   const c=ok.unrealChecks;
-  assert.equal(ok.ok,true,JSON.stringify(ok.failures));assert.equal(c.files,5);assert.equal(c.elevators,2);assert.ok(c.elevatorStops>=2&&c.physicsRays===c.elevatorStops*4,'four probes per stop: car floor, each closed landing leaf, the open doorway');
+  assert.equal(ok.ok,true,JSON.stringify(ok.failures));assert.equal(c.files,6);assert.equal(c.elevators,2);assert.ok(c.elevatorStops>=2&&c.physicsRays===c.elevatorStops*4,'four probes per stop: car floor, each closed landing leaf, the open doorway');
   assert.ok(c.collisionPieces>100&&c.lights>0&&c.meshes>50);
   assert.ok(c.naniteOff>0,'window glass meshes have Nanite off (Nanite cannot draw translucent materials)');
   console.log(`PASS unreal-check (Unreal Engine ${ok.unrealVersion}): ${c.files} buildings, ${c.meshes} meshes, ${c.collisionPieces} collision pieces, ${c.lights} lights, ${c.naniteOff} glass meshes without Nanite, ${c.elevatorStops} elevator stops / ${c.physicsRays} probes, 0 failures`);

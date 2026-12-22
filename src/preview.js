@@ -3,7 +3,8 @@ import { coveredPlatformSupports, leanToRoof } from './platform-roof.js';
 import { roofBoxParts, roofWithSupport, roofInteriorBlockers, roofAttachmentBlockers, trimRoofBox, trimmedGableEnds } from './roof-geometry.js';
 import { boundsOfBuilding, boundsOfStructuralFloor, constrainedOpening, floorElevation, floorView, findWall, manualCeilingRectanglesAtLevel, manualFloorRectanglesAtLevel, pointOnWall, rectValid, roofSectionsForFloor, stairFootprint, storyHeight, structuralFloorRectangles, subtractRectAreas, splitWallIntoSolidSegments, wallLength } from './model.js';
 
-import { stairOpeningFootprint, platformStepBoxes } from './model.js';
+import { stairOpenings, platformStepBoxes } from './model.js';
+import { isStraightFlight, stairSolids } from './stair-layouts.js';
 import { elevatorLayout, elevatorYaw, elevatorFloorRange, elevatorProblem } from './elevators.js';
 import { buildExteriorMeshData, buildProfileMeshData, hasProfileWalls, openingAnchor, floorRectanglesForView, buildDoorMeshData, storyCeilingRectangles } from './exporter.js';
 import {openingShapeFor,doorLeafCount} from './opening-shapes.js';
@@ -49,7 +50,7 @@ function stairYaw(d){return d==='south'?Math.PI:d==='east'?-Math.PI/2:d==='west'
 function applyYaw(x,z,yaw){const c=Math.cos(yaw),s=Math.sin(yaw);return{x:x*c+z*s,z:-x*s+z*c};}
 
 function splitRectByHoles(base, stairs=[], rectHoles=[]){
-  const holes=[...(stairs||[]).map(s=>stairOpeningFootprint(s,.06)),...(rectHoles||[]).filter(rectValid)].map(h=>({minX:Math.max(base.minX,h.minX),maxX:Math.min(base.maxX,h.maxX),minZ:Math.max(base.minZ,h.minZ),maxZ:Math.min(base.maxZ,h.maxZ)})).filter(h=>h.maxX>h.minX&&h.maxZ>h.minZ);
+  const holes=[...(stairs||[]).flatMap(s=>stairOpenings(s,.06)),...(rectHoles||[]).filter(rectValid)].map(h=>({minX:Math.max(base.minX,h.minX),maxX:Math.min(base.maxX,h.maxX),minZ:Math.max(base.minZ,h.minZ),maxZ:Math.min(base.maxZ,h.maxZ)})).filter(h=>h.maxX>h.minX&&h.maxZ>h.minZ);
   if(!holes.length)return[{minX:base.minX,maxX:base.maxX,minZ:base.minZ,maxZ:base.maxZ}];
   const xs=[base.minX,base.maxX],zs=[base.minZ,base.maxZ];for(const h of holes){xs.push(h.minX,h.maxX);zs.push(h.minZ,h.maxZ);}xs.sort((a,b)=>a-b);zs.sort((a,b)=>a-b);
   const ux=xs.filter((v,i,a)=>i===0||Math.abs(v-a[i-1])>1e-5),uz=zs.filter((v,i,a)=>i===0||Math.abs(v-a[i-1])>1e-5),out=[];
@@ -301,6 +302,11 @@ export class Preview3D{
     }
 
     for(const stair of view.stairs||[]){
+      if(!isStraightFlight(stair)){
+        const yaw=stairYaw(stair.direction),pos={x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},solids=stairSolids(stair,storyHeight(view),Math.max(.06,Math.min(.18,Number(view.floorThickness)||.18)));
+        for(const [list,color,strokeAlpha] of [[solids.blocker,'#554432',.3],[solids.visual,'#765e43',.42]])list.forEach(({points,faces},i)=>addObj(objs,{x:.1,y:.1,z:.1},pos,{x:0,y:yaw,z:0},color,{vertices:points,faces:faces.map(f=>f.indices),strokeAlpha,variation:.97+(i%2)*.035}));
+        continue;
+      }
       const width=Math.max(.5,Number(stair.width)||2.4),run=Math.max(1,Number(stair.run)||6.5),rise=storyHeight(view),yaw=stairYaw(stair.direction),style=stair.style==='steps'?'steps':'ramp',blockBelow=stair.blockBelow!==false;
       const rampThickness=Math.max(.06,Math.min(.18,Number(view.floorThickness)||.18)),slope=Math.hypot(run,rise),angle=Math.atan2(rise,run),c=Math.cos(angle),sn=Math.sin(angle);
       const rampCenter={x:0,y:rise/2-rampThickness*c/2,z:-rampThickness*sn/2};

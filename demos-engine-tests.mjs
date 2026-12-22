@@ -20,7 +20,9 @@ try{
     const out=name.replace('.edit.json','.json');
     cli(['new','--ops',path.join(demos,name),'--out',out,'--warnings-as-errors']);
     const plain=cli(['godot-check',out,'--require-collision']);
-    assert.equal(plain.ok,true);assert.ok(plain.checks.scenes>=3&&plain.checks.failures===0,JSON.stringify(plain.checks));
+    // Every scene the demo exports was checked: the building and each of its door scenes.
+    const scenes=cli(['export',out,'--out',`scenes-${out}`]).generated.filter(p=>p.endsWith('.tscn')).length;
+    assert.equal(plain.ok,true);assert.ok(scenes>=2&&plain.checks.scenes===scenes&&plain.checks.failures===0,`${name}: ${scenes} scenes, ${JSON.stringify(plain.checks)}`);
     const layered=cli(['godot-check',out,'--game-layer',path.join(demos,'game.layer.json'),'--project',project,'--require-collision']);
     assert.equal(layered.ok,true);assert.equal(layered.checks.scenes,plain.checks.scenes);
   }

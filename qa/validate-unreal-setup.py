@@ -4,8 +4,9 @@
 # BUILDING_UNREAL_REPORT: groups as tags, Movable moving parts, door trigger
 # boxes, slot and part materials, collision profiles, door and elevator
 # components, door children, and that the second run added nothing.
-import importlib.util, json, os
+import importlib.util, json, os, sys
 import unreal
+sys.dont_write_bytecode = True  # no __pycache__ beside the tool's own files
 
 job = json.load(open(os.environ["BUILDING_UNREAL_JOB"]))
 spec = importlib.util.spec_from_file_location("building_studio_setup", job["setup"])

@@ -1,6 +1,7 @@
 # unreal-engine-tests.mjs: runs building_studio_import.py with --no-save, then
 # writes its result and the actors tagged main_entrance to the report file.
-import importlib.util, json, os, unreal
+import importlib.util, json, os, sys, unreal
+sys.dont_write_bytecode = True  # no __pycache__ beside the tool's own files
 here = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("building_studio_import", os.path.join(here, "..", "unreal", "building_studio_import.py"))
 module = importlib.util.module_from_spec(spec)

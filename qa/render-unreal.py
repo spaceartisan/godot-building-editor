@@ -9,8 +9,9 @@
 # space (metres, Y up) and Godot's vertical field of view; eye-level views try
 # their candidate eye points and use the first one not inside collision.
 # Writes a manifest and quits the editor.
-import fnmatch, importlib.util, json, math, os
+import fnmatch, importlib.util, json, math, os, sys
 import unreal
+sys.dont_write_bytecode = True  # no __pycache__ beside the tool's own files
 
 JOB_FILE = os.environ.get("BUILDING_UNREAL_RENDER_JOB")
 

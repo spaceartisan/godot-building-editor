@@ -9,7 +9,7 @@
 import { collisionParts, SHARED_COLLISION_BODY } from './exporter.js';
 export const GAME_LAYER_VERSION=1;
 // Values of metadata/building_part on exported mesh nodes; rules can select by part.
-export const BUILDING_PARTS=['exterior_wall','interior_wall','window','floor','ceiling','roof','ridge','gable','platform','post','beam','step','railing','stair','stair_blocker','door_frame','door_leaf','door_housing','elevator_shaft','elevator_car','elevator_door'];
+export const BUILDING_PARTS=['exterior_wall','interior_wall','window','floor','ceiling','roof','ridge','gable','platform','post','beam','step','railing','stair','stair_blocker','ladder','door_frame','door_leaf','door_housing','elevator_shaft','elevator_car','elevator_door'];
 const NAME=/^[A-Za-z_][A-Za-z0-9_]{0,63}$/;
 const fail=(message,where)=>{throw new Error(`${where?`${where}: `:''}${message}`);};
 const isObject=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);

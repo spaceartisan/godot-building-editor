@@ -2,9 +2,10 @@ import {roofWallDiagnostics} from './roof-wall-diagnostics.js';
 import { areaSize } from './polygon-areas.js';
 import { normalizeBuilding } from './document.js';
 import { validateBuilding } from './validation.js';
-import { roofSectionsForFloor, floorView, floorElevation, footprintInfo, stairFootprint, stairOpeningFootprint, manualFloorRectanglesAtLevel, subtractRectAreas } from './model.js';
+import { roofSectionsForFloor, floorView, floorElevation, footprintInfo, stairFootprint, stairOpeningFootprint, stairOpenings, manualFloorRectanglesAtLevel, subtractRectAreas } from './model.js';
 import { exportGodotFiles, isExteriorWall, floorRectanglesForView, exteriorDoors } from './exporter.js';
 import { leanToRoof } from './platform-roof.js';
+import { isLadder, isStraightFlight, stairEnds, stairFlights } from './stair-layouts.js';
 import { roofAttachmentDiagnostics } from './roof-diagnostics.js';
 import { elevatorFloorRange, elevatorSize } from './elevators.js';
 
@@ -31,11 +32,15 @@ export function inspectStair(building,index,stair){
   const lower=building.floors[index],upper=building.floors[index+1];
   const bottomY=floorElevation(building,index),topY=upper?floorElevation(building,index+1):null;
   const rise=topY===null?null:topY-bottomY;
+  const flights=rise===null?[]:stairFlights(stair,rise),{bottom,top}=stairEnds(stair),point=e=>({x:Number(e.x.toFixed(6)),z:Number(e.z.toFixed(6)),heading:{x:e.dir.x||0,z:e.dir.z||0}});
   return {id:stair.id,floorId:lower.id,upperFloorId:upper?.id??null,label:stair.label,
     x:stair.x,z:stair.z,width:stair.width,run:stair.run,direction:stair.direction,style:stair.style,steps:stair.steps,blockBelow:stair.blockBelow,
-    bottomY,topY,rise,slopeDegrees:rise===null?null:Math.atan2(rise,stair.run)*180/Math.PI,
-    stepRise:stair.style==='steps'&&rise!==null?rise/stair.steps:null,treadDepth:stair.style==='steps'?stair.run/stair.steps:null,
-    footprint:stairFootprint(stair),openingFootprint:stairOpeningFootprint(stair),
+    bottomY,topY,rise,slopeDegrees:rise===null?null:isLadder(stair)?90:Math.max(...flights.map(f=>f.slopeDegrees)),
+    stepRise:stair.style==='steps'&&rise!==null?rise/stair.steps:null,treadDepth:stair.style!=='steps'?null:isStraightFlight(stair)?stair.run/stair.steps:flights.length?Math.min(...flights.map(f=>f.treadDepth)):null,
+    footprint:stairFootprint(stair),openingFootprint:isStraightFlight(stair)?stairOpeningFootprint(stair):stairFootprint(stair,.06),
+    // Middle of the first step's edge and of the edge at the floor above, with the way the walker heads there.
+    entrance:point(bottom),arrival:point(top),
+    ...(isStraightFlight(stair)?{}:{...Object.fromEntries(['shape','turn','crossRun','gap'].filter(k=>stair[k]!==undefined).map(k=>[k,stair[k]])),openings:stairOpenings(stair),flights,...(flights.length>1?{landingY:bottomY+flights[0].y1}:{})}),
     verification:'Derived geometry only; landing/slope warnings are separate and do not certify character clearance.'};
 }
 

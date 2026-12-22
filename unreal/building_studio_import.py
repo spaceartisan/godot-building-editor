@@ -23,6 +23,7 @@
 # --report FILE       Write a JSON summary.
 import argparse, importlib.util, json, os, sys
 import unreal
+sys.dont_write_bytecode = True  # no __pycache__ beside the tool's own files
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location("building_studio_setup", os.path.join(HERE, "building_studio_setup.py"))

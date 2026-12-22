@@ -19,7 +19,7 @@ const read=name=>fs.readFileSync(path.join(demos,name),'utf8');
 const blank=()=>{const b=makeEmptyBuilding();b.floors[0].id='floor_1';return prepareDocument(b).building;};
 const layer=parseGameLayer(read('game.layer.json'));
 const recipes=fs.readdirSync(demos).filter(n=>n.endsWith('.edit.json')).sort();
-assert.deepEqual(recipes,['roof_terrace.edit.json','storefront.edit.json']);
+assert.deepEqual(recipes,['roof_terrace.edit.json','stairwell.edit.json','storefront.edit.json']);
 for(const name of recipes)assert.ok(read('README.md').includes(`(${name})`),`README describes ${name}`);
 const built={};
 for(const name of recipes){
@@ -41,6 +41,9 @@ for(const name of recipes){
   assert.equal(t.roofSections.length,1,'one flat roof over the stair house');
   const decks=t.floors[1].platforms;assert.deepEqual(decks.map(p=>p.height),[.54,.18],'split levels');
   assert.equal(t.floors[1].railings.find(r=>r.id==='lookout-rail').elevation,.54);
+  const w=built['stairwell.edit.json'],stairs=w.floors.flatMap(q=>q.stairs);
+  assert.deepEqual(stairs.map(q=>q.shape??q.style),['l','u','spiral','ladder'],'every kind of stair');
+  assert.ok(w.floors.slice(1).every(q=>q.railings.some(r=>r.id.includes('-guard-'))),'every opening is guarded');
   console.log(`PASS demos: ${recipes.length} recipes build with no warnings and show their features; the demo game layer covers every exported surface`);
 }
 {

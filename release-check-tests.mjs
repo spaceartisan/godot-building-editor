@@ -53,7 +53,7 @@ try{
   write('infrastructure-tests.mjs','console.error("intentional failure");process.exit(7);');
   r=await runReleaseCheck(options);assert.equal(r.exitCode,1);assert.equal(r.gates.find(g=>g.id==='infrastructure').exitCode,7);assert.equal(r.gates.find(g=>g.id==='catalog').status,'passed');
   write('infrastructure-tests.mjs',"import fs from 'node:fs';fs.writeFileSync('changed.txt','only in disposable copy');");
-  r=await runReleaseCheck(options);assert.equal(r.exitCode,1);assert.equal(r.gates.at(-1).copyUnchanged,false);assert.equal(r.source.unchanged,true);assert.equal(fs.existsSync(path.join(root,'changed.txt')),false);
+  r=await runReleaseCheck(options);assert.equal(r.exitCode,1);assert.equal(r.gates.at(-1).copyUnchanged,false);assert.deepEqual(r.gates.at(-1).changedFiles,['changed.txt']);assert.equal(r.source.unchanged,true);assert.equal(fs.existsSync(path.join(root,'changed.txt')),false);
   write('infrastructure-tests.mjs','');write('cli.mjs','console.log("not JSON");');
   r=await runReleaseCheck(options);assert.equal(r.gates.find(g=>g.id==='catalog').reason,'invalid-report');
   write('cli.mjs',fixtureCli);write('broken.js','const = ;');

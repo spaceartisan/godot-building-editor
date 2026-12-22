@@ -1,4 +1,5 @@
 import { elevatorFloorHoles } from './elevators.js';
+import { isStraightFlight, stairOpeningRects, stairPlanSize, stairRects } from './stair-layouts.js';
 import { regionAreaCells } from './regions.js';
 import { roofFootprintAreas } from './roof-outline.js';
 import { areaSize, wallPolygonAreas, unionPolygonAreas, subtractPolygonAreas, mergeConvexAreas } from './polygon-areas.js';
@@ -149,9 +150,12 @@ export function makeStair(bottom, top, width = 2.4, styleOrLegacySteps = 'ramp',
   };
 }
 
+// Bounding rectangle in plan. An L stair or a spiral does not fill it: use
+// stairAreas for what the stair stands on.
 export function stairFootprint(stair, margin = 0) {
-  const width = Math.max(0.1, Number(stair.width) || 2.4) + margin * 2;
-  const run = Math.max(0.1, Number(stair.run) || 6.5) + margin * 2;
+  const size = stairPlanSize(stair);
+  const width = size.across + margin * 2;
+  const run = size.along + margin * 2;
   const horizontal = stair.direction === 'east' || stair.direction === 'west';
   return {
     minX: Number(stair.x) - (horizontal ? run : width) / 2,
@@ -170,6 +174,9 @@ export function stairOpeningFootprint(stair, margin=.06) {
   else r.minZ=end.minZ;
   return r;
 }
+// Rectangles a stair stands on, and the ones it opens in the floor above.
+export const stairAreas=stair=>isStraightFlight(stair)?[stairFootprint(stair)]:stairRects(stair);
+export const stairOpenings=(stair,margin=.06)=>isStraightFlight(stair)?[stairOpeningFootprint(stair,margin)]:stairOpeningRects(stair,margin);
 
 export function makeEmptyBuilding() {
   return {

@@ -1,5 +1,7 @@
 # Release checks
 
+Current state (22 December 2026): `release-check --canvas required --engine required --unreal-engine required` passes all 8 gates on Windows 10 with Node 22.19.0, Godot 4.7 stable and Unreal Engine 5.8, and the two browser suites pass. That run includes 66 core scripts and 26 `engine-assets` scripts. The paragraphs below are the record of earlier runs.
+
 Since 1.5.0, `release-check --canvas required --engine required` also passes all 7 gates on Windows 10 with Node 22.19.0 and Godot 4.7 stable (after the Windows test fixes; see the changelog). The `engine-assets` gate now includes the glTF read-back suite.
 
 For 1.5.0, `release-check --canvas required --engine required` passed all 7 gates on Linux with Node 22.22.2 and Godot 4.5.1. `npm run test:browser` and `npm run test:browser-parity` also passed in Chromium 141 (Playwright 1.56). That report was not packaged with the source either.
@@ -12,7 +14,7 @@ The 1.2.5 cleanup package includes a fresh `release-report.json` for its source 
 
 The existing CLI suite now covers literal option-like filenames and usage-error output routing. The existing validation-feedback suite covers Save JSON status/failures and shared object-URL cleanup for JSON, report and Godot ZIP downloads, including DOM exceptions. These are handler tests; live-browser download completion is not claimed. The core registry remains 37 scripts.
 
-`release-check` consolidates the existing checks into one Linux-oriented command. It checks an isolated source copy and reports exactly which gates ran. It does not build/publish a game, change a blueprint or generate a replacement release archive.
+`release-check` consolidates the existing checks into one command. It checks an isolated source copy and reports exactly which gates ran. It does not build/publish a game, change a blueprint or generate a replacement release archive.
 
 ## Usage
 
@@ -29,13 +31,13 @@ node cli.mjs release-check --canvas skip --engine skip --json
 | Gate | Execution |
 | --- | --- |
 | `syntax` | Node syntax checks for every included `.js` and `.mjs` module |
-| `infrastructure` | All core scripts (59 since the glTF export), including angled/fitted Standard junctions, concave roof envelopes, wall profiles, polygon geometry and web group/floor/marker handlers, deterministic fixture regeneration, source preservation and HTTP checks |
+| `infrastructure` | All core scripts (66; `test-suites.mjs` is the list), including turning stairs and ladders, angled/fitted Standard junctions, concave roof envelopes, wall profiles, polygon geometry and web group/floor/marker handlers, deterministic fixture regeneration, source preservation and HTTP checks |
 | `catalog` | All 33 examples against their expected warnings, attachments, doors and configured coverage areas |
 | `preview-render` | Both optional CLI and interactive-canvas rendering suites |
 | `godot-fixtures` | The bundled scene loader and authored physics/roof checks |
-| `engine-assets` | 24 scripts (with the glTF read-back suite), including the game layer, Godot render and elevator suites (a three-storey lift moved to every stop: car floor, slab holes, landing and car doors, jambs; plus the built-in `godot-check --assets` elevator probe, which a broken export must fail): all-recipe workflow audit (11 recipes / 27 fresh scenes / 524 collision shapes; resource checks, no new physics rays), exported-asset integration; CLI top-floor lifecycle (5 cases / 60 rays, full/partial footprints, separate shells and exact restoration); edited stairs (16 variants / 488 rays); stair creation/removal (8 stages / 208 rays); platform edits (10 cases / 130 rays and mesh bounds); platform creation/removal (12 cases / 168 rays and mesh/support checks); web floor-stack/marker exports (8 cases / 24 marker transforms / 34 rays); polygon surfaces/roofs (6 cases / 70 rays); polygon regions (4 cases / 20 rays plus metadata checks) |
-| `engine-unreal` | The `engine-unreal` suite in Unreal Engine 5 (`--unreal-engine auto|required|skip`, `--unreal PATH` or `UNREAL_BIN`): `unreal-check` on four fresh exports including elevator probes, a broken export that must fail, the Unreal setup script with a full game-layer `unreal` block, and `unreal-check --render`. Like the Godot gates, a missing Unreal is a skip under `auto`, so `complete` needs it |
-| `source-integrity` | Original and copied source content/permission fingerprints compared to the starting snapshot |
+| `engine-assets` | 26 scripts (with the glTF read-back suite), including turning stairs (a 0.3 m capsule walks up and down 32 L, U and spiral stairs, plus 4 ladder probes), the game layer, Godot render and elevator suites (a three-storey lift moved to every stop: car floor, slab holes, landing and car doors, jambs; plus the built-in `godot-check --assets` elevator probe, which a broken export must fail): all-recipe workflow audit (11 recipes / 27 fresh scenes / 524 collision shapes; resource checks, no new physics rays), exported-asset integration; CLI top-floor lifecycle (5 cases / 60 rays, full/partial footprints, separate shells and exact restoration); edited stairs (16 variants / 488 rays); stair creation/removal (8 stages / 208 rays); platform edits (10 cases / 130 rays and mesh bounds); platform creation/removal (12 cases / 168 rays and mesh/support checks); web floor-stack/marker exports (8 cases / 24 marker transforms / 34 rays); polygon surfaces/roofs (6 cases / 70 rays); polygon regions (4 cases / 20 rays plus metadata checks) |
+| `engine-unreal` | The `engine-unreal` suite in Unreal Engine 5 (`--unreal-engine auto|required|skip`, `--unreal PATH` or `UNREAL_BIN`): `unreal-check` on six fresh exports, including elevator probes and the `stairwell` demo with every kind of stair, a broken export that must fail, the Unreal setup script with a full game-layer `unreal` block, and `unreal-check --render`. Like the Godot gates, a missing Unreal is a skip under `auto`, so `complete` needs it |
+| `source-integrity` | Original and copied source content/permission fingerprints compared to the starting snapshot. A failure lists the files that differ (`changedFiles`); do not edit the source while the check runs |
 
 The CLI and infrastructure runner share `test-suites.mjs`; tests are no longer maintained in two independent lists. `test --suite release` runs the release runner's own regression tests. Those tests use small controlled fixture projects to exercise orchestration and do not recursively run a full release check on themselves.
 
@@ -57,7 +59,7 @@ The snapshot includes non-hidden regular files, excludes hidden entries and `nod
 
 `--timeout SECONDS` sets a per-gate limit from 1 through 600 seconds (default 180). Probes have a maximum of 10 seconds; each syntax subprocess also has a 10-second ceiling. Existing tests may have tighter internal limits. There is no single overall wall-clock deadline: gates run sequentially and ordinary failures do not prevent later independent checks.
 
-On Linux/POSIX, each gate owns a process group. Timeout, output overflow or cancellation terminates that group, including nested test tools that remain in it. Captured stdout/stderr share a 1 MiB per-process budget. Ctrl+C returns a cancelled report and exit 130; SIGTERM returns exit 143. Remaining gates are skipped with a cancellation reason, and the temporary workspace is removed. On Windows, only direct-child termination is implemented; Windows/macOS execution remains unverified.
+On Linux/POSIX, each gate owns a process group. Timeout, output overflow or cancellation terminates that group, including nested test tools that remain in it. Captured stdout/stderr share a 1 MiB per-process budget. Ctrl+C returns a cancelled report and exit 130; SIGTERM returns exit 143. Remaining gates are skipped with a cancellation reason, and the temporary workspace is removed. On Windows, only direct-child termination is implemented. macOS execution remains unverified.
 
 The profile-roof suite checks 18 scenes and 51 physics rays for corrected gap/intrusion cases, removed internal and retained external gables, explicit roof hosts, upper stories, round footprints, U/L recesses, courtyard walls, separate rooms and rectangular/diamond voids. The CPU suite independently checks 123,552 points in slices of 24 shape/profile/rotation combinations, plus exact canopy limits, shifted story elevations and crossing-boundary guidance. These targeted cases supplement the previous suites; they do not prove every possible profile/footprint combination.
 

@@ -128,12 +128,16 @@ try{
   // unreal-check --render: every default view of a building with labelled rooms.
   cli(['export',path.join(root,'examples/courtyard_regions.building.json'),'--format','glb','--out','render-in']);
   const expected=autoViews(readGlb(fs.readFileSync(path.join(temp,'render-in','courtyard_regions.glb'))).json).length;
-  fs.writeFileSync(path.join(temp,'one-view.json'),JSON.stringify({views:[{name:'aerial',eye:[20,25,20],look:[0,0,0]},{name:'cut',eye:[20,25,20],look:[0,0,0],hide:['Floor_01']}]}));
+  fs.writeFileSync(path.join(temp,'one-view.json'),JSON.stringify({views:[{name:'aerial',eye:[20,25,20],look:[0,0,0]},{name:'cut',eye:[20,25,20],look:[0,0,0],hide:['Floor_01']},{name:'leaves',eye:[20,25,20],look:[0,0,0],hide:['*/Hinge']},{name:'typo',eye:[20,25,20],look:[0,0,0],hide:['Flor_01']}]}));
   const rendered=cli(['unreal-check','--assets','render-in','--render','--out','render-out']);
   assert.equal(rendered.render.images,expected);assert.ok(fs.readdirSync(path.join(temp,'render-out')).filter(f=>f.endsWith('.png')).length===expected);
-  const rerun=cli(['unreal-check','--assets','render-in','--render','--out','render-out','--replace','--views',path.join(temp,'one-view.json')]);
-  assert.equal(rerun.render.images,2);assert.equal(fs.readdirSync(path.join(temp,'render-out')).filter(f=>f.endsWith('.png')).length,2,'--replace swaps the whole folder');
+  cli(['export',path.join(root,'examples/twostory.building.json'),'--format','glb','--out','render-doors']);
+  const hinges=readGlb(fs.readFileSync(path.join(temp,'render-doors','twostory.glb'))).json.nodes.filter(n=>(n.extras?.godot_name??n.name)==='Hinge').length;
+  const rerun=cli(['unreal-check','--assets','render-doors','--render','--out','render-out','--replace','--views',path.join(temp,'one-view.json')]);
+  assert.equal(rerun.render.images,4);assert.equal(fs.readdirSync(path.join(temp,'render-out')).filter(f=>f.endsWith('.png')).length,4,'--replace swaps the whole folder');
   const shots=fs.readdirSync(path.join(temp,'render-out')).filter(f=>f.endsWith('.png')).sort(),shot=n=>fs.readFileSync(path.join(temp,'render-out',shots.find(f=>f.endsWith(n))));
   assert.notDeepEqual(shot('__cut.png'),shot('__aerial.png'),'a view hide pattern hides the floor in Unreal too');
+  const hidden=Object.fromEntries(JSON.parse(fs.readFileSync(path.join(temp,'render-out','renders.json'),'utf8')).views.map(v=>[v.file.replace(/^.*__|\.png$/g,''),v.hidden]));
+  assert.ok(hinges>0&&hidden.leaves===hinges&&hidden.cut===1&&hidden.typo===0&&hidden.aerial===undefined,`hide patterns reach nodes inside door scenes: ${JSON.stringify(hidden)}`);
   console.log(`PASS unreal-check --render: ${expected} views (exterior diagonals, aerial, labelled regions); --replace re-renders into the folder; a view's hide patterns hide nodes`);
 }finally{fs.rmSync(temp,{recursive:true,force:true});}

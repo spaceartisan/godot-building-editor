@@ -328,6 +328,17 @@ function addLocalBoxFaces(pick, size, center={x:0,y:0,z:0}) {
   put([{x:x0,y:y0,z:z0},{x:x0,y:y0,z:z1},{x:x1,y:y0,z:z1},{x:x1,y:y0,z:z0}], [uv(x0,z0),uv(x0,z1),uv(x1,z1),uv(x1,z0)], {x:0,y:-1,z:0});
 }
 
+// A 12-sided cylinder along `axis`, filling the box `size` around `center`.
+function addLocalCylinderToMesh(writer,size,center,axis){
+  const [u,v]={x:['y','z'],y:['z','x'],z:['x','y']}[axis],n=12,ha=size[axis]/2,at=(i,s)=>{const a=2*Math.PI*i/n;return {[axis]:center[axis]+s*ha,[u]:center[u]+Math.cos(a)*size[u]/2,[v]:center[v]+Math.sin(a)*size[v]/2};};
+  const round=Math.PI*size[u]/n;
+  for(let i=0;i<n;i++){
+    const a=2*Math.PI*(i+.5)/n;
+    writer.face([at(i,-1),at(i+1,-1),at(i+1,1),at(i,1)],[{u:round*i,v:-ha},{u:round*(i+1),v:-ha},{u:round*(i+1),v:ha},{u:round*i,v:ha}],{[axis]:0,[u]:Math.cos(a),[v]:Math.sin(a)});
+  }
+  for(const s of [-1,1]){const pts=Array.from({length:n},(_,i)=>at(i,s));writer.face(pts,pts.map(p=>({u:p[u],v:p[v]})),{[axis]:s,[u]:0,[v]:0});}
+}
+
 function addLocalRotatedBoxToMesh(writer,size,center={x:0,y:0,z:0},rotationZ=0){
   const hx=size.x/2,hy=size.y/2,hz=size.z/2;
   if(hx<EPS||hy<EPS||hz<EPS)return;
@@ -1829,6 +1840,37 @@ export function exportElevatorTscn(building,elevator,options={}){
     for(const l of landing.leaves)doorLeaf(parent,`Door${l.side}`,l,false);
     nodes.push(`[node name="CallButton" type="Marker3D" parent="${parent}"]\nposition = ${v3(landing.callButton.x,landing.callButton.y,landing.callButton.z)}\neditor_description = "Anchor for the call button, right of the doors seen from the landing."`);
     nodes.push(`[node name="Indicator" type="Marker3D" parent="${parent}"]\nposition = ${v3(landing.indicator.x,landing.indicator.y,landing.indicator.z)}\neditor_description = "Anchor for the floor indicator above the doors."`);
+  }
+  if(layout.fittings){
+    // Fittings are extra meshes beside the plain assembly's nodes, with no
+    // collision. Buttons and displays are nodes of their own, so a game can
+    // light or replace each one.
+    const matFitting='Material_ElevatorFitting',matLit='Material_ElevatorLit',matDark='Material_ElevatorDisplay',lit={Button:matLit,CarLight:matLit,Display:matDark,CarPanels:matCar};
+    addRes('StandardMaterial3D',matFitting,['albedo_color = Color(0.72, 0.74, 0.77, 1)','metallic = 0.7','roughness = 0.35']);
+    addRes('StandardMaterial3D',matLit,['albedo_color = Color(1, 0.95, 0.82, 1)','emission_enabled = true','emission = Color(1, 0.93, 0.78, 1)']);
+    addRes('StandardMaterial3D',matDark,['albedo_color = Color(0.05, 0.08, 0.1, 1)','roughness = 0.2']);
+    const seen=new Map(),fitting=(pieces,id)=>{
+      const key=JSON.stringify(pieces);if(seen.has(key))return seen.get(key);
+      const bySurface={};
+      for(const q of pieces){const w=bySurface[q.surface]??=meshWriter();if(q.axis)addLocalCylinderToMesh(w,q.size,q.pos,q.axis);else addLocalBoxToMesh(w,q.size,q.pos);}
+      const r=multiSurfaceArrayMeshResource(Object.entries(bySurface).map(([surfaceName,mesh])=>({mesh,materialId:lit[surfaceName]||matFitting,surfaceName})),id);
+      if(r)resources.push(r.text);seen.set(key,r?id:null);return seen.get(key);
+    };
+    const add=(parent,name,pieces,id,part,pos,extra='')=>{const mesh=pieces.length?fitting(pieces,id):null;if(mesh)nodes.push(`[node name="${name}" type="MeshInstance3D" parent="${parent}"]${pos?`\nposition = ${v3(pos.x,pos.y,pos.z)}`:''}\nmesh = SubResource("${mesh}")${extra}${partMeta(part)}`);};
+    const meta=m=>Object.entries(m||{}).map(([k,v])=>`\nmetadata/${k} = ${JSON.stringify(v)}`).join('');
+    const controls=(parent,set,id)=>{
+      for(const q of set.buttons)add(parent,q.name,[q.piece],`${id}${q.name}Mesh`,'elevator_button',q.pos,meta(q.meta));
+      add(parent,set.display.name,[set.display.piece],`${id}DisplayMesh`,'elevator_display',set.display.pos);
+    };
+    const {shaft,car,landings,leaf}=layout.fittings;
+    add('.','ShaftFittings',shaft,'ElevatorShaftFittingsMesh','elevator_fitting');
+    add('Car','CarFittings',car.fittings,'ElevatorCarFittingsMesh','elevator_fitting');controls('Car',car,'ElevatorCar');
+    for(const s of ['Left','Right'])add(`Car/CarDoor${s}`,'DoorPanels',leaf,'ElevatorDoorPanelsMesh','elevator_door');
+    landings.forEach((set,k)=>{
+      const parent=`Landings/${layout.landings[k].name}`;
+      add(parent,'LandingFittings',set.fittings,`ElevatorLandingFittingsMesh_${k+1}`,'elevator_fitting');controls(parent,set,`ElevatorLanding${k+1}`);
+      for(const s of ['Left','Right'])add(`${parent}/Door${s}`,'DoorPanels',leaf,'ElevatorDoorPanelsMesh','elevator_door');
+    });
   }
   const sceneNodes=options.collision===false?nodes.filter(n=>!/^\[node[^\n]*type="(?:StaticBody3D|CollisionShape3D)"/.test(n)):nodes;
   const sceneResources=options.collision===false?resources.filter(r=>!/^\[sub_resource type="BoxShape3D"/.test(r)):resources;

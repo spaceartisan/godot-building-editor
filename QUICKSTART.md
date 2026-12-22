@@ -15,7 +15,7 @@ Build reusable houses, interiors and other structures in the web editor; use the
 1. Extract the ZIP, open a terminal inside `building-editor`, and run `npm run dev` with Node 20 or newer. Open the local address printed by the server. No npm install is needed for the editor.
 2. Pick an **Example**, or use **Project files → Load JSON** for an existing blueprint. Drawing and selection controls are in the side panels. Shift-click or drag a selection box to select multiple objects; use **Move selection** or exact offsets to move them together.
 3. Use **Floors** to add above/below, duplicate, reorder or delete floors. The active floor carries its own contents. Changed stair connections can block a stack edit. Top-floor deletion also removes incoming stairs; other affected connections require **Remove affected stairs**. Undo restores the complete edit. Independent manual roofs/floors/ceilings keep their authored absolute heights.
-4. For a lift, choose the **Elevator** tool and click the shaft centre on the lower floor it starts from; select the shaft to drag it, or set its size, door side, floors and **Stops at** in Selection (all lifts are also listed under **Elevators**).
+4. For a lift, choose the **Elevator** tool and click the shaft centre on the lower floor it starts from; select the shaft to drag it, or set its size, door side, detail, floors and **Stops at** in Selection (all lifts are also listed under **Elevators**).
 5. Use **3D Preview** and its floor/roof views to inspect geometry. The preview uses illustrative colors; exported material slots are empty by default.
 6. The **Checks** button near Export shows errors or authoring warnings. Click it or **Check building** to focus the results in Godot Export. Errors block export; warnings allow export and remain visible for review. Use an issue’s **Show…** buttons to select and center its object, or open the affected floor. These inspection actions cancel unfinished drawing without adding undo steps. Ordinary background updates do not move keyboard focus. Invalid numeric building settings roll back without adding an undo step.
 7. Save **Project files → Save JSON** to keep your editable source. Then use **Export .tscn ZIP**. The exported scene is not a replacement for your editable blueprint; this tool does not reimport edited TSCNs.
@@ -37,7 +37,7 @@ The export is the building shell. These are done in Godot or by the game, not by
 - materials and textures (or a [game layer](GAME_LAYER.md) that assigns them on every export);
 - navigation: bake a navmesh from the exported collision, and link lift landings (for example with `NavigationLink3D`), since a navmesh cannot ride a lift;
 - door scripts and animation (the `Hinge`/`Hinge2` pivots, sliding `Slide`/`Slide2` leaves with `leaf_travel`, and the roll-up `Curtain` are ready for them);
-- elevator scripts: moving `Car` between the `Stop_NN` markers and sliding the car and landing door leaves by `leaf_travel`; the `CallButton`, `Indicator` and `CarPanel` markers are anchors for the controls;
+- elevator scripts: moving `Car` between the `Stop_NN` markers and sliding the car and landing door leaves by `leaf_travel`; the `CallButton`, `Indicator` and `CarPanel` markers are anchors for the controls, and a detailed elevator has a mesh per button and display (`CallUp`, `Button_NN`, `CarDisplay`, …) to light or draw on;
 - lighting: exported lights are placeholders marking positions; replace or tune them, and set up environment, GI and lightmaps;
 - gameplay nodes, furniture and props, terrain and placement.
 
@@ -58,7 +58,7 @@ node cli.mjs godot-check --assets ../third-floor-assets --godot /absolute/path/t
 
 The engine command needs an existing Godot 4 executable; replace the placeholder path. PNG previews need the optional canvas dependency described in [CLI.md](CLI.md). Neither is needed for basic CLI editing/exporting. Input files are never rewritten and existing outputs are never silently overwritten.
 
-The CLI edits the whole floor stack: `floor.add-top`/`remove-top`, `floor.insert` (basements and middle floors), `floor.duplicate`, `floor.move` and `floor.remove`, as the web Floor panel does. For tested recipes of features that are easy to miss (sliding doors, windows over a door, steps to the ground, roof terraces, split levels, L, U and spiral stairs, ladders, a full game layer), copy from [demos/](demos/README.md). Saved doorway shapes can be assigned through transactions; use the web shape editor or JSON to define the shapes. Read [TRANSACTIONS.md](TRANSACTIONS.md) for operation fields, limits and report meanings.
+The CLI edits the whole floor stack: `floor.add-top`/`remove-top`, `floor.insert` (basements and middle floors), `floor.duplicate`, `floor.move` and `floor.remove`, as the web Floor panel does. For tested recipes of features that are easy to miss (sliding doors, windows over a door, steps to the ground, roof terraces, split levels, L, U and spiral stairs, ladders, detailed and express lifts, a full game layer), copy from [demos/](demos/README.md). Saved doorway shapes can be assigned through transactions; use the web shape editor or JSON to define the shapes. Read [TRANSACTIONS.md](TRANSACTIONS.md) for operation fields, limits and report meanings.
 
 ## Shipped recipe index
 

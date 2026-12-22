@@ -489,6 +489,10 @@ const property=label=>$('#selection-form').children.find(c=>c.textContent.starts
     toggle().checked=true;await toggle().dispatch('change');assert.deepEqual(e.snapshot(),three,'checking it again removes skipFloorIds');
     await e.loadBuildingData(structuredClone(moved));
   }
+  // Detail in the panel equals elevator.update detail; an older file without it shows Plain and stays without it.
+  await change(field('Detail'),'plain');assert.deepEqual(e.snapshot(),tx([{op:'elevator.update',id:'elevator_1',value:{detail:'plain'}}],moved),'Detail equals elevator.update');
+  {const old=structuredClone(moved);delete old.elevators[0].detail;await e.loadBuildingData(structuredClone(old));assert.equal(field('Detail').value,'plain');assert.equal('detail' in e.snapshot().elevators[0],false);}
+  await e.loadBuildingData(structuredClone(moved));
   // Delete key on the selected elevator equals elevator.remove.
   e.chooseSelection({type:'elevator',id:'elevator_1'});await e.window.dispatch('keydown',{key:'Delete'});
   assert.deepEqual(e.snapshot(),tx([{op:'elevator.remove',id:'elevator_1'}],moved),'Delete equals elevator.remove');

@@ -78,7 +78,7 @@ export function inspectBuilding(building,options={}){
   const counts=Object.fromEntries(Object.keys(floors[0].counts).map(k=>[k,floors.reduce((n,f)=>n+f.counts[k],0)]));
   // Elevators are building-level, so they are summarised here rather than per floor.
   const elevators=(building.elevators||[]).map(e=>{const {served}=elevatorFloorRange(building,e),{width,depth,doorSide,doorWidth,doorHeight}=elevatorSize(e);
-    return {id:e.id,label:e.label||e.id,x:e.x,z:e.z,width,depth,doorSide,doorWidth,doorHeight,bottomFloorId:e.bottomFloorId,topFloorId:e.topFloorId,stops:served.map(i=>building.floors[i].id),skipFloorIds:e.skipFloorIds||[]};});
+    return {id:e.id,label:e.label||e.id,x:e.x,z:e.z,width,depth,doorSide,doorWidth,doorHeight,detail:e.detail||'plain',bottomFloorId:e.bottomFloorId,topFloorId:e.topFloorId,stops:served.map(i=>building.floors[i].id),skipFloorIds:e.skipFloorIds||[]};});
   counts.elevators=elevators.length;
   // Placed lights in building metres, as exported (per-floor light positions are relative to their floor).
   const lights=building.floors.flatMap((f,i)=>f.lights.map(l=>({id:l.id,floorId:f.id,label:l.label||'Light',position:{x:l.position.x,y:Math.round((resolvedFloorDimensions(building,i).elevation+l.position.y)*1e9)/1e9,z:l.position.z},color:l.color,energy:l.energy,range:l.range})));

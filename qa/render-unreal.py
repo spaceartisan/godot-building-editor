@@ -60,16 +60,34 @@ if JOB_FILE and not getattr(unreal, "_building_render_registered", False):
                     component.set_material(i, color_material(key, SURFACE_COLORS[key]))
 
     # Plain renders: doors and frames get a slight tint over the import's grey placeholders, as in Godot.
-    DOOR_TINTS = {"door_leaf": (0.50, 0.42, 0.34), "door_frame": (0.36, 0.34, 0.32), "door_housing": (0.36, 0.34, 0.32)}
+    DOOR_TINTS = {"door_leaf": (0.50, 0.42, 0.34), "door_frame": (0.36, 0.34, 0.32), "door_housing": (0.36, 0.34, 0.32), "elevator_door": (0.50, 0.53, 0.58)}
+    # A detailed elevator's fittings, by slot name.
+    ELEVATOR_TINTS = {
+        "LandingFrame": (0.62, 0.65, 0.69),
+        "Sill": (0.30, 0.32, 0.35),
+        "ButtonPlate": (0.72, 0.74, 0.77),
+        "Button": (0.95, 0.78, 0.35),
+        "Display": (0.05, 0.10, 0.13),
+        "ShaftSteel": (0.30, 0.33, 0.38),
+        "CarPanels": (0.50, 0.36, 0.24),
+        "CarTrim": (0.66, 0.68, 0.70),
+        "Handrail": (0.80, 0.82, 0.85),
+        "CarLight": (1.00, 0.97, 0.86),
+        "DoorPanel": (0.60, 0.63, 0.68),
+    }
 
     def tint_doors(nodes, by_label):
         for node in nodes:
-            part = node["extras"].get("building_part")
+            part = node["extras"].get("building_part") or ""
+            lift = part.startswith("elevator_")
             actor = by_label.get(node["label"])
-            component = actor.get_component_by_class(unreal.StaticMeshComponent) if actor and node["mesh"] and part in DOOR_TINTS else None
+            component = actor.get_component_by_class(unreal.StaticMeshComponent) if actor and node["mesh"] and (lift or part in DOOR_TINTS) else None
             if component:
-                for i in range(len(component.get_material_slot_names())):
-                    component.set_material(i, color_material("Tint_" + part, DOOR_TINTS[part]))
+                for i, slot in enumerate(str(s) for s in component.get_material_slot_names()):
+                    if lift and slot in ELEVATOR_TINTS:
+                        component.set_material(i, color_material("Tint_" + slot, ELEVATOR_TINTS[slot]))
+                    elif part in DOOR_TINTS:
+                        component.set_material(i, color_material("Tint_" + part, DOOR_TINTS[part]))
 
     def load_job():
         current = job["jobs"][state["job"]]
@@ -140,7 +158,14 @@ if JOB_FILE and not getattr(unreal, "_building_render_registered", False):
         patterns = view.get("hide", [])
         if not patterns:
             return
-        stack = [state["by_label"][n["label"]] for n in state["nodes"] if n["kind"] == "building" and n["label"] in state["by_label"] and any(fnmatch.fnmatchcase(n["path"], p.replace("[", "[[]")) for p in patterns)]
+        def full_path(node):  # From the building root, also inside door and elevator scenes, as in Godot.
+            names = []
+            while node["parent"] is not None:
+                names.append(node["godot"])
+                node = node["parent"]
+            return "/".join(reversed(names)) or "."
+        stack = [state["by_label"][n["label"]] for n in state["nodes"] if n["parent"] is not None and n["label"] in state["by_label"] and any(fnmatch.fnmatchcase(full_path(n), p.replace("[", "[[]")) for p in patterns)]
+        state["matched"] = len(stack)
         while stack:
             actor = stack.pop()
             if actor in state["hidden"]:
@@ -217,6 +242,7 @@ if JOB_FILE and not getattr(unreal, "_building_render_registered", False):
                 state["entry"] = {"scene": current["name"], "file": name, "eye": state["eye"], "look": view["look"], "fov": view.get("fov", 60)}
                 if view.get("hide"):
                     state["entry"]["hide"] = view["hide"]
+                    state["entry"]["hidden"] = state["matched"]
                 state["phase"] = "saving"
                 state["deadline"] = state["tick"] + 3600
                 state["next"] = state["tick"] + 2

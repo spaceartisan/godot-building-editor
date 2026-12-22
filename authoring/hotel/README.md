@@ -83,6 +83,6 @@ Environment: Linux, Node 22.22.2, Godot 4.5.1 stable. Checks ran headless; rende
 ## Known limits of this blockout
 
 - There is no furniture, reception desk or signage: those are props, outside the tool's scope.
-- The lift cars are plain boxes with doors; buttons and indicators are only marker anchors (`CallButton`, `Indicator`, `CarPanel`).
+- The lift cars in `output/` are plain boxes with doors; buttons and indicators are only marker anchors (`CallButton`, `Indicator`, `CarPanel`). They were built before elevators had `detail`. Rebuilding from the recipes now gives detailed lifts (door frames, car panels, handrails, buttons, displays); add `"detail": "plain"` to get these.
 - The ground floor's restrooms are one room; a real hotel would split them.
 - There is no terrain or plinth; the ground floor sits at y = 0.

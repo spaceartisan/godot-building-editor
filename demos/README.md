@@ -55,12 +55,23 @@ A three-storey house with a roof terrace and one of every kind of stair, each wi
 | Placing a stair by its first step | `"entrance": "hallStair"` (a named point) or `{"x", "z"}` | Working out the footprint's centre |
 | Guards around any opening | `stair.guard` with the stair's `id` | Railings by hand |
 
+## [lift_lobby.edit.json](lift_lobby.edit.json)
+
+A lobby with two lifts: a detailed passenger lift that skips the plant room, and a plain service lift that stops everywhere.
+
+| Feature | How | Often done instead |
+| --- | --- | --- |
+| A furnished lift | `elevator.add`: new elevators are `detail: "detailed"` (door frames and sills, call buttons, floor displays, car panels, handrails, ceiling lights, a control panel with a button per stop, guide rails) | A bare box, with the fittings modelled again in the game |
+| Buttons and displays a script can find | Nodes `CallUp`/`CallDown`/`IndicatorDisplay` on each landing, `Button_NN` (with `building_floor_id`), `DoorOpen`, `DoorClose` and `CarDisplay` in the car | Extra meshes placed by hand at the anchors |
+| A bare lift for your own fittings | `detail: "plain"` | Deleting meshes after each export |
+| An express lift | `skipFloorIds` | A lift with a landing walled up |
+
 ## [game.layer.json](game.layer.json)
 
 A game layer covering every surface the demos export, so `export` prints no "without a material" note. It shows:
 
 - `RevealFaces` (the lining of door and window openings) with its own trim material, so `EdgeFaces` can stay the wall material;
-- the stair surfaces `Steps`, `UnderStairFill` and `Ladder`, which are easy to miss;
+- the stair surfaces `Steps`, `UnderStairFill` and `Ladder`, and the lift surfaces, which are easy to miss;
 - a `nodeMaterials` rule for sliding double doors only (`"door": {"style": "sliding", "leaves": 2}`);
 - `collision` rules by part, door leaves on layer 4. The moved shapes keep their names and gain `metadata/building_part`;
 - the `unreal` block for the same setup after a `.glb` import.

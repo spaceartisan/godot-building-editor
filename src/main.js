@@ -24,6 +24,7 @@ import { reachabilityWarnings, parseRouteStarts, parseWalkerRadius } from './rea
 import { leanToRoof } from './platform-roof.js';
 import { snapPlanPoint, samePoint, wallSegmentProblem, wallJunctions, proposePlatformUpdate, proposeCrenellation, CRENELLATION_DEFAULTS } from './authoring.js';
 import { endpointMoveTargets, proposeEndpointMove, proposeWallSplit } from './wall-edit.js';
+import { ELEVATOR_DETAIL_LABELS } from './elevator-detail.js';
 import { stairGuardRailings } from './stair-guards.js';
 import { LADDER_DEFAULTS, STAIR_SHAPE_LABELS, defaultStairLabel, isLadder, isStraightFlight, normalizeStairShape, stairCentreForEntrance, stairPlanLines, stairRects, stairShape, stairShapeProblem } from './stair-layouts.js';
 import { roofPolygonBounds, convexOutline } from './roof-outline.js';
@@ -575,6 +576,7 @@ function elevatorFields(index){
     numInput('Width along doors (m)',e.width??ELEVATOR_DEFAULTS.width,v=>set('width',v)),numInput('Depth (m)',e.depth??ELEVATOR_DEFAULTS.depth,v=>set('depth',v)),
     selectInput('Door side',e.doorSide||ELEVATOR_DEFAULTS.doorSide,ELEVATOR_DOOR_SIDES.map(v=>[v,v]),v=>set('doorSide',v)),
     numInput('Door width (m)',e.doorWidth??ELEVATOR_DEFAULTS.doorWidth,v=>set('doorWidth',v)),numInput('Door height (m)',e.doorHeight??ELEVATOR_DEFAULTS.doorHeight,v=>set('doorHeight',v)),
+    selectInput('Detail',e.detail||'plain',Object.entries(ELEVATOR_DETAIL_LABELS),v=>set('detail',v)),
     selectInput('Bottom floor',e.bottomFloorId,floors,v=>set('bottomFloorId',v)),selectInput('Top floor',e.topFloorId,floors,v=>set('topFloorId',v)),...elevatorStopToggles(index)];
 }
 // One "Stops at" checkbox per floor between the bottom and top stops; unchecked

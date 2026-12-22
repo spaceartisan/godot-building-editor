@@ -25,6 +25,7 @@ import * as groupEdit from '../src/group-edit.js';
 import * as floorStack from '../src/floor-stack.js';
 import * as markers from '../src/markers.js';
 import * as elevators from '../src/elevators.js';
+import * as elevatorDetail from '../src/elevator-detail.js';
 import * as stairLayouts from '../src/stair-layouts.js';
 import * as platformRoof from '../src/platform-roof.js';
 import * as validation from '../src/validation.js';
@@ -114,7 +115,7 @@ export async function createEditorHarness(options={}){
     draw(){if(createCanvas)super.draw();}
     resize(){}
   }
-  const imported={...checkReport,...diagnosticTargets,...openingShapeEditor,...profileGeometry,...wallTypeEditor,...wallTypes,...regions,...polygonAreas,...model,...exporter,...gltfExport,...authoring,...reachability,...wallEdit,...stairGuards,...stairLayouts,...roofOutline,...openingShapes,...gameLayerModule,...selection,...groupEdit,...floorStack,...markers,...elevators,...platformRoof,...validation,...buildingDocument,...examples,fetch:options.fetch??((...args)=>globalThis.fetch(...args)),createHistory,Preview3D,webReviewDescription,document,window,localStorage,ResizeObserver,devicePixelRatio:1,console:consoleProxy};
+  const imported={...checkReport,...diagnosticTargets,...openingShapeEditor,...profileGeometry,...wallTypeEditor,...wallTypes,...regions,...polygonAreas,...model,...exporter,...gltfExport,...authoring,...reachability,...wallEdit,...stairGuards,...stairLayouts,...elevatorDetail,...roofOutline,...openingShapes,...gameLayerModule,...selection,...groupEdit,...floorStack,...markers,...elevators,...platformRoof,...validation,...buildingDocument,...examples,fetch:options.fetch??((...args)=>globalThis.fetch(...args)),createHistory,Preview3D,webReviewDescription,document,window,localStorage,ResizeObserver,devicePixelRatio:1,console:consoleProxy};
   const source=fs.readFileSync(new URL('../src/main.js',import.meta.url),'utf8').replace(/^import\s+[\s\S]*?from\s+['"][^'"]+['"];\s*/gm,'');
   const api=new Function(...Object.keys(imported),'"use strict";\n'+source+'\nreturn {snapshot:()=>structuredClone(building),coordinates:worldToScreen,loadBuildingData,chooseSelection,selection:()=>structuredClone(selected),selections:()=>structuredClone(selectionItems()),pending:()=>({regionPoints:structuredClone(regionPoints),wallStart,wallOrigin,regionStart,endpointDrag,groupDrag,selectionBox}),drawPlan,preview,visitDiagnosticTarget,activeFloor:()=>activeFloorIndex};')(...Object.values(imported));
   return {...api,document,window,errors,$:s=>document.querySelector(s)};

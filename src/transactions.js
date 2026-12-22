@@ -4,6 +4,7 @@ import { prepareDocument, resolvedFloorDimensions, inspectStair, inspectPlatform
 import { validateBuilding } from './validation.js';
 import { sceneNameProblem, makeOmniLight, makeManualSurface, makeRectArea, floorView, makeRegion, makeRoofSection, makeStair, makePlatform, makeRailing, wallLength, rectValid, REGION_KINDS, REGION_EFFECTS, validateOpeningLayout, addRoom } from './model.js';
 import { proposeEndpointMove, proposeWallSplit } from './wall-edit.js';
+import { ELEVATOR_DETAILS } from './elevator-detail.js';
 import { stairGuardRailings } from './stair-guards.js';
 import { LADDER_DEFAULTS, STAIR_SHAPES, STAIR_STYLES, STAIR_TURNS, defaultStairLabel, isLadder, normalizeStairShape, stairCentreForEntrance, stairShape, stairShapeProblem } from './stair-layouts.js';
 import { wallSegmentProblem, proposePlatformUpdate, proposeCrenellation } from './authoring.js';
@@ -35,7 +36,7 @@ const fields={
   building:['name','sceneName','exportProfile','wallHeight','wallThickness','floorThickness','gridSize','roof','ceiling','doorMesh','windowMesh','slabsByRoom'],
   floor:['label','elevation','wallHeight','floorThickness','autoFloor','autoCeiling','boundaryMode','unreachableOk'],
   platform:['label',...rectKeys,'kind','height','covered','roofStyle','roofPitch','roofHeight','steps'],
-  elevator:['label','x','z','width','depth','doorSide','doorWidth','doorHeight','bottomFloorId','topFloorId','skipFloorIds'],
+  elevator:['label','x','z','width','depth','doorSide','doorWidth','doorHeight','bottomFloorId','topFloorId','skipFloorIds','detail'],
   stair:['label','x','z','entrance','width','run','direction','style','shape','turn','crossRun','gap','steps','blockBelow'],
   wall:['label','role','height','a','b','wallTypeId','inwardSide','inwardToward'],
   // Building-level shared definitions (no floorId), as in the web dialogs.
@@ -67,6 +68,7 @@ function checkValue(kind,value,action,where){
     if(key==='label')text(v,p,kind==='wall'||kind==='opening');
     else if(kind==='elevator'){
       if(key==='doorSide')choice(v,ELEVATOR_DOOR_SIDES,p);
+      else if(key==='detail')choice(v,ELEVATOR_DETAILS,p);
       else if(key==='bottomFloorId'||key==='topFloorId')text(v,p);
       else if(key==='skipFloorIds'){if(!Array.isArray(v)||v.length>1000)fail('skipFloorIds must be a list of floor IDs',p);v.forEach((id,i)=>text(id,`${p}/${i}`));}
       else number(v,p,key==='x'||key==='z'?-1e6:.1,key==='x'||key==='z'?1e6:100);

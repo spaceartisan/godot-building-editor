@@ -2,6 +2,7 @@
 
 ## Current direction: cleanup
 
+- [x] Turning stairs (L, U, spiral) and ladders in the CLI, web editor, Godot and Unreal. Not included: handrails on the flights, winders in place of a landing, more than one turn, climbing scripts.
 - [x] `RevealFaces` (from the Dirtscape round): door and window reveals as their own slot in the wall `EdgeFaces` meshes, with the `EdgeFaces` material until a game layer names them.
 - [x] Compiled feedback round (notes from seven games, each item checked against the current code): openings stacked on one wall, platform steps down to grade (`steps.base`), `mainEntrance`, entrances and lights in `inspect`, `godot-check --project` for game-layer exports, `floorId` on floor operations, porch beam clearance, `--no-save` package list. Most other items were already fixed; what is left is under **Deferred from the Dirtscape round**.
 - [x] NOBODY CAME round (14 Godot building plans): game-layer `collision` rules by part (Godot bodies per layer; Unreal profiles through the same rules, `.glb` collision carried by part), `door` filters on `nodeMaterials` and `doorChildren`, route check `--walker-radius` and per-floor `unreachableOk`, clearer ID and stair errors.

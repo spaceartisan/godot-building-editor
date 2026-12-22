@@ -1,5 +1,6 @@
 import { pointInRegion } from './regions.js';
 import { rectValid, stairFootprint } from './model.js';
+import { isStraightFlight, stairPlanLines, stairRects } from './stair-layouts.js';
 
 const order={roofSection:0,platform:1,manualCeiling:2,manualFloor:3,slab:4,region:5};
 const stable=(a,b)=>String(a.id)<String(b.id)?-1:String(a.id)>String(b.id)?1:0;
@@ -32,6 +33,11 @@ export function areaSelectionCandidates(groups,p,scale,levels={}){
 }
 
 export function stairPickDistance(stair,p,scale){
+  if(!isStraightFlight(stair)){
+    if(!stairRects(stair).some(r=>rectanglePick(r,p,scale,8)))return null;
+    const {path}=stairPlanLines(stair);
+    return Math.min(...path.slice(1).map((b,i)=>{const a=path[i],dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(dx*dx+dz*dz)));return Math.hypot(p.x-a.x-t*dx,p.z-a.z-t*dz);}))*scale;
+  }
   if(!rectanglePick(stairFootprint(stair,0),p,scale,8))return null;
   const h=stairFootprint(stair,0),cx=(h.minX+h.maxX)/2,cz=(h.minZ+h.maxZ)/2;
   // Distance to the entire run centerline, including its two endpoints.

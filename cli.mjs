@@ -581,7 +581,7 @@ function human(result,verbose){
   if(result.error)lines.push('ERROR '+result.error);
   if(result.command==='release-check'&&result.gates){
     lines[0]=`${result.status.toUpperCase()} release-check`;
-    for(const gate of result.gates){lines.push(`${gate.status.toUpperCase()} ${gate.id} · ${gate.durationMs} ms${gate.reason?' · '+gate.reason:''}`);
+    for(const gate of result.gates){lines.push(`${gate.status.toUpperCase()} ${gate.id} · ${gate.durationMs} ms${gate.reason?' · '+gate.reason:''}${gate.changedFiles?': '+gate.changedFiles.join(', '):''}`);
       if(gate.error)lines.push('  '+gate.error);
       if(verbose||['failed','timed-out'].includes(gate.status))for(const text of [gate.stdout,gate.stderr])if(text)lines.push(text.trim());}
     lines.push(`${result.counts.passed} passed · ${result.counts.failed} failed · ${result.counts.skipped} skipped`,
@@ -615,7 +615,7 @@ function human(result,verbose){
     for(const s of result.structuralChanges?.stairs||[])lines.push(`  Stair ${s.id} (${s.floorId} → ${s.upperFloorId}): ${flight(s.before)} → ${flight(s.after)}`);
     for(const s of result.stairChanges||[]){
       if(!s.after){lines.push(`  Stair removed ${s.id}: review restored automatic surfaces`);continue;}
-      lines.push(`  Stair ${s.before?'review':'added'} ${s.id}: ${s.after.style}, ${metres(s.after.width)} wide, ${metres(s.after.run)} run, ${s.after.direction}, slope ${s.after.slopeDegrees===null?'unconnected':Number(s.after.slopeDegrees.toFixed(2))+'°'}, underside ${s.after.blockBelow?'blocked':'open'}`);
+      lines.push(`  Stair ${s.before?'review':'added'} ${s.id}: ${s.after.shape?`${s.after.shape} ${s.after.turn} `:''}${s.after.style}, ${metres(s.after.width)} wide, ${metres(s.after.run)} run, ${s.after.direction}, slope ${s.after.slopeDegrees===null?'unconnected':Number(s.after.slopeDegrees.toFixed(2))+'°'}, underside ${s.after.blockBelow?'blocked':'open'}`);
     }
     for(const p of result.platformChanges||[]){
       if(!p.after)lines.push(`  Platform removed ${p.id}: review restored floor and automatic roof coverage`);

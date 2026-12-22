@@ -6,7 +6,7 @@ Use this review for new buildings and substantial layout edits. A successful val
 
 Record intended use, approximate scale, occupied levels, entrances, room/courtyard arrangement and defining architectural features. For a vague request such as “cool castle,” choose reasonable assumptions and state them. A useful default is an enterable blockout with connected occupied levels, an identifiable gatehouse, keep, towers and open courtyard. Distinguish an exterior-only prop from an enterable building; do not quietly substitute one for the other.
 
-Choose a footprint and reserve stair runs/landings and any lift shafts (with a clear landing in front of each lift door) before filling every level. Existing stairs connect adjacent floors, so a four-level route needs transitions across three floor boundaries. Each separate occupied tower needs an access route; a single staircase somewhere in the plan is insufficient. Labels such as “Wall Walk” do not create walkways or access.
+Choose a footprint and reserve stair runs/landings and any lift shafts (with a clear landing in front of each lift door) before filling every level. Existing stairs connect adjacent floors, so a four-level route needs transitions across three floor boundaries. Each separate occupied tower needs an access route; a single staircase somewhere in the plan is insufficient. Where a straight run does not fit, use an L, U or spiral stair (`stair.add` `shape`). Labels such as “Wall Walk” do not create walkways or access.
 
 ## 2. Check the building by level and route
 

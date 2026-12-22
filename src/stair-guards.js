@@ -1,8 +1,11 @@
 import { floorView, stairOpeningFootprint, wallLength } from './model.js';
+import { isStraightFlight, stairOpeningEdges } from './stair-layouts.js';
 
 // Railings around the opening a stair cuts in the floor above: both long
 // sides and the entry end, on the model's opening footprint (0.06 m outside
-// the flight, flush at the top landing, which stays open). Sides already
+// the flight, flush at the top landing, which stays open). Turning stairs and
+// spirals are railed along every edge of their opening but the arrival; a side
+// with two edges numbers the second (`...-west-2`). Sides already
 // closed by a wall or railing along them are skipped. Shared by the web
 // stair panel's Guard opening and the stair.guard transaction.
 export const GUARD_DEFAULTS={height:1.0,style:'two_rail'};
@@ -25,17 +28,23 @@ export function stairGuardRailings(building,floorIndex,stairId,{idPrefix,height=
   if(upper.autoFloor===false)return {ok:false,reason:`Floor ${upper.label||upper.id} has no automatic floor, so the stair cuts no opening to guard`};
   if(!Number.isFinite(height)||height<.4)return {ok:false,reason:'Guard height must be at least 0.4 m'};
   if(!['two_rail','picket','cross_brace'].includes(style))return {ok:false,reason:'Guard style must be two_rail, picket or cross_brace'};
-  const r=stairOpeningFootprint(stair),top={north:'minZ',south:'maxZ',east:'maxX',west:'minX'}[stair.direction]||'minZ';
+  const plain=isStraightFlight(stair),r=stairOpeningFootprint(stair),top={north:'minZ',south:'maxZ',east:'maxX',west:'minX'}[stair.direction]||'minZ';
   const sides={minX:{a:{x:r.minX,z:r.minZ},b:{x:r.minX,z:r.maxZ}},maxX:{a:{x:r.maxX,z:r.minZ},b:{x:r.maxX,z:r.maxZ}},minZ:{a:{x:r.minX,z:r.minZ},b:{x:r.maxX,z:r.minZ}},maxZ:{a:{x:r.minX,z:r.maxZ},b:{x:r.maxX,z:r.maxZ}}};
   const upperView=floorView(building,upper,floorIndex+1===building.floors.length-1),walls=(upper.walls||[]).filter(w=>wallLength(w)>1e-6);
   const wallReach=(Number(upperView.wallThickness)||.18)/2+.25;
   const prefix=idPrefix||`${stair.id}-guard`,base=label||`${stair.label||'Stair'} guard`,railings=[],skipped=[];
-  for(const key of ['minX','maxX','minZ','maxZ']){
-    if(key===top)continue;
-    const seg=sides[key];
-    if(closedBy(seg,walls,wallReach)){skipped.push({side:SIDE_NAMES[key],by:'wall'});continue;}
-    if(closedBy(seg,upper.railings||[],.05)){skipped.push({side:SIDE_NAMES[key],by:'railing'});continue;}
-    railings.push({id:`${prefix}-${SIDE_NAMES[key]}`,label:`${base} ${SIDE_NAMES[key]}`,a:{...seg.a},b:{...seg.b},height,style});
+  const edges=plain?['minX','maxX','minZ','maxZ'].filter(key=>key!==top).map(key=>({name:SIDE_NAMES[key],...sides[key]})):[];
+  if(!plain)for(const {a,b} of stairOpeningEdges(stair)){
+    // Named by the side of the stair's centre the edge lies on.
+    const alongX=Math.abs(b.x-a.x)>Math.abs(b.z-a.z),side=alongX?((a.z<stair.z)?'north':'south'):((a.x<stair.x)?'west':'east');
+    const same=edges.filter(e=>e.side===side).length;edges.push({side,name:same?`${side}-${same+1}`:side,a,b});
+  }
+  for(const {name,a,b} of edges){
+    const seg={a,b};
+    if(Math.hypot(b.x-a.x,b.z-a.z)<=.15)continue; // shorter than a railing can be
+    if(closedBy(seg,walls,wallReach)){skipped.push({side:name,by:'wall'});continue;}
+    if(closedBy(seg,upper.railings||[],.05)){skipped.push({side:name,by:'railing'});continue;}
+    railings.push({id:`${prefix}-${name}`,label:`${base} ${name.replace('-',' ')}`,a:{...seg.a},b:{...seg.b},height,style});
   }
   const taken=new Set(['walls','openings','lights','markers','stairs','regions','slabs','platforms','railings'].flatMap(k=>(upper[k]||[]).map(o=>o.id)));
   const clash=railings.find(q=>taken.has(q.id));

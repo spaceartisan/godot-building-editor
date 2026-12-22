@@ -29,7 +29,7 @@ Building Studio makes the **building shell** and stops there on purpose. Everyth
 | Building Studio makes | Left to Godot / the game |
 | --- | --- |
 | Walls (exterior and interior, half walls, shaped profiles), with separate inside, outside and edge meshes per story for lighting | **Materials and textures.** Slots are empty by default. A [game layer](GAME_LAYER.md) file can assign them by surface name at export; authoring the materials themselves stays in Godot. |
-| Floors, ceilings, stairs and ramps, elevators (shaft, car, sliding landing doors and stop markers), platforms (porches and decks with posts and steps, which can go down to the ground beside a raised floor; a porch is covered by the extended main roof or its own lean-to), railings | **Navigation.** No `NavigationRegion3D` or navmesh is exported. Bake it in Godot from the exported collision; `validate --reachability` is an authoring check, not a navmesh. |
+| Floors, ceilings, ramps, stairs (straight, L, U and spiral), ladders with climb markers (no climbing script), elevators (shaft, car, sliding landing doors and stop markers), platforms (porches and decks with posts and steps, which can go down to the ground beside a raised floor; a porch is covered by the extended main roof or its own lean-to), railings | **Navigation.** No `NavigationRegion3D` or navmesh is exported. Bake it in Godot from the exported collision; `validate --reachability` is an authoring check, not a navmesh. |
 | Roofs (automatic and manual: gable, shed, flat, hip, mansard), gable fills | **Door behaviour.** Doors export hinge pivots (`Hinge`, `Hinge2`), sliding leaves (`Slide`, `Slide2`, with `leaf_travel`), a roll-up `Curtain` and collision, but no script or animation. Attach the game's door script (a game layer can do it on every export). |
 | Openings: doors (single, double, closet, sliding, roll-up, custom outline) and windows (frame and glass) as separate door scenes and meshes. Openings can be stacked on one wall, such as windows over a shopfront, and one door can be marked as the **Main entrance** for the game to find | **Elevator behaviour.** Elevators export a movable `Car` with its own doors, sliding landing doors, `Stop_NN` markers and `CallButton`/`Indicator`/`CarPanel` anchors, with collision, but no script, working buttons or timing. The game's elevator script moves them (a game layer can attach it on every export). |
 | | **Gameplay nodes:** room `Area3D`s and triggers, spawn points, interaction logic, shelter or hiding zones, AI hints, audio emitters and reverb areas. Markers (`Marker3D`) and labelled regions in the export can serve as anchors. |
@@ -150,13 +150,13 @@ Automatic roofs remain available as a convenience layer. When a manual roof over
 
 Legacy JSON containing per-floor explicit roof sections is migrated on load to independent manual roofs at the corresponding story-top height.
 
-## Multi-floor buildings and ramps
+## Multi-floor buildings, stairs and ladders
 
 The building data model now supports multiple stacked floors. Use the **Floors** panel to add a blank upper floor, duplicate the current floor, rename levels, or delete the current top floor. The plan editor edits one active floor at a time while the 3D preview shows the full stacked building.
 
 Floor elevations are spaced by the story wall height plus the inter-story floor slab thickness, preventing upper slabs from intersecting the walls below. Door scenes, windows, lights, wall meshes, collision, floor slabs, and automatic ceilings are generated under their corresponding `Floor_XX` node. Automatic roofs are evaluated spatially, so any exposed story region can receive a roof even when a higher floor exists elsewhere.
 
-Use the **Ramp** tool on any floor that has an upper level. Drag from the bottom of the ramp toward the upper landing. Each ramp exports as one baked `ArrayMesh` plus a matching convex collision shape:
+Use the **Stairs / Ramp** tool on any floor that has an upper level. Drag from the bottom toward the upper landing. Pick the **Stair style** (ramp, steps or ladder) and the **Shape** (straight, L, U or spiral) with its **Turn** first; L and U stairs start where the drag starts, and a spiral or ladder takes only its direction from the drag. The CLI takes the same as `stair.add` fields ([TRANSACTIONS.md](TRANSACTIONS.md)). Each straight ramp exports as one baked `ArrayMesh` plus a matching convex collision shape:
 
 ```text
 Staircase_001
@@ -166,6 +166,8 @@ Staircase_001
 ```
 
 `WalkableRamp` uses collision layer `1`; its mask is `1` in Generic and `2` in GET PROBED. A game layer's `collision` rules set other layers by part, for stairs and for walls, floors and the rest ([GAME_LAYER.md](GAME_LAYER.md)). Ramp style uses a thin sloped slab; stepped style uses visible treads and risers with smooth ramp walking collision. **Block below** optionally fills and collides with the under-stair volume. The upper automatic floor is split around the stair footprint, retaining side clearance while meeting the upper landing without a gap. Diagonal drags select a cardinal direction while keeping the clicked lower centerline.
+
+Turning stairs have the same nodes, with one convex shape per ramp, landing or part of a spiral tread. A ladder is `Ladder_001` with `LadderMesh`, a `LadderBody` and the markers `ClimbBottom` and `ClimbTop`; the climbing itself is your game's.
 
 Manual floors remain explicitly authored objects: arrange their rectangles around the stair opening yourself (see `examples/manual_upper_stairwell.building.json`).
 

@@ -5,6 +5,7 @@ import { validateBuilding } from './validation.js';
 import { sceneNameProblem, makeOmniLight, makeManualSurface, makeRectArea, floorView, makeRegion, makeRoofSection, makeStair, makePlatform, makeRailing, wallLength, rectValid, REGION_KINDS, REGION_EFFECTS, validateOpeningLayout, addRoom } from './model.js';
 import { proposeEndpointMove, proposeWallSplit } from './wall-edit.js';
 import { stairGuardRailings } from './stair-guards.js';
+import { LADDER_DEFAULTS, STAIR_SHAPES, STAIR_STYLES, STAIR_TURNS, defaultStairLabel, isLadder, normalizeStairShape, stairCentreForEntrance, stairShape, stairShapeProblem } from './stair-layouts.js';
 import { wallSegmentProblem, proposePlatformUpdate, proposeCrenellation } from './authoring.js';
 import {proposeFloorStackEdit,keepFloorContacts} from './floor-stack.js';
 import {markerProblem} from './markers.js';
@@ -35,7 +36,7 @@ const fields={
   floor:['label','elevation','wallHeight','floorThickness','autoFloor','autoCeiling','boundaryMode','unreachableOk'],
   platform:['label',...rectKeys,'kind','height','covered','roofStyle','roofPitch','roofHeight','steps'],
   elevator:['label','x','z','width','depth','doorSide','doorWidth','doorHeight','bottomFloorId','topFloorId','skipFloorIds'],
-  stair:['label','x','z','width','run','direction','style','steps','blockBelow'],
+  stair:['label','x','z','entrance','width','run','direction','style','shape','turn','crossRun','gap','steps','blockBelow'],
   wall:['label','role','height','a','b','wallTypeId','inwardSide','inwardToward'],
   // Building-level shared definitions (no floorId), as in the web dialogs.
   wallType:['label','stations'],
@@ -81,10 +82,14 @@ function checkValue(kind,value,action,where){
     }
     else if(kind==='stair'){
       if(key==='direction')choice(v,['north','south','east','west'],p);
-      else if(key==='style')choice(v,['ramp','steps'],p);
+      else if(key==='style')choice(v,STAIR_STYLES,p);
+      else if(key==='shape')choice(v,STAIR_SHAPES,p);
+      else if(key==='turn')choice(v,STAIR_TURNS,p);
+      else if(key==='entrance'){keys(v,['x','z'],p);for(const k of ['x','z'])number(v[k],`${p}/${k}`,-1e6,1e6);}
+      else if(key==='gap')number(v,p,0,100);
       else if(key==='blockBelow'){if(typeof v!=='boolean')fail('Expected a boolean',p);}
       else if(key==='steps'){number(v,p,2,512);if(!Number.isInteger(v))fail('Step count must be an integer',p);}
-      else number(v,p,key==='width'?.5:key==='run'?1:-1e6,['width','run'].includes(key)?10000:1e6);
+      else number(v,p,key==='width'?.5:key==='run'?(value.style==='ladder'?.5:1):key==='crossRun'?1:-1e6,['width','run','crossRun'].includes(key)?10000:1e6);
     }
     else if(kind==='building'){
       // Ranges match the web building settings and the shared validator.
@@ -164,6 +169,7 @@ function checkValue(kind,value,action,where){
     else number(v,p);
   }
   if(kind==='opening'&&Object.hasOwn(value,'t')&&Object.hasOwn(value,'at'))fail('Use either t or at, not both',where);
+  if(kind==='stair'&&Object.hasOwn(value,'entrance')&&(Object.hasOwn(value,'x')||Object.hasOwn(value,'z')))fail('Use either entrance or x and z, not both',where);
   if(kind==='wall'&&Object.hasOwn(value,'inwardSide')&&Object.hasOwn(value,'inwardToward'))fail('Use either inwardSide or inwardToward, not both',where);
   if(action==='add'&&(kind==='wallType'||kind==='openingShape'))for(const required of ['label',kind==='wallType'?'stations':'points'])if(!Object.hasOwn(value,required))fail(`Missing required field: ${required}`,where);
   if(kind==='crenellation')for(const required of ['crenelWidth','merlonWidth','depth'])if(!Object.hasOwn(value,required))fail(`Missing required field: ${required}`,where);
@@ -171,13 +177,13 @@ function checkValue(kind,value,action,where){
   if(action==='add'&&kind==='marker'&&!Object.hasOwn(value,'position'))fail('Missing required field: position',where);
   if(action==='add'&&(kind==='manualFloor'||kind==='manualCeiling'))for(const required of [...rectKeys,'topY'])if(!Object.hasOwn(value,required))fail(`Missing required field: ${required}`,where);
   if(action==='add'&&kind==='elevator')for(const required of ['x','z','bottomFloorId','topFloorId'])if(!Object.hasOwn(value,required))fail(`Missing required field: ${required}`,where);
-  if(action==='add'&&!['wallType','openingShape','light','marker','manualFloor','manualCeiling','elevator'].includes(kind))for(const required of kind==='stair'?['x','z','width','run','direction']:kind==='wall'||kind==='railing'?['a','b']:kind==='opening'?['type','wallId',Object.hasOwn(value,'at')?'at':'t','width','height']:(kind==='region'||kind==='roof')&&value.polygon?['polygon']:rectKeys)
+  if(action==='add'&&!['wallType','openingShape','light','marker','manualFloor','manualCeiling','elevator'].includes(kind))for(const required of kind==='stair'?[...(value.entrance?[]:['x','z']),...(value.style==='ladder'?[]:value.shape==='spiral'?['width']:['width','run']),'direction']:kind==='wall'||kind==='railing'?['a','b']:kind==='opening'?['type','wallId',Object.hasOwn(value,'at')?'at':'t','width','height']:(kind==='region'||kind==='roof')&&value.polygon?['polygon']:rectKeys)
     if(!Object.hasOwn(value,required))fail(`Missing required field: ${required}`,where);
 }
 
 // Named points (recipe convenience): transaction.points maps names to {x, z};
 // any point field (a, b, at, point, polygon corners) may give a name instead.
-const POINT_FIELDS=['a','b','at','point'];
+const POINT_FIELDS=['a','b','at','point','entrance'];
 export function resolveNamedPoints(transaction){
   if(transaction?.points===undefined)return transaction;
   const points=transaction.points;
@@ -486,7 +492,10 @@ function applyOperation(building,op,index){
     else if(kind==='marker')defaults={label:`Marker ${list.length+1}`,details:''};
     else if(kind==='slab'){const r=makeRectArea({x:value.minX,z:value.minZ},{x:value.maxX,z:value.maxZ},`Floor Footprint ${list.length+1}`);delete r.id;defaults=r;}
     else if(kind==='railing'){const r=makeRailing(value.a,value.b,value.label||'Railing',value.height??1,value.style||'two_rail');delete r.id;defaults=r;}
-    else if(kind==='stair')defaults=makeStair({x:0,z:0},{x:0,z:-value.run},value.width,value.style||'ramp',value.steps??12,value.label||'');
+    else if(kind==='stair'){
+      const ladder=value.style==='ladder',spiral=!ladder&&value.shape==='spiral',style=value.style||(spiral?'steps':'ramp'),width=value.width??LADDER_DEFAULTS.width,run=value.run??(spiral?width:LADDER_DEFAULTS.run);
+      defaults={...makeStair({x:0,z:0},{x:0,z:-run},width,ladder?'steps':style,value.steps??(spiral?16:12),value.label||defaultStairLabel({style})),width,run,style,...(spiral?{blockBelow:false}:{})};
+    }
     else if(kind==='opening')defaults={label:value.type==='door'?'Door':'Window',...(value.type==='window'?{sill:.9,windowStyle:'plain'}:{doorStyle:'room'})};
     else {
       const bounds=(kind==='region'||kind==='roof')&&value.polygon?regionBounds(value.polygon):value;
@@ -497,6 +506,19 @@ function applyOperation(building,op,index){
   }else Object.assign(item,value);
   const updated=list.find(v=>v.id===op.id);
   if((kind==='region'||kind==='roof')&&updated.polygon)Object.assign(updated,regionBounds(updated.polygon));
+  if(kind==='stair'){
+    const shape=stairShape(updated),ladder=isLadder(updated),only=(key,fits,text)=>{if(Object.hasOwn(value,key)&&!fits)fail(`${key} applies to ${text}`,`${p}/value/${key}`);};
+    only('turn',shape!=='straight','stairs with shape l, u or spiral');only('crossRun',shape==='l','stairs with shape l');only('gap',shape==='u','stairs with shape u');
+    if(ladder&&value.blockBelow===true)fail('A ladder has no space beneath to block',`${p}/value/blockBelow`);
+    if(ladder&&Object.hasOwn(value,'shape')&&value.shape!=='straight')fail('A ladder has no shape: it always climbs straight up',`${p}/value/shape`);
+    if(!ladder&&updated.run<1)fail('Stair run must be at least 1 m',`${p}/value/run`);
+    if(shape==='spiral'&&value.style==='ramp')fail('A spiral stair has steps, not a ramp',`${p}/value/style`);
+    if(shape==='spiral'&&Object.hasOwn(value,'run')&&value.run!==updated.width)fail("A spiral stair's width is its diameter; leave run out",`${p}/value/run`);
+    if(action==='add'&&ladder)delete updated.shape;
+    normalizeStairShape(updated);
+    const problem=stairShapeProblem(updated);if(problem)fail(problem,p);
+    if(updated.entrance){Object.assign(updated,stairCentreForEntrance(updated,updated.entrance));delete updated.entrance;}
+  }
   if(kind==='roof'&&updated.polygon===null)delete updated.polygon;
   if(kind==='roof'){const problem=manualRoofOutlineProblem(updated,building.roofSections,building.roof);if(problem)fail(problem,p);}
   if(kind==='roof'&&updated.hostRoofId===null)delete updated.hostRoofId;

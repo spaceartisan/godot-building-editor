@@ -136,11 +136,15 @@ export async function runReleaseCheck({root,canvas='auto',engine='auto',godot,un
     const ud=report.dependencies.unreal;
     if(ud.status==='available')await gate('engine-unreal',['cli.mjs','test','--suite','engine-unreal','--json'],{json:true,extraEnv:{UNREAL_BIN:ud.executable}});
     else if(ud.status==='failed')dependencyFailure('engine-unreal',ud);else skipped('engine-unreal',ud.detail);
-    let copyUnchanged=false;
-    try{copyUnchanged=sourceSnapshot(work).sha256===before.sha256;report.source.unchanged=sourceSnapshot(root).sha256===before.sha256;}
+    let copyUnchanged=false,changedFiles=[];
+    try{
+      const copy=sourceSnapshot(work),original=sourceSnapshot(root),names=new Set([before,copy,original].flatMap(q=>Object.keys(q.files)));
+      copyUnchanged=copy.sha256===before.sha256;report.source.unchanged=original.sha256===before.sha256;
+      changedFiles=[...names].filter(n=>[copy,original].some(q=>JSON.stringify(q.files[n])!==JSON.stringify(before.files[n]))).sort().slice(0,50);
+    }
     catch(e){report.source.integrityError=e.message;}
     report.gates.push({id:'source-integrity',status:copyUnchanged&&report.source.unchanged?'passed':'failed',durationMs:0,
-      reason:copyUnchanged&&report.source.unchanged?null:'source-changed',copyUnchanged,originalUnchanged:report.source.unchanged});
+      reason:copyUnchanged&&report.source.unchanged?null:'source-changed',copyUnchanged,originalUnchanged:report.source.unchanged,...(changedFiles.length?{changedFiles}:{})});
     const failures=report.gates.filter(g=>['failed','timed-out'].includes(g.status)),skips=report.gates.filter(g=>g.status==='skipped');
     report.ok=!failures.length&&!signal?.aborted;report.complete=report.ok&&!skips.length;
     report.status=signal?.aborted?'cancelled':!report.ok?'failed':report.complete?'passed':'passed-with-skips';

@@ -1,4 +1,5 @@
 import { elevatorProblem } from './elevators.js';
+import { isLadder, stairEnds, stairFlights, stairShape, stairShapeProblem } from './stair-layouts.js';
 import { leanToProblem } from './platform-roof.js';
 import {roofWallDiagnostics} from './roof-wall-diagnostics.js';
 import {profileWallState} from './wall-profile-geometry.js';
@@ -8,7 +9,7 @@ import {wallTypeProblem,wallTypeFor,wallTypeOpeningProblem,sampleWallType} from 
 import { regionPolygonProblem, regionBounds } from './regions.js';
 import { containsArea } from './polygon-areas.js';
 import { manualRoofOutlineProblem, roofPolygonBounds } from './roof-outline.js';
-import { REGION_KINDS, REGION_EFFECTS, sceneNameProblem, platformStepsProblem, floorElevation, floorWallHeight, floorSlabThickness, floorView, structuralFloorRectangles, exteriorFootprintIssue, stairFootprint, stairOpeningFootprint, wallLength, wallHeightFor, projectToWall, validateOpeningLayout, openingInterval, rectValid } from './model.js';
+import { REGION_KINDS, REGION_EFFECTS, sceneNameProblem, platformStepsProblem, floorElevation, floorWallHeight, floorSlabThickness, floorView, structuralFloorRectangles, exteriorFootprintIssue, stairAreas, stairOpenings, wallLength, wallHeightFor, projectToWall, validateOpeningLayout, openingInterval, rectValid } from './model.js';
 import { roofAttachmentDiagnostics, attachmentWarnings } from './roof-diagnostics.js';
 import {markerProblem} from './markers.js';
 import {openingShapeProblem,shapedOpeningProblem,doorLeavesProblem,rollupDoorProblem,mainEntranceProblem} from './opening-shapes.js';
@@ -113,7 +114,8 @@ export function validateBuilding(building,{roofDiagnostics=false}={}){
           }
         }
         if(name==='stairs'){
-          number(obj.width,`${p}.width`,.5,10000,true);number(obj.run,`${p}.run`,1,10000,true);
+          number(obj.width,`${p}.width`,.5,10000,true);number(obj.run,`${p}.run`,isLadder(obj)?.5:1,10000,true);
+          if(obj.style!==undefined&&typeof obj.style==='string'&&Number(obj.width)>0&&Number(obj.run)>0){const problem=stairShapeProblem(obj);if(problem)error(p,problem);}
           number(obj.steps,`${p}.steps`,2,512);
           if(!['north','south','east','west'].includes(obj.direction))error(p,'invalid stair direction');
         }
@@ -326,31 +328,30 @@ export function validateBuilding(building,{roofDiagnostics=false}={}){
     }
     const stairs=f.stairs||[];
     for(let a=0;a<stairs.length;a++)for(let b=a+1;b<stairs.length;b++){
-      const u=stairFootprint(stairs[a]),v=stairFootprint(stairs[b]);
-      if(Math.min(u.maxX,v.maxX)-Math.max(u.minX,v.minX)>1e-4&&Math.min(u.maxZ,v.maxZ)-Math.max(u.minZ,v.minZ)>1e-4)
+      if(stairAreas(stairs[a]).some(u=>stairAreas(stairs[b]).some(v=>Math.min(u.maxX,v.maxX)-Math.max(u.minX,v.minX)>1e-4&&Math.min(u.maxZ,v.maxZ)-Math.max(u.minZ,v.minZ)>1e-4)))
         warn(p,`stairs ${stairs[a].id} / ${stairs[b].id} overlap; review shared openings and walking collision`,[stairs[a],stairs[b]].map(q=>({type:'stair',id:q.id,floorId:f.id})));
     }
     for(const s of stairs){
       const targets=[{type:'stair',id:s.id,floorId:f.id}];
-      const h=stairFootprint(s),horizontal=['east','west'].includes(s.direction),positive=['east','south'].includes(s.direction);
-      const point=(top)=>{const sign=(top===positive)?1:-1;return {x:s.x+(horizontal?sign*(s.run/2+.08):0),z:s.z+(!horizontal?sign*(s.run/2+.08):0)};};
+      const ends=stairEnds(s);
       for(const [j,top] of [[i,false],[i+1,true]]){
         const target=floors[j];
         if(!target){warn(p,`${s.label||s.id}: no upper floor for landing`,targets);continue;}
         const tv=floorView(building,target),rects=tv.autoFloor!==false?structuralFloorRectangles(tv):[];
         const y=floorElevation(building,j);
         rects.push(...(building.manualFloors||[]).filter(r=>Math.abs(r.topY-y)<.02),...(target.platforms||[]).filter(r=>Math.abs(r.height||0)<.02));
-        const pt=point(top),half=s.width/2-.01;
-        const supported=[-half,0,half].every(offset=>{const x=pt.x+(horizontal?0:offset),z=pt.z+(horizontal?offset:0);return rects.some(r=>containsArea(r,{x,z}));});
+        // Just outside the edge a walker crosses, over its full width.
+        const edge=top?ends.top:ends.bottom,out=top?.08:-.08,half=edge.width/2-.01;
+        const samples=[-half,0,half].map(offset=>({x:edge.x+edge.dir.x*out+Math.abs(edge.dir.z)*offset,z:edge.z+edge.dir.z*out+Math.abs(edge.dir.x)*offset}));
+        const supported=samples.every(q=>rects.some(r=>containsArea(r,q)));
         if(!supported)warn(p,`${s.label||s.id}: ${top?'upper landing':'lower entrance'} lacks full-width floor support`,targets);
         if(top&&tv.autoFloor!==false&&stairs.some(other=>{
-          if(other===s)return false;const hole=stairOpeningFootprint(other);
-          return [-half,0,half].some(offset=>{const x=pt.x+(horizontal?0:offset),z=pt.z+(horizontal?offset:0);return x>hole.minX+1e-4&&x<hole.maxX-1e-4&&z>hole.minZ+1e-4&&z<hole.maxZ-1e-4;});
+          return other!==s&&stairOpenings(other).some(hole=>samples.some(({x,z})=>x>hole.minX+1e-4&&x<hole.maxX-1e-4&&z>hole.minZ+1e-4&&z<hole.maxZ-1e-4));
         }))warn(p,`${s.label||s.id}: upper landing enters another stair opening; review landing surfaces`,targets);
       }
       const rise=i+1<floors.length?floorElevation(building,i+1)-floorElevation(building,i):0;
-      if(rise>0&&Math.atan2(rise,s.run)*180/Math.PI>45)warn(p,`${s.label||s.id}: incline exceeds 45 degrees; check character slope limits`,targets);
-      if(walls.some(w=>Math.max(w.a.x,w.b.x)>h.minX&&Math.min(w.a.x,w.b.x)<h.maxX&&Math.max(w.a.z,w.b.z)>h.minZ&&Math.min(w.a.z,w.b.z)<h.maxZ))warn(p,`${s.label||s.id}: wall intersects stair footprint; check clearance`,targets);
+      if(rise>0&&stairFlights(s,rise).some(q=>q.slopeDegrees>45))warn(p,`${s.label||s.id}: incline exceeds 45 degrees${stairShape(s)==='spiral'?' on the walking line; widen the spiral':''}; check character slope limits`,targets);
+      if(stairAreas(s).some(h=>walls.some(w=>Math.max(w.a.x,w.b.x)>h.minX&&Math.min(w.a.x,w.b.x)<h.maxX&&Math.max(w.a.z,w.b.z)>h.minZ&&Math.min(w.a.z,w.b.z)<h.maxZ)))warn(p,`${s.label||s.id}: wall intersects stair footprint; check clearance`,targets);
     }
   });
   // Games look for one main entrance, in an outside wall.

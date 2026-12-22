@@ -4,7 +4,7 @@
 // landing openings, a movable car with its own doors, sliding landing doors,
 // stop markers and control anchors); moving the car and doors is the game's
 // job, as with door scripts.
-import { floorElevation, floorWallHeight, wallLength, stairOpeningFootprint } from './model.js';
+import { floorElevation, floorWallHeight, wallLength, stairAreas } from './model.js';
 
 export const ELEVATOR_DOOR_SIDES=['minX','maxX','minZ','maxZ'];
 export const ELEVATOR_DEFAULTS=Object.freeze({width:2.6,depth:2.2,doorWidth:0.9,doorHeight:2.1,doorSide:'minZ'});
@@ -66,7 +66,7 @@ export function elevatorProblem(building,e){
     for(const w of floor.walls||[])if(segmentCrossesInterior(w,fp))return `Wall ${w.label||w.id} on floor ${i+1} runs through elevator ${name}; walls may touch the shaft but not cross it.`;
     for(const r of floor.railings||[])if(segmentCrossesInterior(r,fp))return `Railing ${r.label||r.id} on floor ${i+1} runs through elevator ${name}.`;
     for(const p of floor.platforms||[])if(overlaps(p,fp))return `Porch/deck ${p.label||p.id} on floor ${i+1} overlaps elevator ${name}.`;
-    for(const st of [...(floor.stairs||[]),...(building.floors[i-1]?.stairs||[])])if(overlaps(stairOpeningFootprint(st,0),fp))return `Stair ${st.label||st.id} overlaps elevator ${e.label||e.id} on floor ${i+1}.`;
+    for(const st of [...(floor.stairs||[]),...(building.floors[i-1]?.stairs||[])])if(stairAreas(st).some(r=>overlaps(r,fp)))return `Stair ${st.label||st.id} overlaps elevator ${e.label||e.id} on floor ${i+1}.`;
   }
   // Building-level surfaces inside the shaft's height would block the car. A
   // manual floor at the bottom stop (the pit floor) and roofs at or above the

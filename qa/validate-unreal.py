@@ -14,8 +14,9 @@
 #   landing doors block the opening; with the landing and car doors slid open
 #   by leaf_travel, no door leaf blocks the way into the car.
 # Writes a JSON report to BUILDING_UNREAL_REPORT.
-import importlib.util, json, os, traceback
+import importlib.util, json, os, sys, traceback
 import unreal
+sys.dont_write_bytecode = True  # no __pycache__ beside the tool's own files
 
 job = json.load(open(os.environ["BUILDING_UNREAL_JOB"]))
 spec = importlib.util.spec_from_file_location("building_studio_setup", job["setup"])

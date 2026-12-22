@@ -1,5 +1,6 @@
 import { elevatorFloorRange, elevatorFootprint, elevatorSize } from './elevators.js';
-import { floorView, floorElevation, stairFootprint, rectValid, platformStepBoxes, wallHeightFor } from './model.js';
+import { floorView, floorElevation, stairFootprint, rectValid, platformStepBoxes, stairOpenings, wallHeightFor } from './model.js';
+import { isLadder, isStraightFlight, stairBlockedRects, stairEnds } from './stair-layouts.js';
 import { inspectFloorCoverage } from './diagnostics.js';
 import { areaPoints } from './polygon-areas.js';
 import { wallTypeFor, sampleWallType } from './wall-types.js';
@@ -143,7 +144,7 @@ export function analyzeReachability(building,options={}){
       const terrain=terrains[fi]=new Uint8Array(n);
       for(let k=0;k<n;k++)if(!covered[k]){grid[k]=terrain[k]=1;lo[k]=low;hi[k]=high;}
       // Openings for stairs arriving from a basement are holes, not terrain.
-      for(const s of below)forCells(stairFootprint(s,.06),k=>{grid[k]=0;});
+      for(const s of below)for(const r of isStraightFlight(s)?[stairFootprint(s,.06)]:stairOpenings(s))forCells(r,k=>{grid[k]=0;});
     }
     // Platforms replace the floor at their own height; the highest one wins. One
     // with walking room beneath it goes on the floor's second level instead.
@@ -165,7 +166,8 @@ export function analyzeReachability(building,options={}){
       });
     }
     // Stair flights occupy their footprint on their own floor; elevator shafts on every floor they serve.
-    for(const s of view.stairs)forCells(stairFootprint(s),clear);
+    // A ladder leaves the floor of its hatch free: the climber stands there.
+    for(const s of view.stairs)for(const r of isStraightFlight(s)?[stairFootprint(s)]:stairBlockedRects(s))forCells(r,isStraightFlight(s)?clear:(k,c)=>{if(inside(r,c)||isLadder(s))clear(k);});
     for(const e of building.elevators||[]){const {bottom,top}=elevatorFloorRange(building,e);if(fi>=bottom&&fi<=top)forCells(elevatorFootprint(e),clear);}
     // Walls and railings block, inflated by the walker radius; doors and
     // empty passages reopen their clear span.
@@ -203,9 +205,11 @@ export function analyzeReachability(building,options={}){
       if(!floors[fi+1]){stairIssues.push({floorId:f.id,stairId:s.id,label:s.label||s.id,issue:'no-upper-floor'});continue;}
       const horizontal=['east','west'].includes(s.direction),positive=['east','south'].includes(s.direction),half=Math.max(.05,Number(s.width)/2-radius);
       const end=(top,offset)=>{const sign=(top===positive)?1:-1,d=Number(s.run)/2+cell*1.5;return {x:s.x+(horizontal?sign*d:offset),z:s.z+(horizontal?offset:sign*d)};};
+      const ends=isStraightFlight(s)?null:stairEnds(s);
+      const beyond=(top,share)=>{const e=top?ends.top:ends.bottom,d=(top?1:-1)*cell*1.5,o=share*Math.max(.05,e.width/2-radius);return {x:e.x+e.dir.x*d+Math.abs(e.dir.z)*o,z:e.z+e.dir.z*d+Math.abs(e.dir.x)*o};};
       const lower=[],upper=[];
-      for(const offset of [-half,0,half]){
-        const lo=cellOf(end(false,offset)),up=cellOf(end(true,offset));
+      for(const share of [-1,0,1]){
+        const lo=cellOf(ends?beyond(false,share):end(false,share*half)),up=cellOf(ends?beyond(true,share):end(true,share*half));
         if(atFloor(fi,lo))lower.push(fi*n+lo);
         if(atFloor(fi+1,up))upper.push((fi+1)*n+up);
       }

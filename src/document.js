@@ -1,3 +1,4 @@
+import { defaultStairLabel, isLadder, normalizeStairShape } from './stair-layouts.js';
 import { regionBounds } from './regions.js';
 import { uid, rectValid, DEFAULT_OMNI_LIGHT, makeEmptyBuilding, makeFloor, floorElevation, floorWallHeight, floorView, applyOpeningConstraints } from './model.js';
 import { isExteriorWall } from './exporter.js';
@@ -52,12 +53,13 @@ export function normalizeFloor(floor,index,idFactory=uid){
     stair.id ||= idFactory('stair');stair.x=Number(stair.x)||0;stair.z=Number(stair.z)||0;
     // Old stepped JSON had a steps value but no style. Ramp-only builds had
     // neither. Preserve both forms when normalizing.
-    if(!['ramp','steps'].includes(stair.style)) stair.style=Number.isFinite(Number(stair.steps))?'steps':'ramp';
+    if(!['ramp','steps','ladder'].includes(stair.style)) stair.style=Number.isFinite(Number(stair.steps))?'steps':'ramp';
     stair.steps=Math.max(2,Math.round(Number(stair.steps)||12));
     if(typeof stair.blockBelow!=='boolean') stair.blockBelow=true;
-    stair.label ||= stair.style==='steps'?'Staircase':'Ramp';
-    stair.width=Math.max(.5,Number(stair.width)||2.4);stair.run=Math.max(1,Number(stair.run)||6.5);
+    stair.label ||= defaultStairLabel(stair);
+    stair.width=Math.max(.5,Number(stair.width)||2.4);stair.run=Math.max(isLadder(stair)?.5:1,Number(stair.run)||6.5);
     if(!['north','south','east','west'].includes(stair.direction))stair.direction='north';
+    normalizeStairShape(stair);
   }
   for(const rect of floor.slabs){rect.id ||= idFactory('slab');rect.label ||= 'Floor Area';rect.minX=Number(rect.minX)||0;rect.maxX=Number(rect.maxX)||0;rect.minZ=Number(rect.minZ)||0;rect.maxZ=Number(rect.maxZ)||0;}
   floor.slabs=floor.slabs.filter(rectValid);

@@ -8,14 +8,14 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { applyTransaction } from './src/transactions.js';
-import { makeEmptyBuilding, floorView } from './src/model.js';
+import { makeEmptyBuilding, floorView, floorWallHeight } from './src/model.js';
 import { prepareDocument } from './src/diagnostics.js';
 import { validateBuilding } from './src/validation.js';
 import { analyzeReachability, reachabilityWarnings } from './src/reachability.js';
 import { exportGodotFiles } from './src/exporter.js';
 import { parseGameLayer } from './src/game-layer.js';
 import { diagnosticTargets } from './src/diagnostic-targets.js';
-import { elevatorLayout, elevatorFloorHoles, ELEVATOR_DEFAULTS } from './src/elevators.js';
+import { elevatorLayout, elevatorFloorHoles, elevatorProblem, ELEVATOR_DEFAULTS } from './src/elevators.js';
 import { elevatorRecipe } from './qa/elevator-fixture.mjs';
 import { selectableItems, selectionBounds } from './src/group-edit.js';
 const root=path.dirname(fileURLToPath(import.meta.url));
@@ -41,6 +41,7 @@ const shell=tx(elevatorRecipe.slice(0,-1),blank),lifted=tx(elevatorRecipe.slice(
   fails(add({width:2}),shell,/width must be 2.1–12 m/);
   fails(add({x:3,z:2}),lifted,/overlap/);
   fails([{op:'stair.add',floorId:'floor_1',id:'s',value:{x:3,z:0,width:1.2,run:4,direction:'north'}},...add({x:3,z:-1})],shell,/Stair .* overlaps elevator/);
+  fails(add({detail:'fancy'}),shell,/detail/);
   fails([{op:'elevator.update',id:'missing',value:{x:0}}],lifted,/Unknown elevator ID/);
   fails([{op:'elevator.add',id:'lift',value:{x:-3,z:-2,bottomFloorId:'floor_1',topFloorId:'f2'}}],lifted,/ID already exists/);
   // Removing a served floor leaves the elevator invalid, so the operation is refused.
@@ -167,6 +168,44 @@ const shell=tx(elevatorRecipe.slice(0,-1),blank),lifted=tx(elevatorRecipe.slice(
   console.log('PASS export: one elevator scene per shaft, instanced under Elevators; game layer scripts.elevator');
 }
 {
+  // Fittings: only on detailed elevators, meshes only, and the plain assembly is unchanged under them.
+  const sceneOf=(b,o)=>exportGodotFiles(b,o).doors.find(d=>d.kind==='elevator').tscn,bodies=t=>t.split(/\n(?=\[)/).map(s=>s.trim()).filter(s=>/^\[(node|sub_resource)/.test(s));
+  const plain=tx([{op:'elevator.update',id:'lift',value:{detail:'plain'}}],lifted),old=structuredClone(lifted);delete old.elevators[0].detail;
+  assert.deepEqual(validateBuilding(old).errors,[]);assert.equal(sceneOf(old),sceneOf(plain),'a file with no detail is plain');assert.equal(elevatorLayout(plain,plain.elevators[0]).fittings,null);
+  const bare=sceneOf(plain),full=sceneOf(lifted),have=new Set(bodies(full));
+  for(const block of bodies(bare))assert.ok(have.has(block),`the plain assembly stays: ${block.slice(0,90)}`);
+  const count=(t,re)=>(t.match(re)||[]).length;for(const re of [/type="CollisionShape3D"/g,/type="BoxShape3D"/g,/type="AnimatableBody3D"/g])assert.equal(count(full,re),count(bare,re),'fittings add no collision');
+  assert.doesNotMatch(bare,/elevator_fitting|elevator_button|elevator_display|"LandingFrame"/);
+  for(const s of ['LandingFrame','Sill','ButtonPlate','Button','Display','ShaftSteel','CarPanels','CarTrim','Handrail','CarLight','DoorPanel'])assert.match(full,new RegExp(`"name": "${s}"`),s);
+  const at=(name,parent)=>full.includes(`[node name="${name}" type="MeshInstance3D" parent="${parent}"]`);
+  assert.ok(at('ShaftFittings','.')&&at('CarFittings','Car')&&at('CarDisplay','Car')&&at('DoorOpen','Car')&&at('DoorClose','Car')&&at('DoorPanels','Car/CarDoorLeft'));
+  assert.deepEqual([1,2,3].map(k=>['CallUp','CallDown'].filter(n=>at(n,`Landings/Landing_0${k}`)).join()),['CallUp','CallUp,CallDown','CallDown'],'end landings have one call button');
+  assert.deepEqual([...full.matchAll(/\[node name="Button_(\d+)"[^[]*?metadata\/building_floor_id = "([^"]+)"/g)].map(m=>[m[1],m[2]]),[['01','floor_1'],['02','f2'],['03','f3']],'a car button per stop');
+  const layered=exportGodotFiles(lifted,{gameLayer:parseGameLayer({version:1,materials:{Button:'res://m/b.tres'},nodeMaterials:[{part:'elevator_display',material:'res://m/d.tres'}]})}).doors.find(d=>d.kind==='elevator').tscn;
+  assert.match(layered,/b\.tres/);assert.match(layered,/d\.tres/);
+  // Clearances over the allowed sizes: nothing in the way of the car on its whole travel, or of a leaf from closed to open.
+  const mk=(q,p={x:0,y:0,z:0})=>({n:q.surface||q.name,a:['x','y','z'].map(k=>q.pos[k]+p[k]-q.size[k]/2),b:['x','y','z'].map(k=>q.pos[k]+p[k]+q.size[k]/2)});
+  const clash=(A,B,axes,what)=>{for(const p of A)for(const q of B)assert.ok(axes.some(i=>Math.min(p.b[i],q.b[i])-Math.max(p.a[i],q.a[i])<1e-6),`${what}: ${p.n} meets ${q.n}`);};
+  const pieces=(set,y=0)=>[...set.fittings.map(q=>mk(q,{x:0,y,z:0})),...[...set.buttons,set.display].map(q=>mk(q.piece,{...q.pos,y:q.pos.y+y}))];
+  let tall=shell;for(let i=4;i<=40;i++)tall=tx([{op:'floor.add-top',aboveFloorId:'f'+(i-1),id:'f'+i}],tall);
+  let sizes=0;
+  for(const [b,top,size] of [[shell,'f3',{}],[shell,'f2',{width:2.1,depth:1.6,doorWidth:.7}],[shell,'f3',{doorWidth:.95,doorHeight:2.56}],[shell,'f3',{doorHeight:1.8}],[shell,'f3',{width:5,depth:4,doorWidth:2.1}],[tall,'f12',{}],[tall,'f30',{width:2.1,depth:1.6,doorWidth:.7}],[tall,'f40',{}]]){
+    const e={...ELEVATOR_DEFAULTS,id:'l',x:0,z:0,bottomFloorId:'floor_1',topFloorId:top,...size};assert.equal(elevatorProblem(b,e),null,JSON.stringify(size));
+    const L=elevatorLayout(b,e),F=L.fittings,sweep=(ls,travel,y)=>ls.flatMap((l,i)=>[mk(l),...F.leaf.map(q=>mk(q,l.pos))].map(q=>({n:q.n,a:[q.a[0]-(i?0:travel),q.a[1]+y,q.a[2]],b:[q.b[0]+(i?travel:0),q.b[1]+y,q.b[2]]})));
+    const landings=F.landings.map((s,k)=>pieces(s,L.landings[k].y)),leaves=L.landings.map(l=>sweep(l.leaves,l.leafTravel,l.y)),carLeaves=sweep(L.carDoors.leaves,L.carDoors.leafTravel,0),car=pieces(F.car),fixed=L.car.map(q=>mk(q));
+    const still=[...F.shaft.map(q=>mk(q)),...landings.flat()],moving=[...car,...fixed,...carLeaves];
+    clash(moving,[...still,...leaves.flat()],[0,2],'car travel');
+    leaves.forEach((set,k)=>clash(set,[...landings[k],...F.shaft.map(q=>mk(q))],[0,1,2],'landing doors'));
+    clash(carLeaves,car.filter(q=>q.n!=='Sill'),[0,1,2],'car doors');
+    const roof=Math.max(...car.map(q=>q.b[1]));assert.ok(roof+L.stops.at(-1).y<=L.topY,'the car roof stays in the shaft at the top stop');
+    landings.forEach((set,k)=>{const wall=floorWallHeight(b,b.floors.findIndex(f=>f.id===L.landings[k].floorId))+L.landings[k].y;for(const q of set)if(q.b[2]>L.size.depth/2+1e-6)assert.ok(q.b[1]<=wall+1e-6&&q.a[0]>=-L.size.width/2-1e-6&&q.b[0]<=L.size.width/2+1e-6,`${q.n} stays on the landing wall`);});
+    const controls=[...F.car.buttons,F.car.display].map(q=>mk(q.piece,q.pos)),plate=car.find(q=>q.n==='ButtonPlate');
+    controls.forEach((q,i)=>{clash([q],controls.slice(i+1),[0,1,2],'control panel');assert.ok([1,2].every(k=>q.a[k]>=plate.a[k]&&q.b[k]<=plate.b[k]),'controls sit on their plate');});
+    assert.equal(F.car.buttons.length,L.stops.length+2);sizes++;
+  }
+  console.log(`PASS detail: fittings only on detailed elevators, no collision, plain assembly unchanged; ${sizes} sizes (up to 40 stops) clear the car, its doors and the landing doors`);
+}
+{
   const temp=fs.mkdtempSync(path.join(os.tmpdir(),'building-elevator-cli-'));
   try{
     const run=args=>spawnSync(process.execPath,[path.join(root,'cli.mjs'),...args],{cwd:temp,encoding:'utf8'});
@@ -175,7 +214,7 @@ const shell=tx(elevatorRecipe.slice(0,-1),blank),lifted=tx(elevatorRecipe.slice(
     r=run(['validate','lift.json','--reachability','--warnings-as-errors']);assert.equal(r.status,0,r.stdout+r.stderr);
     r=run(['inspect','lift.json','--entities','--json']);assert.equal(r.status,0,r.stderr);assert.equal(JSON.parse(r.stdout).results[0].entities.elevators[0].id,'lift','inspect --entities lists elevators');
     // The plain summary lists elevators too (MegaCorp), in JSON and text.
-    r=run(['inspect','lift.json','--json']);assert.equal(r.status,0,r.stderr);{const i=JSON.parse(r.stdout).results[0].inspection;assert.equal(i.counts.elevators,1);assert.deepEqual(i.elevators[0],{id:'lift',label:'Main lift',x:3,z:2.5,width:2.4,depth:2.4,doorSide:'minZ',doorWidth:0.8,doorHeight:2.1,bottomFloorId:'floor_1',topFloorId:'f3',stops:['floor_1','f2','f3'],skipFloorIds:[]});}
+    r=run(['inspect','lift.json','--json']);assert.equal(r.status,0,r.stderr);{const i=JSON.parse(r.stdout).results[0].inspection;assert.equal(i.counts.elevators,1);assert.deepEqual(i.elevators[0],{id:'lift',label:'Main lift',x:3,z:2.5,width:2.4,depth:2.4,doorSide:'minZ',doorWidth:0.8,doorHeight:2.1,detail:'detailed',bottomFloorId:'floor_1',topFloorId:'f3',stops:['floor_1','f2','f3'],skipFloorIds:[]});}
     r=run(['inspect','lift.json']);assert.equal(r.status,0,r.stderr);assert.match(r.stdout,/1 elevators/);assert.match(r.stdout,/Elevator Main lift \(lift\): 3 stops, floor_1 to f3$/m);
     r=run(['export','lift.json','--out','out']);assert.equal(r.status,0,r.stdout+r.stderr);
     const expected=exportGodotFiles(JSON.parse(fs.readFileSync(path.join(temp,'lift.json'),'utf8')),{collision:true,markers:true,placeholderMaterials:false,shareDoorScenes:false});

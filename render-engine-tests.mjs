@@ -67,7 +67,7 @@ try{
     const pic=n=>fs.readFileSync(path.join(temp,'made',n));
     assert.notDeepEqual(pic('cut.png'),pic('whole.png'),'hiding the upper floor changes the picture');
     assert.deepEqual(pic('whole-again.png'),pic('whole.png'),'hidden nodes come back for the next view');
-    assert.deepEqual(JSON.parse(fs.readFileSync(path.join(temp,'made/renders.json'),'utf8')).views[1].hide,['Floor_02','ManualRoofs','*/Geometry/Roof']);
+    assert.deepEqual(JSON.parse(fs.readFileSync(path.join(temp,'made/renders.json'),'utf8')).views[1].hide,['Floor_02','ManualRoofs','*/Geometry/Roof']);assert.ok(JSON.parse(fs.readFileSync(path.join(temp,'made/renders.json'),'utf8')).views[1].hidden>0);
     for(const view of ['building','floor']){
       const r=spawnSync(process.execPath,[cli,'preview',path.join(root,'examples/twostory.building.json'),'--view',view,'--floor','1','--out',`preview-${view}.png`,'--json'],{cwd:temp,env:{...process.env,CANVAS_MODULE:path.join(temp,'no-canvas')},encoding:'utf8',timeout:600000,maxBuffer:32e6});
       assert.equal(r.status,0,r.stdout+r.stderr);const p=JSON.parse(r.stdout).preview;assert.equal(p.renderer,'godot');assert.equal(p.view,view);

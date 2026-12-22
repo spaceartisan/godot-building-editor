@@ -389,6 +389,15 @@ export class Preview3D{
       for(const box of layout.car)put(box,'#a99f8a');
       for(const leaf of layout.carDoors.leaves)put(leaf,'#b9c0c8');
       for(const landing of layout.landings)for(const leaf of landing.leaves)put(leaf,'#b9c0c8',landing.y);
+      // A detailed elevator's fittings; round pieces are drawn as their boxes.
+      if(layout.fittings){
+        const colours={LandingFrame:'#c3c8ce',Sill:'#8e949c',ButtonPlate:'#c3c8ce',Button:'#f0d78a',Display:'#20313a',ShaftSteel:'#5f6570',CarPanels:'#b8ab8f',CarTrim:'#8f8672',Handrail:'#d5dae0',CarLight:'#fff6dc',DoorPanel:'#c9d0d7'};
+        const piece=(q,dy=0,at={x:0,y:0,z:0})=>put({size:q.size,pos:{x:q.pos.x+at.x,y:q.pos.y+at.y,z:q.pos.z+at.z}},colours[q.surface],dy);
+        const {fittings}=layout,own=(set,dy)=>{for(const q of set.fittings)piece(q,dy);for(const q of [...set.buttons,set.display])piece(q.piece,dy,q.pos);};
+        for(const q of fittings.shaft)piece(q);
+        own(fittings.car,0);for(const leaf of layout.carDoors.leaves)for(const q of fittings.leaf)piece(q,0,leaf.pos);
+        fittings.landings.forEach((set,k)=>{const {y,leaves}=layout.landings[k];own(set,y);for(const leaf of leaves)for(const q of fittings.leaf)piece(q,y,leaf.pos);});
+      }
     }
 
     // Independent manual roofs use absolute height rather than floor ownership.

@@ -175,21 +175,41 @@ func _apply_glass(root: Node) -> void:
 
 # Plain renders: doors and frames without a material get a slight tint, so a
 # door flush with a shadowed grey wall still shows (render-only).
-const DOOR_TINTS := {"door_leaf": Color(0.50, 0.42, 0.34), "door_frame": Color(0.36, 0.34, 0.32), "door_housing": Color(0.36, 0.34, 0.32)}
+const DOOR_TINTS := {"door_leaf": Color(0.50, 0.42, 0.34), "door_frame": Color(0.36, 0.34, 0.32), "door_housing": Color(0.36, 0.34, 0.32), "elevator_door": Color(0.50, 0.53, 0.58)}
+# A detailed elevator's fittings, by surface name.
+const ELEVATOR_TINTS := {
+	"LandingFrame": Color(0.62, 0.65, 0.69),
+	"Sill": Color(0.30, 0.32, 0.35),
+	"ButtonPlate": Color(0.72, 0.74, 0.77),
+	"Button": Color(0.95, 0.78, 0.35),
+	"Display": Color(0.05, 0.10, 0.13),
+	"ShaftSteel": Color(0.30, 0.33, 0.38),
+	"CarPanels": Color(0.50, 0.36, 0.24),
+	"CarTrim": Color(0.66, 0.68, 0.70),
+	"Handrail": Color(0.80, 0.82, 0.85),
+	"CarLight": Color(1.00, 0.97, 0.86),
+	"DoorPanel": Color(0.60, 0.63, 0.68)
+}
 func _tint_doors(root: Node) -> void:
 	var materials := {}
 	for key in DOOR_TINTS:
 		var m := StandardMaterial3D.new()
 		m.albedo_color = DOOR_TINTS[key]
 		materials[key] = m
+	for key in ELEVATOR_TINTS:
+		var m := StandardMaterial3D.new()
+		m.albedo_color = ELEVATOR_TINTS[key]
+		materials[key] = m
 	for node in root.find_children("*", "MeshInstance3D", true, false):
 		var mi := node as MeshInstance3D
 		var part := str(mi.get_meta("building_part", ""))
-		if mi.mesh == null or not materials.has(part) or mi.material_override != null:
+		if mi.mesh == null or not (materials.has(part) or part.begins_with("elevator_")) or mi.material_override != null:
 			continue
 		for i in mi.mesh.get_surface_count():
-			if mi.get_active_material(i) == null:
-				mi.set_surface_override_material(i, materials[part])
+			var slot := (mi.mesh as ArrayMesh).surface_get_name(i) if mi.mesh is ArrayMesh else ""
+			var key := slot if part.begins_with("elevator_") and ELEVATOR_TINTS.has(slot) else part
+			if mi.get_active_material(i) == null and materials.has(key):
+				mi.set_surface_override_material(i, materials[key])
 
 func _load_job() -> void:
 	if current:
@@ -264,6 +284,7 @@ func _process(_delta: float) -> bool:
 	var entry := {"scene": job["scene"], "file": name, "eye": view["eye"], "look": view["look"], "fov": view.get("fov", 60.0)}
 	if view.has("hide"):
 		entry["hide"] = view["hide"]
+		entry["hidden"] = hidden.size()
 	manifest.append(entry)
 	job["view"] += 1
 	if job["view"] >= job["views"].size():

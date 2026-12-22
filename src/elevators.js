@@ -3,11 +3,14 @@
 // preview and the web editor. The tool exports the static assembly (shaft with
 // landing openings, a movable car with its own doors, sliding landing doors,
 // stop markers and control anchors); moving the car and doors is the game's
-// job, as with door scripts.
+// job, as with door scripts. What a detailed elevator adds to it (frames,
+// panels, rails, controls) is in elevator-detail.js; a file with no `detail` is
+// plain, so existing buildings export as before, and new elevators are detailed.
 import { floorElevation, floorWallHeight, wallLength, stairAreas } from './model.js';
+import { ELEVATOR_DETAILS, elevatorFittings, isDetailedElevator } from './elevator-detail.js';
 
 export const ELEVATOR_DOOR_SIDES=['minX','maxX','minZ','maxZ'];
-export const ELEVATOR_DEFAULTS=Object.freeze({width:2.6,depth:2.2,doorWidth:0.9,doorHeight:2.1,doorSide:'minZ'});
+export const ELEVATOR_DEFAULTS=Object.freeze({width:2.6,depth:2.2,doorWidth:0.9,doorHeight:2.1,doorSide:'minZ',detail:'detailed'});
 // Door leaves (landing and car) overlap the jambs so no light leaks at the
 // edges, and each slides by half the door width into a pocket beside the
 // opening. They also reach 2 cm below the floor so no seam shows at the sill.
@@ -46,6 +49,7 @@ export function elevatorProblem(building,e){
   if(!e||typeof e!=='object')return 'Elevator must be an object.';
   for(const k of ['x','z'])if(!Number.isFinite(e[k])||Math.abs(e[k])>1e6)return `Elevator ${k} must be a finite number.`;
   const s=elevatorSize(e);
+  if(e.detail!==undefined&&!ELEVATOR_DETAILS.includes(e.detail))return 'Elevator detail must be detailed or plain.';
   if(!ELEVATOR_DOOR_SIDES.includes(s.doorSide))return 'Elevator doorSide must be minX, maxX, minZ or maxZ.';
   if(!(s.width>=2.1&&s.width<=12)||!(s.depth>=1.6&&s.depth<=12))return 'Elevator width must be 2.1–12 m and depth 1.6–12 m (outer shaft size).';
   const maxDoor=elevatorMaxDoorWidth(s.width);
@@ -130,5 +134,7 @@ export function elevatorLayout(building,e){
   // Car doors slide inside the car front panels; the car panel anchor is on
   // the side wall to the right of the doors as seen from inside.
   const carDoors={leafTravel:travel,leaves:leaves(front-w-LEAF_THICK/2-.01)},carPanel={x:-(carW/2-w-.01),y:1.1,z:front-.4};
-  return {base,topY,shaft,shaftWall:t,car,carDoors,carPanel,carHeight:carH,stops,landings,size:s};
+  const floorLines=[];for(let i=bottom;i<=top;i++)floorLines.push(floorElevation(building,i)-base);
+  const fittings=isDetailedElevator(e)?elevatorFittings({hw,hd,wall:t,doorWidth:s.doorWidth,doorHeight:s.doorHeight,topY,stops,floorLines,callButton:landings[0].callButton,carPanel,leaf:carDoors.leaves[0].size,car:{width:carW,depth:carD,height:carH,wall:w,z:cz}}):null;
+  return {base,topY,fittings,shaft,shaftWall:t,car,carDoors,carPanel,carHeight:carH,stops,landings,size:s};
 }

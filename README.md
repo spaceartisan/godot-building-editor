@@ -29,9 +29,9 @@ Building Studio makes the **building shell** and stops there on purpose. Everyth
 | Building Studio makes | Left to Godot / the game |
 | --- | --- |
 | Walls (exterior and interior, half walls, shaped profiles), with separate inside, outside and edge meshes per story for lighting | **Materials and textures.** Slots are empty by default. A [game layer](GAME_LAYER.md) file can assign them by surface name at export; authoring the materials themselves stays in Godot. |
-| Floors, ceilings, ramps, stairs (straight, L, U and spiral), ladders with climb markers (no climbing script), elevators (shaft, car, sliding landing doors and stop markers), platforms (porches and decks with posts and steps, which can go down to the ground beside a raised floor; a porch is covered by the extended main roof or its own lean-to), railings | **Navigation.** No `NavigationRegion3D` or navmesh is exported. Bake it in Godot from the exported collision; `validate --reachability` is an authoring check, not a navmesh. |
+| Floors, ceilings, ramps, stairs (straight, L, U and spiral), ladders with climb markers (no climbing script), elevators (shaft, car, sliding landing doors and stop markers, with door frames, car panels, handrails, buttons, blank displays and guide rails unless `detail` is `plain`), platforms (porches and decks with posts and steps, which can go down to the ground beside a raised floor; a porch is covered by the extended main roof or its own lean-to), railings | **Navigation.** No `NavigationRegion3D` or navmesh is exported. Bake it in Godot from the exported collision; `validate --reachability` is an authoring check, not a navmesh. |
 | Roofs (automatic and manual: gable, shed, flat, hip, mansard), gable fills | **Door behaviour.** Doors export hinge pivots (`Hinge`, `Hinge2`), sliding leaves (`Slide`, `Slide2`, with `leaf_travel`), a roll-up `Curtain` and collision, but no script or animation. Attach the game's door script (a game layer can do it on every export). |
-| Openings: doors (single, double, closet, sliding, roll-up, custom outline) and windows (frame and glass) as separate door scenes and meshes. Openings can be stacked on one wall, such as windows over a shopfront, and one door can be marked as the **Main entrance** for the game to find | **Elevator behaviour.** Elevators export a movable `Car` with its own doors, sliding landing doors, `Stop_NN` markers and `CallButton`/`Indicator`/`CarPanel` anchors, with collision, but no script, working buttons or timing. The game's elevator script moves them (a game layer can attach it on every export). |
+| Openings: doors (single, double, closet, sliding, roll-up, custom outline) and windows (frame and glass) as separate door scenes and meshes. Openings can be stacked on one wall, such as windows over a shopfront, and one door can be marked as the **Main entrance** for the game to find | **Elevator behaviour.** Elevators export a movable `Car` with its own doors, sliding landing doors, `Stop_NN` markers and `CallButton`/`Indicator`/`CarPanel` anchors, and button and display meshes to light or draw on, with collision, but no script, working buttons or timing. The game's elevator script moves them (a game layer can attach it on every export). |
 | | **Gameplay nodes:** room `Area3D`s and triggers, spawn points, interaction logic, shelter or hiding zones, AI hints, audio emitters and reverb areas. Markers (`Marker3D`) and labelled regions in the export can serve as anchors. |
 | Static collision for everything above, with the export profile's layers and groups | **Lighting.** Exported `OmniLight3D` nodes are **placeholders**: they mark where lights go, with basic range, colour and energy, so the building can be previewed. Replace or retune them in Godot (light types, fixtures, shadows, energy, flicker or other behaviour); `WorldEnvironment`, sky, global illumination, lightmap baking, shadow and light-energy tuning stay in Godot. Render layers can come from a game layer. |
 | Labelled regions, markers and lights as authoring data in the scene | **Furniture, props and decoration:** fixtures, signs, decals, trims beyond the generated frames, interior dressing. |
@@ -175,8 +175,9 @@ Manual floors remain explicitly authored objects: arrange their rectangles aroun
 
 ## Elevators
 
-An elevator is a building-level shaft serving a range of floors. Place it with the **Elevator** tool (click the shaft centre on the floor it starts from; it serves that floor and the one above). Select it on the plan to drag it, or set its size, door side, door size, bottom and top floors and **Stops at** in Selection; all lifts are also listed under **Elevators**. In the CLI: `elevator.add`, `elevator.update`, `elevator.remove` and `group.move` ([TRANSACTIONS.md](TRANSACTIONS.md)).
+An elevator is a building-level shaft serving a range of floors. Place it with the **Elevator** tool (click the shaft centre on the floor it starts from; it serves that floor and the one above). Select it on the plan to drag it, or set its size, door side, door size, detail, bottom and top floors and **Stops at** in Selection; all lifts are also listed under **Elevators**. In the CLI: `elevator.add`, `elevator.update`, `elevator.remove` and `group.move` ([TRANSACTIONS.md](TRANSACTIONS.md)).
 
+- New elevators are **detailed** (`detail: "detailed"`): door frames, sills, call buttons and a floor display at each landing; panelled walls, trim, handrails, ceiling light panels and a control panel with a button per stop in the car; raised door panels; guide rails, brackets, floor beams and door tracks in the shaft. **Detail** in the panel, or `detail: "plain"`, gives the bare shaft and car. Buildings saved before this have no `detail` and stay plain, so their exports do not change; set it to `detailed` to furnish them.
 - Unchecking **Stops at** for a floor (CLI `skipFloorIds`) makes an express lift. The shaft passes that floor behind a solid wall, with no landing or stop.
 - Floors above the bottom stop get a hole in their automatic floor at the shaft; the bottom floor's slab is the pit floor.
 - Walls and railings may touch the shaft but not cross it. Stairs, porches, manual floors/ceilings and roofs must stay out of it, and doors must leave room for each leaf to slide open (at most shaft width/2 − 0.35 m). The CLI rejects such edits and the web editor undoes them, with the same message.
@@ -197,6 +198,18 @@ Elevator (Node3D)
     ├── CallButton (Marker3D)
     └── Indicator (Marker3D)
 ```
+
+A detailed elevator adds these meshes to the same tree. None has collision, and none is in the way of the car or a sliding leaf:
+
+```text
+ShaftFittings
+Car/CarFittings, Button_NN (metadata building_floor_id), DoorOpen, DoorClose, CarDisplay
+Car/CarDoorLeft/DoorPanels, Car/CarDoorRight/DoorPanels
+Landings/Landing_NN/LandingFittings, CallUp, CallDown (metadata direction), IndicatorDisplay
+Landings/Landing_NN/DoorLeft/DoorPanels, DoorRight/DoorPanels
+```
+
+Each button and display is its own node, so a script can light it or draw the floor number on it. The bottom landing has only `CallUp` and the top one only `CallDown`. The displays are blank, the light panels are meshes (no light is added), and there are no cables, counterweight or machine room.
 
 Nothing moves on its own: a game script moves `Car` on Y between the `Stop_NN` markers and slides each door leaf outward on X by `leaf_travel` (metadata on `Car` and each `Landing_NN`). A [game layer](GAME_LAYER.md) can attach that script on every export (`scripts.elevator`). `godot-check --assets` probes every exported lift in Godot (car floor at each stop, closed and opened doors, clear shaft). A navmesh cannot ride a lift; link landings in Godot. [authoring/hotel](authoring/hotel/README.md) is a worked example.
 

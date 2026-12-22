@@ -1,0 +1,14 @@
+{"version": 1,
+ "operations": [
+  {"op": "building.update", "value": {"name": "Lift lobby demo", "sceneName": "lift_lobby_demo", "roof": {"type": "flat"}}},
+  {"op": "floor.update", "floorId": "floor_1", "value": {"label": "Lobby", "wallHeight": 3}},
+  {"op": "room.add", "floorId": "floor_1", "id": "lobby", "value": {"label": "Lobby", "minX": -6, "maxX": 6, "minZ": -4, "maxZ": 4}},
+  {"op": "opening.add", "floorId": "floor_1", "id": "entry", "value": {"type": "door", "wallId": "lobby-south", "at": {"x": 0, "z": 4}, "width": 1.8, "height": 2.2, "doorStyle": "sliding", "leaves": 2, "label": "Entry", "mainEntrance": true}},
+  {"op": "floor.add-top", "aboveFloorId": "floor_1", "id": "plant", "value": {"label": "Plant room", "wallHeight": 2.8}},
+  {"op": "room.add", "floorId": "plant", "id": "plant-room", "value": {"label": "Plant room", "minX": -6, "maxX": 6, "minZ": -4, "maxZ": 4}},
+  {"op": "floor.add-top", "aboveFloorId": "plant", "id": "offices", "value": {"label": "Offices", "wallHeight": 2.8}},
+  {"op": "room.add", "floorId": "offices", "id": "office", "value": {"label": "Offices", "minX": -6, "maxX": 6, "minZ": -4, "maxZ": 4}},
+  {"op": "elevator.add", "id": "passenger", "value": {"label": "Passenger lift", "x": -1.6, "z": -2.8, "doorSide": "maxZ", "bottomFloorId": "floor_1", "topFloorId": "offices", "skipFloorIds": ["plant"]}},
+  {"op": "elevator.add", "id": "service", "value": {"label": "Service lift", "x": 1.8, "z": -2.6, "width": 3, "depth": 2.6, "doorWidth": 1.1, "doorHeight": 2.2, "doorSide": "maxZ", "detail": "plain", "bottomFloorId": "floor_1", "topFloorId": "offices"}},
+  {"op": "light.add", "floorId": "floor_1", "id": "lobby-light", "value": {"label": "Lobby light", "position": {"x": 0, "y": 2.6, "z": 1}}}
+ ]}

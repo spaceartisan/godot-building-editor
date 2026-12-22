@@ -18,12 +18,30 @@
     "Glass": "res://materials/glass.tres",
     "Frame": "res://materials/trim.tres",
     "Door": "res://materials/door.tres",
-    "Hardware": "res://materials/steel.tres"
+    "Hardware": "res://materials/steel.tres",
+    "ShaftOutside": "res://materials/plaster.tres",
+    "ShaftInside": "res://materials/concrete.tres",
+    "ShaftEdges": "res://materials/plaster.tres",
+    "ShaftSteel": "res://materials/steel.tres",
+    "CarFloor": "res://materials/floorboards.tres",
+    "CarWalls": "res://materials/steel.tres",
+    "CarCeiling": "res://materials/steel.tres",
+    "CarPanels": "res://materials/lift_panel.tres",
+    "CarTrim": "res://materials/steel.tres",
+    "CarLight": "res://materials/light_panel.tres",
+    "Handrail": "res://materials/steel.tres",
+    "LandingFrame": "res://materials/steel.tres",
+    "Sill": "res://materials/steel.tres",
+    "DoorPanel": "res://materials/steel.tres",
+    "ButtonPlate": "res://materials/steel.tres",
+    "Button": "res://materials/lift_button.tres",
+    "Display": "res://materials/lift_display.tres"
   },
   "nodeMaterials": [
     {"part": "door_leaf", "material": "res://materials/glass_door.tres", "door": {"style": "sliding", "leaves": 2}},
     {"part": "step", "material": "res://materials/concrete.tres"},
-    {"part": "roof", "material": "res://materials/roof_membrane.tres"}
+    {"part": "roof", "material": "res://materials/roof_membrane.tres"},
+    {"part": "elevator_door", "material": "res://materials/steel.tres"}
   ],
   "collision": [
     {"part": "floor", "layer": 1},

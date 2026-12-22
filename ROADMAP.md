@@ -44,6 +44,8 @@ Also waiting for a go-ahead, from GeminiGame:
 - [ ] Capsule walking and headroom probes in `godot-check` for building scenes (today only elevators get physics probes there).
 - [ ] `roof.topY` (place a roof by its top), a `default` material key in game layers, and a facing (`yaw`) on markers.
 - [ ] An opening allowed to span a wall junction on purpose, and a lintel warning for wide openings.
+- [ ] Framed, glazed windows in a leaning wall (wall types can lean already, with `windowStyle: "empty"` openings).
+- [ ] `unreachableOk` on a single platform (a stage or plinth that is out of reach on purpose); today it is set for the whole floor.
 
 Focus on web/CLI usability, reproducible defects, consistency, maintainability and documentation. Architectural additions below are deferred until explicitly requested. [AGENTS.md](AGENTS.md) and [LLM_GUIDE.md](LLM_GUIDE.md) guide automated use of existing capabilities. Reproduce historical findings against current source: openings/walls already precede filled-area picking, and overlapping stairs already use distance ranking.
 

@@ -8,6 +8,7 @@ import { applyTransaction } from './src/transactions.js';
 import { prepareDocument } from './src/diagnostics.js';
 import { makeEmptyBuilding } from './src/model.js';
 import { analyzeReachability, parseRouteStarts, reachabilityWarnings } from './src/reachability.js';
+import { createEditorHarness } from './qa/editor-harness.mjs';
 
 // Static route check: open ground -> doors/passages -> stairs -> every floor area.
 const root=path.dirname(fileURLToPath(import.meta.url));
@@ -116,4 +117,68 @@ const sealed=build(room('floor_1','w'));
   const narrowed=corridor(true);
   assert.equal(narrowed.ok,false,'inward-leaning profiles block the corridor');
   console.log('PASS profile barriers: inward-leaning shaped walls narrow the route at body height');
+}
+{
+  // Raised platforms (GeminiGame bridge): decks are walked at their own height
+  // and reached by their steps or by a deck beside them within one step.
+  const deck=(id,minX,maxX,minZ,maxZ,height,more={},floorId='floor_1')=>({op:'platform.add',floorId,id,value:{label:id,minX,maxX,minZ,maxZ,height,kind:'deck',...more}});
+  const rail=(id,ax,az,bx,bz,elevation)=>({op:'railing.add',floorId:'floor_1',id,value:{a:{x:ax,z:az},b:{x:bx,z:bz},elevation}});
+  const hall=build([door('floor_1','d','w0',{x:0,z:-3})],sealed);
+  const check=(ops,options,base=hall)=>{const b=build(ops,base);return {...reachabilityWarnings(b,options),building:b};};
+  const raised=r=>r.result.unreachable.flatMap(u=>(u.platforms||[]).map(p=>p.id)).sort(),floors=r=>r.result.unreachable.filter(u=>!u.platforms);
+
+  // A walkway across the whole room, with the only door on one side of it.
+  const none=check([deck('walk',-4,4,-.6,.6,.54)]);
+  assert.deepEqual(raised(none),['walk']);assert.equal(floors(none).length,1);assert.ok(floors(none)[0].centroid.z>.6,'the floor behind the walkway is cut off');
+  assert.match(none.warnings.find(w=>/raised platform/.test(w.message)).message,/walk \(0\.54 m\)\. Give it steps/);
+  assert.deepEqual(none.warnings.find(w=>/raised platform/.test(w.message)).targets,[{type:'platform',id:'walk',floorId:'floor_1'}]);
+  const up=check([deck('walk',-4,4,-.6,.6,.54,{steps:{edge:'minZ',at:0,width:1.2}})]);
+  assert.deepEqual(raised(up),[]);assert.equal(floors(up).length,1,'steps on one side reach the deck, not the floor behind it');
+  const over=[deck('near',-4,4,-.6,0,.54,{steps:{edge:'minZ',at:0,width:1.2}}),deck('far',-4,4,0,.6,.54,{steps:{edge:'maxZ',at:1,width:1.2}})];
+  assert.deepEqual(check(over).warnings,[],'up one flight, across two touching decks and down the other');
+  assert.deepEqual(check(over,{radius:.35}).warnings,[],'also with a wider walker');
+  assert.equal(floors(check([...over,rail('bar',-4,0,4,0,.54)])).length,1,'a railing on the deck blocks it');
+  assert.deepEqual(check([...over,{op:'wall.add',floorId:'floor_1',id:'low',value:{a:{x:-3.5,z:0},b:{x:3.5,z:0},height:.4}}]).warnings,[],'a wall that ends below the deck does not');
+
+  // The same on an upper floor, whose slab is cut out beneath a platform.
+  const two=build([{op:'floor.add-top',id:'up',aboveFloorId:'floor_1'},...room('up','u')],hall),starts=parseRouteStarts('0,-2,up',two);
+  assert.deepEqual(check(over.map(o=>({...o,floorId:'up'})),{starts},two).warnings,[]);
+  assert.deepEqual(raised(check([deck('walk',-4,4,-.6,.6,.54,{},'up')],{starts},two)),['walk']);
+  // Steps up from a neighbouring lower deck.
+  assert.deepEqual(check([deck('low',-1,1,0,1.5,.36,{steps:{edge:'minZ'}}),deck('high',-1,1,1.5,2.9,.54)]).warnings,[]);
+
+  // One step (0.25 m) needs no steps; more does.
+  for(const [height,ok] of [[.1,true],[.25,true],[.3,false],[-.2,true],[-.5,false]])assert.equal(raised(check([deck('p',-1,1,0,2,height)])).length===0,ok,`platform at ${height} m`);
+  // A deck's side holds the walker off: 0.4 m between two decks is too narrow.
+  const gap=w=>check([deck('a',-4,-w/2,-.6,.6,.54,{steps:{edge:'minZ'}}),deck('b',w/2,4,-.6,.6,.54,{steps:{edge:'minZ'}})]);
+  assert.equal(floors(gap(.4)).length,1);assert.deepEqual(gap(.9).warnings,[]);
+
+  // A mezzanine: walk beneath it, not onto it, and its railing does not block the floor below.
+  const tall=build([{op:'floor.update',id:'floor_1',value:{wallHeight:5}}],hall);
+  const mezzanine=check([deck('mezz',-4,4,-.6,.6,2.5),rail('edge',-4,-.55,4,-.55,2.5)],{},tall);
+  assert.deepEqual(raised(mezzanine),['mezz']);assert.deepEqual(floors(mezzanine),[]);
+  assert.equal(floors(check([deck('low',-4,4,-.6,.6,1.5)],{},tall)).length,1,'too low to walk beneath');
+  assert.deepEqual(raised(check([deck('mezz',-4,-1,1.5,2.9,1.8,{steps:{edge:'maxX',width:1.2}})],{},tall)),[],'a long flight reaches a high deck');
+
+  // Outside: a porch and its steps down to grade.
+  assert.deepEqual(check([deck('stoop',-1,1,-4.5,-3,0,{steps:{edge:'minZ',base:-.54}})]).warnings,[]);
+  assert.deepEqual(raised(check([deck('stage',-2,2,5,8,1)])),['stage']);
+
+  // The CLI and the web editor give the same warnings, and the web names the platform.
+  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'building-reach-platform-'));
+  try{
+    const messages=none.warnings.map(w=>w.message);
+    for(const [name,b] of [['none',none.building],['over',build(over,hall)]])fs.writeFileSync(path.join(temp,`${name}.json`),JSON.stringify(b));
+    const cli=name=>spawnSync(process.execPath,[path.join(root,'cli.mjs'),'validate',`${name}.json`,'--reachability','--warnings-as-errors','--json'],{cwd:temp,encoding:'utf8'});
+    const bad=cli('none'),good=cli('over');
+    assert.equal(bad.status,1);assert.deepEqual(JSON.parse(bad.stdout).results[0].warnings.map(w=>w.message),messages);
+    assert.equal(good.status,0,good.stdout+good.stderr);
+    const w=await createEditorHarness(),$w=w.$,items=()=>$w('#validation-results').children.filter(li=>/reached/.test(li.children[0].textContent));
+    await w.loadBuildingData(structuredClone(none.building));const toggle=$w('#route-check-toggle');toggle.checked=true;await toggle.dispatch('change');
+    assert.deepEqual(items().map(li=>li.children[0].textContent),messages);
+    const button=items().find(li=>/raised platform/.test(li.children[0].textContent)).children[1].children[0];assert.match(button.textContent,/platform/i);
+    await button.dispatch('click');assert.match($w('#status-text').textContent,/walk/);
+    await w.loadBuildingData(build(over,hall));assert.deepEqual(items(),[]);assert.deepEqual(w.errors,[]);
+  }finally{fs.rmSync(temp,{recursive:true,force:true});}
+  console.log('PASS raised platforms: steps, touching decks, step height, railings, gaps, mezzanines and grade; CLI and web agree');
 }

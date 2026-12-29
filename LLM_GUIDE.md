@@ -51,7 +51,7 @@ Know the scope before planning. The tool makes the building shell; materials, na
 
 | Need | Supported route | Limits to remember |
 | --- | --- | --- |
-| Copy a working pattern | [demos/](demos/README.md): tested recipes for features builds keep missing (placing openings by point, sliding doors, windows over a door, steps to grade, roof terraces, split levels, L, U and spiral stairs, ladders, detailed and express lifts, a full game layer) | Read the demo before writing your own version of one of these |
+| Copy a working pattern | [demos/](demos/README.md): tested recipes for features builds keep missing (placing openings by point, sliding doors, windows over a door, steps to grade, roof terraces, split levels, L, U and spiral stairs, handrails, ladders, detailed and express lifts, a full game layer) | Read the demo before writing your own version of one of these |
 | Discover plans | `examples --json`, `examples --check --json` | Checks expectations; does not regenerate examples |
 | Diagnose a blueprint | `validate FILE --json`; optional `--out NEW.json`; `--reachability` adds route warnings | Reports errors/warnings; normalization is in memory |
 | Discover editable IDs | `inspect FILE --entities --json` | Lists normalized floor IDs and supported entity inventories; inspect JSON for fields not included |

@@ -37,7 +37,7 @@ const deck=ok([{op:'building.update',value:{wallThickness:.5,roof:{type:'none'}}
 reject([{op:'railing.add',floorId:'floor_1',id:'r',value:{a:{x:0,z:0},b:{x:.1,z:0}}}],/longer than 0.15/,deck);
 reject([{op:'railing.add',floorId:'floor_1',id:'r',value:{a:{x:0,z:0},b:{x:1,z:0},height:.3}}],/finite number/,deck);
 reject([{op:'railing.add',floorId:'floor_1',id:'r',value:{a:{x:0,z:0},b:{x:1,z:0},height:5}}],/exceeds the story height/,deck);
-reject([{op:'railing.add',floorId:'floor_1',id:'r',value:{a:{x:0,z:0},b:{x:1,z:0},style:'glass'}}],/one of/,deck);
+reject([{op:'railing.add',floorId:'floor_1',id:'r',value:{a:{x:0,z:0},b:{x:1,z:0},style:'wood'}}],/one of/,deck);
 reject([{op:'railing.add',floorId:'floor_1',id:'r',value:{a:{x:0,z:0}}}],/Missing required field: b/,deck);
 reject([{op:'railing.update',floorId:'floor_1',id:'missing',value:{height:1}}],/Unknown railing ID/,deck);
 {

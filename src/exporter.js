@@ -1288,7 +1288,7 @@ function doorSceneDescriptors(building) {
 }
 
 
-export function buildStairMeshData(building, stair) {
+export function buildStairMeshData(building, stair, above=[]) {
   const width=Math.max(.5,Number(stair.width)||2.4);
   const run=Math.max(1,Number(stair.run)||6.5);
   const rise=storyHeight(building);
@@ -1298,7 +1298,7 @@ export function buildStairMeshData(building, stair) {
   const writer=meshWriter();
   if(!isStraightFlight(stair)){
     // Turning stairs, spirals and ladders come as convex solids (stair-layouts.js).
-    const thickness=Math.max(.06,Math.min(.18,Number(building.floorThickness)||.18)),solids=stairSolids(stair,rise,thickness);
+    const thickness=Math.max(.06,Math.min(.18,Number(building.floorThickness)||.18)),solids=stairSolids(stair,rise,thickness,above);
     const build=list=>{const w=meshWriter();for(const {points,faces} of list)for(const {indices,normal:n} of faces){
       const along=Math.hypot(n.x,n.z)||1,flat=Math.abs(n.y)>=.5,pts=indices.map(i=>points[i]);
       w.face(pts,pts.map(p=>flat?{u:p.x,v:p.z}:{u:(p.x*-n.z+p.z*n.x)/along,v:p.y}),n);
@@ -2282,7 +2282,7 @@ shape = SubResource("${shapeId}")`);
     const stairs=Array.isArray(floor.stairs)?floor.stairs:[];
     if(stairs.length)nodes.push(`[node name="Stairs" type="Node3D" parent="${floorName}/Geometry"]`);
     // Turning stairs, spirals and ladders: one mesh, one body with a convex
-    // shape per ramp, landing or spiral tread, and the optional fill.
+    // shape per ramp, landing or part of a spiral tread, and the optional fill.
     const addSolidStair=(stair,data,si,sid)=>{
       const nnn=String(si+1).padStart(3,'0'),ladder=data.style==='ladder',part=ladder?'ladder':'stair';
       const name=`${ladder?'Ladder':'Staircase'}_${nnn}${stair.label?'_'+nodeClean(stair.label):''}`,at=`${floorName}/Geometry/Stairs/${name}`;
@@ -2317,7 +2317,7 @@ shape = SubResource("${shapeId}")`);
       }
     };
     for(let si=0;si<stairs.length;si++){
-      const stair=stairs[si],data=buildStairMeshData(view,stair),sid=`${prefix}StairMesh_${String(si+1).padStart(3,'0')}`;
+      const stair=stairs[si],data=buildStairMeshData(view,stair,building.floors[fi+1]?.stairs),sid=`${prefix}StairMesh_${String(si+1).padStart(3,'0')}`;
       if(data.solids){addSolidStair(stair,data,si,sid);continue;}
       const stairRes=arrayMeshResource(data.mesh,matStairs,sid,data.style==='steps'?'Steps':'Ramp');if(stairRes)resources.push(stairRes.text);
       const blockerId=`${prefix}UnderStairMesh_${String(si+1).padStart(3,'0')}`;

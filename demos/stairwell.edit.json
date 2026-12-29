@@ -1,5 +1,5 @@
 {"version": 1,
- "points": {"hallStair": {"x": -4.4, "z": 3}, "backStair": {"x": 1, "z": -0.9}, "spiral": {"x": 3.7, "z": 2.8}},
+ "points": {"hallStair": {"x": -4.4, "z": 3}, "backStair": {"x": 1, "z": -0.9}, "spiral": {"x": 3.6, "z": 2.8}},
  "operations": [
   {"op": "building.update", "value": {"name": "Stairwell demo", "sceneName": "stairwell_demo", "roof": {"type": "none"}}},
   {"op": "floor.update", "floorId": "floor_1", "value": {"label": "Ground", "wallHeight": 3}},
@@ -15,7 +15,7 @@
   {"op": "stair.guard", "floorId": "floor_1", "id": "l-stair"},
   {"op": "stair.add", "floorId": "floor_2", "id": "u-stair", "value": {"label": "Back stair", "shape": "u", "turn": "right", "entrance": "backStair", "direction": "north", "width": 1.1, "run": 3.7, "gap": 0.1, "style": "steps", "steps": 18}},
   {"op": "stair.guard", "floorId": "floor_2", "id": "u-stair"},
-  {"op": "stair.add", "floorId": "floor_2", "id": "spiral-stair", "value": {"label": "Spiral stair", "shape": "spiral", "turn": "right", "entrance": "spiral", "direction": "north", "width": 2.4, "steps": 16}},
+  {"op": "stair.add", "floorId": "floor_2", "id": "spiral-stair", "value": {"label": "Spiral stair", "shape": "spiral", "turn": "right", "entrance": "spiral", "direction": "north", "width": 2.7, "steps": 16}},
   {"op": "stair.guard", "floorId": "floor_2", "id": "spiral-stair"},
   {"op": "stair.add", "floorId": "floor_3", "id": "roof-ladder", "value": {"label": "Roof ladder", "style": "ladder", "x": -4, "z": -2.5, "direction": "north"}},
   {"op": "stair.guard", "floorId": "floor_3", "id": "roof-ladder"},

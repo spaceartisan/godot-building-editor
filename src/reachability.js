@@ -1,6 +1,6 @@
 import { elevatorFloorRange, elevatorFootprint, elevatorSize } from './elevators.js';
 import { floorView, floorElevation, stairFootprint, rectValid, platformStepBoxes, stairOpenings, wallHeightFor } from './model.js';
-import { isLadder, isStraightFlight, stairBlockedRects, stairEnds } from './stair-layouts.js';
+import { isLadder, isStraightFlight, spiralPostRects, stairBlockedRects, stairEnds } from './stair-layouts.js';
 import { inspectFloorCoverage } from './diagnostics.js';
 import { areaPoints } from './polygon-areas.js';
 import { wallTypeFor, sampleWallType } from './wall-types.js';
@@ -168,6 +168,8 @@ export function analyzeReachability(building,options={}){
     // Stair flights occupy their footprint on their own floor; elevator shafts on every floor they serve.
     // A ladder leaves the floor of its hatch free: the climber stands there.
     for(const s of view.stairs)for(const r of isStraightFlight(s)?[stairFootprint(s)]:stairBlockedRects(s))forCells(r,isStraightFlight(s)?clear:(k,c)=>{if(inside(r,c)||isLadder(s))clear(k);});
+    // The post of a spiral goes on past the floor it climbs to.
+    for(const s of building.floors[fi-1]?.stairs||[])for(const r of spiralPostRects(s))forCells(r,(k,c)=>{if(inside(r,c))clear(k);});
     for(const e of building.elevators||[]){const {bottom,top}=elevatorFloorRange(building,e);if(fi>=bottom&&fi<=top)forCells(elevatorFootprint(e),clear);}
     // Walls and railings block, inflated by the walker radius; doors and
     // empty passages reopen their clear span.

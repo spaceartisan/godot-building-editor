@@ -1,12 +1,14 @@
 import { floorView, stairOpeningFootprint, wallLength } from './model.js';
-import { isStraightFlight, stairOpeningEdges } from './stair-layouts.js';
+import { isStraightFlight, stairEnds, stairOpeningEdges, stairOpeningRects, stairShape } from './stair-layouts.js';
 
 // Railings around the opening a stair cuts in the floor above: both long
 // sides and the entry end, on the model's opening footprint (0.06 m outside
 // the flight, flush at the top landing, which stays open). Turning stairs and
 // spirals are railed along every edge of their opening but the arrival; a side
 // with two edges numbers the second (`...-west-2`). Sides already
-// closed by a wall or railing along them are skipped. Shared by the web
+// closed by a wall or railing along them are skipped, and where a stair of the
+// floor above starts over the opening (stairs stacked in a stairwell) its
+// entrance stays open. Shared by the web
 // stair panel's Guard opening and the stair.guard transaction.
 export const GUARD_DEFAULTS={height:1.0,style:'two_rail'};
 const SIDE_NAMES={minX:'west',maxX:'east',minZ:'north',maxZ:'south'};
@@ -19,6 +21,22 @@ function closedBy(segment,lines,reach){
     const t=p=>(p.x-segment.a.x)*d.x+(p.z-segment.a.z)*d.z,lo=Math.max(0,Math.min(t(l.a),t(l.b))),hi=Math.min(len,Math.max(t(l.a),t(l.b)));
     return hi-lo>=.8*len;
   });
+}
+// The parts of an edge left to rail beside the entrances of the stairs that
+// start there and climb over the opening, whose first step closes the gap.
+function besideEntrances({a,b},stair,upperStairs){
+  const length=Math.hypot(b.x-a.x,b.z-a.z),d={x:(b.x-a.x)/length,z:(b.z-a.z)/length},over=stairOpeningRects(stair);
+  let parts=[[0,length]];
+  for(const next of upperStairs){
+    // A spiral's own post closes the rest of its entrance.
+    const {bottom}=stairEnds(stairShape(next)==='spiral'?{...next,postRadius:undefined}:next),{dir}=bottom,ahead={x:bottom.x+dir.x*.3,z:bottom.z+dir.z*.3};
+    if(Math.abs(d.x*dir.x+d.z*dir.z)>1e-6||Math.abs((bottom.x-a.x)*dir.x+(bottom.z-a.z)*dir.z)>.12)continue;
+    if(!over.some(r=>ahead.x>r.minX&&ahead.x<r.maxX&&ahead.z>r.minZ&&ahead.z<r.maxZ))continue;
+    const t=(bottom.x-a.x)*d.x+(bottom.z-a.z)*d.z,lo=t-bottom.width/2,hi=t+bottom.width/2;
+    parts=parts.flatMap(([from,to])=>hi<=from||lo>=to?[[from,to]]:[[from,lo],[hi,to]].filter(([p,q])=>q-p>.15));
+  }
+  const at=t=>({x:a.x+d.x*t,z:a.z+d.z*t});
+  return parts.map(([from,to])=>from===0&&to===length?{a,b}:{a:from===0?a:at(from),b:to===length?b:at(to)});
 }
 export function stairGuardRailings(building,floorIndex,stairId,{idPrefix,height=GUARD_DEFAULTS.height,style=GUARD_DEFAULTS.style,label}={}){
   const floor=building.floors?.[floorIndex],upper=building.floors?.[floorIndex+1];
@@ -43,8 +61,12 @@ export function stairGuardRailings(building,floorIndex,stairId,{idPrefix,height=
     const seg={a,b};
     if(Math.hypot(b.x-a.x,b.z-a.z)<=.15)continue; // shorter than a railing can be
     if(closedBy(seg,walls,wallReach)){skipped.push({side:name,by:'wall'});continue;}
-    if(closedBy(seg,upper.railings||[],.05)){skipped.push({side:name,by:'railing'});continue;}
-    railings.push({id:`${prefix}-${name}`,label:`${base} ${name.replace('-',' ')}`,a:{...seg.a},b:{...seg.b},height,style});
+    const parts=besideEntrances(seg,stair,upper.stairs||[]);
+    if(!parts.length)skipped.push({side:name,by:'stair'});
+    parts.forEach((q,i)=>{
+      if(closedBy(q,upper.railings||[],.05))skipped.push({side:name,by:'railing'});
+      else railings.push({id:`${prefix}-${name}${i?'-b':''}`,label:`${base} ${name.replace('-',' ')}${i?' b':''}`,a:{...q.a},b:{...q.b},height,style});
+    });
   }
   const taken=new Set(['walls','openings','lights','markers','stairs','regions','slabs','platforms','railings'].flatMap(k=>(upper[k]||[]).map(o=>o.id)));
   const clash=railings.find(q=>taken.has(q.id));

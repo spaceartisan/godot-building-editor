@@ -24,6 +24,11 @@ An AI rebuilt a fast-food restaurant, a log cabin and a diner with a service gar
 
 ### Also in 1.5.0
 
+- **Smoother spirals and stacked stairs** (Crownfall, checked with walking bodies in Godot):
+  - **No more catching on seams.** A body with a wide `safe_margin` (0.02, Jolt) stopped on the way up a spiral, at the hidden edges between its convex pieces. The pieces now overlap, in Godot and in the `.glb`. L and U stairs did not catch and are unchanged.
+  - **A real centre post.** Spirals take `postRadius` (web **Post radius**). New ones get up to 0.45 m by default, because the treads beside the old 0.1 m post are too steep to climb. The post goes on 1.05 m above the floor like a newel, or joins the spiral stacked on it. With `entrance`, a new spiral's centre shifts by half its post radius.
+  - **`stair.guard` leaves the next stair's entrance open**, for every kind of stair stacked in a stairwell; it used to rail across it. Remove a `railing.remove` that worked around this: that rail no longer exists.
+  - Spirals already saved in a building file export exactly as before until `postRadius` is set; rebuilding from a recipe gives the new ones.
 - **Detailed elevators.** New elevators have door frames, grooved sills, call buttons and floor displays at the landings; panelled walls, trim, handrails, ceiling light panels and a control panel with a button per stop in the car; raised door panels; guide rails, brackets, floor beams and door tracks in the shaft. One shared module (`src/elevator-detail.js`) for the CLI, the web editor's preview and **Detail** field, Godot and Unreal. The fittings have no collision and the shaft, car, doors, anchors and metadata under them are unchanged. `detail: "plain"` leaves them out; buildings saved before this have no `detail`, stay plain and export byte-identical. Plain renders tint the lift's surfaces so they can be told apart. Demo: `demos/lift_lobby.edit.json`.
 - **Fixed: `hide` in Unreal renders** now reaches nodes inside door and elevator scenes (`*DoorLeft`), as in Godot. `renders.json` records how many nodes each view's `hide` matched (`hidden`), in both engines.
 - **Godot and Unreal get the same features.** The repository now serves both engines (AGENTS.md):

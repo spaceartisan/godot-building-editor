@@ -44,7 +44,7 @@ Every web editing capability has a transaction: markers (`marker.*`), Floor Foot
 
 Wall types and doorway shapes are shared building-level definitions: `wallType.add/update/remove` and `openingShape.add/update/remove` match the web **Wall types** and **Doorway shapes** dialogs, and `wall.add/update` assign `wallTypeId` with `inwardSide` or `inwardToward: {x, z}`. `inspect --entities` lists `wallTypes`, `openingShapes`, per-floor `railings` and `lights`, and `profileInward`: each shaped wall's resolved inward plan direction. See [TRANSACTIONS.md](TRANSACTIONS.md).
 
-`stair.update` edits existing stair definitions within their owning `floorId`, preserving the adjacent upper-floor connection. `inspect --entities` includes authored `stairs`, and `inspection.floors[].stairs` reports connected levels, slope, step dimensions and footprints. Edit results include `stairChanges` for final before/after reviews, including effects from combined floor edits. See [TRANSACTIONS.md](TRANSACTIONS.md) for accepted fields and limits.
+`stair.update` edits existing stair definitions within their owning `floorId`, preserving the adjacent upper-floor connection. `inspect --entities` includes authored `stairs`, and `inspection.floors[].stairs` reports connected levels, slope, step dimensions and footprints (and a spiral's `postRadius`). Edit results include `stairChanges` for final before/after reviews, including effects from combined floor edits. See [TRANSACTIONS.md](TRANSACTIONS.md) for accepted fields and limits.
 
 `inspect --json` returns one object per input under `results`, with the summary in `inspection` (not `inspections`):
 

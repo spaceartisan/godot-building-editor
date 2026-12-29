@@ -54,9 +54,10 @@ node cli.mjs edit examples/stair_ramp_north.building.json --ops examples/transac
 node cli.mjs edit examples/stair_ramp_north.building.json --ops examples/transactions/add-third-floor.edit.json --out ../third-floor.building.json --warnings-as-errors
 node cli.mjs export ../third-floor.building.json --out ../third-floor-assets --warnings-as-errors
 node cli.mjs godot-check --assets ../third-floor-assets --godot /absolute/path/to/godot --require-collision
+node cli.mjs godot-check ../third-floor.building.json --godot /absolute/path/to/godot --walk
 ```
 
-The engine command needs an existing Godot 4 executable; replace the placeholder path. PNG previews need the optional canvas dependency described in [CLI.md](CLI.md). Neither is needed for basic CLI editing/exporting. Input files are never rewritten and existing outputs are never silently overwritten.
+The last command walks a character over every stair and through every door. The engine commands need an existing Godot 4 executable; replace the placeholder path. PNG previews need the optional canvas dependency described in [CLI.md](CLI.md). Neither is needed for basic CLI editing/exporting. Input files are never rewritten, and existing outputs only when you add `--replace`.
 
 The CLI edits the whole floor stack: `floor.add-top`/`remove-top`, `floor.insert` (basements and middle floors), `floor.duplicate`, `floor.move` and `floor.remove`, as the web Floor panel does. For tested recipes of features that are easy to miss (sliding doors, windows over a door, steps to the ground, roof terraces, split levels, L, U and spiral stairs, ladders, detailed and express lifts, a full game layer), copy from [demos/](demos/README.md). Saved doorway shapes can be assigned through transactions; use the web shape editor or JSON to define the shapes. Read [TRANSACTIONS.md](TRANSACTIONS.md) for operation fields, limits and report meanings.
 

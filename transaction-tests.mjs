@@ -52,6 +52,10 @@ try{
   console.log('PASS deterministic authoring, connected endpoint diffs, stable identities/references, footprint area and separate lighting shells');
 
   reject([op('wall.update','wall_2',{a:{x:0,z:0}})],/Unknown field/);
+  // Errors teach: the accepted fields and operations are named.
+  reject([op('light.add','lamp',{x:0,z:0})],/Unknown field: x\. Accepted here: label, position, color, energy, range, shadows\"/);
+  reject([op('stair.create','s',{})],/Unknown operation: stair\.create\. Accepted: stair\.add, stair\.update, stair\.remove, stair\.guard\"/);
+  reject([op('door.add','d',{})],/Unknown operation: door\.add\. Operations start with one of: .*opening.*, group, room\"/);reject([op('crenellation.add','d',{})],/Unknown operation/);
   reject([op('wall.add','wall_2',{a:{x:0,z:0},b:{x:1,z:0}})],/already exists/);
   reject([op('wall.add','duplicate',{a:{x:-6,z:-4},b:{x:6,z:-4}})],/overlaps/);
   reject([op('wall.update','missing',{label:'test'})],/Unknown wall/);

@@ -118,6 +118,7 @@ Multiple inputs use separate subdirectories named after input files.
 Shell expands globs; unmatched literal globs are reported as missing files.
 Validate --out saves diagnostics even when checks fail; exit codes remain unchanged.
 Inputs are never rewritten, nor existing destinations unless --replace is given.
+Missing a feature? LLM_GUIDE.md starts with a list of often-requested ones that exist.
 Exit codes: 0 success, 1 validation/test failure, 2 usage, 3 I/O or dependency.
 Release-check cancellation: 130 SIGINT, 143 SIGTERM.
 `;
@@ -259,9 +260,9 @@ function artifacts(loaded,options,includeJson=false,notes=[]){
   }
   return entries;
 }
-function destination(value){
+function destination(value,replaceable=true){
   const out=path.resolve(value);
-  try{fs.lstatSync(out);throw new CliError(`Destination already exists; choose a new path: ${out}`,3);}catch(e){if(e.code!=='ENOENT')throw e;}
+  try{fs.lstatSync(out);throw new CliError(`Destination already exists; ${replaceable?'add --replace to replace a previous output, or ':''}choose a new path: ${out}`,3);}catch(e){if(e.code!=='ENOENT')throw e;}
   return out;
 }
 function canonicalLocation(value){
@@ -457,7 +458,7 @@ async function godotCheck(command,options,exported,loaded=[]){
 async function execute({command,options,files}){
   if(options.help)return {command,ok:true,help,exitCode:0};
   if(command==='release-check'){
-    const out=options.out?destination(options.out):null;
+    const out=options.out?destination(options.out,false):null;
     if(out){try{assertExternalReport(root,out);}catch(e){throw new CliError(e.message,2);}}
     const controller=new AbortController();let interruptCode=130;
     const interrupt=()=>controller.abort(),terminate=()=>{interruptCode=143;controller.abort();};
@@ -585,7 +586,7 @@ async function execute({command,options,files}){
   const response={command,ok:exitCode===0,results:loaded.map(d=>({...publicDocument(d),...(d.reachability?{reachability:d.reachability}:{})})),exitCode};
   if(command==='validate'){
     if(options.out){
-      const out=destination(options.out);
+      const out=destination(options.out,false);
       if(files.some(file=>canonicalLocation(file)===canonicalLocation(out)))throw new CliError('Report destination must differ from every input path',3);
       // Portable report: input paths relative to the report's own directory.
       const report=createCheckReport(loaded.map(d=>({...d,file:path.relative(path.dirname(out),d.file).split(path.sep).join('/')||path.basename(d.file),building:d.building||d.rawBuilding,validationStage:d.building?'prepared-document':d.rawBuilding!==undefined?'raw-document':'unreadable-input'})),{warningsAsErrors:!!options['warnings-as-errors']});
@@ -600,7 +601,7 @@ async function execute({command,options,files}){
     }});return response;
   }
   if(exitCode)return response; // All input documents must pass before any write.
-  const out=options.replace&&command!=='preview'?replaceableExport(options.out,command,files):destination(options.out);
+  const out=options.replace&&command!=='preview'?replaceableExport(options.out,command,files):destination(options.out,command!=='preview');
   if(command==='preview')response.preview=await preview(loaded,options,out);
   else{
     const notes=[],entries=artifacts(loaded,options,options['include-json'],notes);

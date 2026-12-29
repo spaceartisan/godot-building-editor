@@ -24,7 +24,7 @@ const fail=(message,path)=>{throw new TransactionError(message,path);};
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 function keys(value,allowed,where){
   if(!object(value))fail('Expected an object',where);
-  for(const key of Object.keys(value))if(!allowed.includes(key))fail(`Unknown field: ${key}`,`${where}/${key}`);
+  for(const key of Object.keys(value))if(!allowed.includes(key))fail(`Unknown field: ${key}. Accepted here: ${allowed.join(', ')}`,`${where}/${key}`);
 }
 function text(value,where,empty=false){if(typeof value!=='string'||(!empty&&!value.trim())||value.length>1024)fail('Expected text of at most 1024 characters'+(empty?'':' (nonempty)'),where);}
 function number(value,where,min=-1e6,max=1e6){if(typeof value!=='number'||!Number.isFinite(value)||value<min||value>max)fail(`Expected a finite number in [${min}, ${max}]`,where);}
@@ -227,7 +227,7 @@ export function validateTransaction(transaction){
     const [kind,action,...extra]=op.op.split('.');
     if(kind==='room'){
       // room.add: the web Room tool, a closed rectangle of four walls.
-      if(action!=='add'||extra.length)fail(`Unknown operation: ${op.op}`,p);
+      if(action!=='add'||extra.length)fail(`Unknown operation: ${op.op}. Accepted: room.add (it makes four walls; edit those with wall.*)`,p);
       keys(op,['op','id','floorId','value'],p);text(op.id,`${p}/id`);text(op.floorId,`${p}/floorId`);
       keys(op.value,[...rectKeys,'role','height','wallTypeId','label'],`${p}/value`);
       for(const k of rectKeys){if(!Object.hasOwn(op.value,k))fail(`Missing required field: ${k}`,`${p}/value`);number(op.value[k],`${p}/value/${k}`);}
@@ -236,8 +236,9 @@ export function validateTransaction(transaction){
       for(const k of ['wallTypeId','label'])if(op.value[k]!==undefined)text(op.value[k],`${p}/value/${k}`);
       return;
     }
+    if(!Object.hasOwn(fields,kind)&&kind!=='group'||kind==='crenellation')fail(`Unknown operation: ${op.op}. Operations start with one of: ${[...Object.keys(fields).filter(k=>k!=='crenellation'),'group','room'].join(', ')}`,p);
     const actions=kind==='floor'?['update','add-top','remove-top','insert','duplicate','move','remove']:kind==='building'?['update']:kind==='group'?['move']:['add','update','remove',...(kind==='wall'?['move-endpoint','crenellate','split']:kind==='stair'?['guard']:[])];
-    if(extra.length||!(Object.hasOwn(fields,kind)||kind==='group')||!actions.includes(action))fail(`Unknown operation: ${op.op}`,p);
+    if(extra.length||!actions.includes(action))fail(`Unknown operation: ${op.op}. Accepted: ${actions.map(a=>`${kind}.${a}`).join(', ')}`,p);
     if(kind==='group'){
       // group.move: the web Move selection / group drag, on one floor.
       keys(op,['op','floorId','items','delta','connected'],p);text(op.floorId,`${p}/floorId`);

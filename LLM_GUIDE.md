@@ -2,6 +2,38 @@
 
 Applies to executable version **1.5.0**, building schemas through **10**, transaction format **1**, and check-report format **1**. Start with `node cli.mjs --version` and `node cli.mjs --help` in the installed package; use its implementation and current guides over remembered behavior from older releases.
 
+## Look here first: often asked for, already here
+
+Game projects keep asking for these, or build their own version, and all of them exist. Check this list before you write a workaround, a post-export script or a feature request. Details are in the linked file, or in this guide: search the section named for the words in bold.
+
+| You want | Use | More |
+| --- | --- | --- |
+| Go from a recipe to a building in one step, and run it again | `new --ops RECIPE --out FILE --replace` | [CLI.md](CLI.md) |
+| **Export again** into the same folder without losing `markers.json` or `.import` files | `export FILE --out DIR --replace`: only the export's own files are replaced | [CLI.md](CLI.md) |
+| Less output | `--quiet`, or `--json` for one result object | [CLI.md](CLI.md) |
+| Place a door or window without working out `t` | `"at": {"x": 0, "z": 5}` | [demos/](demos/README.md) |
+| Name a coordinate once; four walls in one operation | the recipe's top-level `points`; `room.add` | [TRANSACTIONS.md](TRANSACTIONS.md) |
+| Double doors, sliding doors, garage doors | `leaves: 2` on `exterior`, `room` or `sliding`; `doorStyle: "sliding"`; `doorStyle: "rollup"` | §5, **Door style** |
+| Find the front door; place ramps, AI goals or lights outside | `mainEntrance: true`; `inspect --json` → `results[0].inspection.entrances` and `.lights`; `Threshold` markers in the export | §5, **Entrances** |
+| Windows above a door or shopfront on one storey | A second opening on the same wall with a higher `sill` | [demos/](demos/README.md) |
+| A different floor, ceiling or wall finish per room | `building.update` `{slabsByRoom: true}`, then game-layer `nodeMaterials` | §5, **finishes per room** |
+| Materials, door scripts, door sensors and physics layers on every export | `--game-layer FILE`: `materials`, `nodeMaterials` by `part`, `scripts`, `doorChildren`, `collision`. It lists the surfaces you left without a material | [GAME_LAYER.md](GAME_LAYER.md) |
+| Know what a mesh is (roof, post, floor, wall) without guessing from its name | `metadata/building_part`, in Unreal too; `building_floor_id`, `building_opening_id` | §4, **Exported node and file names** |
+| File names that stay when the building is renamed | `building.update` `{sceneName}` | §4 |
+| Porch, deck, steps down to the ground, a porch roof of its own | `platform.add` with `kind: "porch"`, `steps: {edge, base}`, `roofStyle: "lean-to"` | §5, **Porch** |
+| Parapet, walkable roof, mansard roof | §5 has a recipe for each | §5, **Flat roof with a parapet**, **Open walks**, **Mansard** |
+| L, U and spiral stairs, ladders, guards round the opening | `stair.add` with `shape` or `style: "ladder"`; `stair.guard` | [TRANSACTIONS.md](TRANSACTIONS.md) |
+| Prove a player can walk it, with your player's size | `godot-check FILE --walk`, `unreal-check FILE --walk` | §5, **Walk every finished building** |
+| Check routes at your agent's radius; accept a sealed roof | `validate --reachability --walker-radius M`; `floor.update` `{unreachableOk: true}` | §5, **Route check** |
+| Check the export the game really uses | `godot-check FILE --game-layer LAYER --project GODOT_PROJECT`; a missing `res://` file is named with the place it was looked for | [CLI.md](CLI.md) |
+| See the building | `godot-check FILE --render --out DIR --replace`. `preview` makes quick PNGs once `@napi-rs/canvas` is installed (`npm install` does not fetch it) | [PREVIEWS.md](PREVIEWS.md) |
+| Normal maps and triplanar materials without tangent warnings | Every surface has tangents. If a game still logs the warning, export its buildings again | §4, **Mesh data** |
+| Put it into an Unreal level | `export --format glb`, `unreal-import` | [GLTF.md](GLTF.md) |
+
+An error is part of the documentation: an unknown field or operation lists the ones accepted there.
+
+**Not available yet** (on the [roadmap](ROADMAP.md), so plan around them): mirrored variants of a plan, a merged or exterior-only mesh for distant buildings, one simple collision shape per roof, the route graph as data, checking several buildings on one site, platform steps on more than one edge, a freestanding outdoor ramp or plinth, a `default` material key, a facing on markers, chosen porch post positions, one opening across a wall junction, and framed windows in leaning walls.
+
 ## 1. Establish the task and source
 
 Distinguish editing a user's building from maintaining the editor itself. For a building edit, identify the actual `.building.json`, desired result, dimensions and intentional openings. For tool cleanup, reproduce the behavior in current code and preserve existing capabilities. The current development direction is cleanup of the web tool and CLI; expansion entries in the roadmap are deferred.
@@ -34,9 +66,9 @@ Know the scope before planning. The tool makes the building shell; materials, na
 | Markers, Floor Footprints, manual floors/ceilings | `marker.*`, `slab.*` (Floor Footprints), `manualFloor.*`/`manualCeiling.*` (building-level, absolute `topY`) | Manual surfaces keep absolute heights when floors change |
 | Move a selection | `group.move` (`items`, `delta`, `connected`) | Same guards as the web Move selection |
 | Inspect appearance | Web 3D preview; CLI `preview` with floor/roof views, comparisons and overlays | Optional canvas dependency for PNGs; no CLI plan/collision-overlay mode |
-| Generate Godot assets | `export FILE --out NEW_DIR`, `package FILE --out NEW.zip`; optional `--game-layer FILE` ([GAME_LAYER.md](GAME_LAYER.md)) | Retain relative door dependencies; materials empty unless a game layer assigns them |
+| Generate Godot assets | `export FILE --out DIR`, `package FILE --out FILE.zip`; `--replace` to export again onto the same output; optional `--game-layer FILE` ([GAME_LAYER.md](GAME_LAYER.md)) | Retain relative door dependencies; materials empty unless a game layer assigns them |
 | Assets for Unreal Engine 5 | `export FILE --format glb --out NEW_DIR` (web **Export .glb**), then `unreal/building_studio_setup.py` in Unreal, or `unreal-import FILE.glb --project P.uproject --content /Game/… --level /Game/… [--location X,Y,Z] [--yaw DEG] --replace` to import, place, set up and save headless into an existing level (the web route: **Export .glb**, then `unreal/building_studio_import.py` from the Output Log); check with `unreal-check --assets DIR` ([GLTF.md](GLTF.md)) | One `.glb` per building from the same scenes; the game layer's `unreal` block is applied in Unreal, not at export |
-| Verify exported assets | `godot-check --assets DIR --godot PATH`; add `--render --out NEW_DIR` for Godot screenshots | Resource checks; rendering needs a display or xvfb-run |
+| Verify exported assets | `godot-check --assets DIR --godot PATH`; add `--render --out NEW_DIR` for Godot screenshots | Resource checks; rendering on Linux needs a display or xvfb-run (Windows needs nothing) |
 | Prove that a player can walk through it | `godot-check FILE.building.json --walk` or `unreal-check FILE.building.json --walk`, with your player's `--walker-radius`, `--walker-height`, `--walker-slope` (and `--walker-margin` in Godot); web **Walk in Godot** / **Walk in Unreal** | Stairs, doors, platform steps, floor and headroom; not ladders, lift rides or furniture |
 
 Transactions support `building.update`, `floor.update/add-top/remove-top`, `wall.add/update/move-endpoint/crenellate/split/remove`, `room.add` (a rectangle of four walls, like the web Room tool), `stair.guard`, `floor.insert/duplicate/move/remove`, `group.move`, and `railing`, `light`, `marker`, `opening`, `roof`, `region`, `slab`, `stair`, `platform`, `manualFloor`, `manualCeiling`, `wallType`, `openingShape` add/update/remove. A recipe's top-level `points` names coordinates once for reuse in `a`/`b`/`at`/`point`/`polygon` (see TRANSACTIONS.md). Do not extrapolate new operation names from this pattern. Read the operation table for supported `value` fields and removal flags.
@@ -130,7 +162,7 @@ Blueprint and transaction JSON may start with one UTF-8 BOM. Parsing removes tha
 
 `--json` emits one response object; inspect the process exit code and `ok`. Do not parse human text to recover IDs. Codes are 0 success, 1 validation/test failure, 2 usage, 3 I/O/dependency failure; release cancellation uses 130/143. Fix usage errors by reading help, and dependency errors by checking the configured executable/module rather than retrying identical commands.
 
-Destinations must be new. Unknown/repeated flags are errors. There is no `--force`, `--strict`, `--output`, generic JSON Patch API or automatic dependency download. `--warnings-as-errors` is the supported strict policy; warnings retain their severity. Review intentional warnings instead of changing a design just to obtain a green result. If saving reviewed warnings is appropriate, explicitly use ordinary mode and disclose them.
+Existing outputs are refused unless you add `--replace`, which `new`, `edit`, `export`, `package`, `unreal-import` and the `--render` commands take (`preview` and saved reports always need a new path). Inputs are never overwritten. Unknown/repeated flags are errors. There is no `--force`, `--strict`, `--output`, generic JSON Patch API or automatic dependency download. `--warnings-as-errors` is the supported strict policy; warnings retain their severity. Review intentional warnings instead of changing a design just to obtain a green result. If saving reviewed warnings is appropriate, explicitly use ordinary mode and disclose them.
 
 `validate --out` deliberately saves diagnostics for invalid or missing inputs while retaining failure exit codes. Its saved file uses the portable check-report envelope; stdout retains the CLI command-response envelope. See [CHECK_REPORTS.md](CHECK_REPORTS.md). Targets are scoped navigation references and can be missing/ambiguous; they are not automatic repair instructions.
 

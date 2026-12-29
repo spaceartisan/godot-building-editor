@@ -260,7 +260,7 @@ function applyToScene(text,layer,kind){
 // A surface split off another one takes that one's material until a layer names
 // it, so layers written before the split keep their look. The Unreal setup
 // script has the same table.
-const SURFACE_FALLBACK={RevealFaces:'EdgeFaces'};
+const SURFACE_FALLBACK={RevealFaces:'EdgeFaces',TopRail:'Railing'};
 
 // files: the result of exportGodotFiles. Returns a copy with the layer applied.
 export function applyGameLayer(files,layer){

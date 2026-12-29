@@ -14,6 +14,7 @@ import {prepareDocument,inspectPlatform,inspectStair} from './src/diagnostics.js
 import {validateBuilding} from './src/validation.js';
 import {floorView,makeEmptyBuilding,subtractRectAreas} from './src/model.js';
 import {buildRailingMeshData,collisionParts,exportGodotFiles,floorRectanglesForView} from './src/exporter.js';
+import {applyGameLayer,gameLayerSurfaceGaps,parseGameLayer} from './src/game-layer.js';
 import {buildGlb} from './src/gltf-export.js';
 import {handrailSolids,platformStepRails} from './src/stair-handrails.js';
 import {RAILING_STYLES,stairLocal,stairOpeningRects} from './src/stair-layouts.js';
@@ -167,8 +168,44 @@ const reach=(solids,pick)=>solids.collision.flatMap(q=>q.points).map(pick);
   console.log('PASS glass, solid and cable: railings, flights, porch steps, joints, surfaces in the scene and the .glb, web panel');
 }
 {
+  // Closer pickets and a top rail on a surface of its own; without the settings nothing changes.
+  const line=(value={})=>({op:'railing.add',floorId:'floor_1',id:'q',value:{a:{x:-2,z:0},b:{x:2,z:0},style:'picket',...value}}),level=value=>buildRailingMeshData(edit([line(value)]).building.floors[0].railings[0]);
+  // Pickets are the only pieces 35 mm wide: 36 corners a box, 4 m long.
+  const middles=m=>[...new Set(m.vertices.filter(p=>Math.abs(Math.abs(p.z)-.02)<1e-6).map(p=>Math.round(p.x*1e4)/1e4))].sort((a,b)=>a-b).filter((x,i,l)=>i%2===0).map(x=>x+.0175),gaps=l=>l.slice(1).map((x,i)=>x-l[i]);
+  near(Math.max(...gaps(middles(level({picketSpacing:.1}).mesh))),.1,'10 cm apart',1e-3);assert.ok(Math.max(...gaps(middles(level().mesh)))>.26,'0.28 m by default');
+  const flight=h=>rails(edit([add({...KINDS.straight,x:0,z:0,handrail:{sides:'left',style:'picket',...h}})]).building).solids,uprights=q=>q.visual.filter(v=>{const x=v.points.map(p=>p.x);return Math.abs(Math.max(...x)-Math.min(...x)-.04)<1e-6;}).length;
+  {const n=[uprights(flight()),uprights(flight({picketSpacing:.13}))];assert.ok(n[0]<=16&&n[1]>=1.7*n[0]&&n[1]<=32,`two on every tread but at the posts: ${n}`);}
+  // The top rail moves to its own list and surface, slightly wider than the posts, and is not left behind on the other.
+  let d=level({topRailSurface:true});near(Math.max(...d.top.vertices.map(p=>p.z)),.045,'5 mm past the posts');near(Math.max(...d.top.vertices.map(p=>p.x)),2.045,'over the end post');near(Math.max(...d.mesh.vertices.map(p=>p.y)),1,'posts end inside it');assert.equal(level().top.vertices.length,0);
+  const plain=flight(),own=flight({topRailSurface:true});assert.equal(own.top.length+own.visual.length,plain.visual.length);assert.ok(own.top.length>=1&&plain.top.length===0);assert.deepEqual(own.collision,plain.collision);
+  // On a wall: the bar on TopRail, its brackets on Railing. Guards take both settings from the handrail, or their own.
+  const wall=id=>({op:'wall.add',floorId:id,id:id+'-w',value:{a:{x:-.7,z:2.4},b:{x:-.7,z:-2.4}}}),handrail={style:'picket',picketSpacing:.13,topRailSurface:true,wallRail:true},b=edit([wall('floor_1'),wall('up'),add({...KINDS.straight,x:0,z:0,handrail}),guard]).building,q=rails(b).solids;
+  const side=l=>l.filter(v=>v.points.every(p=>p.x<-.5)).length;assert.deepEqual([side(q.top),side(q.visual)>3],[3,true]);assert.ok(b.floors[1].railings.length&&b.floors[1].railings.every(r=>r.picketSpacing===.13&&r.topRailSurface===true));
+  const other=edit([add({...KINDS.straight,x:0,z:0,handrail}),{...guard,value:{picketSpacing:.2,topRailSurface:false}}]).building.floors[1].railings;assert.ok(other.every(r=>r.picketSpacing===.2&&!('topRailSurface' in r)));
+  const out=exportGodotFiles(b,{collision:true}),names=t=>(t.match(/"name": "TopRail"/g)||[]).length;assert.equal(names(out.tscn),1+b.floors[1].railings.length);assert.equal(names(exportGodotFiles(edit([add({...KINDS.straight,x:0,z:0,handrail:{}}),guard]).building,{}).tscn),0);
+  const glb=buildGlb([{name:out.tscnName,text:out.tscn},...out.doors.map(f=>({name:f.filename,text:f.tscn}))],out.tscnName).bytes,json=JSON.parse(Buffer.from(glb.buffer,glb.byteOffset+20,new DataView(glb.buffer,glb.byteOffset).getUint32(12,true)).toString('utf8'));assert.ok(json.materials.some(m=>m.name==='TopRail'));
+  // A game layer that does not name TopRail gives it the Railing material; the example in TRANSACTIONS.md works.
+  const layered=materials=>{const layer=parseGameLayer(JSON.stringify({version:1,materials})),t=applyGameLayer(out,layer).tscn,ids=Object.fromEntries([...t.matchAll(/path="([^"]+)" id="([^"]+)"/g)].map(m=>[m[2],m[1]]));return [[...t.matchAll(/"material": ExtResource\("([^"]+)"\),\n"name": "TopRail"/g)].map(m=>ids[m[1]]),gameLayerSurfaceGaps(out,layer).includes('TopRail')];};
+  let [found,gap]=layered({Railing:'res://steel.tres'});assert.ok(found.length===names(out.tscn)&&found.every(p=>p==='res://steel.tres')&&!gap);[found]=layered({Railing:'res://steel.tres',TopRail:'res://oak.tres'});assert.ok(found.every(p=>p==='res://oak.tres'));
+  const doc=fs.readFileSync(path.join(root,'TRANSACTIONS.md'),'utf8').split('### Railing styles')[1].match(/```json\r?\n([\s\S]*?)```/)[1];assert.equal(edit(JSON.parse(doc)).building.floors[0].railings[0].picketSpacing,.13);
+  // Porch steps too. Defaults are not stored; null clears; wrong values are refused everywhere.
+  const deck=h=>edit([{op:'platform.add',floorId:'floor_1',id:'p',value:{kind:'deck',minX:8,maxX:12,minZ:-2,maxZ:2,steps:{edge:'maxZ',base:-.54,handrail:h}}}]);assert.ok(platformStepRails(floorView(deck({topRailSurface:true}).building,0),deck({topRailSurface:true}).building.floors[0].platforms[0]).solids.top.length>=2);
+  const r=edit([line({picketSpacing:.1,topRailSurface:true})]).building,cleared=edit([{op:'railing.update',floorId:'floor_1',id:'q',value:{picketSpacing:null,topRailSurface:false}}],r).building;assert.deepEqual(cleared.floors[0].railings[0],edit([line()]).building.floors[0].railings[0]);
+  for(const [value,re] of [[{picketSpacing:.02},/0.08 to 0.5 m/],[{picketSpacing:'close'},/0.08 to 0.5 m/],[{topRailSurface:'oak'},/true or false/]]){
+    for(const t of [edit([line(value)]),deck(value),edit([add({...KINDS.straight,x:0,z:0,handrail:value})]),edit([add({...KINDS.straight,x:0,z:0}),{...guard,value}])]){assert.equal(t.ok,false);assert.match(JSON.stringify(t.errors),re);}
+    const broken=structuredClone(r);Object.assign(broken.floors[0].railings[0],value);assert.match(JSON.stringify(validateBuilding(broken).errors),re);
+  }
+  // Web: the railing panel and the stair panel give what the operations do.
+  const e=await createEditorHarness(),panel=()=>e.$('#selection-form').children,set=async(label,value)=>{const i=panel().find(n=>n.textContent.startsWith(label)).querySelector('input');i.value=value;await i.dispatch('change');},tick=async at=>{const i=panel().filter(n=>n.className.includes('checkbox')).at(at).querySelector('input');i.checked=true;await i.dispatch('change');};
+  await e.loadBuildingData(structuredClone(edit([line()]).building));e.chooseSelection({type:'railing',id:'q'});await set('Picket spacing',.1);await tick(-1);assert.deepEqual(e.snapshot().floors[0].railings[0],r.floors[0].railings[0]);
+  await set('Picket spacing',3);assert.equal(e.snapshot().floors[0].railings[0].picketSpacing,.1,'refused');assert.match(e.$('#status-text').textContent,/0.08 to 0.5 m/);
+  await e.loadBuildingData(structuredClone(edit([add({...KINDS.straight,x:0,z:0,handrail:{style:'picket'}})]).building));e.chooseSelection({type:'stair',id:'s'});await set('Picket spacing',.13);await tick(-2);
+  assert.deepEqual(e.snapshot().floors[0].stairs[0].handrail,{sides:'auto',height:1,style:'picket',picketSpacing:.13,topRailSurface:true});
+  console.log('PASS picket spacing and top rail surface: railings, flights, walls, guards, porch steps, scene, .glb, refusals, web panels');
+}
+{
   const bad=(value,re)=>{const r=edit([add({x:0,z:0,...value})]);assert.equal(r.ok,false,JSON.stringify(value));assert.match(JSON.stringify(r.errors),re);};
-  bad({...KINDS.straight,handrail:'both'},/handrail must be an object such as/);bad({...KINDS.straight,handrail:{side:'left'}},/Unknown handrail field: side. Accepted: sides, height, style, wallRail/);
+  bad({...KINDS.straight,handrail:'both'},/handrail must be an object such as/);bad({...KINDS.straight,handrail:{side:'left'}},/Unknown handrail field: side. Accepted: sides, height, style, wallRail, picketSpacing, topRailSurface/);
   bad({...KINDS.straight,handrail:{sides:'inner'}},/auto, both, left, right/);bad({...KINDS.straight,handrail:{height:3}},/0.4 to 2 m/);bad({...KINDS.straight,handrail:{style:'wood'}},/two_rail, picket, cross_brace, glass, solid, cable/);
   bad({style:'ladder',handrail:{}},/ladder has no handrail/);bad({...KINDS.spiral,handrail:{sides:'right'}},/inside of a spiral is its post/);bad({...KINDS.straight,width:.6,handrail:{}},/only 0.42 m to walk between/);
   const made=edit([add({...KINDS.spiral,x:0,z:0,handrail:{sides:'left'}})]).building,update=(value,b)=>{const r=edit([{op:'stair.update',floorId:'floor_1',id:'s',value}],b);assert.equal(r.ok,true,JSON.stringify(r.errors));return r.building;};

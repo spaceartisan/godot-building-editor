@@ -48,7 +48,7 @@ for(const name of recipes){
   const w=built['stairwell.edit.json'],stairs=w.floors.flatMap(q=>q.stairs);
   assert.deepEqual(stairs.map(q=>q.shape??q.style),['l','u','spiral','ladder'],'every kind of stair');
   assert.deepEqual(stairs.map(q=>q.handrail?.style),['picket','cable','two_rail',undefined],'handrails on every flight');
-  assert.ok(w.floors[1].railings.every(q=>q.style==='picket'),'the guard matches its handrail');
+  assert.ok(w.floors[1].railings.every(q=>q.style==='picket'&&q.picketSpacing===.13&&q.topRailSurface),'the guard matches its handrail');
   assert.ok(w.floors.slice(1).every(q=>q.railings.some(r=>r.id.includes('-guard-'))),'every opening is guarded');
   assert.deepEqual(built['lift_lobby.edit.json'].elevators.map(q=>[q.id,q.detail,q.skipFloorIds??[]]),[['passenger','detailed',['plant']],['service','plain',[]]]);
   console.log(`PASS demos: ${recipes.length} recipes build with no warnings and show their features; the demo game layer covers every exported surface`);

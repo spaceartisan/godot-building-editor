@@ -13,8 +13,8 @@ import { higherFloorBlockerRectangles, exteriorFootprintRectangles, unionRectAre
 import { splitRevealFaces } from './reveal-faces.js';
 import { wallSolidPlanes, unionFaceWriter, junctionMiters } from './wall-union.js';
 import { stairOpenings, platformStepBoxes } from './model.js';
-import { handrailSolids, platformStepRails, railingInfill } from './stair-handrails.js';
-import { RAILING_STYLES, isLadder, isStraightFlight, ladderClimb, outward, rampCollision, stairShape, stairSolids } from './stair-layouts.js';
+import { handrailSolids, platformStepRails, railingInfill, TOP_RAIL_EXTRA } from './stair-handrails.js';
+import { PICKET_SPACING, RAILING_STYLES, isLadder, isStraightFlight, ladderClimb, outward, rampCollision, stairShape, stairSolids } from './stair-layouts.js';
 import { assertValidBuilding } from './validation.js';
 import { exportProfile, lightGroupFor } from './profiles.js';
 
@@ -1292,7 +1292,7 @@ function doorSceneDescriptors(building) {
 // The handrail of a stair as meshes and convex collision (stair-handrails.js).
 export function buildHandrailMeshData(view,stair,upper=null){
   const solids=handrailSolids(view,stair,storyHeight(view),upper);
-  return solids&&{mesh:solidsMesh(solids.visual),glass:solidsMesh(solids.glass),collision:solids.collision};
+  return solids&&{mesh:solidsMesh(solids.visual),top:solidsMesh(solids.top),glass:solidsMesh(solids.glass),collision:solids.collision};
 }
 function solidsMesh(list,w=meshWriter()){
   for(const {points,faces} of list)for(const {indices,normal:n} of faces){
@@ -1549,7 +1549,11 @@ export function buildRailingMeshData(railing) {
   const makeBox=(cx,cy,cz,sx,sy,sz)=>addLocalBoxToMesh(writer,{x:sx,y:sy,z:sz},{x:cx,y:cy,z:cz});
 
   // All variants keep a top rail and structural posts.
-  makeBox(0,topY,0,len,0.06,railW);
+  // A top rail on its own surface is a little wider than the posts and reaches
+  // over the end ones, so that no two faces with different materials are flush.
+  const top=meshWriter(),own=railing.topRailSurface===true;
+  if(own)addLocalBoxToMesh(top,{x:len+postW+TOP_RAIL_EXTRA,y:0.06,z:railW+TOP_RAIL_EXTRA},{x:0,y:topY,z:0});
+  else makeBox(0,topY,0,len,0.06,railW);
   const posts=Math.max(2,Math.ceil(len/1.4)+1);
   for(let i=0;i<posts;i++){
     const t=posts===1?0:i/(posts-1),x=-len/2+len*t;
@@ -1561,7 +1565,7 @@ export function buildRailingMeshData(railing) {
   }else if(style==='picket'){
     // Denser, slimmer balusters with a low bottom rail.
     makeBox(0,h*.18,0,len,0.055,railW*.8);
-    const count=Math.max(3,Math.ceil(len/.28)+1);
+    const count=Math.max(3,Math.ceil(len/(Number(railing.picketSpacing)||PICKET_SPACING))+1);
     for(let i=1;i<count-1;i++){
       const x=-len/2+len*i/(count-1);
       makeBox(x,h*.56,0,.035,h*.76,.04);
@@ -1578,7 +1582,7 @@ export function buildRailingMeshData(railing) {
   }
   const fill=railingInfill([{x:-len/2,y:0,z:0},{x:len/2,y:0,z:0}],h,style);
   solidsMesh(fill.visual.map(outward),writer);
-  return {mesh:writer,glass:solidsMesh(fill.glass.map(outward)),style};
+  return {mesh:writer,top,glass:solidsMesh(fill.glass.map(outward)),style};
 }
 
 
@@ -2221,7 +2225,7 @@ shape = SubResource("${shapeId}")`);
 
 
     // The glass of a glass railing is a surface of its own, as in windows.
-    const railMeshResource=(data,id)=>multiSurfaceArrayMeshResource([{mesh:data.mesh,materialId:matRailing,surfaceName:'Railing'},...(data.glass.vertices.length?[{mesh:data.glass,materialId:matWindowGlass,surfaceName:'Glass'}]:[])],id);
+    const railMeshResource=(data,id)=>multiSurfaceArrayMeshResource([{mesh:data.mesh,materialId:matRailing,surfaceName:'Railing'},...(data.top.vertices.length?[{mesh:data.top,materialId:matRailing,surfaceName:'TopRail'}]:[]),...(data.glass.vertices.length?[{mesh:data.glass,materialId:matWindowGlass,surfaceName:'Glass'}]:[])],id);
     // A handrail in its stair's (or platform steps') node: one mesh and one body.
     const addRailNodes=(data,at,id,description)=>{
       const res=data&&railMeshResource(data,id);if(!res)return;
@@ -2289,7 +2293,7 @@ shape = SubResource("${shapeId}")`);
         nodes.push(`[node name="${node}" type="Node3D" parent="${floorName}/Geometry/Platforms"]
 position = ${v3(stair.x,base,stair.z)}
 rotation = ${v3(0,stairYaw(stair.direction),0)}`);
-        addRailNodes({mesh:solidsMesh(solids.visual),glass:solidsMesh(solids.glass),collision:solids.collision},`${floorName}/Geometry/Platforms/${node}`,`${prefix}StepRailMesh_${String(pi+1).padStart(3,'0')}`,'Handrail of the steps up to this platform.');
+        addRailNodes({mesh:solidsMesh(solids.visual),top:solidsMesh(solids.top),glass:solidsMesh(solids.glass),collision:solids.collision},`${floorName}/Geometry/Platforms/${node}`,`${prefix}StepRailMesh_${String(pi+1).padStart(3,'0')}`,'Handrail of the steps up to this platform.');
       }
       platformStepBoxes(plat).forEach((step,si)=>addBoxNode(`${floorName}/Geometry/Platforms`,`${name}_Step_${String(si+1).padStart(2,'0')}`,step.size,step.pos,{x:0,y:0,z:0},matPlatform,options.collision?`${floorName}/Collision`:null,'step'));
     }

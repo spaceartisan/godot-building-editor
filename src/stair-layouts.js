@@ -28,11 +28,25 @@ const LADDER_MAX_WIDTH=.6, LADDER_DEPTH=.05, LADDER_INSET=.05, RUNG_SPACING=.3, 
 // wall beside it), its height above the slope of the flight and its style.
 export const HANDRAIL_SIDES=['auto','both','left','right'], RAILING_STYLE_LABELS={two_rail:'Two rail',picket:'Picket',cross_brace:'Cross brace',glass:'Glass',solid:'Solid',cable:'Cable'}, RAILING_STYLES=Object.keys(RAILING_STYLE_LABELS);
 export const HANDRAIL_DEFAULTS={sides:'auto',height:1,style:'two_rail'};
+// Optional settings of any railing, kept only when they differ from the default:
+// picketSpacing, metres between the middles of pickets, and topRailSurface, which
+// puts the top rail on a surface of its own (TopRail) for another material.
+export const PICKET_SPACING=.28;
+export function tidyRailing(r){
+  if(r.picketSpacing===null||r.picketSpacing===undefined||r.picketSpacing===PICKET_SPACING)delete r.picketSpacing;
+  if(r.topRailSurface===null||r.topRailSurface===undefined||r.topRailSurface===false)delete r.topRailSurface;
+  return r;
+}
+export function railingOptionsProblem(r){
+  if(r.picketSpacing!=null&&!(typeof r.picketSpacing==='number'&&r.picketSpacing>=.08&&r.picketSpacing<=.5))return 'picketSpacing must be 0.08 to 0.5 m.';
+  if(r.topRailSurface!=null&&typeof r.topRailSurface!=='boolean')return 'topRailSurface must be true or false.';
+  return null;
+}
 // wallRail (kept only when true): a side beside a wall gets a slim rail on brackets.
 export function fillHandrail(h){
   if(!h||typeof h!=='object'||Array.isArray(h))return h;
   const {wallRail,...rest}={...HANDRAIL_DEFAULTS,...h};
-  return wallRail===undefined||wallRail===false?rest:{...rest,wallRail};
+  return tidyRailing(wallRail===undefined||wallRail===false?rest:{...rest,wallRail});
 }
 export const HANDRAIL_INSET=.05, HANDRAIL_CLEAR=.5;
 const HANDRAIL_TAKES=.09;
@@ -85,11 +99,12 @@ export function normalizeStairShape(s){
 export function handrailProblem(s){
   const h=s.handrail;if(h===undefined||h===null)return null;
   if(typeof h!=='object'||Array.isArray(h))return 'handrail must be an object such as {"sides": "auto"}, or null for none.';
-  const unknown=Object.keys(h).find(k=>k!=='wallRail'&&!(k in HANDRAIL_DEFAULTS));if(unknown)return `Unknown handrail field: ${unknown}. Accepted: sides, height, style, wallRail.`;
+  const unknown=Object.keys(h).find(k=>!['wallRail','picketSpacing','topRailSurface'].includes(k)&&!(k in HANDRAIL_DEFAULTS));if(unknown)return `Unknown handrail field: ${unknown}. Accepted: sides, height, style, wallRail, picketSpacing, topRailSurface.`;
   if(h.wallRail!==undefined&&typeof h.wallRail!=='boolean')return 'Handrail wallRail must be true or false.';
   if(h.sides!==undefined&&!HANDRAIL_SIDES.includes(h.sides))return `Handrail sides must be ${HANDRAIL_SIDES.join(', ')}.`;
   if(h.style!==undefined&&!RAILING_STYLES.includes(h.style))return `Handrail style must be ${RAILING_STYLES.join(', ')}.`;
   if(h.height!==undefined&&!(typeof h.height==='number'&&h.height>=.4&&h.height<=2))return 'Handrail height must be 0.4 to 2 m.';
+  {const problem=railingOptionsProblem(h);if(problem)return `Handrail ${problem}`;}
   if(isLadder(s))return 'A ladder has no handrail.';
   const clear=handrailClearWidth(s);if(clear<HANDRAIL_CLEAR-1e-9)return `Handrails would leave only ${Number(clear.toFixed(3))} m to walk between; widen the stair or rail one side.`;
   return null;

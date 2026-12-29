@@ -15,6 +15,7 @@
     "UnderStairFill": "res://materials/plaster.tres",
     "Ladder": "res://materials/steel.tres",
     "Railing": "res://materials/steel.tres",
+    "TopRail": "res://materials/oak.tres",
     "Glass": "res://materials/glass.tres",
     "Frame": "res://materials/trim.tres",
     "Door": "res://materials/door.tres",

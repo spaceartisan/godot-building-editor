@@ -1,5 +1,5 @@
 import { platformStepBoxes, wallHeightFor, wallLength } from './model.js';
-import { column, fillHandrail, isLadder, outward, stairLocal, stairRailLines, stairRailSide, stairSide } from './stair-layouts.js';
+import { PICKET_SPACING, column, fillHandrail, isLadder, outward, stairLocal, stairRailLines, stairRailSide, stairSide } from './stair-layouts.js';
 
 // Handrails on a stair's flights and landings (stair.handrail). They follow the
 // slope, go round the landings of L and U stairs and round the outside of a
@@ -9,7 +9,7 @@ import { column, fillHandrail, isLadder, outward, stairLocal, stairRailLines, st
 // to that guard's end when one stands beside it. With wallRail, a side closed by
 // a wall gets a slim rail on brackets instead. Platform steps are railed the same
 // way (steps.handrail), up to the railing of their deck.
-const RAIL_WIDTH=.08, RAIL_THICK=.06, POST=.08, BAY=1.4, PICKET_GAP=.28, JOIN=.2;
+const RAIL_WIDTH=.08, RAIL_THICK=.06, POST=.08, BAY=1.4, JOIN=.2;
 // A wall rail: a round bar this far from the wall's face to its middle, on brackets.
 const WALL_GAP=.065, BAR=.022, BRACKETS=1.2, FRAME=.14; // FRAME: kept clear beside a door
 const wrap=v=>Math.hypot(v.x,v.z)||1;
@@ -121,6 +121,7 @@ function beams(points,width,center,thick,panel=false){
 // What fills the glass, solid and cable styles between the posts, along points
 // that the rail stands H above. nose: how far steps stand above that line; drop:
 // how far below it a solid panel goes to meet them. Railings use it too.
+export const TOP_RAIL_EXTRA=.01;
 const GLASS=.012, SOLID=.05, CABLE=.01, CABLE_GAP=.1;
 export function railingInfill(points,H,style,{nose=0,drop=0}={}){
   const panel=(low,high,width)=>beams(points,width,(low+high)/2,high-low,true);
@@ -151,26 +152,29 @@ function bar(points,radius){
   return dirs.map((d,i)=>({points:[...ring(points[i],d,dirs[i-1]),...ring(points[i+1],d,dirs[i+1])],faces:[all,all.map(k=>k+sides),...all.map(k=>[k,(k+1)%sides,(k+1)%sides+sides,k+sides])]}));
 }
 // A rail on a wall: the bar, turned into the wall at both ends, and brackets.
-function wallRail({points,legs},H){
-  const raised=points.map(p=>({...p,y:p.y+H})),out=bar(raised,BAR),end=(p,{n})=>out.push(...bar([p,{x:p.x+n.x*WALL_GAP,y:p.y,z:p.z+n.z*WALL_GAP}],BAR));
-  end(raised[0],legs[0]);end(raised.at(-1),legs.at(-1));
+function wallRail({points,legs},H,top,visual){
+  const raised=points.map(p=>({...p,y:p.y+H})),end=(p,{n})=>top.push(...bar([p,{x:p.x+n.x*WALL_GAP,y:p.y,z:p.z+n.z*WALL_GAP}],BAR));
+  top.push(...bar(raised,BAR));end(raised[0],legs[0]);end(raised.at(-1),legs.at(-1));
   for(const {from,to,d,n} of legs){
     const len=wrap({x:to.x-from.x,z:to.z-from.z}),inset=Math.min(.25,len/4),count=Math.max(2,Math.ceil((len-2*inset)/BRACKETS)+1);
     for(let i=0;i<count;i++){
       const u=inset+(len-2*inset)*i/(count-1),p={x:from.x+d.x*u,y:from.y+(to.y-from.y)*u/len+H,z:from.z+d.z*u},w=k=>({x:p.x+n.x*k,y:p.y-.075,z:p.z+n.z*k,dx:d.x,dz:d.z});
-      out.push(...beams([w(WALL_GAP),{...p,y:p.y-BAR*.6}],.016,0,.012),upright(w(WALL_GAP-.004),.008,.05,p.y-.12,p.y-.03));
+      visual.push(...beams([w(WALL_GAP),{...p,y:p.y-BAR*.6}],.016,0,.012),upright(w(WALL_GAP-.004),.008,.05,p.y-.12,p.y-.03));
     }
   }
-  return out;
 }
-// Solids in the stair node's frame: `visual`, `glass`, and `collision` as upright panels
+// Solids in the stair node's frame: `visual`, `top` (the top rail, when it has a
+// surface of its own), `glass`, and `collision` as upright panels
 // under the rails on posts, or null when the stair has no handrail to build. A
 // rail on a wall has no collision: the wall holds the walker. `upper` is the
 // floor above ({walls, openings, railings}).
 const onView=(view,upper)=>upper&&{...upper,wallThickness:view.wallThickness,wallHeight:view.wallHeight};
 export function handrailSolids(view,stair,rise,upper=null){
   const {runs,wallRuns}=handrailRuns(view,stair,rise,onView(view,upper));if(!runs.length&&!wallRuns.length)return null;
-  const {height:H,style}=stair.handrail,visual=wallRuns.flatMap(q=>wallRail(q,H)),glass=[],collision=[];
+  const {height:H,style,picketSpacing=PICKET_SPACING,topRailSurface}=stair.handrail,visual=[],top=topRailSurface?[]:visual,glass=[],collision=[];
+  // On its own surface the top rail is a little wider, so its sides are not flush with the posts'.
+  const railWidth=RAIL_WIDTH+(topRailSurface?TOP_RAIL_EXTRA:0);
+  for(const run of wallRuns)wallRail(run,H,top,visual);
   const fill=(points,options)=>{const f=railingInfill(points,H,style,options);visual.push(...f.visual);glass.push(...f.glass);};
   for(const {parts} of runs){
     const tracks=parts.map(track),posts=[];
@@ -188,13 +192,13 @@ export function handrailSolids(view,stair,rise,upper=null){
       for(let k=1;k<bays;k++){let u=t.length*k/bays;if(t.steps)u=(Math.floor(u/t.depth)+.5)*t.depth;us.push(u);post(t.at(u),t.foot(u),t.at(u).y+H);}
       if(style==='picket'){
         const spots=[];
-        if(t.steps)for(let i=0;i<t.steps;i++){const m=Math.max(1,Math.ceil(t.depth/PICKET_GAP-1e-6));for(let j=0;j<m;j++)spots.push((i+(j+.5)/m)*t.depth);}
-        else{const m=Math.max(1,Math.ceil(t.length/PICKET_GAP));for(let j=1;j<m;j++)spots.push(t.length*j/m);}
+        if(t.steps)for(let i=0;i<t.steps;i++){const m=Math.max(1,Math.ceil(t.depth/picketSpacing-1e-6));for(let j=0;j<m;j++)spots.push((i+(j+.5)/m)*t.depth);}
+        else{const m=Math.max(1,Math.ceil(t.length/picketSpacing));for(let j=1;j<m;j++)spots.push(t.length*j/m);}
         for(const u of spots){const p=t.at(u);if(!posts.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<.09))visual.push(upright(p,.04,.035,t.steps?t.foot(u):p.y+H*.18,p.y+H-.02));}
       }
       // A bottom rail clears the noses of the steps, which stand above the slope.
       const low=Math.max(H*.2,t.nose+.05),points=t.seg.flatMap((s,i)=>i?[s.b]:[s.a,s.b]);
-      visual.push(...beams(points,RAIL_WIDTH,H,RAIL_THICK));fill(points,t);
+      top.push(...beams(points,railWidth,H,RAIL_THICK));fill(points,t);
       if(style==='two_rail')visual.push(...beams(points,RAIL_WIDTH,H*.55,RAIL_THICK));
       if(style==='picket'&&!t.steps)visual.push(...beams(points,RAIL_WIDTH*.8,H*.18,.055));
       if(style==='cross_brace'){
@@ -211,15 +215,15 @@ export function handrailSolids(view,stair,rise,upper=null){
       const along={x:last.at(last.length).dx,z:last.at(last.length).dz},shift=Math.abs(d.x*along.x+d.z*along.z)<.7;
       const a=shift?from:{x:end.x,y:rise,z:end.z},reach=l-cut,b={x:a.x+d.x*reach,y:rise,z:a.z+d.z*reach};
       if(reach>.01){
-        if(Math.abs(guard.height-H)<.02)visual.push(...beams([a,b],RAIL_WIDTH,H,RAIL_THICK));
+        if(Math.abs(guard.height-H)<.02)top.push(...beams([a,b],railWidth,H,RAIL_THICK));
         if(style==='two_rail'&&guard.style==='two_rail'&&Math.abs(guard.height-H)<.02)visual.push(...beams([a,b],RAIL_WIDTH,H*.55,RAIL_THICK));
         if(guard.style===style&&Math.abs(guard.height-H)<.02)fill([a,b]);
-        const top=Math.min(H,guard.height);collision.push(...beams([a,b],RAIL_WIDTH,top/2,top));
+        const high=Math.min(H,guard.height);collision.push(...beams([a,b],RAIL_WIDTH,high/2,high));
       }
     }
   }
   const q=stairSide(stair),finish=list=>list.map(solid=>outward({points:solid.points.map(p=>({x:q*p.x,y:p.y,z:p.z})),faces:solid.faces}));
-  return {visual:finish(visual),glass:finish(glass),collision:finish(collision)};
+  return {visual:finish(visual),top:topRailSurface?finish(top):[],glass:finish(glass),collision:finish(collision)};
 }
 // For inspect: what the handrail came to.
 export function handrailReport(view,stair,rise,upper=null){

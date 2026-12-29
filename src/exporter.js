@@ -2335,7 +2335,7 @@ editor_description = "Visible fill closing the space beneath this ${data.style==
       if(options.collision){
         const rampShapeId=resId('StairRampShape');
         const rx=data.width/2,rz=data.run/2,rampPlan=(d0,d1)=>[{x:-rx,z:rz-d0},{x:rx,z:rz-d0},{x:rx,z:rz-d1},{x:-rx,z:rz-d1}];
-        addRes('ConvexPolygonShape3D',rampShapeId,[`points = ${packedV3(rampCollision(rampPlan,data.run,0,data.rise,data.rampThickness/Math.cos(data.angle)))}`]);
+        addRes('ConvexPolygonShape3D',rampShapeId,[`points = ${packedV3(rampCollision(rampPlan,data.run,0,data.rise,data.rampThickness/Math.cos(data.angle),data.rampThickness*Math.sin(data.angle)))}`]);
         nodes.push(`[node name="WalkableRamp" type="StaticBody3D" parent="${floorName}/Geometry/Stairs/${name}"]
 collision_layer = 1
 collision_mask = ${profile.bodyMask}`);

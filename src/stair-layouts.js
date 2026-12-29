@@ -169,10 +169,11 @@ const stepCount=s=>Math.max(2,Math.round(Number(s.steps)||12));
 export const rampLevel=(length,lift)=>{const level=Math.min(RAMP_LEVEL,length-lift/Math.tan(RAMP_LEVEL_SLOPE*Math.PI/180));return level>.005?level:0;};
 // Its convex collision, as points: `plan(d0,d1)` gives the corners of the
 // flight between two distances from its foot, t is the thickness measured
-// straight down.
-export function rampCollision(plan,length,y0,y1,t){
+// straight down. `tuck` carries the underside on below the floor above, so that
+// a ray straight down the seam between the two still hits something.
+export function rampCollision(plan,length,y0,y1,t,tuck=0){
   const level=rampLevel(length,y1-y0),at=(list,ys)=>list.map((p,i)=>({x:p.x,y:ys[i],z:p.z})),ends=plan(0,length);
-  return [...at(ends,[y0-t,y0-t,y1-t,y1-t]),...at(ends,[y0,y0,y1,y1]),...(level?at(plan(length-level,length-level).slice(0,2),[y1,y1]):[])];
+  return [...at(plan(0,length+tuck),[y0-t,y0-t,...Array(2).fill(y1-t+tuck*(y1-y0)/length)]),...at(ends,[y0,y0,y1,y1]),...(level?at(plan(length-level,length-level).slice(0,2),[y1,y1]):[])];
 }
 // Flights in climbing order: steps, plan length and heights, and the slope of
 // the ramp a walker is on. A spiral's length is measured where a walker on it

@@ -178,7 +178,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="ConvexPolygonShape3D" id="StairRampShape_11"]
-points = PackedVector3Array(-0.6, -0.20098, 3, 0.6, -0.20098, 3, 0.6, 2.77902, -3, -0.6, 2.77902, -3, -0.6, 0, 3, 0.6, 0, 3, 0.6, 2.98, -3, -0.6, 2.98, -3, -0.6, 2.98, -2.92, 0.6, 2.98, -2.92)
+points = PackedVector3Array(-0.6, -0.20098, 3, 0.6, -0.20098, 3, 0.6, 2.81879, -3.08007, -0.6, 2.81879, -3.08007, -0.6, 0, 3, 0.6, 0, 3, 0.6, 2.98, -3, -0.6, 2.98, -3, -0.6, 2.98, -2.92, 0.6, 2.98, -2.92)
 
 [sub_resource type="ConvexPolygonShape3D" id="UnderStairShape_12"]
 points = PackedVector3Array(-0.6, 0, 3, 0.6, 0, 3, -0.6, 0, -3, 0.6, 0, -3, -0.6, 2.863, -3, 0.6, 2.863, -3)

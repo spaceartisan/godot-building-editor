@@ -110,6 +110,7 @@ const DIRECTIONS={north:[0,-1],south:[0,1],east:[1,0],west:[-1,0]};
   for(const [run,level] of [[6.5,.08],[4,.08],[3.08,3.08-3/Math.tan(44.5*Math.PI/180)],[3,0],[2.4,0]]){
     const plan=(a,b)=>[{x:-.6,z:-a},{x:.6,z:-a},{x:.6,z:-b},{x:-.6,z:-b}],points=rampCollision(plan,run,0,3,.2),top=points.filter(p=>p.y===3).map(p=>-p.z);
     near(rampLevel(run,3),level);near(Math.max(...top)-Math.min(...top),level);assert.equal(points.length,level?10:8);
+    const tucked=rampCollision(plan,run,0,3,.2,.1);near(Math.max(...tucked.map(p=>-p.z)),run+.1);assert.ok(tucked.filter(p=>-p.z>run+1e-9).every(p=>p.y<3-.05),'only below the floor above');
     const [flight]=stairFlights({shape:'straight',width:1.2,run,steps:12},3),authored=Math.atan2(3,run)*180/Math.PI;near(flight.slopeDegrees,Math.atan2(3,run-level)*180/Math.PI);assert.ok(flight.slopeDegrees<=Math.max(44.5,authored)+1e-6);
   }
   // Exports: Godot nodes, and the same collision as convex pieces in the .glb for Unreal.

@@ -50,13 +50,14 @@ func run_checks() -> void:
 		# Full-height lower partitions and the original stair flight stay intact.
 		for endpoints: Array in [[Vector3(0, 2.89, 4.5), Vector3(0, 2.89, 5.5)], [Vector3(-2.5, 2.89, 3), Vector3(-1.5, 2.89, 3)]]:
 			check(not ray(world, endpoints[0], endpoints[1]).is_empty(), "Original story seam missing")
-		height_hit(ray(world, Vector3(1, 3.38, 0), Vector3(1, 1, 0)), 1.49, "Original stair cut/ramp")
+		# Halfway up a flight of run 4 and rise 2.98 whose last 0.08 is level: 2.98 * 2 / 3.92.
+		height_hit(ray(world, Vector3(1, 3.38, 0), Vector3(1, 1, 0)), 1.5204, "Original stair cut/ramp")
 		# Covered roofs move up; exposed parts of a smaller top story stay low.
 		height_hit(ray(world, Vector3(3, 12, 0), Vector3(3, 3, 0)), 8.88 if item.third else 5.9, "East roof exposure")
 		height_hit(ray(world, Vector3(-3, 12, 0), Vector3(-3, 3, 0)), 8.88 if item.third and not item.narrow else 5.9, "West roof exposure")
 		# A solid slab and a stair hole replace the former top ceiling and roof.
 		height_hit(ray(world, Vector3(3, 6.3, 0), Vector3(3, 5.4, 0)), 5.96 if item.third else 5.9, "Solid slab/restored roof")
-		height_hit(ray(world, Vector3(1, 6.3, 0), Vector3(1, 4, 0)), 4.47 if item.third else 5.9, "New stair cut/restored roof")
+		height_hit(ray(world, Vector3(1, 6.3, 0), Vector3(1, 4, 0)), 4.5004 if item.third else 5.9, "New stair cut/restored roof")
 		# The story ceiling hangs at wall top − ceiling thickness whether or not a
 		# floor is added above (uniform ceiling height; the stair opening stays cut).
 		height_hit(ray(world, Vector3(3, 5.5, 0), Vector3(3, 6.2, 0)), 5.66, "Ceiling underside")

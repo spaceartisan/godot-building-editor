@@ -38,10 +38,12 @@ function besideEntrances({a,b},stair,upperStairs){
   const at=t=>({x:a.x+d.x*t,z:a.z+d.z*t});
   return parts.map(([from,to])=>from===0&&to===length?{a,b}:{a:from===0?a:at(from),b:to===length?b:at(to)});
 }
-export function stairGuardRailings(building,floorIndex,stairId,{idPrefix,height=GUARD_DEFAULTS.height,style=GUARD_DEFAULTS.style,label}={}){
+export function stairGuardRailings(building,floorIndex,stairId,{idPrefix,height,style,label}={}){
   const floor=building.floors?.[floorIndex],upper=building.floors?.[floorIndex+1];
   const stair=floor?.stairs?.find(s=>s.id===stairId);
   if(!stair)return {ok:false,reason:`Unknown stair: ${stairId}`};
+  // A guard matches the stair's own handrail, so the two join.
+  height??=stair.handrail?.height??GUARD_DEFAULTS.height;style??=stair.handrail?.style??GUARD_DEFAULTS.style;
   if(!upper)return {ok:false,reason:'The stair has no floor above to guard'};
   if(upper.autoFloor===false)return {ok:false,reason:`Floor ${upper.label||upper.id} has no automatic floor, so the stair cuts no opening to guard`};
   if(!Number.isFinite(height)||height<.4)return {ok:false,reason:'Guard height must be at least 0.4 m'};

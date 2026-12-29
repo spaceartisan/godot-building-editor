@@ -13,6 +13,7 @@ import { higherFloorBlockerRectangles, exteriorFootprintRectangles, unionRectAre
 import { splitRevealFaces } from './reveal-faces.js';
 import { wallSolidPlanes, unionFaceWriter, junctionMiters } from './wall-union.js';
 import { stairOpenings, platformStepBoxes } from './model.js';
+import { handrailSolids } from './stair-handrails.js';
 import { isLadder, isStraightFlight, ladderClimb, rampCollision, stairShape, stairSolids } from './stair-layouts.js';
 import { assertValidBuilding } from './validation.js';
 import { exportProfile, lightGroupFor } from './profiles.js';
@@ -1288,6 +1289,20 @@ function doorSceneDescriptors(building) {
 }
 
 
+// The handrail of a stair as meshes and convex collision (stair-handrails.js).
+export function buildHandrailMeshData(view,stair,upperRailings=[]){
+  const solids=handrailSolids(view,stair,storyHeight(view),upperRailings);
+  return solids&&{mesh:solidsMesh(solids.visual),collision:solids.collision};
+}
+function solidsMesh(list){
+  const w=meshWriter();
+  for(const {points,faces} of list)for(const {indices,normal:n} of faces){
+    const along=Math.hypot(n.x,n.z)||1,flat=Math.abs(n.y)>=.5,pts=indices.map(i=>points[i]);
+    w.face(pts,pts.map(p=>flat?{u:p.x,v:p.z}:{u:(p.x*-n.z+p.z*n.x)/along,v:p.y}),n);
+  }
+  return w;
+}
+
 export function buildStairMeshData(building, stair, above=[]) {
   const width=Math.max(.5,Number(stair.width)||2.4);
   const run=Math.max(1,Number(stair.run)||6.5);
@@ -1299,11 +1314,7 @@ export function buildStairMeshData(building, stair, above=[]) {
   if(!isStraightFlight(stair)){
     // Turning stairs, spirals and ladders come as convex solids (stair-layouts.js).
     const thickness=Math.max(.06,Math.min(.18,Number(building.floorThickness)||.18)),solids=stairSolids(stair,rise,thickness,above);
-    const build=list=>{const w=meshWriter();for(const {points,faces} of list)for(const {indices,normal:n} of faces){
-      const along=Math.hypot(n.x,n.z)||1,flat=Math.abs(n.y)>=.5,pts=indices.map(i=>points[i]);
-      w.face(pts,pts.map(p=>flat?{u:p.x,v:p.z}:{u:(p.x*-n.z+p.z*n.x)/along,v:p.y}),n);
-    }return w;};
-    return {mesh:build(solids.visual),blockerMesh:solids.blocker.length?build(solids.blocker):null,solids,rise,style:isLadder(stair)?'ladder':style,shape:stairShape(stair),steps,blockBelow:solids.blocker.length>0};
+    return {mesh:solidsMesh(solids.visual),blockerMesh:solids.blocker.length?solidsMesh(solids.blocker):null,solids,rise,style:isLadder(stair)?'ladder':style,shape:stairShape(stair),steps,blockBelow:solids.blocker.length>0};
   }
   const rampThickness=Math.max(.06,Math.min(.18,Number(building.floorThickness)||.18));
   const slope=Math.hypot(run,rise),angle=Math.atan2(rise,run),c=Math.cos(angle),s=Math.sin(angle);
@@ -1500,7 +1511,7 @@ export function storyCeilingRectangles(building, fi) {
     for(const p of upperView.platforms||[])if(rectValid(p))cover.push({minX:p.minX,maxX:p.maxX,minZ:p.minZ,maxZ:p.maxZ});
     cover.push(...manualFloorRectanglesAtLevel(building,upperY,Math.max(.05,(Number(upperView.floorThickness)||.18)*.6)));
   }
-  const openAbove=cover.length?subtractRectAreas(blockers,unionRectAreas(cover)):blockers;
+  const openAbove=cover.length?subtractRectAreas(blockers,unionRectAreas(cover,true)):blockers;
   const ceiling=subtractRectAreas(structural,openAbove);
   if(building.roof?.type!=='none')return ceiling;
   // Without an automatic roof, floor coverage outside the closed exterior
@@ -1516,7 +1527,7 @@ export function storyCeilingRectangles(building, fi) {
   const independent=[
     ...(building.roofSections||[]).filter(r=>rectValid(r)&&Number(r.baseY)>=storyTop-tolerance).flatMap(r=>roofFootprintAreas(r,manualRoofOverhang(r,building.roof))),
     ...[...(building.manualCeilings||[]),...(building.manualFloors||[])].filter(r=>rectValid(r)&&Number(r.topY)>=storyTop-tolerance).map(r=>({minX:r.minX,maxX:r.maxX,minZ:r.minZ,maxZ:r.maxZ}))];
-  const sky=independent.length?subtractRectAreas(exposed,unionRectAreas(independent)):exposed;
+  const sky=independent.length?subtractRectAreas(exposed,unionRectAreas(independent,true)):exposed;
   return sky.length?subtractRectAreas(ceiling,sky):ceiling;
 }
 
@@ -2315,10 +2326,29 @@ shape = SubResource("${shapeId}")`);
         for(const [marker,q,text] of [['ClimbBottom',climb.bottom,'Where a climber stands at the foot, facing -Z to the ladder.'],['ClimbTop',climb.top,'Where a climber stands after stepping off onto the floor above.']])
           nodes.push(`[node name="${marker}" type="Marker3D" parent="${at}"]\nposition = ${v3(q.x,q.y,q.z)}\neditor_description = "${text}"`);
       }
+      return name;
+    };
+    // Handrail: one mesh and one body, inside the stair's node.
+    const addHandrail=(stair,si,name)=>{
+      const data=buildHandrailMeshData(view,stair,building.floors[fi+1]?.railings);if(!data)return;
+      const at=`${floorName}/Geometry/Stairs/${name}`,id=`${prefix}HandrailMesh_${String(si+1).padStart(3,'0')}`,res=arrayMeshResource(data.mesh,matRailing,id,'Railing');
+      if(!res)return;resources.push(res.text);
+      nodes.push(`[node name="Handrail" type="MeshInstance3D" parent="${at}"]
+mesh = SubResource("${id}")
+editor_description = "Handrail of this staircase, along its flights and landings."${partMeta('railing')}`);
+      if(!options.collision)return;
+      nodes.push(`[node name="HandrailBody" type="StaticBody3D" parent="${at}"]
+collision_layer = 1
+collision_mask = ${profile.bodyMask}`);
+      data.collision.forEach((solid,i)=>{
+        const shapeId=resId('HandrailShape');addRes('ConvexPolygonShape3D',shapeId,[`points = ${packedV3(solid.points)}`]);
+        nodes.push(`[node name="Shape_${String(i+1).padStart(3,'0')}" type="CollisionShape3D" parent="${at}/HandrailBody"]
+shape = SubResource("${shapeId}")`);
+      });
     };
     for(let si=0;si<stairs.length;si++){
       const stair=stairs[si],data=buildStairMeshData(view,stair,building.floors[fi+1]?.stairs),sid=`${prefix}StairMesh_${String(si+1).padStart(3,'0')}`;
-      if(data.solids){addSolidStair(stair,data,si,sid);continue;}
+      if(data.solids){addHandrail(stair,si,addSolidStair(stair,data,si,sid));continue;}
       const stairRes=arrayMeshResource(data.mesh,matStairs,sid,data.style==='steps'?'Steps':'Ramp');if(stairRes)resources.push(stairRes.text);
       const blockerId=`${prefix}UnderStairMesh_${String(si+1).padStart(3,'0')}`;
       const blockerRes=data.blockerMesh?arrayMeshResource(data.blockerMesh,matStairs,blockerId,'UnderStairFill'):null;if(blockerRes)resources.push(blockerRes.text);
@@ -2354,6 +2384,7 @@ collision_mask = ${profile.bodyMask}`);
 shape = SubResource("${blockerShapeId}")`);
         }
       }
+      addHandrail(stair,si,name);
     }
 
     if(options.markers){
@@ -2483,7 +2514,7 @@ export const SHARED_COLLISION_BODY=/^(?:Floor_\d+\/Collision|ManualRoofCollision
 const SHAPE_PARTS=[[/^ExteriorCollision_|^ShapedWallCollision$/,'exterior_wall'],[/^WallCollision_/,'interior_wall'],[/^(?:Manual)?FloorCollision_/,'floor'],[/^(?:Manual)?CeilingCollision_/,'ceiling'],[/^(?:Manual)?GableCollision_/,'gable']];
 // Part of a shared-body shape that is not named after a mesh.
 export const sharedShapePart=name=>SHAPE_PARTS.find(([re])=>re.test(name))?.[1]||null;
-const BODY_PARTS={WalkableRamp:'stair',LadderBody:'ladder',UnderStairBlocker:'stair_blocker',FrameBody:'door_frame',ShaftBody:'elevator_shaft',Car:'elevator_car'};
+const BODY_PARTS={WalkableRamp:'stair',HandrailBody:'railing',LadderBody:'ladder',UnderStairBlocker:'stair_blocker',FrameBody:'door_frame',ShaftBody:'elevator_shaft',Car:'elevator_car'};
 // The building part (metadata/building_part values) of every collision shape in
 // a shared body and of every other collision body in an exported scene, by node
 // path. Shapes and bodies carry no part metadata of their own, so exports are

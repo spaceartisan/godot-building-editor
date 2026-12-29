@@ -62,7 +62,7 @@ export function planWalks(building,settings={}){
       if(isStraightFlight(s)){
         up={north:{x:0,z:-1},south:{x:0,z:1},east:{x:1,z:0},west:{x:-1,z:0}}[s.direction]||{x:0,z:-1};down=back(up);
         const half=Number(s.run)/2;line=[{x:s.x-up.x*half,z:s.z-up.z*half},{x:s.x+up.x*half,z:s.z+up.z*half}];
-      }else{const ends=stairEnds(s);line=stairPlanLines(s).path;down=back(ends.bottom.dir);up=ends.top.dir;}
+      }else{const ends=stairEnds(s);line=stairPlanLines(s,radius+walker.margin).path;down=back(ends.bottom.dir);up=ends.top.dir;}
       const foot=stand(fi,line[0],down,.15,FAR+radius,0),head=stand(fi+1,line.at(-1),up,.15,FAR+radius,0);
       if(!foot||!head){skipped.push({name:label,reason:`its ${foot?'upper arrival':'lower entrance'} is blocked in the plan (see the route check)`,target});continue;}
       const upperY=floorElevation(building,fi+1);

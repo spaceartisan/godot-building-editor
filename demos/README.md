@@ -45,7 +45,7 @@ A house with a walkable roof terrace, a stair house and a raised lookout.
 
 ## [stairwell.edit.json](stairwell.edit.json)
 
-A three-storey house with a roof terrace and one of every kind of stair, each with its opening guarded.
+A three-storey house with a roof terrace and one of every kind of stair, each with its opening guarded and handrails on the flights.
 
 | Feature | How | Often done instead |
 | --- | --- | --- |
@@ -54,7 +54,8 @@ A three-storey house with a roof terrace and one of every kind of stair, each wi
 | A spiral stair | `shape: "spiral"`; `width` is the diameter (2.7 m or more is comfortable), no `run`; the post in the middle is `postRadius` | Rotated boxes in the game engine, a post added by hand |
 | A ladder through a roof hatch | `style: "ladder"`; `ClimbBottom`/`ClimbTop` markers for the game's climbing | A very steep ramp |
 | Placing a stair by its first step | `"entrance": "hallStair"` (a named point) or `{"x", "z"}` | Working out the footprint's centre |
-| Guards around any opening | `stair.guard` with the stair's `id`, after every stair is added: the entrance of a stair stacked on it stays open | Railings by hand, or `railing.remove` afterwards |
+| Handrails on flights and landings | `handrail` on the stair: `{}` for automatic (sides without a wall), or `sides`, `height`, `style` | Nothing (players walk off the side), or railings by hand, which cannot slope |
+| Guards around any opening | `stair.guard` with the stair's `id`, after every stair is added: the entrance of a stair stacked on it stays open, and it takes the style and height of the handrail | Railings by hand, or `railing.remove` afterwards |
 
 ## [lift_lobby.edit.json](lift_lobby.edit.json)
 

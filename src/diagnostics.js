@@ -5,7 +5,8 @@ import { validateBuilding } from './validation.js';
 import { roofSectionsForFloor, floorView, floorElevation, footprintInfo, stairFootprint, stairOpeningFootprint, stairOpenings, manualFloorRectanglesAtLevel, subtractRectAreas } from './model.js';
 import { exportGodotFiles, isExteriorWall, floorRectanglesForView, exteriorDoors } from './exporter.js';
 import { leanToRoof } from './platform-roof.js';
-import { isLadder, isStraightFlight, stairEnds, stairFlights } from './stair-layouts.js';
+import { handrailReport } from './stair-handrails.js';
+import { handrailClearWidth, isLadder, isStraightFlight, stairEnds, stairFlights } from './stair-layouts.js';
 import { roofAttachmentDiagnostics } from './roof-diagnostics.js';
 import { elevatorFloorRange, elevatorSize } from './elevators.js';
 
@@ -38,6 +39,7 @@ export function inspectStair(building,index,stair){
     bottomY,topY,rise,slopeDegrees:rise===null?null:isLadder(stair)?90:Math.max(...flights.map(f=>f.slopeDegrees)),
     stepRise:stair.style==='steps'&&rise!==null?rise/stair.steps:null,treadDepth:stair.style!=='steps'?null:isStraightFlight(stair)?stair.run/stair.steps:flights.length?Math.min(...flights.map(f=>f.treadDepth)):null,
     footprint:stairFootprint(stair),openingFootprint:isStraightFlight(stair)?stairOpeningFootprint(stair):stairFootprint(stair,.06),
+    ...(stair.handrail&&rise!==null?{handrail:{...handrailReport(floorView(building,index),stair,rise),clearWidth:Number(handrailClearWidth(stair).toFixed(3))}}:{}),
     // Middle of the first step's edge and of the edge at the floor above, with the way the walker heads there.
     entrance:point(bottom),arrival:point(top),
     ...(isStraightFlight(stair)?{}:{...Object.fromEntries(['shape','turn','crossRun','gap','postRadius'].filter(k=>stair[k]!==undefined).map(k=>[k,stair[k]])),openings:stairOpenings(stair),flights,...(flights.length>1?{landingY:bottomY+flights[0].y1}:{})}),

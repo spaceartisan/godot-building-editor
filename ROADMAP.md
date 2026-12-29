@@ -2,11 +2,13 @@
 
 ## Current direction: cleanup
 
+- [x] Handrails on stair flights and landings (`handrail`), joined to the guard above, for Godot and Unreal; narrow floor strips beside stair openings are no longer dropped.
+- [ ] More railing work: wall-mounted handrails on brackets, rails on platform steps, glass, solid and cable styles, closer pickets, a material slot of its own for the top rail.
 - [x] Smoother spirals (from Crownfall): overlapping collision pieces, a centre post with `postRadius`, and guards that leave the next stair's entrance open, for Godot and Unreal.
 - [x] No more catching at the top of straight, L and U stairs (found by the walking test): their ramps end level, for Godot and Unreal.
 - [x] Walking test: `godot-check FILE --walk`, `unreal-check FILE --walk`, web **Walk in Godot** and **Walk in Unreal** (asked for by GeminiGame, Get Probed, RedneckVsEldritch and MiBFiles).
 - [x] Detailed elevators (`detail`: landing frames and buttons, car panels, handrails and controls, guide rails) in the CLI, web editor, Godot and Unreal. Not included: cables, counterweight, machine room, a pit below the bottom floor, numbers on the displays or buttons.
-- [x] Turning stairs (L, U, spiral) and ladders in the CLI, web editor, Godot and Unreal. Not included: handrails on the flights, winders in place of a landing, more than one turn, climbing scripts.
+- [x] Turning stairs (L, U, spiral) and ladders in the CLI, web editor, Godot and Unreal. Not included: winders in place of a landing, more than one turn, climbing scripts.
 - [x] `RevealFaces` (from the Dirtscape round): door and window reveals as their own slot in the wall `EdgeFaces` meshes, with the `EdgeFaces` material until a game layer names them.
 - [x] Compiled feedback round (notes from seven games, each item checked against the current code): openings stacked on one wall, platform steps down to grade (`steps.base`), `mainEntrance`, entrances and lights in `inspect`, `godot-check --project` for game-layer exports, `floorId` on floor operations, porch beam clearance, `--no-save` package list. Most other items were already fixed; what is left is under **Deferred from the Dirtscape round**.
 - [x] NOBODY CAME round (14 Godot building plans): game-layer `collision` rules by part (Godot bodies per layer; Unreal profiles through the same rules, `.glb` collision carried by part), `door` filters on `nodeMaterials` and `doorChildren`, route check `--walker-radius` and per-floor `unreachableOk`, clearer ID and stair errors.

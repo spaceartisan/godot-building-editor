@@ -24,6 +24,12 @@ export const LADDER_DEFAULTS={width:.8,run:.9};
 export const U_GAP=.1, SPIRAL_MIN_WIDTH=1.4, SPIRAL_MIN_STEPS=8, SPIRAL_POLE=.1, SPIRAL_MIN_POST=.05, SPIRAL_MIN_LANE=.6, SPIRAL_SWEEP=Math.PI*1.5, MIN_FLIGHT=.5;
 const NEWEL_HEIGHT=1.05, SPIRAL_DIP=.015, SPIRAL_LEVEL=.5, RAMP_LEVEL=.08, RAMP_LEVEL_SLOPE=44.5;
 const LADDER_MAX_WIDTH=.6, LADDER_DEPTH=.05, LADDER_INSET=.05, RUNG_SPACING=.3, CLIMB_STANDOFF=.35;
+// A handrail: which sides (seen while climbing; auto leaves out a side with a
+// wall beside it), its height above the slope of the flight and its style.
+export const HANDRAIL_SIDES=['auto','both','left','right'], RAILING_STYLES=['two_rail','picket','cross_brace'];
+export const HANDRAIL_DEFAULTS={sides:'auto',height:1,style:'two_rail'};
+export const HANDRAIL_INSET=.05, HANDRAIL_CLEAR=.5;
+const HANDRAIL_TAKES=.09;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 export const isLadder=s=>s?.style==='ladder';
@@ -53,6 +59,12 @@ export function fitSpiralPost(s,before,chosen=false){
 // another one, so a saved stair says only what it is.
 export function normalizeStairShape(s){
   if(isLadder(s)){delete s.shape;s.blockBelow=false;}
+  if(s.handrail===null||isLadder(s))delete s.handrail;
+  else if(s.handrail&&typeof s.handrail==='object'&&!Array.isArray(s.handrail)){
+    s.handrail={...HANDRAIL_DEFAULTS,...s.handrail};
+    // The inside of a spiral is its post.
+    if(stairShape(s)==='spiral'&&s.handrail.sides===(s.turn==='left'?'left':'right'))s.handrail.sides='auto';
+  }
   if(s.shape==='straight')delete s.shape;
   const shape=stairShape(s);
   if(shape==='straight'){delete s.postRadius;if(s.shape===undefined)for(const k of ['turn','crossRun','gap'])delete s[k];return s;}
@@ -63,8 +75,27 @@ export function normalizeStairShape(s){
   return s;
 }
 
+// Why a stair's handrail is not one, or null.
+export function handrailProblem(s){
+  const h=s.handrail;if(h===undefined||h===null)return null;
+  if(typeof h!=='object'||Array.isArray(h))return 'handrail must be an object such as {"sides": "auto"}, or null for none.';
+  const unknown=Object.keys(h).find(k=>!(k in HANDRAIL_DEFAULTS));if(unknown)return `Unknown handrail field: ${unknown}. Accepted: sides, height, style.`;
+  if(h.sides!==undefined&&!HANDRAIL_SIDES.includes(h.sides))return `Handrail sides must be ${HANDRAIL_SIDES.join(', ')}.`;
+  if(h.style!==undefined&&!RAILING_STYLES.includes(h.style))return `Handrail style must be ${RAILING_STYLES.join(', ')}.`;
+  if(h.height!==undefined&&!(typeof h.height==='number'&&h.height>=.4&&h.height<=2))return 'Handrail height must be 0.4 to 2 m.';
+  if(isLadder(s))return 'A ladder has no handrail.';
+  const clear=handrailClearWidth(s);if(clear<HANDRAIL_CLEAR-1e-9)return `Handrails would leave only ${Number(clear.toFixed(3))} m to walk between; widen the stair or rail one side.`;
+  return null;
+}
+// Width left to walk on when every side it may have is railed. The rail of a
+// spiral stands on the very edge of its treads and takes none of it.
+export function handrailClearWidth(s){
+  if(stairShape(s)==='spiral')return Number(s.width)/2-spiralPost(s);
+  return Number(s.width)-(s.handrail?HANDRAIL_TAKES*(['auto','both',undefined].includes(s.handrail.sides)?2:1):0);
+}
 // Why a stair's sizes do not fit its shape, or null.
-export function stairShapeProblem(s){
+export const stairShapeProblem=s=>shapeProblem(s)||handrailProblem(s);
+function shapeProblem(s){
   if(s.shape!==undefined&&!STAIR_SHAPES.includes(s.shape))return `Stair shape must be ${STAIR_SHAPES.join(', ')}.`;
   if(s.turn!==undefined&&!STAIR_TURNS.includes(s.turn))return 'Stair turn must be left or right.';
   if(isLadder(s)){
@@ -113,11 +144,16 @@ function localPlan(s,m=0){
   return {across:w,along:R,rects:[r(-x,x,-z,z)],opening:[r(-x-m,x+m,-z,z+m)],bottom:{...p(0,foot),dir:p(0,-1),width:w},top:{...p(0,-z),dir:p(0,-1),width:w},
     outline:[p(-x-m,-z),p(-x-m,z+m),p(x+m,z+m),p(x+m,-z)]};
 }
-const side=s=>stairShape(s)!=='straight'&&s.turn==='left'?-1:1;
+export const stairSide=s=>stairShape(s)!=='straight'&&s.turn==='left'?-1:1;
 // Quarter turns from the local plan (climbing toward -Z) to the world.
 const spin=(s,p)=>s.direction==='south'?{x:-p.x,z:-p.z}:s.direction==='east'?{x:-p.z,z:p.x}:s.direction==='west'?{x:p.z,z:-p.x}:{x:p.x,z:p.z};
-const flip=(s,p)=>({x:side(s)*p.x,z:p.z});
+const flip=(s,p)=>({x:stairSide(s)*p.x,z:p.z});
 const place=(s,p)=>{const q=spin(s,flip(s,p));return {x:Number(s.x)+q.x,z:Number(s.z)+q.z};};
+// A world point in the local plan.
+export function stairLocal(s,q){
+  const p={x:q.x-Number(s.x),z:q.z-Number(s.z)},r=s.direction==='south'?{x:-p.x,z:-p.z}:s.direction==='east'?{x:p.z,z:-p.x}:s.direction==='west'?{x:-p.z,z:p.x}:p;
+  return flip(s,r);
+}
 const turned=(s,p)=>spin(s,flip(s,p));
 function placeRect(s,r){const a=place(s,{x:r.minX,z:r.minZ}),b=place(s,{x:r.maxX,z:r.maxZ});return {minX:Math.min(a.x,b.x),maxX:Math.max(a.x,b.x),minZ:Math.min(a.z,b.z),maxZ:Math.max(a.z,b.z)};}
 
@@ -157,7 +193,8 @@ export function stairCentreForEntrance(s,entrance){
 
 // A spiral is walked 60% of the way from its post to its outer edge. A walker
 // there touches it as far in as 90% of that radius, where it is steeper.
-const spiralWalk=(w,post)=>post+(w/2-post)*.6;
+// With a handrail, a walker of a given radius keeps clear of it.
+const spiralWalk=(s,radius=0)=>{const post=spiralPost(s),outer=sizes(s).width/2,walk=post+(outer-post)*.6;return s.handrail&&radius?Math.max(post,Math.min(walk,outer-radius-.05)):walk;};
 const ladderWidth=width=>Math.min(LADDER_MAX_WIDTH,width-.1);
 const stepCount=s=>Math.max(2,Math.round(Number(s.steps)||12));
 // The smooth ramp under a straight flight ends level: a body that is still on
@@ -185,15 +222,39 @@ export function stairFlights(s,rise){
   if(shape==='straight')return [flight(n,R,0,rise)];
   if(shape==='spiral'){
     // The level end of its ramp (spiralRamp) leaves the rest to climb the rise.
-    const length=SPIRAL_SWEEP*spiralWalk(w,spiralPost(s))*.9,climb=s.postRadius===undefined?length:length*(1-SPIRAL_LEVEL/n);
+    const length=SPIRAL_SWEEP*spiralWalk(s)*.9,climb=s.postRadius===undefined?length:length*(1-SPIRAL_LEVEL/n);
     return [{...flight(n,length,0,rise),slopeDegrees:Math.atan2(rise,climb)*180/Math.PI}];
   }
   const first=R-w,second=shape==='l'?C-w:first,n1=clamp(Math.round(n*first/(first+second)),1,n-1),y=rise*n1/n;
   return [flight(n1,first,0,y),flight(n-n1,second,y,rise)];
 }
 
+// The lines a handrail can follow, in the local plan and climbing order: one per
+// side (a spiral: only the outside). Each part is a flight, on its slope, or a
+// level edge of the landing; `last` is the one that arrives on the floor above.
+export function stairRailLines(s,rise){
+  if(isLadder(s))return [];
+  const {width:w,run:R,cross:C,gap:g}=sizes(s),shape=stairShape(s),i=HANDRAIL_INSET,flights=stairFlights(s,rise),steps=s.style==='steps',left=stairSide(s)<0;
+  const flight=(f,a,b,name,last)=>({name,...(steps?{steps:f.steps}:{}),last,points:[{...a,y:f.y0},{...b,y:f.y1}]}),p=(x,z)=>({x,z});
+  // The local plan turns right, so its left is the outside of the turn.
+  const outer=left?'right':'left',inner=left?'left':'right';
+  if(shape==='straight')return [-1,1].map(q=>({side:q<0?'left':'right',parts:[flight(flights[0],p(q*(w/2-i),R/2),p(q*(w/2-i),-R/2),'flight',true)]}));
+  if(shape==='spiral'){
+    const n=stepCount(s),r=w/2,cut=Math.max(1,Math.ceil(SPIRAL_SWEEP/n/(Math.PI/12))),m=n*cut;
+    return [{side:outer,parts:[{name:'flight',curved:true,steps:n,last:true,points:Array.from({length:m+1},(_,k)=>{const a=SPIRAL_SWEEP*k/m;return {x:-r*Math.cos(a),y:rise*k/m,z:-r*Math.sin(a)};})}]}];
+  }
+  const [one,two]=flights,y=one.y1,z0=-R/2,edge=(...pts)=>pts.slice(1).map((b,k)=>({name:'landing',last:false,points:[{...pts[k],y},{...b,y}]}));
+  const line=(which,a,b,corners,c,d)=>({side:which,parts:[flight(one,a,b,'first flight',false),...edge(b,...corners,c),flight(two,c,d,'second flight',true)]});
+  if(shape==='l'){
+    const x0=-C/2;
+    return [line(outer,p(x0+i,R/2),p(x0+i,z0+w),[p(x0+i,z0+i)],p(x0+w,z0+i),p(C/2,z0+i)),line(inner,p(x0+w-i,R/2),p(x0+w-i,z0+w),[p(x0+w-i,z0+w-i)],p(x0+w,z0+w-i),p(C/2,z0+w-i))];
+  }
+  const X=w+g/2,k=g/2+i;
+  return [line(outer,p(-X+i,R/2),p(-X+i,z0+w),[p(-X+i,z0+i),p(X-i,z0+i)],p(X-i,z0+w),p(X-i,R/2)),line(inner,p(-k,R/2),p(-k,z0+w),[p(-k,z0+w-i),p(k,z0+w-i)],p(k,z0+w),p(k,R/2))];
+}
+
 // A convex solid over plan points with a bottom and top height at each.
-function column(plan,bottom,top){
+export function column(plan,bottom,top){
   const n=plan.length,at=(v,i)=>Array.isArray(v)?v[i]:v;
   const points=[...plan.map((p,i)=>({x:p.x,y:at(bottom,i),z:p.z})),...plan.map((p,i)=>({x:p.x,y:at(top,i),z:p.z}))];
   const faces=[plan.map((_,i)=>i),plan.map((_,i)=>n+i),...plan.map((_,i)=>{const j=(i+1)%n;return [i,j,n+j,n+i];})];
@@ -201,7 +262,7 @@ function column(plan,bottom,top){
 }
 const box=(x0,x1,z0,z1,y0,y1)=>column([{x:x0,z:z0},{x:x1,z:z0},{x:x1,z:z1},{x:x0,z:z1}],y0,y1);
 // Turn each face so its cross product points out of the solid.
-function outward(solid){
+export function outward(solid){
   const {points}=solid,c=points.reduce((q,p)=>({x:q.x+p.x/points.length,y:q.y+p.y/points.length,z:q.z+p.z/points.length}),{x:0,y:0,z:0});
   const faces=[];
   for(const face of solid.faces){
@@ -224,7 +285,7 @@ function outward(solid){
 // has left the slope before it touches the edge of the floor above. A spiral
 // saved without a post keeps the plain pieces it always had.
 function spiralRamp(s,rise,thickness,at){
-  const {width:w}=sizes(s),post=spiralPost(s),outer=w/2,n=stepCount(s),step=SPIRAL_SWEEP/n,walk=spiralWalk(w,post);
+  const {width:w}=sizes(s),post=spiralPost(s),outer=w/2,n=stepCount(s),step=SPIRAL_SWEEP/n,walk=spiralWalk(s);
   const plain=s.postRadius===undefined,height=i=>rise*Math.min(1,i/(n-(plain?0:SPIRAL_LEVEL))),rings=[post,Math.max(walk*.7,(post+walk*.9)/2),walk*.9,outer],pieces=[];
   for(let i=0;i<n;i++)for(let k=0;k<3;k++){
     if(plain){
@@ -295,7 +356,7 @@ export function stairSolids(s,rise,thickness,above=[]){
       flight({x:-c,z:R/2},{x:0,z:-1},one);landing(-w-g/2,w+g/2,z0,z0+w,one.y1);flight({x:c,z:z0+w},{x:0,z:1},two);
     }
   }
-  const q=side(s),finish=list=>list.map(solid=>outward({points:solid.points.map(p=>({x:q*p.x,y:p.y,z:p.z})),faces:solid.faces}));
+  const q=stairSide(s),finish=list=>list.map(solid=>outward({points:solid.points.map(p=>({x:q*p.x,y:p.y,z:p.z})),faces:solid.faces}));
   return {visual:finish(visual),collision:finish(collision),blocker:finish(blocker)};
 }
 // Where a climber stands at the foot of a ladder and after stepping off, in
@@ -304,9 +365,11 @@ export function ladderClimb(s,rise){
   const {run}=sizes(s),z=-run/2;
   return {bottom:{x:0,y:0,z:z+LADDER_INSET+LADDER_DEPTH+CLIMB_STANDOFF},top:{x:0,y:rise,z:z-CLIMB_STANDOFF}};
 }
+// The handrail lines of the plan symbol, before walls close any of them.
+export const stairRailPlan=s=>s.handrail?stairRailLines(s,1).filter(l=>!['left','right'].includes(s.handrail.sides)||l.side===s.handrail.sides).map(l=>[l.parts[0].points[0],...l.parts.flatMap(q=>q.points.slice(1))].map(q=>place(s,q))):[];
 // Lines of the plan symbol: tread edges, and the walking line from the
 // entrance to the arrival.
-export function stairPlanLines(s){
+export function stairPlanLines(s,radius=0){
   const {width:w,run:R,cross:C,gap:g}=sizes(s),shape=stairShape(s),p=(x,z)=>({x,z}),treads=[];let path;
   if(isLadder(s)){
     const x=ladderWidth(w)/2,z=-R/2+LADDER_INSET;treads.push([p(-x,z),p(x,z)],[p(-x,z+LADDER_DEPTH),p(x,z+LADDER_DEPTH)]);path=[p(0,R/2),p(0,-R/2)];
@@ -314,7 +377,7 @@ export function stairPlanLines(s){
     const n=stepCount(s),post=spiralPost(s),at=(r,k)=>p(-r*Math.cos(SPIRAL_SWEEP*k),-r*Math.sin(SPIRAL_SWEEP*k)),h=w/2;
     for(let i=0;i<=n;i++)treads.push([at(post,i/n),at(h,i/n)]);
     for(let i=0;i<n;i++)treads.push([at(h,i/n),at(h,(i+1)/n)]);
-    path=Array.from({length:19},(_,i)=>at(spiralWalk(w,post),i/18));
+    path=Array.from({length:19},(_,i)=>at(spiralWalk(s,radius),i/18));
   }else{
     const flights=stairFlights(s,1),lines=(x,z,dx,dz,f)=>{for(let i=s.style==='steps'?0:f.steps;i<=f.steps;i++){const d=f.length*i/f.steps,a=p(x+dx*d,z+dz*d);treads.push([p(a.x-dz*w/2,a.z+dx*w/2),p(a.x+dz*w/2,a.z-dx*w/2)]);}};
     const z0=-R/2,x0=shape==='l'?-C/2+w/2:shape==='u'?-(w+g)/2:0;

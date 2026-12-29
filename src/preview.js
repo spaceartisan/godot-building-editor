@@ -4,6 +4,7 @@ import { roofBoxParts, roofWithSupport, roofInteriorBlockers, roofAttachmentBloc
 import { boundsOfBuilding, boundsOfStructuralFloor, constrainedOpening, floorElevation, floorView, findWall, manualCeilingRectanglesAtLevel, manualFloorRectanglesAtLevel, pointOnWall, rectValid, roofSectionsForFloor, stairFootprint, storyHeight, structuralFloorRectangles, subtractRectAreas, splitWallIntoSolidSegments, wallLength } from './model.js';
 
 import { stairOpenings, platformStepBoxes } from './model.js';
+import { handrailSolids } from './stair-handrails.js';
 import { isStraightFlight, stairSolids } from './stair-layouts.js';
 import { elevatorLayout, elevatorYaw, elevatorFloorRange, elevatorProblem } from './elevators.js';
 import { buildExteriorMeshData, buildProfileMeshData, hasProfileWalls, openingAnchor, floorRectanglesForView, buildDoorMeshData, storyCeilingRectangles } from './exporter.js';
@@ -302,6 +303,8 @@ export class Preview3D{
     }
 
     for(const stair of view.stairs||[]){
+      const rails=handrailSolids(view,stair,storyHeight(view),this.building?.floors[floorIndex+1]?.railings);
+      for(const {points,faces} of rails?.visual||[])addObj(objs,{x:.1,y:.1,z:.1},{x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},{x:0,y:stairYaw(stair.direction),z:0},'#d8c7a1',{vertices:points,faces:faces.map(f=>f.indices),strokeAlpha:.2});
       if(!isStraightFlight(stair)){
         const yaw=stairYaw(stair.direction),pos={x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},solids=stairSolids(stair,storyHeight(view),Math.max(.06,Math.min(.18,Number(view.floorThickness)||.18)),this.building?.floors[floorIndex+1]?.stairs);
         for(const [list,color,strokeAlpha] of [[solids.blocker,'#554432',.3],[solids.visual,'#765e43',.42]])list.forEach(({points,faces},i)=>addObj(objs,{x:.1,y:.1,z:.1},pos,{x:0,y:yaw,z:0},color,{vertices:points,faces:faces.map(f=>f.indices),strokeAlpha,variation:.97+(i%2)*.035}));

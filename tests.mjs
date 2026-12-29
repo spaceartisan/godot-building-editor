@@ -125,9 +125,10 @@ assert.equal(buildWindowMeshData(emptyV,emptyWindow),null);assert.equal(buildDoo
 assert.ok(splitWallIntoSolidSegments(emptyV,emptyF.walls[0]).length>1,'empty fixtures must still cut holes in the host wall');
 const emptyFiles=exportGodotFiles(emptyProbe,{collision:true,markers:false});assert.equal(emptyFiles.doors.length,0,'empty door must not emit a PackedScene');assert.doesNotMatch(emptyFiles.tscn,/parent="Floor_01\/Geometry\/Windows"/);assert.doesNotMatch(emptyFiles.tscn,/parent="Floor_01\/Geometry\/Doors"/);
 
-for(const [style,label] of [['two_rail','Two Rail'],['picket','Picket'],['cross_brace','Cross Brace']]){
+for(const [style,label] of [['two_rail','Two Rail'],['picket','Picket'],['cross_brace','Cross Brace'],['glass','Glass'],['solid','Solid'],['cable','Cable']]){
   const rd=buildRailingMeshData(makeRailing({x:0,z:0},{x:4,z:0},label,1,style));
-  assert.equal(rd.style,style);validateMesh(rd.mesh);
+  assert.equal(rd.style,style);validateMesh(rd.mesh);assert.equal(rd.glass.vertices.length>0,style==='glass');if(style==='glass')validateMesh(rd.glass);
+  assert.match(indexSource,new RegExp(`<option value="${style}"`));
 }
 const twoRailVerts=buildRailingMeshData(makeRailing({x:0,z:0},{x:4,z:0},'Two',1,'two_rail')).mesh.vertices.length;
 const picketVerts=buildRailingMeshData(makeRailing({x:0,z:0},{x:4,z:0},'Picket',1,'picket')).mesh.vertices.length;

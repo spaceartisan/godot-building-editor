@@ -41,12 +41,13 @@ for(const name of recipes){
   assert.equal(t.roofSections.length,1,'one flat roof over the stair house');
   const decks=t.floors[1].platforms;assert.deepEqual(decks.map(p=>p.height),[.54,.18],'split levels');
   assert.equal(t.floors[1].railings.find(r=>r.id==='lookout-rail').elevation,.54);
+  assert.deepEqual(t.floors[1].railings.filter(r=>!r.id.includes('-guard-')).map(r=>r.style),['glass','glass','glass','glass','solid']);
   // Rails on a wall and on porch steps.
   const rail=inspectStair(t,0,t.floors[0].stairs[0]).handrail;assert.deepEqual([rail.railedSides.length,rail.wallRails.length,rail.skipped],[1,1,[]]);assert.ok(t.floors[1].railings.some(r=>r.id.includes('-guard-')));
   assert.deepEqual(inspectPlatform(b,0,f.platforms.find(p=>p.id==='stoop')).steps.handrail.railedSides,['left','right']);
   const w=built['stairwell.edit.json'],stairs=w.floors.flatMap(q=>q.stairs);
   assert.deepEqual(stairs.map(q=>q.shape??q.style),['l','u','spiral','ladder'],'every kind of stair');
-  assert.deepEqual(stairs.map(q=>q.handrail?.style),['picket','two_rail','two_rail',undefined],'handrails on every flight');
+  assert.deepEqual(stairs.map(q=>q.handrail?.style),['picket','cable','two_rail',undefined],'handrails on every flight');
   assert.ok(w.floors[1].railings.every(q=>q.style==='picket'),'the guard matches its handrail');
   assert.ok(w.floors.slice(1).every(q=>q.railings.some(r=>r.id.includes('-guard-'))),'every opening is guarded');
   assert.deepEqual(built['lift_lobby.edit.json'].elevators.map(q=>[q.id,q.detail,q.skipFloorIds??[]]),[['passenger','detailed',['plant']],['service','plain',[]]]);

@@ -26,7 +26,7 @@ const NEWEL_HEIGHT=1.05, SPIRAL_DIP=.015, SPIRAL_LEVEL=.5, RAMP_LEVEL=.08, RAMP_
 const LADDER_MAX_WIDTH=.6, LADDER_DEPTH=.05, LADDER_INSET=.05, RUNG_SPACING=.3, CLIMB_STANDOFF=.35;
 // A handrail: which sides (seen while climbing; auto leaves out a side with a
 // wall beside it), its height above the slope of the flight and its style.
-export const HANDRAIL_SIDES=['auto','both','left','right'], RAILING_STYLES=['two_rail','picket','cross_brace'];
+export const HANDRAIL_SIDES=['auto','both','left','right'], RAILING_STYLE_LABELS={two_rail:'Two rail',picket:'Picket',cross_brace:'Cross brace',glass:'Glass',solid:'Solid',cable:'Cable'}, RAILING_STYLES=Object.keys(RAILING_STYLE_LABELS);
 export const HANDRAIL_DEFAULTS={sides:'auto',height:1,style:'two_rail'};
 // wallRail (kept only when true): a side beside a wall gets a slim rail on brackets.
 export function fillHandrail(h){

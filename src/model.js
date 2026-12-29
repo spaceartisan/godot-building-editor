@@ -1,5 +1,5 @@
 import { elevatorFloorHoles } from './elevators.js';
-import { handrailProblem, isStraightFlight, stairOpeningRects, stairPlanSize, stairRects } from './stair-layouts.js';
+import { RAILING_STYLES, handrailProblem, isStraightFlight, stairOpeningRects, stairPlanSize, stairRects } from './stair-layouts.js';
 import { regionAreaCells } from './regions.js';
 import { roofFootprintAreas } from './roof-outline.js';
 import { areaSize, wallPolygonAreas, unionPolygonAreas, subtractPolygonAreas, mergeConvexAreas } from './polygon-areas.js';
@@ -290,7 +290,7 @@ export function makeRailing(a, b, label = 'Railing', height = 1.0, style = 'two_
     a: { x: Number(a.x), z: Number(a.z) },
     b: { x: Number(b.x), z: Number(b.z) },
     height: Math.max(0.4, Number(height) || 1.0),
-    style: ['two_rail','picket','cross_brace'].includes(style) ? style : 'two_rail'
+    style: RAILING_STYLES.includes(style) ? style : 'two_rail'
   };
 }
 

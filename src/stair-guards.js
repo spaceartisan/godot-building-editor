@@ -1,5 +1,5 @@
 import { floorView, stairOpeningFootprint, wallLength } from './model.js';
-import { isStraightFlight, stairEnds, stairOpeningEdges, stairOpeningRects, stairShape } from './stair-layouts.js';
+import { RAILING_STYLES, isStraightFlight, stairEnds, stairOpeningEdges, stairOpeningRects, stairShape } from './stair-layouts.js';
 
 // Railings around the opening a stair cuts in the floor above: both long
 // sides and the entry end, on the model's opening footprint (0.06 m outside
@@ -47,7 +47,7 @@ export function stairGuardRailings(building,floorIndex,stairId,{idPrefix,height,
   if(!upper)return {ok:false,reason:'The stair has no floor above to guard'};
   if(upper.autoFloor===false)return {ok:false,reason:`Floor ${upper.label||upper.id} has no automatic floor, so the stair cuts no opening to guard`};
   if(!Number.isFinite(height)||height<.4)return {ok:false,reason:'Guard height must be at least 0.4 m'};
-  if(!['two_rail','picket','cross_brace'].includes(style))return {ok:false,reason:'Guard style must be two_rail, picket or cross_brace'};
+  if(!RAILING_STYLES.includes(style))return {ok:false,reason:`Guard style must be ${RAILING_STYLES.join(', ')}`};
   const plain=isStraightFlight(stair),r=stairOpeningFootprint(stair),top={north:'minZ',south:'maxZ',east:'maxX',west:'minX'}[stair.direction]||'minZ';
   const sides={minX:{a:{x:r.minX,z:r.minZ},b:{x:r.minX,z:r.maxZ}},maxX:{a:{x:r.maxX,z:r.minZ},b:{x:r.maxX,z:r.maxZ}},minZ:{a:{x:r.minX,z:r.minZ},b:{x:r.maxX,z:r.minZ}},maxZ:{a:{x:r.minX,z:r.maxZ},b:{x:r.maxX,z:r.maxZ}}};
   const upperView=floorView(building,upper,floorIndex+1===building.floors.length-1),walls=(upper.walls||[]).filter(w=>wallLength(w)>1e-6);

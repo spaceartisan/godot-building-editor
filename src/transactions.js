@@ -6,7 +6,7 @@ import { sceneNameProblem, makeOmniLight, makeManualSurface, makeRectArea, floor
 import { proposeEndpointMove, proposeWallSplit } from './wall-edit.js';
 import { ELEVATOR_DETAILS } from './elevator-detail.js';
 import { stairGuardRailings } from './stair-guards.js';
-import { LADDER_DEFAULTS, STAIR_SHAPES, STAIR_STYLES, STAIR_TURNS, defaultStairLabel, fitSpiralPost, handrailProblem, isLadder, normalizeStairShape, stairCentreForEntrance, stairShape, stairShapeProblem } from './stair-layouts.js';
+import { LADDER_DEFAULTS, RAILING_STYLES, STAIR_SHAPES, STAIR_STYLES, STAIR_TURNS, defaultStairLabel, fitSpiralPost, handrailProblem, isLadder, normalizeStairShape, stairCentreForEntrance, stairShape, stairShapeProblem } from './stair-layouts.js';
 import { wallSegmentProblem, proposePlatformUpdate, proposeCrenellation } from './authoring.js';
 import {proposeFloorStackEdit,keepFloorContacts} from './floor-stack.js';
 import {markerProblem} from './markers.js';
@@ -141,7 +141,7 @@ function checkValue(kind,value,action,where){
     }
     else if(kind==='railing'&&key==='height')number(v,p,.4,100);
     else if(kind==='railing'&&key==='elevation')number(v,p,-100,100);
-    else if(kind==='railing'&&key==='style')choice(v,['two_rail','picket','cross_brace'],p);
+    else if(kind==='railing'&&key==='style')choice(v,RAILING_STYLES,p);
     else if(kind==='crenellation'){
       if(key==='idPrefix'){text(v,p);if(!/^[A-Za-z0-9_-]{1,48}$/.test(v))fail('idPrefix must be 1–48 letters, digits, - or _',p);}
       else number(v,p,key==='depth'?.1:.2,key==='depth'?100:1000);
@@ -256,7 +256,7 @@ export function validateTransaction(transaction){
         keys(op.value,['idPrefix','height','style','label'],`${p}/value`);
         for(const k of ['idPrefix','label'])if(op.value[k]!==undefined)text(op.value[k],`${p}/value/${k}`);
         if(op.value.height!==undefined&&(typeof op.value.height!=='number'||!Number.isFinite(op.value.height)))fail('height must be a finite number',`${p}/value/height`);
-        if(op.value.style!==undefined)choice(op.value.style,['two_rail','picket','cross_brace'],`${p}/value/style`);
+        if(op.value.style!==undefined)choice(op.value.style,RAILING_STYLES,`${p}/value/style`);
       }
       return;
     }

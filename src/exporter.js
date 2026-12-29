@@ -13,8 +13,8 @@ import { higherFloorBlockerRectangles, exteriorFootprintRectangles, unionRectAre
 import { splitRevealFaces } from './reveal-faces.js';
 import { wallSolidPlanes, unionFaceWriter, junctionMiters } from './wall-union.js';
 import { stairOpenings, platformStepBoxes } from './model.js';
-import { handrailSolids, platformStepRails } from './stair-handrails.js';
-import { isLadder, isStraightFlight, ladderClimb, rampCollision, stairShape, stairSolids } from './stair-layouts.js';
+import { handrailSolids, platformStepRails, railingInfill } from './stair-handrails.js';
+import { RAILING_STYLES, isLadder, isStraightFlight, ladderClimb, outward, rampCollision, stairShape, stairSolids } from './stair-layouts.js';
 import { assertValidBuilding } from './validation.js';
 import { exportProfile, lightGroupFor } from './profiles.js';
 
@@ -1292,10 +1292,9 @@ function doorSceneDescriptors(building) {
 // The handrail of a stair as meshes and convex collision (stair-handrails.js).
 export function buildHandrailMeshData(view,stair,upper=null){
   const solids=handrailSolids(view,stair,storyHeight(view),upper);
-  return solids&&{mesh:solidsMesh(solids.visual),collision:solids.collision};
+  return solids&&{mesh:solidsMesh(solids.visual),glass:solidsMesh(solids.glass),collision:solids.collision};
 }
-function solidsMesh(list){
-  const w=meshWriter();
+function solidsMesh(list,w=meshWriter()){
   for(const {points,faces} of list)for(const {indices,normal:n} of faces){
     const along=Math.hypot(n.x,n.z)||1,flat=Math.abs(n.y)>=.5,pts=indices.map(i=>points[i]);
     w.face(pts,pts.map(p=>flat?{u:p.x,v:p.z}:{u:(p.x*-n.z+p.z*n.x)/along,v:p.y}),n);
@@ -1543,7 +1542,7 @@ export function buildRailingMeshData(railing) {
   if (len <= EPS) return null;
   const writer = meshWriter();
   const h = Math.max(0.4, Number(railing.height) || 1.0);
-  const style=['two_rail','picket','cross_brace'].includes(railing.style)?railing.style:'two_rail';
+  const style=RAILING_STYLES.includes(railing.style)?railing.style:'two_rail';
   const railW = 0.08;
   const postW = 0.08;
   const topY = h;
@@ -1577,7 +1576,9 @@ export function buildRailingMeshData(railing) {
       addLocalRotatedBoxToMesh(writer,{x:braceLen,y:.055,z:.055},{x:cx,y:cy,z:0},-angle);
     }
   }
-  return {mesh:writer,style};
+  const fill=railingInfill([{x:-len/2,y:0,z:0},{x:len/2,y:0,z:0}],h,style);
+  solidsMesh(fill.visual.map(outward),writer);
+  return {mesh:writer,glass:solidsMesh(fill.glass.map(outward)),style};
 }
 
 
@@ -2219,9 +2220,11 @@ shape = SubResource("${shapeId}")`);
     }
 
 
+    // The glass of a glass railing is a surface of its own, as in windows.
+    const railMeshResource=(data,id)=>multiSurfaceArrayMeshResource([{mesh:data.mesh,materialId:matRailing,surfaceName:'Railing'},...(data.glass.vertices.length?[{mesh:data.glass,materialId:matWindowGlass,surfaceName:'Glass'}]:[])],id);
     // A handrail in its stair's (or platform steps') node: one mesh and one body.
     const addRailNodes=(data,at,id,description)=>{
-      const res=data&&arrayMeshResource(data.mesh,matRailing,id,'Railing');if(!res)return;
+      const res=data&&railMeshResource(data,id);if(!res)return;
       resources.push(res.text);
       nodes.push(`[node name="Handrail" type="MeshInstance3D" parent="${at}"]
 mesh = SubResource("${id}")
@@ -2286,7 +2289,7 @@ shape = SubResource("${shapeId}")`);
         nodes.push(`[node name="${node}" type="Node3D" parent="${floorName}/Geometry/Platforms"]
 position = ${v3(stair.x,base,stair.z)}
 rotation = ${v3(0,stairYaw(stair.direction),0)}`);
-        addRailNodes({mesh:solidsMesh(solids.visual),collision:solids.collision},`${floorName}/Geometry/Platforms/${node}`,`${prefix}StepRailMesh_${String(pi+1).padStart(3,'0')}`,'Handrail of the steps up to this platform.');
+        addRailNodes({mesh:solidsMesh(solids.visual),glass:solidsMesh(solids.glass),collision:solids.collision},`${floorName}/Geometry/Platforms/${node}`,`${prefix}StepRailMesh_${String(pi+1).padStart(3,'0')}`,'Handrail of the steps up to this platform.');
       }
       platformStepBoxes(plat).forEach((step,si)=>addBoxNode(`${floorName}/Geometry/Platforms`,`${name}_Step_${String(si+1).padStart(2,'0')}`,step.size,step.pos,{x:0,y:0,z:0},matPlatform,options.collision?`${floorName}/Collision`:null,'step'));
     }
@@ -2296,9 +2299,8 @@ rotation = ${v3(0,stairYaw(stair.direction),0)}`);
     for(let ri=0;ri<railings.length;ri++){
       const rail=railings[ri],len=Math.hypot(rail.b.x-rail.a.x, rail.b.z-rail.a.z); if(len<=EPS) continue;
       const railingData=buildRailingMeshData(rail); if(!railingData) continue;
-      const mesh=railingData.mesh;
       const meshId=`${prefix}RailingMesh_${String(ri+1).padStart(3,'0')}`;
-      const res=arrayMeshResource(mesh,matRailing,meshId,'Railing'); if(res) resources.push(res.text);
+      const res=railMeshResource(railingData,meshId); if(res) resources.push(res.text);
       const cx=(rail.a.x+rail.b.x)/2, cz=(rail.a.z+rail.b.z)/2, yaw=-Math.atan2(rail.b.z-rail.a.z, rail.b.x-rail.a.x), railElevation=Number(rail.elevation)||0;
       const name=`Railing_${String(ri+1).padStart(3,'0')}${rail.label?'_'+nodeClean(rail.label):''}`;
       if(res) nodes.push(`[node name="${name}" type="MeshInstance3D" parent="${floorName}/Geometry/Railings"]

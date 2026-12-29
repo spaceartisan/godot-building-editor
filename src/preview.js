@@ -4,8 +4,8 @@ import { roofBoxParts, roofWithSupport, roofInteriorBlockers, roofAttachmentBloc
 import { boundsOfBuilding, boundsOfStructuralFloor, constrainedOpening, floorElevation, floorView, findWall, manualCeilingRectanglesAtLevel, manualFloorRectanglesAtLevel, pointOnWall, rectValid, roofSectionsForFloor, stairFootprint, storyHeight, structuralFloorRectangles, subtractRectAreas, splitWallIntoSolidSegments, wallLength } from './model.js';
 
 import { stairOpenings, platformStepBoxes } from './model.js';
-import { handrailSolids, platformStepRails } from './stair-handrails.js';
-import { isStraightFlight, stairSolids } from './stair-layouts.js';
+import { handrailSolids, platformStepRails, railingInfill } from './stair-handrails.js';
+import { RAILING_STYLES, isStraightFlight, outward, stairSolids } from './stair-layouts.js';
 import { elevatorLayout, elevatorYaw, elevatorFloorRange, elevatorProblem } from './elevators.js';
 import { buildExteriorMeshData, buildProfileMeshData, hasProfileWalls, openingAnchor, floorRectanglesForView, buildDoorMeshData, storyCeilingRectangles } from './exporter.js';
 import {openingShapeFor,doorLeafCount} from './opening-shapes.js';
@@ -114,13 +114,16 @@ function pushWindowPreview(objs,view,o,wall,elevation){
   objs.push({size:{x:innerW,y:innerH,z:glassDepth},pos:at(0,0),rot:{x:0,y:ry,z:0},color:'#78a7b2',alpha:.34,doubleSided:true,strokeAlpha:.16,castShadow:false,glass:true});
 }
 
+const GLASS_LOOK={color:'#78a7b2',alpha:.34,doubleSided:true,strokeAlpha:.16,castShadow:false,glass:true};
 function pushRailingPreview(objs,r,elevation){
   const dx=r.b.x-r.a.x,dz=r.b.z-r.a.z,len=Math.hypot(dx,dz);if(len<1e-4)return;
-  const ux=dx/len,uz=dz/len,yaw=-Math.atan2(dz,dx),cx=(r.a.x+r.b.x)/2,cz=(r.a.z+r.b.z)/2,h=Math.max(.4,Number(r.height)||1),style=['two_rail','picket','cross_brace'].includes(r.style)?r.style:'two_rail';
+  const ux=dx/len,uz=dz/len,yaw=-Math.atan2(dz,dx),cx=(r.a.x+r.b.x)/2,cz=(r.a.z+r.b.z)/2,h=Math.max(.4,Number(r.height)||1),style=RAILING_STYLES.includes(r.style)?r.style:'two_rail';
   const addRail=(y,th=.06)=>objs.push({size:{x:len,y:th,z:.08},pos:{x:cx,y:elevation+y,z:cz},rot:{x:0,y:yaw,z:0},color:'#d8c7a1'});
   addRail(h);
   const posts=Math.max(2,Math.ceil(len/1.4)+1);
   for(let i=0;i<posts;i++){const t=posts===1?0:i/(posts-1),x=r.a.x+dx*t,z=r.a.z+dz*t;objs.push({size:{x:.08,y:h,z:.08},pos:{x,y:elevation+h/2,z},rot:{x:0,y:0,z:0},color:'#c3b287'});}
+  const fill=railingInfill([{x:-len/2,y:0,z:0},{x:len/2,y:0,z:0}],h,style);
+  for(const [list,look] of [[fill.visual,{color:'#d0c19e'}],[fill.glass,GLASS_LOOK]])for(const solid of list){const {points,faces}=outward(solid);objs.push({size:{x:.1,y:.1,z:.1},pos:{x:cx,y:elevation,z:cz},rot:{x:0,y:yaw,z:0},vertices:points,faces:faces.map(f=>f.indices),...look});}
   if(style==='two_rail')addRail(h*.55);
   else if(style==='picket'){
     addRail(h*.18,.055);
@@ -287,6 +290,7 @@ export class Preview3D{
       addObj(objs,{x:Math.max(.08,w-.05),y:capT,z:Math.max(.08,d-.05)},{x:(p.minX+p.maxX)/2,y:topY-capT/2,z:(p.minZ+p.maxZ)/2},{x:0,y:0,z:0},top,{strokeAlpha:.16,castShadow:false});
       const stepRails=platformStepRails(view,p);
       for(const {points,faces} of stepRails?.solids.visual||[])addObj(objs,{x:.1,y:.1,z:.1},{x:stepRails.stair.x,y:elevation+stepRails.base,z:stepRails.stair.z},{x:0,y:stairYaw(stepRails.stair.direction),z:0},'#d8c7a1',{vertices:points,faces:faces.map(f=>f.indices),strokeAlpha:.2});
+      for(const {points,faces} of stepRails?.solids.glass||[])addObj(objs,{x:.1,y:.1,z:.1},{x:stepRails.stair.x,y:elevation+stepRails.base,z:stepRails.stair.z},{x:0,y:stairYaw(stepRails.stair.direction),z:0},GLASS_LOOK.color,{vertices:points,faces:faces.map(f=>f.indices),...GLASS_LOOK});
       for(const step of platformStepBoxes(p))addObj(objs,step.size,{x:step.pos.x,y:elevation+step.pos.y,z:step.pos.z},{x:0,y:0,z:0},body,{strokeAlpha:.4});
       const support=coveredPlatformSupports(view,p),leanTo=leanToRoof(this.building,floorIndex,view,p);
       if(leanTo){const part=leanTo.part;pushRoofPreview(objs,{...part,name:'PorchRoof',pos:{...part.pos,y:elevation+part.pos.y}},[],floorIndex);Object.assign(objs.at(-1),{category:'roof',floorIndex});}
@@ -307,6 +311,7 @@ export class Preview3D{
     for(const stair of view.stairs||[]){
       const rails=handrailSolids(view,stair,storyHeight(view),this.building?.floors[floorIndex+1]);
       for(const {points,faces} of rails?.visual||[])addObj(objs,{x:.1,y:.1,z:.1},{x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},{x:0,y:stairYaw(stair.direction),z:0},'#d8c7a1',{vertices:points,faces:faces.map(f=>f.indices),strokeAlpha:.2});
+      for(const {points,faces} of rails?.glass||[])addObj(objs,{x:.1,y:.1,z:.1},{x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},{x:0,y:stairYaw(stair.direction),z:0},GLASS_LOOK.color,{vertices:points,faces:faces.map(f=>f.indices),...GLASS_LOOK});
       if(!isStraightFlight(stair)){
         const yaw=stairYaw(stair.direction),pos={x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},solids=stairSolids(stair,storyHeight(view),Math.max(.06,Math.min(.18,Number(view.floorThickness)||.18)),this.building?.floors[floorIndex+1]?.stairs);
         for(const [list,color,strokeAlpha] of [[solids.blocker,'#554432',.3],[solids.visual,'#765e43',.42]])list.forEach(({points,faces},i)=>addObj(objs,{x:.1,y:.1,z:.1},pos,{x:0,y:yaw,z:0},color,{vertices:points,faces:faces.map(f=>f.indices),strokeAlpha,variation:.97+(i%2)*.035}));

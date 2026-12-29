@@ -1,5 +1,5 @@
 import { floorView, stairOpeningFootprint, wallLength } from './model.js';
-import { RAILING_STYLES, isStraightFlight, stairEnds, stairOpeningEdges, stairOpeningRects, stairShape } from './stair-layouts.js';
+import { RAILING_STYLES, isStraightFlight, stairEnds, stairOpeningEdges, stairOpeningRects, stairShape, tidyRailing } from './stair-layouts.js';
 
 // Railings around the opening a stair cuts in the floor above: both long
 // sides and the entry end, on the model's opening footprint (0.06 m outside
@@ -38,12 +38,13 @@ function besideEntrances({a,b},stair,upperStairs){
   const at=t=>({x:a.x+d.x*t,z:a.z+d.z*t});
   return parts.map(([from,to])=>from===0&&to===length?{a,b}:{a:from===0?a:at(from),b:to===length?b:at(to)});
 }
-export function stairGuardRailings(building,floorIndex,stairId,{idPrefix,height,style,label}={}){
+export function stairGuardRailings(building,floorIndex,stairId,{idPrefix,height,style,label,picketSpacing,topRailSurface}={}){
   const floor=building.floors?.[floorIndex],upper=building.floors?.[floorIndex+1];
   const stair=floor?.stairs?.find(s=>s.id===stairId);
   if(!stair)return {ok:false,reason:`Unknown stair: ${stairId}`};
   // A guard matches the stair's own handrail, so the two join.
   height??=stair.handrail?.height??GUARD_DEFAULTS.height;style??=stair.handrail?.style??GUARD_DEFAULTS.style;
+  picketSpacing??=stair.handrail?.picketSpacing;topRailSurface??=stair.handrail?.topRailSurface;
   if(!upper)return {ok:false,reason:'The stair has no floor above to guard'};
   if(upper.autoFloor===false)return {ok:false,reason:`Floor ${upper.label||upper.id} has no automatic floor, so the stair cuts no opening to guard`};
   if(!Number.isFinite(height)||height<.4)return {ok:false,reason:'Guard height must be at least 0.4 m'};
@@ -67,7 +68,7 @@ export function stairGuardRailings(building,floorIndex,stairId,{idPrefix,height,
     if(!parts.length)skipped.push({side:name,by:'stair'});
     parts.forEach((q,i)=>{
       if(closedBy(q,upper.railings||[],.05))skipped.push({side:name,by:'railing'});
-      else railings.push({id:`${prefix}-${name}${i?'-b':''}`,label:`${base} ${name.replace('-',' ')}${i?' b':''}`,a:{...q.a},b:{...q.b},height,style});
+      else railings.push(tidyRailing({id:`${prefix}-${name}${i?'-b':''}`,label:`${base} ${name.replace('-',' ')}${i?' b':''}`,a:{...q.a},b:{...q.b},height,style,picketSpacing,topRailSurface}));
     });
   }
   const taken=new Set(['walls','openings','lights','markers','stairs','regions','slabs','platforms','railings'].flatMap(k=>(upper[k]||[]).map(o=>o.id)));

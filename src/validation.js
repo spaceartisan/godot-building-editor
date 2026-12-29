@@ -1,5 +1,5 @@
 import { elevatorProblem } from './elevators.js';
-import { isLadder, stairEnds, stairFlights, stairShape, stairShapeProblem } from './stair-layouts.js';
+import { isLadder, railingOptionsProblem, stairEnds, stairFlights, stairShape, stairShapeProblem } from './stair-layouts.js';
 import { leanToProblem } from './platform-roof.js';
 import {roofWallDiagnostics} from './roof-wall-diagnostics.js';
 import {profileWallState} from './wall-profile-geometry.js';
@@ -80,6 +80,7 @@ export function validateBuilding(building,{roofDiagnostics=false}={}){
         if(['walls','railings'].includes(name)){
           for(const end of ['a','b'])for(const axis of ['x','z'])number(obj[end]?.[axis],`${p}.${end}.${axis}`,-1e6,1e6,true);
           if(obj.a&&obj.b&&wallLength(obj)<.001)error(p,'zero-length segment');
+          if(name==='railings'){const problem=railingOptionsProblem(obj);if(problem)error(p,`Railing ${problem}`);}
           if(name==='railings'&&obj.elevation!==undefined)number(obj.elevation,`${p}.elevation`,-100,100);
         }
         if(['slabs','regions','platforms','roofSections','manualFloors','manualCeilings'].includes(name)){

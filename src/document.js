@@ -1,4 +1,4 @@
-import { RAILING_STYLES, defaultStairLabel, fillHandrail, isLadder, normalizeStairShape } from './stair-layouts.js';
+import { RAILING_STYLES, defaultStairLabel, fillHandrail, isLadder, normalizeStairShape, tidyRailing } from './stair-layouts.js';
 import { regionBounds } from './regions.js';
 import { uid, rectValid, DEFAULT_OMNI_LIGHT, makeEmptyBuilding, makeFloor, floorElevation, floorWallHeight, floorView, applyOpeningConstraints } from './model.js';
 import { isExteriorWall } from './exporter.js';
@@ -67,7 +67,7 @@ export function normalizeFloor(floor,index,idFactory=uid){
   floor.platforms=floor.platforms.filter(rectValid);
   for(const rs of floor.roofSections){rs.id ||= idFactory('roof');rs.label ||= 'Roof Section';rs.type ||= 'gable';rs.direction ||= 'x';rs.minX=Number(rs.minX)||0;rs.maxX=Number(rs.maxX)||0;rs.minZ=Number(rs.minZ)||0;rs.maxZ=Number(rs.maxZ)||0;}
   floor.roofSections=floor.roofSections.filter(rectValid);
-  for(const rail of floor.railings){rail.id ||= idFactory('rail');rail.label ||= 'Railing';rail.a ||= {x:0,z:0};rail.b ||= {x:1,z:0};rail.a.x=Number(rail.a.x)||0;rail.a.z=Number(rail.a.z)||0;rail.b.x=Number(rail.b.x)||0;rail.b.z=Number(rail.b.z)||0;rail.height=Math.max(.4,Number(rail.height)||1);if(!RAILING_STYLES.includes(rail.style))rail.style='two_rail';}
+  for(const rail of floor.railings){rail.id ||= idFactory('rail');rail.label ||= 'Railing';rail.a ||= {x:0,z:0};rail.b ||= {x:1,z:0};rail.a.x=Number(rail.a.x)||0;rail.a.z=Number(rail.a.z)||0;rail.b.x=Number(rail.b.x)||0;rail.b.z=Number(rail.b.z)||0;rail.height=Math.max(.4,Number(rail.height)||1);if(!RAILING_STYLES.includes(rail.style))rail.style='two_rail';tidyRailing(rail);}
 }
 
 export function normalizeBuilding(data,{idFactory=uid}={}){

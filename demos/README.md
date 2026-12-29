@@ -59,6 +59,7 @@ A three-storey house with a roof terrace and one of every kind of stair, each wi
 | Placing a stair by its first step | `"entrance": "hallStair"` (a named point) or `{"x", "z"}` | Working out the footprint's centre |
 | Handrails on flights and landings | `handrail` on the stair: `{}` for automatic (sides without a wall), or `sides`, `height`, `style` (`picket` on the hall stair, `cable` on the back stair) | Nothing (players walk off the side), or railings by hand, which cannot slope |
 | Guards around any opening | `stair.guard` with the stair's `id`, after every stair is added: the entrance of a stair stacked on it stays open, and it takes the style and height of the handrail | Railings by hand, or `railing.remove` afterwards |
+| Closer pickets and an oak rail on steel posts | `picketSpacing: 0.13` and `topRailSurface: true` on the hall stair's `handrail`; its guard takes both, and the game layer binds `TopRail` | A rail modelled in the game |
 
 ## [lift_lobby.edit.json](lift_lobby.edit.json)
 

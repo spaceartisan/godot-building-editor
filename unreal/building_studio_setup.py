@@ -105,7 +105,7 @@ def selects(rule, node):
 
 # A slot split off another one takes that one's material until a layer names it,
 # as the Godot export does (SURFACE_FALLBACK in src/game-layer.js).
-SLOT_FALLBACK = {"RevealFaces": "EdgeFaces"}
+SLOT_FALLBACK = {"RevealFaces": "EdgeFaces", "TopRail": "Railing"}
 
 # The material of one slot, with the Godot export's precedence: the first
 # whole-node rule, then the first rule naming the slot, then the slot's entry in

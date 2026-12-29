@@ -11,7 +11,7 @@
   {"op": "room.add", "floorId": "floor_3", "id": "second", "value": {"label": "Second", "minX": -6, "maxX": 6, "minZ": -5, "maxZ": 5}},
   {"op": "floor.add-top", "aboveFloorId": "floor_3", "id": "roof", "value": {"label": "Roof terrace", "wallHeight": 1.2}},
   {"op": "slab.add", "floorId": "roof", "id": "roof-deck", "value": {"label": "Roof deck", "minX": -6, "maxX": 6, "minZ": -5, "maxZ": 5}},
-  {"op": "stair.add", "floorId": "floor_1", "id": "l-stair", "value": {"label": "Hall stair", "shape": "l", "turn": "right", "entrance": "hallStair", "direction": "north", "width": 1.2, "run": 3.6, "crossRun": 3.4, "style": "steps", "steps": 18, "handrail": {"style": "picket"}}},
+  {"op": "stair.add", "floorId": "floor_1", "id": "l-stair", "value": {"label": "Hall stair", "shape": "l", "turn": "right", "entrance": "hallStair", "direction": "north", "width": 1.2, "run": 3.6, "crossRun": 3.4, "style": "steps", "steps": 18, "handrail": {"style": "picket", "picketSpacing": 0.13, "topRailSurface": true}}},
   {"op": "stair.guard", "floorId": "floor_1", "id": "l-stair"},
   {"op": "stair.add", "floorId": "floor_2", "id": "u-stair", "value": {"label": "Back stair", "shape": "u", "turn": "right", "entrance": "backStair", "direction": "north", "width": 1.1, "run": 3.7, "gap": 0.1, "style": "steps", "steps": 18, "handrail": {"style": "cable"}}},
   {"op": "stair.guard", "floorId": "floor_2", "id": "u-stair"},

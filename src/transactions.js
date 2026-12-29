@@ -6,7 +6,7 @@ import { sceneNameProblem, makeOmniLight, makeManualSurface, makeRectArea, floor
 import { proposeEndpointMove, proposeWallSplit } from './wall-edit.js';
 import { ELEVATOR_DETAILS } from './elevator-detail.js';
 import { stairGuardRailings } from './stair-guards.js';
-import { LADDER_DEFAULTS, RAILING_STYLES, STAIR_SHAPES, STAIR_STYLES, STAIR_TURNS, defaultStairLabel, fitSpiralPost, handrailProblem, isLadder, normalizeStairShape, stairCentreForEntrance, stairShape, stairShapeProblem } from './stair-layouts.js';
+import { LADDER_DEFAULTS, RAILING_STYLES, STAIR_SHAPES, STAIR_STYLES, STAIR_TURNS, defaultStairLabel, fitSpiralPost, handrailProblem, isLadder, normalizeStairShape, railingOptionsProblem, stairCentreForEntrance, stairShape, stairShapeProblem, tidyRailing } from './stair-layouts.js';
 import { wallSegmentProblem, proposePlatformUpdate, proposeCrenellation } from './authoring.js';
 import {proposeFloorStackEdit,keepFloorContacts} from './floor-stack.js';
 import {markerProblem} from './markers.js';
@@ -42,7 +42,7 @@ const fields={
   // Building-level shared definitions (no floorId), as in the web dialogs.
   wallType:['label','stations'],
   openingShape:['label','points'],
-  railing:['label','a','b','height','style','elevation'],
+  railing:['label','a','b','height','style','elevation','picketSpacing','topRailSurface'],
   // Omni lights, as placed by the web Light tool; position.y is the height above the floor.
   light:['label','position','color','energy','range','shadows'],
   // Named reference points (web Marker tool); position.y is height above the floor.
@@ -141,6 +141,7 @@ function checkValue(kind,value,action,where){
     }
     else if(kind==='railing'&&key==='height')number(v,p,.4,100);
     else if(kind==='railing'&&key==='elevation')number(v,p,-100,100);
+    else if(kind==='railing'&&(key==='picketSpacing'||key==='topRailSurface')){const problem=railingOptionsProblem({[key]:v});if(problem)fail(problem,p);}
     else if(kind==='railing'&&key==='style')choice(v,RAILING_STYLES,p);
     else if(kind==='crenellation'){
       if(key==='idPrefix'){text(v,p);if(!/^[A-Za-z0-9_-]{1,48}$/.test(v))fail('idPrefix must be 1–48 letters, digits, - or _',p);}
@@ -253,7 +254,8 @@ export function validateTransaction(transaction){
       if(op.value?.stairId!==undefined)fail('stair.guard names its stair in the operation\'s own id ({"op": "stair.guard", "floorId": ..., "id": "<stair id>"}), not in value.stairId',`${p}/value/stairId`);
       keys(op,['op','id','floorId','value'],p);text(op.id,`${p}/id`);text(op.floorId,`${p}/floorId`);
       if(op.value!==undefined){
-        keys(op.value,['idPrefix','height','style','label'],`${p}/value`);
+        keys(op.value,['idPrefix','height','style','label','picketSpacing','topRailSurface'],`${p}/value`);
+        {const problem=railingOptionsProblem(op.value);if(problem)fail(problem,`${p}/value`);}
         for(const k of ['idPrefix','label'])if(op.value[k]!==undefined)text(op.value[k],`${p}/value/${k}`);
         if(op.value.height!==undefined&&(typeof op.value.height!=='number'||!Number.isFinite(op.value.height)))fail('height must be a finite number',`${p}/value/height`);
         if(op.value.style!==undefined)choice(op.value.style,RAILING_STYLES,`${p}/value/style`);
@@ -532,6 +534,7 @@ function applyOperation(building,op,index){
   if(kind==='roof'&&updated.hostRoofId===null)delete updated.hostRoofId;
   if(kind==='roof'&&!updated.flatTopHeight)delete updated.flatTopHeight;
   if(kind==='railing'&&!updated.elevation)delete updated.elevation;
+  if(kind==='railing')tidyRailing(updated);
   if(kind==='roof'||kind==='region')if(!rectValid(updated))fail('Rectangle must have positive width and depth of at least 0.1 m each',p);
   if(kind==='slab'&&(!rectValid(updated)||updated.minX>updated.maxX||updated.minZ>updated.maxZ))fail('Rectangle needs minX < maxX and minZ < maxZ, at least 0.1 m each',p);
   if(kind==='marker'){if(updated.details===null)updated.details='';const problem=markerProblem(updated);if(problem)fail(problem,p);}

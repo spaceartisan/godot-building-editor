@@ -1,5 +1,6 @@
 import { elevatorFloorRange, elevatorFootprint, elevatorSize } from './elevators.js';
 import { floorView, floorElevation, stairFootprint, rectValid, platformStepBoxes, stairOpenings, wallHeightFor } from './model.js';
+import { platformStepBarriers } from './stair-handrails.js';
 import { isLadder, isStraightFlight, spiralPostRects, stairBlockedRects, stairEnds } from './stair-layouts.js';
 import { inspectFloorCoverage } from './diagnostics.js';
 import { areaPoints } from './polygon-areas.js';
@@ -175,7 +176,7 @@ export function analyzeReachability(building,options={}){
     // empty passages reopen their clear span.
     // Shaped walls use their profile's reach on each side up to body height,
     // so a profile leaning into a corridor narrows it here too.
-    const barriers=[...view.walls.map(w=>({w,...wallReach(view,w,bodyHeight),bottom:0,top:wallHeightFor(view,w),doors:view.openings.filter(o=>o.type==='door'&&o.wallId===w.id)})),...(view.railings||[]).map(w=>({w,n:null,pos:.04,neg:.04,bottom:Number(w.elevation)||0,top:(Number(w.elevation)||0)+(Number(w.height)||1),doors:[]}))];
+    const barriers=[...view.walls.map(w=>({w,...wallReach(view,w,bodyHeight),bottom:0,top:wallHeightFor(view,w),doors:view.openings.filter(o=>o.type==='door'&&o.wallId===w.id)})),...[...(view.railings||[]),...(view.platforms||[]).flatMap(p=>rectValid(p)?platformStepBarriers(view,p):[])].map(w=>({w,n:null,pos:.04,neg:.04,bottom:Number(w.elevation)||0,top:(Number(w.elevation)||0)+(Number(w.height)||1),doors:[]}))];
     for(const {w,n:normal,pos,neg,bottom,top,doors} of barriers){
       const dx=w.b.x-w.a.x,dz=w.b.z-w.a.z,length=Math.hypot(dx,dz);if(length<1e-6)continue;
       const reach=Math.max(pos,neg)+radius,spans=doors.map(o=>{const c=o.t*length,h=Math.max(0,(Number(o.width)||0)/2-radius);return [c-h,c+h];});

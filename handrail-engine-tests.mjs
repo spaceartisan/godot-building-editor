@@ -33,6 +33,18 @@ try{
     fs.writeFileSync(path.join(temp,`${name}.tscn`),out.tscn);if(railed)buildings.push({name,building:r.building,main:out.tscnName,files:[{name:out.tscnName,text:out.tscn}]});
     spots.forEach(([x,z,f,px,pz],i)=>cases.push({name:`${name} ${i+1}`,scene:`res://${name}.tscn`,at:[x,rise*f,z],push:[px,pz],railed}));
   }
+  // A porch 1.26 m above the ground: shoved off the middle of its steps. The ground is only under the steps' foot.
+  for(const railed of [true,false])for(const [edge,centre,push] of [['maxZ',[10,2.84],[1,0]],['maxX',[12.84,0],[0,1]]]){
+    const name=`porch-${edge}-${railed?'railed':'open'}`,r=applyTransaction(prepareDocument(blank).building,{version:1,operations:[room('floor_1','r'),{op:'platform.add',floorId:'floor_1',id:'p',value:{kind:'deck',minX:8,maxX:12,minZ:-2,maxZ:2,height:1.26,steps:{edge,width:1.4,...(railed?{handrail:{sides:'both'}}:{})}}}]});
+    assert.equal(r.ok,true,name+JSON.stringify(r.errors));const out=exportGodotFiles(r.building,{collision:true});fs.writeFileSync(path.join(temp,`${name}.tscn`),out.tscn);
+    if(railed)buildings.push({name,building:r.building,main:out.tscnName,files:[{name:out.tscnName,text:out.tscn}]});
+    for(const s of [1,-1])cases.push({name:`${name} ${s}`,scene:`res://${name}.tscn`,at:[centre[0],.72,centre[1]],push:push.map(v=>v*s),railed});
+  }
+  // A stair between two walls with rails on both: the walls hold a shove, and the slim rails leave room to walk.
+  {
+    const wall=(floorId,id,x)=>({op:'wall.add',floorId,id,value:{a:{x,z:2.6},b:{x,z:-2.6}}}),r=applyTransaction(prepareDocument(blank).building,{version:1,operations:[room('floor_1','r'),{op:'floor.add-top',id:'up',aboveFloorId:'floor_1'},room('up','u'),...['floor_1','up'].flatMap(f=>[wall(f,f+'w',-.6),wall(f,f+'e',.6)]),{op:'stair.add',floorId:'floor_1',id:'s',value:{width:1.2,run:4.4,style:'steps',steps:17,x:0,z:0,direction:'north',handrail:{wallRail:true}}}]});
+    assert.equal(r.ok,true,JSON.stringify(r.errors));const h=inspectStair(r.building,0,r.building.floors[0].stairs[0]).handrail;assert.equal(h.wallRails.length,2);const out=exportGodotFiles(r.building,{collision:true});buildings.push({name:'wall-rails',building:r.building,main:out.tscnName,files:[{name:out.tscnName,text:out.tscn}]});
+  }
   fs.writeFileSync(path.join(temp,'cases.json'),JSON.stringify(cases));fs.copyFileSync(path.join(root,'qa/validate-handrails.gd'),path.join(temp,'check.gd'));
   for(const engine of ['GodotPhysics3D','Jolt Physics']){
     fs.writeFileSync(path.join(temp,'project.godot'),`config_version=5\n[application]\nconfig/name="Handrails"\n[physics]\n3d/physics_engine="${engine}"\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n`);

@@ -29,6 +29,7 @@ A shop raised 0.54 m off the ground, with an office behind it.
 | Windows above a door in the same wall | Transom windows with `sill: 2.9` over the 2.3 m doors. Openings may share a wall span when they are apart in height | Adding a second storey to get upper windows |
 | Main entrance | `mainEntrance: true` exports `metadata/main_entrance` on that door; `inspect` lists it | Searching for the front door by name in game code |
 | Steps down to the ground from a raised floor | `platform.add` with `steps: {"edge": "maxZ", "base": -0.54}` (`base` is relative to the floor) | Stacking blocks by hand, or a dummy ground floor |
+| Rails on those steps | `"handrail": {}` inside `steps`; the stoop's own `railing.add` pieces end beside it and are joined | `railing.add` along the steps, which cannot slope |
 | A marker with a facing | `marker.add` `y` is above the floor; markers have no yaw, so the facing goes in `details` | Absolute heights |
 
 ## [roof_terrace.edit.json](roof_terrace.edit.json)
@@ -40,6 +41,7 @@ A house with a walkable roof terrace, a stair house and a raised lookout.
 | A walkable roof | `building.update` `roof: {"type": "none"}`, then a top floor whose Floor Footprint (`slab.add`) covers the whole house | Fighting the automatic roof, which covers every exposed floor |
 | A roof over part of a floor | `roof.add` `type: "flat"` over the stair house. A flat roof is a 0.12 m slab with its underside at `baseY` (here the wall top, 3.18 + 2.6 m) | Guessing the height, so walls poke through |
 | A stair that arrives inside a room | `stair.add` `direction` is the way it climbs (`south`: toward +Z); `x`, `z` is the flight's centre. Leave clear floor past the top and before the bottom | A flight that ends against a wall; `validate --reachability` reports it |
+| A handrail on the wall beside a stair | `"handrail": {"wallRail": true}`: a slim rail on brackets on the west wall and a rail on posts on the open side; then `stair.guard` | Nothing on the wall side, or a pipe modelled in the game |
 | Split levels on one floor | Two `platform.add` decks, 0.54 m and 0.18 m up, touching along one edge; `steps` on the lookout; `railing.add` with `elevation: 0.54` so the rail stands on the deck | A dummy floor per level |
 | A wide sliding patio door | `doorStyle: "sliding"`, `leaves: 2`, 2.4 m wide | A hinged double door that swings into furniture |
 

@@ -3,7 +3,8 @@
 ## Current direction: cleanup
 
 - [x] Handrails on stair flights and landings (`handrail`), joined to the guard above, for Godot and Unreal; narrow floor strips beside stair openings are no longer dropped.
-- [ ] More railing work: wall-mounted handrails on brackets, rails on platform steps, glass, solid and cable styles, closer pickets, a material slot of its own for the top rail.
+- [x] Handrails on the walls beside a stair (`wallRail`) and on platform steps (`steps.handrail`), for Godot and Unreal.
+- [ ] More railing work: glass, solid and cable styles, closer pickets, a material slot of its own for the top rail.
 - [x] Smoother spirals (from Crownfall): overlapping collision pieces, a centre post with `postRadius`, and guards that leave the next stair's entrance open, for Godot and Unreal.
 - [x] No more catching at the top of straight, L and U stairs (found by the walking test): their ramps end level, for Godot and Unreal.
 - [x] Walking test: `godot-check FILE --walk`, `unreal-check FILE --walk`, web **Walk in Godot** and **Walk in Unreal** (asked for by GeminiGame, Get Probed, RedneckVsEldritch and MiBFiles).

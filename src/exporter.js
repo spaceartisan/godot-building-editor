@@ -13,7 +13,7 @@ import { higherFloorBlockerRectangles, exteriorFootprintRectangles, unionRectAre
 import { splitRevealFaces } from './reveal-faces.js';
 import { wallSolidPlanes, unionFaceWriter, junctionMiters } from './wall-union.js';
 import { stairOpenings, platformStepBoxes } from './model.js';
-import { handrailSolids } from './stair-handrails.js';
+import { handrailSolids, platformStepRails } from './stair-handrails.js';
 import { isLadder, isStraightFlight, ladderClimb, rampCollision, stairShape, stairSolids } from './stair-layouts.js';
 import { assertValidBuilding } from './validation.js';
 import { exportProfile, lightGroupFor } from './profiles.js';
@@ -1290,8 +1290,8 @@ function doorSceneDescriptors(building) {
 
 
 // The handrail of a stair as meshes and convex collision (stair-handrails.js).
-export function buildHandrailMeshData(view,stair,upperRailings=[]){
-  const solids=handrailSolids(view,stair,storyHeight(view),upperRailings);
+export function buildHandrailMeshData(view,stair,upper=null){
+  const solids=handrailSolids(view,stair,storyHeight(view),upper);
   return solids&&{mesh:solidsMesh(solids.visual),collision:solids.collision};
 }
 function solidsMesh(list){
@@ -2219,6 +2219,23 @@ shape = SubResource("${shapeId}")`);
     }
 
 
+    // A handrail in its stair's (or platform steps') node: one mesh and one body.
+    const addRailNodes=(data,at,id,description)=>{
+      const res=data&&arrayMeshResource(data.mesh,matRailing,id,'Railing');if(!res)return;
+      resources.push(res.text);
+      nodes.push(`[node name="Handrail" type="MeshInstance3D" parent="${at}"]
+mesh = SubResource("${id}")
+editor_description = "${description}"${partMeta('railing')}`);
+      if(!options.collision||!data.collision.length)return;
+      nodes.push(`[node name="HandrailBody" type="StaticBody3D" parent="${at}"]
+collision_layer = 1
+collision_mask = ${profile.bodyMask}`);
+      data.collision.forEach((solid,i)=>{
+        const shapeId=resId('HandrailShape');addRes('ConvexPolygonShape3D',shapeId,[`points = ${packedV3(solid.points)}`]);
+        nodes.push(`[node name="Shape_${String(i+1).padStart(3,'0')}" type="CollisionShape3D" parent="${at}/HandrailBody"]
+shape = SubResource("${shapeId}")`);
+      });
+    };
     const platforms=Array.isArray(floor.platforms)?floor.platforms.filter(rectValid):[];
     if(platforms.length) nodes.push(`[node name="Platforms" type="Node3D" parent="${floorName}/Geometry"]`);
     for(let pi=0;pi<platforms.length;pi++){
@@ -2263,6 +2280,14 @@ shape = SubResource("${shapeId}")`);
         }
       }
       // Optional steps up to the deck, from the floor or from steps.base (platform.steps).
+      const stepRails=platformStepRails(view,plat);
+      if(stepRails){
+        const node=`${name}_StepRails`,{stair,base,solids}=stepRails;
+        nodes.push(`[node name="${node}" type="Node3D" parent="${floorName}/Geometry/Platforms"]
+position = ${v3(stair.x,base,stair.z)}
+rotation = ${v3(0,stairYaw(stair.direction),0)}`);
+        addRailNodes({mesh:solidsMesh(solids.visual),collision:solids.collision},`${floorName}/Geometry/Platforms/${node}`,`${prefix}StepRailMesh_${String(pi+1).padStart(3,'0')}`,'Handrail of the steps up to this platform.');
+      }
       platformStepBoxes(plat).forEach((step,si)=>addBoxNode(`${floorName}/Geometry/Platforms`,`${name}_Step_${String(si+1).padStart(2,'0')}`,step.size,step.pos,{x:0,y:0,z:0},matPlatform,options.collision?`${floorName}/Collision`:null,'step'));
     }
 
@@ -2328,24 +2353,7 @@ shape = SubResource("${shapeId}")`);
       }
       return name;
     };
-    // Handrail: one mesh and one body, inside the stair's node.
-    const addHandrail=(stair,si,name)=>{
-      const data=buildHandrailMeshData(view,stair,building.floors[fi+1]?.railings);if(!data)return;
-      const at=`${floorName}/Geometry/Stairs/${name}`,id=`${prefix}HandrailMesh_${String(si+1).padStart(3,'0')}`,res=arrayMeshResource(data.mesh,matRailing,id,'Railing');
-      if(!res)return;resources.push(res.text);
-      nodes.push(`[node name="Handrail" type="MeshInstance3D" parent="${at}"]
-mesh = SubResource("${id}")
-editor_description = "Handrail of this staircase, along its flights and landings."${partMeta('railing')}`);
-      if(!options.collision)return;
-      nodes.push(`[node name="HandrailBody" type="StaticBody3D" parent="${at}"]
-collision_layer = 1
-collision_mask = ${profile.bodyMask}`);
-      data.collision.forEach((solid,i)=>{
-        const shapeId=resId('HandrailShape');addRes('ConvexPolygonShape3D',shapeId,[`points = ${packedV3(solid.points)}`]);
-        nodes.push(`[node name="Shape_${String(i+1).padStart(3,'0')}" type="CollisionShape3D" parent="${at}/HandrailBody"]
-shape = SubResource("${shapeId}")`);
-      });
-    };
+    const addHandrail=(stair,si,name)=>addRailNodes(buildHandrailMeshData(view,stair,building.floors[fi+1]),`${floorName}/Geometry/Stairs/${name}`,`${prefix}HandrailMesh_${String(si+1).padStart(3,'0')}`,'Handrail of this staircase, along its flights and landings.');
     for(let si=0;si<stairs.length;si++){
       const stair=stairs[si],data=buildStairMeshData(view,stair,building.floors[fi+1]?.stairs),sid=`${prefix}StairMesh_${String(si+1).padStart(3,'0')}`;
       if(data.solids){addHandrail(stair,si,addSolidStair(stair,data,si,sid));continue;}

@@ -1,4 +1,4 @@
-import { defaultStairLabel, isLadder, normalizeStairShape } from './stair-layouts.js';
+import { defaultStairLabel, fillHandrail, isLadder, normalizeStairShape } from './stair-layouts.js';
 import { regionBounds } from './regions.js';
 import { uid, rectValid, DEFAULT_OMNI_LIGHT, makeEmptyBuilding, makeFloor, floorElevation, floorWallHeight, floorView, applyOpeningConstraints } from './model.js';
 import { isExteriorWall } from './exporter.js';
@@ -63,7 +63,7 @@ export function normalizeFloor(floor,index,idFactory=uid){
   }
   for(const rect of floor.slabs){rect.id ||= idFactory('slab');rect.label ||= 'Floor Area';rect.minX=Number(rect.minX)||0;rect.maxX=Number(rect.maxX)||0;rect.minZ=Number(rect.minZ)||0;rect.maxZ=Number(rect.maxZ)||0;}
   floor.slabs=floor.slabs.filter(rectValid);
-  for(const plat of floor.platforms){plat.id ||= idFactory('platform');plat.label ||= (plat.kind==='deck'?'Deck':'Porch');plat.kind=plat.kind==='deck'?'deck':'porch';if(typeof plat.covered!=='boolean')plat.covered=plat.kind==='porch';plat.height=Number(plat.height)||0;plat.minX=Number(plat.minX)||0;plat.maxX=Number(plat.maxX)||0;plat.minZ=Number(plat.minZ)||0;plat.maxZ=Number(plat.maxZ)||0;}
+  for(const plat of floor.platforms){plat.id ||= idFactory('platform');plat.label ||= (plat.kind==='deck'?'Deck':'Porch');plat.kind=plat.kind==='deck'?'deck':'porch';if(typeof plat.covered!=='boolean')plat.covered=plat.kind==='porch';plat.height=Number(plat.height)||0;if(plat.steps?.handrail)plat.steps.handrail=fillHandrail(plat.steps.handrail);plat.minX=Number(plat.minX)||0;plat.maxX=Number(plat.maxX)||0;plat.minZ=Number(plat.minZ)||0;plat.maxZ=Number(plat.maxZ)||0;}
   floor.platforms=floor.platforms.filter(rectValid);
   for(const rs of floor.roofSections){rs.id ||= idFactory('roof');rs.label ||= 'Roof Section';rs.type ||= 'gable';rs.direction ||= 'x';rs.minX=Number(rs.minX)||0;rs.maxX=Number(rs.maxX)||0;rs.minZ=Number(rs.minZ)||0;rs.maxZ=Number(rs.maxZ)||0;}
   floor.roofSections=floor.roofSections.filter(rectValid);

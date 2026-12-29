@@ -1,5 +1,5 @@
 import { elevatorFloorHoles } from './elevators.js';
-import { isStraightFlight, stairOpeningRects, stairPlanSize, stairRects } from './stair-layouts.js';
+import { handrailProblem, isStraightFlight, stairOpeningRects, stairPlanSize, stairRects } from './stair-layouts.js';
 import { regionAreaCells } from './regions.js';
 import { roofFootprintAreas } from './roof-outline.js';
 import { areaSize, wallPolygonAreas, unionPolygonAreas, subtractPolygonAreas, mergeConvexAreas } from './polygon-areas.js';
@@ -254,12 +254,13 @@ export function makePlatform(a, b, kind = 'porch', height = 0, label = '') {
 // width, base} runs steps up to the deck top, leaving the deck on one edge.
 // They start at base (metres relative to the floor; default 0), so a building
 // on piers sets a negative base to bring them down to grade. Each step is a
-// solid block from the base (geometry and collision).
+// solid block from the base (geometry and collision). steps.handrail rails their
+// sides (stair-handrails.js).
 export const PLATFORM_STEP_EDGES=['minX','maxX','minZ','maxZ'];
 export function platformStepsProblem(plat){
   const s=plat?.steps;if(s==null)return null;
   if(typeof s!=='object'||Array.isArray(s))return 'Platform steps must be an object {edge, at, width}.';
-  for(const key of Object.keys(s))if(!['edge','at','width','base'].includes(key))return `Unknown platform steps field: ${key}.`;
+  for(const key of Object.keys(s))if(!['edge','at','width','base','handrail'].includes(key))return `Unknown platform steps field: ${key}.`;
   if(!PLATFORM_STEP_EDGES.includes(s.edge))return 'Platform steps edge must be minX, maxX, minZ or maxZ.';
   if(s.base!==undefined&&(typeof s.base!=='number'||!Number.isFinite(s.base)||Math.abs(s.base)>100))return 'Platform steps base must be a number of metres relative to the floor, within ±100.';
   const h=(Number(plat.height)||0)-(Number(s.base)||0);if(h<.15-1e-9)return s.base===undefined?'Platform steps need a platform at least 0.15 m above the floor. For steps down to the ground beside a raised floor, set steps.base to the ground height relative to the floor (for example -0.7).':'Platform steps need a platform at least 0.15 m above their base.';
@@ -267,7 +268,7 @@ export function platformStepsProblem(plat){
   const width=s.width===undefined?Math.min(1.2,hi-lo):Number(s.width),at=s.at===undefined?(lo+hi)/2:Number(s.at);
   if(!Number.isFinite(width)||width<.5)return 'Platform steps need a width of at least 0.5 m.';
   if(!Number.isFinite(at)||at-width/2<lo-1e-6||at+width/2>hi+1e-6)return 'Platform steps must fit along their edge (at ± width/2 inside the platform side).';
-  return null;
+  return s.handrail===undefined?null:handrailProblem({width,handrail:s.handrail});
 }
 export function platformStepBoxes(plat){
   if(!plat?.steps||platformStepsProblem(plat))return [];

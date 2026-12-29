@@ -155,8 +155,8 @@ _surfaces = [{
 } ]
 blend_shape_mode = 0
 
-[sub_resource type="BoxShape3D" id="StairRampShape_7"]
-size = Vector3(1.2, 0.18, 4.98803)
+[sub_resource type="ConvexPolygonShape3D" id="StairRampShape_7"]
+points = PackedVector3Array(-0.6, -0.22446, 2, 0.6, -0.22446, 2, 0.6, 2.75554, -2, -0.6, 2.75554, -2, -0.6, 0, 2, 0.6, 0, 2, 0.6, 2.98, -2, -0.6, 2.98, -2, -0.6, 2.98, -1.92, 0.6, 2.98, -1.92)
 
 [sub_resource type="ConvexPolygonShape3D" id="UnderStairShape_8"]
 points = PackedVector3Array(-0.6, 0, 2, 0.6, 0, 2, -0.6, 0, -2, 0.6, 0, -2, -0.6, 2.863, -2, 0.6, 2.863, -2)
@@ -526,8 +526,6 @@ collision_layer = 1
 collision_mask = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_01/Geometry/Stairs/Staircase_001_Staircase/WalkableRamp"]
-position = Vector3(0, 1.41783, -0.05377)
-rotation = Vector3(0.64029, 0, 0)
 shape = SubResource("StairRampShape_7")
 
 [node name="UnderStairBlocker" type="StaticBody3D" parent="Floor_01/Geometry/Stairs/Staircase_001_Staircase"]

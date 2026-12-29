@@ -27,7 +27,7 @@ try{
   for(const direction of ['north','south','east','west'])for(const style of ['steps','ramp'])for(const blockBelow of [true,false]){
     const r=edit([op({...recipe.operations[0].value,direction,style,blockBelow})]);assert.equal(r.ok,true);assert.deepEqual(r.warnings,[]);
     const stair=r.building.floors[0].stairs[0],data=buildStairMeshData(floorView(r.building,0),stair),review=inspectStair(r.building,0,stair);
-    near(data.rise,2.98);near(review.slopeDegrees,Math.atan2(2.98,5.2)*180/Math.PI);assert.deepEqual(review.footprint,stairFootprint(stair));
+    near(data.rise,2.98);near(review.slopeDegrees,Math.atan2(2.98,5.2-.08)*180/Math.PI);assert.deepEqual(review.footprint,stairFootprint(stair));
     assert.equal(!!data.blockerMesh,blockBelow);assert.equal(review.stepRise,style==='steps'?2.98/16:null);
     const scene=exportGodotFiles(r.building).tscn;
     assert.equal(scene.includes('name="UnderStairBlocker"'),blockBelow);assert.equal(scene.includes('name="UnderStairBlockerMesh"'),blockBelow);assert.match(scene,/name="WalkableRamp"/);

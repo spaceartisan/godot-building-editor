@@ -22,7 +22,7 @@ export const STAIR_TURNS=['left','right'];
 export const STAIR_SHAPE_LABELS={straight:'Straight',l:'L (quarter turn)',u:'U (half turn)',spiral:'Spiral'};
 export const LADDER_DEFAULTS={width:.8,run:.9};
 export const U_GAP=.1, SPIRAL_MIN_WIDTH=1.4, SPIRAL_MIN_STEPS=8, SPIRAL_POLE=.1, SPIRAL_MIN_POST=.05, SPIRAL_MIN_LANE=.6, SPIRAL_SWEEP=Math.PI*1.5, MIN_FLIGHT=.5;
-const NEWEL_HEIGHT=1.05, SPIRAL_DIP=.015, SPIRAL_LEVEL=.5;
+const NEWEL_HEIGHT=1.05, SPIRAL_DIP=.015, SPIRAL_LEVEL=.5, RAMP_LEVEL=.08, RAMP_LEVEL_SLOPE=44.5;
 const LADDER_MAX_WIDTH=.6, LADDER_DEPTH=.05, LADDER_INSET=.05, RUNG_SPACING=.3, CLIMB_STANDOFF=.35;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
@@ -160,11 +160,26 @@ export function stairCentreForEntrance(s,entrance){
 const spiralWalk=(w,post)=>post+(w/2-post)*.6;
 const ladderWidth=width=>Math.min(LADDER_MAX_WIDTH,width-.1);
 const stepCount=s=>Math.max(2,Math.round(Number(s.steps)||12));
-// Flights in climbing order: steps, plan length and heights. A spiral's length
-// is measured where a walker on it feels the steepest slope.
+// The smooth ramp under a straight flight ends level: a body that is still on
+// the slope when it reaches the edge of the floor or landing above catches on
+// that edge, at a collision margin of 0.01 m or more, or on a steep stair. The
+// rest of the ramp is a little steeper for it, so the level end is shorter on a
+// steep flight and gone on one steeper than RAMP_LEVEL_SLOPE: it never takes a
+// stair past the usual 45 degree limit.
+export const rampLevel=(length,lift)=>{const level=Math.min(RAMP_LEVEL,length-lift/Math.tan(RAMP_LEVEL_SLOPE*Math.PI/180));return level>.005?level:0;};
+// Its convex collision, as points: `plan(d0,d1)` gives the corners of the
+// flight between two distances from its foot, t is the thickness measured
+// straight down.
+export function rampCollision(plan,length,y0,y1,t){
+  const level=rampLevel(length,y1-y0),at=(list,ys)=>list.map((p,i)=>({x:p.x,y:ys[i],z:p.z})),ends=plan(0,length);
+  return [...at(ends,[y0-t,y0-t,y1-t,y1-t]),...at(ends,[y0,y0,y1,y1]),...(level?at(plan(length-level,length-level).slice(0,2),[y1,y1]):[])];
+}
+// Flights in climbing order: steps, plan length and heights, and the slope of
+// the ramp a walker is on. A spiral's length is measured where a walker on it
+// feels the steepest slope.
 export function stairFlights(s,rise){
   const {width:w,run:R,cross:C}=sizes(s),shape=stairShape(s),n=stepCount(s);
-  const flight=(steps,length,y0,y1)=>({steps,length,y0,y1,slopeDegrees:Math.atan2(y1-y0,length)*180/Math.PI,treadDepth:length/steps});
+  const flight=(steps,length,y0,y1)=>({steps,length,y0,y1,slopeDegrees:Math.atan2(y1-y0,length-rampLevel(length,y1-y0))*180/Math.PI,treadDepth:length/steps});
   if(isLadder(s))return [];
   if(shape==='straight')return [flight(n,R,0,rise)];
   if(shape==='spiral'){
@@ -235,7 +250,7 @@ function spiralPostTop(s,rise,above=[]){
 }
 // Solids of a turning stair or ladder in its node's frame (turned by its
 // direction's yaw): `visual`, `collision` (smooth ramps and flat landings, as
-// for straight steps; a spiral's pieces are hulls of points, without faces) and `blocker` (the fill beneath, when blockBelow is on).
+// for straight steps; ramps are hulls of points, without faces) and `blocker` (the fill beneath, when blockBelow is on).
 export function stairSolids(s,rise,thickness,above=[]){
   const {width:w,run:R,cross:C,gap:g}=sizes(s),shape=stairShape(s),steps=s.style==='steps',fill=s.blockBelow!==false&&!isLadder(s);
   const visual=[],collision=[],blocker=[],n=stepCount(s),h=rise/n,clearance=Math.max(.035,thickness*.65);
@@ -261,7 +276,7 @@ export function stairSolids(s,rise,thickness,above=[]){
     const flight=({x,z},dir,f)=>{
       const across={x:-dir.z,z:dir.x},pt=(u,d)=>({x:x+across.x*u+dir.x*d,z:z+across.z*u+dir.z*d}),plan=(d0,d1)=>[pt(-w/2,d0),pt(w/2,d0),pt(w/2,d1),pt(-w/2,d1)];
       const L=f.length,lift=f.y1-f.y0,t=thickness*Math.hypot(L,lift)/L,slab=column(plan(0,L),[f.y0-t,f.y0-t,f.y1-t,f.y1-t],[f.y0,f.y0,f.y1,f.y1]);
-      collision.push(slab);
+      collision.push({points:rampCollision(plan,L,f.y0,f.y1,t),faces:[]});
       if(!steps)visual.push(slab);
       else for(let i=0;i<f.steps;i++){
         const depth=L/f.steps,top=f.y0+lift*(i+1)/f.steps;

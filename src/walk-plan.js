@@ -37,11 +37,13 @@ export function planWalks(building,settings={}){
   const walks=[],skipped=[],probes=[],floors=building.floors||[];
   const near=(fi,p,height)=>probe.at(fi,p.x,p.z).filter(c=>c.terrain||Math.abs(c.height-height)<=REACHABILITY_DEFAULTS.stepHeight+1e-6)[0];
   // The farthest standing place along dir from p, between `from` and `to`; the
-  // way there has to be clear in plan too.
+  // way there has to be clear in plan too. Short of something in the way (a wall
+  // behind a stair's foot) it keeps the collision margin and half a cell off it.
   const stand=(fi,p,dir,from,to,height)=>{
-    let best=null;
-    for(let d=from;d<=to+1e-6;d+=.05){const q={x:p.x+dir.x*d,z:p.z+dir.z*d},cell=near(fi,q,height);if(!cell)break;best={...q,d,height:cell.terrain?height:cell.height,terrain:cell.terrain};}
-    return best;
+    const places=[];let blocked=false;
+    for(let d=from;d<=to+1e-6;d+=.05){const q={x:p.x+dir.x*d,z:p.z+dir.z*d},cell=near(fi,q,height);if(!cell){blocked=true;break;}places.push({...q,d,height:cell.terrain?height:cell.height,terrain:cell.terrain});}
+    const last=places.at(-1);if(!blocked||!last)return last||null;
+    return places.findLast(q=>q.d<=last.d-walker.margin-.05+1e-6)||places[0];
   };
   const add=(name,where,points,startY,endY,{step=true,pads=[],target})=>{
     const path=points.map(p=>[round(p.x),round(p.z)]);

@@ -13,7 +13,7 @@ import { higherFloorBlockerRectangles, exteriorFootprintRectangles, unionRectAre
 import { splitRevealFaces } from './reveal-faces.js';
 import { wallSolidPlanes, unionFaceWriter, junctionMiters } from './wall-union.js';
 import { stairOpenings, platformStepBoxes } from './model.js';
-import { isLadder, isStraightFlight, ladderClimb, stairShape, stairSolids } from './stair-layouts.js';
+import { isLadder, isStraightFlight, ladderClimb, rampCollision, stairShape, stairSolids } from './stair-layouts.js';
 import { assertValidBuilding } from './validation.js';
 import { exportProfile, lightGroupFor } from './profiles.js';
 
@@ -2334,13 +2334,12 @@ mesh = SubResource("${blockerId}")
 editor_description = "Visible fill closing the space beneath this ${data.style==='steps'?'staircase':'ramp'}."${partMeta('stair_blocker')}`);
       if(options.collision){
         const rampShapeId=resId('StairRampShape');
-        addRes('BoxShape3D',rampShapeId,[`size = ${v3(data.width,data.rampThickness,data.slope)}`]);
+        const rx=data.width/2,rz=data.run/2,rampPlan=(d0,d1)=>[{x:-rx,z:rz-d0},{x:rx,z:rz-d0},{x:rx,z:rz-d1},{x:-rx,z:rz-d1}];
+        addRes('ConvexPolygonShape3D',rampShapeId,[`points = ${packedV3(rampCollision(rampPlan,data.run,0,data.rise,data.rampThickness/Math.cos(data.angle)))}`]);
         nodes.push(`[node name="WalkableRamp" type="StaticBody3D" parent="${floorName}/Geometry/Stairs/${name}"]
 collision_layer = 1
 collision_mask = ${profile.bodyMask}`);
         nodes.push(`[node name="CollisionShape3D" type="CollisionShape3D" parent="${floorName}/Geometry/Stairs/${name}/WalkableRamp"]
-position = ${v3(data.rampCenter.x,data.rampCenter.y,data.rampCenter.z)}
-rotation = ${v3(data.angle,0,0)}
 shape = SubResource("${rampShapeId}")`);
         if(data.blockBelow){
           const blockerShapeId=resId('UnderStairShape'),hw=data.width/2,hr=data.run/2;

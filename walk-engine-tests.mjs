@@ -29,10 +29,20 @@ try{
   const low=['Floor 1: Low door, one way','Floor 1: Low door, the other way'],steep='Floor 1: Steep stair, up';
   assert.deepEqual(stopped(run(['godot-check','bad.json','--walk'],1).walk[0]),[...low,steep].sort());
   const wide=run(['godot-check','bad.json','good.json','--walk','--walker-margin','0.02'],1).walk;
-  assert.deepEqual(stopped(wide[0]),[...low,'Floor 1: Spiral, up',steep].sort(),'the old spiral collision catches a wide margin');assert.ok(!wide[1].failures.some(m=>/piral/.test(m)),'today\'s spirals do not');
+  assert.deepEqual(stopped(wide[0]),[...low,'Floor 1: Spiral, up',steep].sort(),'the old spiral collision catches a wide margin');assert.deepEqual(wide[1].failures,[],'today\'s stairs do not');
   assert.ok(wide[0].failures.some(m=>/against Floor_01\/Geometry\/Stairs\/Staircase_002_Spiral\/WalkableRamp/.test(m)),'the blocking shape is named');
   assert.deepEqual(stopped(run(['godot-check','bad.json','--walk','--walker-slope','55','--walker-height','1.5'],0).walk[0]),[],'a shorter walker with a higher slope limit gets through');
   console.log('PASS faults found: a door too low, a stair too steep, the old spiral collision at a 0.02 m margin; the walker settings decide');
+
+  // Every stair kind at the margins and body widths games use, in both physics engines.
+  const kinds=[{x:-7,run:3.2},{x:-4,run:3.6,style:'ramp',direction:'south'},{x:-1,run:5},{x:3,z:-5,run:3.4,crossRun:3.4,shape:'l'},{x:7,z:-5,run:4,crossRun:3.6,shape:'l',turn:'left',style:'ramp'},{x:3,z:2,run:3.2,shape:'u'},{x:7,z:2,run:3.8,shape:'u',turn:'left',style:'ramp'}];
+  const hall=()=>({minX:-9,maxX:9,minZ:-9,maxZ:9}),stairs=build([{op:'room.add',floorId:'floor_1',id:'a',value:hall()},{op:'opening.add',floorId:'floor_1',id:'d',value:{type:'door',wallId:'a-south',at:{x:0,z:9},width:1.1,height:2.1}},{op:'floor.add-top',id:'f2',aboveFloorId:'floor_1'},{op:'room.add',floorId:'f2',id:'b',value:hall()},
+    ...kinds.map((v,i)=>({op:'stair.add',floorId:'floor_1',id:`k${i}`,value:{label:`${v.shape||'straight'} ${i}`,z:0,width:1.2,direction:'north',style:'steps',...v}}))]);
+  const sweep=[.001,.01,.02,.04].flatMap(margin=>[.2,.3,.4].map(radius=>({plan:{...planWalks(stairs,{margin,radius}),probes:[]},...scenes(stairs)})));
+  for(const physics of ['Jolt Physics','GodotPhysics3D'])walkGodotScenes({executable:process.env.GODOT_BIN,buildings:sweep,physics}).forEach((r,i)=>{
+    const q=walkReport(sweep[i].plan,r);assert.equal(q.walks,16);assert.deepEqual(q.failures,[],`${physics}, margin ${sweep[i].plan.walker.margin}, radius ${sweep[i].plan.walker.radius}`);
+  });
+  console.log('PASS straight, L and U stairs: no catch at the top at margins 0.001 to 0.04 m and radii 0.2 to 0.4 m, in Jolt and GodotPhysics');
 
   // The authored plan against scenes that lack its floor, and a room with a low ceiling.
   const house=build(goodRecipe),holed=structuredClone(house);holed.floors[1].autoFloor=false;

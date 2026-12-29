@@ -15,7 +15,7 @@ import {exportGodotFiles} from './src/exporter.js';
 import {exportGltfFiles} from './src/gltf-export.js';
 import {reachabilityWarnings} from './src/reachability.js';
 import {stairPickDistance} from './src/selection.js';
-import {stairEnds,stairOpeningRects,stairRects,stairSolids,ladderClimb} from './src/stair-layouts.js';
+import {stairEnds,stairOpeningRects,stairRects,stairSolids,stairFlights,rampCollision,rampLevel,ladderClimb} from './src/stair-layouts.js';
 import {readGlb} from './qa/glb-reader.mjs';
 import {createEditorHarness} from './qa/editor-harness.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url));
@@ -106,6 +106,12 @@ const DIRECTIONS={north:[0,-1],south:[0,1],east:[1,0],west:[-1,0]};
   console.log('PASS stair.add/update: entrance points, defaults, shape changes, refusals and slope warnings');
 }
 {
+  // Straight flights walk on a ramp whose last 8 cm is level, shorter where it would pass 44.5 degrees.
+  for(const [run,level] of [[6.5,.08],[4,.08],[3.08,3.08-3/Math.tan(44.5*Math.PI/180)],[3,0],[2.4,0]]){
+    const plan=(a,b)=>[{x:-.6,z:-a},{x:.6,z:-a},{x:.6,z:-b},{x:-.6,z:-b}],points=rampCollision(plan,run,0,3,.2),top=points.filter(p=>p.y===3).map(p=>-p.z);
+    near(rampLevel(run,3),level);near(Math.max(...top)-Math.min(...top),level);assert.equal(points.length,level?10:8);
+    const [flight]=stairFlights({shape:'straight',width:1.2,run,steps:12},3),authored=Math.atan2(3,run)*180/Math.PI;near(flight.slopeDegrees,Math.atan2(3,run-level)*180/Math.PI);assert.ok(flight.slopeDegrees<=Math.max(44.5,authored)+1e-6);
+  }
   // Exports: Godot nodes, and the same collision as convex pieces in the .glb for Unreal.
   for(const [kind,value] of Object.entries(KINDS)){
     const b=edit([add({...value,x:0,z:0})]).building,s=b.floors[0].stairs[0],rise=inspectStair(b,0,s).rise,solids=stairSolids(s,rise,.18),scene=exportGodotFiles(b,{collision:true}).tscn,ladder=kind==='ladder';

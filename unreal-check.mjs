@@ -4,6 +4,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { readGlb } from './qa/glb-reader.mjs';
+import { checkWalkPlan } from './src/walk-plan.js';
 
 // unreal-check: the Unreal counterpart of godot-check --assets and --render.
 // Exported .glb files are imported into a disposable Unreal project
@@ -126,6 +127,36 @@ export function renderUnrealScenes({unreal,prepared,views=null,extraViews=[],col
     const entries=manifest.filter(v=>v.file).map(v=>({name:v.file,data:fs.readFileSync(path.join(out,v.file))}));
     if(!entries.length||entries.length!==manifest.length||manifest.length!==jobs.reduce((n,j)=>n+j.views.length,0))throw new UnrealError(`Unreal wrote ${entries.length} of ${jobs.reduce((n,j)=>n+j.views.length,0)} views`);
     return {manifest,entries,colorMode};
+  }finally{if(process.env.BUILDING_UNREAL_KEEP!=="1")fs.rmSync(temp,{recursive:true,force:true});}
+}
+
+// unreal-check --walk: characters follow the buildings' walk plans in a Play In
+// Editor session without rendering (no display needed). buildings: [{glb, plan}].
+// Returns one raw result per building, for walkReport().
+export function walkUnrealBuildings({unreal,buildings,timeoutSeconds=1200}){
+  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'building-unreal-walk-'));
+  try{
+    const uproject=project(temp),report=path.join(temp,'report.json');let offset=0;
+    const jobs=buildings.map((b,i)=>{
+      const file=path.join(temp,`building_${i}.glb`);fs.writeFileSync(file,b.glb);
+      let plan;try{readGlb(Buffer.from(b.glb));plan=checkWalkPlan(b.plan);}catch(e){throw new UnrealError(e.message,2);}
+      // Side by side in one level, well clear of each other.
+      const xs=[...plan.walks.flatMap(w=>w.path.map(p=>p[0])),...plan.probes.map(p=>p[0]),0],low=xs.reduce((a,x)=>Math.min(a,x),0),high=xs.reduce((a,x)=>Math.max(a,x),0);
+      const at=i?offset-low*100:0;offset=at+(high+60)*100;
+      return {...plan,glb:file,offset:at};
+    });
+    fs.copyFileSync(path.join(source,'unreal','building_studio_setup.py'),path.join(temp,'building_studio_setup.py'));
+    fs.copyFileSync(path.join(source,'qa','walk-unreal.py'),path.join(path.dirname(uproject),'Content','Python','init_unreal.py'));
+    fs.writeFileSync(path.join(temp,'job.json'),JSON.stringify({buildings:jobs,report,setup:path.join(temp,'building_studio_setup.py')}));
+    // A fixed time step runs the walks as fast as the machine can step physics.
+    const r=spawnSync(unreal.editor,[uproject,'-nullrhi','-nosound','-nosplash','-nop4','-unattended','-UseFixedTimeStep','-FPS=60'],{env:{...process.env,BUILDING_UNREAL_WALK_JOB:path.join(temp,'job.json')},encoding:'utf8',timeout:timeoutSeconds*1000,maxBuffer:256*1024*1024});
+    const result=!r.error&&fs.existsSync(report)?JSON.parse(fs.readFileSync(report,'utf8')):null;
+    if(!result||result.error||result.results.length!==jobs.length){
+      let log='';try{log=fs.readFileSync(path.join(path.dirname(uproject),'Saved','Logs','BuildingCheck.log'),'utf8');}catch{}
+      const lines=log.split('\n').filter(l=>/Building walk|LogPython: Error|Fatal/.test(l)).slice(-8).map(l=>l.replace(/^\[[^\]]*\]\[[^\]]*\]/,'').trim()).join(' | ');
+      throw new UnrealError(`Unreal walking test failed (exit ${r.status}${r.signal?`, signal ${r.signal}`:''}): ${r.error?.message||result?.error||lines||'no report written'}`);
+    }
+    return result.results;
   }finally{if(process.env.BUILDING_UNREAL_KEEP!=="1")fs.rmSync(temp,{recursive:true,force:true});}
 }
 

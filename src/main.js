@@ -20,6 +20,7 @@ import {
 import { exteriorDoors, downloadGodotTscn, downloadText, downloadBinary, makeStoredZip, exportGodotFiles, isExteriorWall, exteriorWallOutsideSign } from './exporter.js';
 import { exportGltfFiles } from './gltf-export.js';
 import { createCheckReport, checkReportFilename } from './check-report.js';
+import { parseWalker, planWalks, walkReport, walkSummary } from './walk-plan.js';
 import { reachabilityWarnings, parseRouteStarts, parseWalkerRadius } from './reachability.js';
 import { leanToRoof } from './platform-roof.js';
 import { snapPlanPoint, samePoint, wallSegmentProblem, wallJunctions, proposePlatformUpdate, proposeCrenellation, CRENELLATION_DEFAULTS } from './authoring.js';
@@ -1203,6 +1204,42 @@ async function renderInUnreal(){
   report(`${body.images.length} views rendered by Unreal Engine ${body.engineVersion} from the .glb export, imported and set up with building_studio_setup.py (no game layer); only a sun, sky light, atmosphere and a camera headlamp were added.`);
 }
 $('#unreal-render-btn').addEventListener('click',()=>renderInUnreal());
+// Walk in Godot / Walk in Unreal: a character walks this building's stairs, doors
+// and platform steps, as godot-check --walk and unreal-check --walk do, with the
+// same plan and wording (walk-plan.js).
+async function walkInEngine(engine){
+  const unreal=engine==='Unreal',button=$(unreal?'#unreal-walk-btn':'#godot-walk-btn'),status=$('#walk-status'),list=$('#walk-results'),report=text=>{status.textContent=text;setStatus(text);};
+  list.replaceChildren();
+  const result=showValidation();
+  if(result.errors.length){revealValidation();report(`Walking test blocked: ${result.errors[0].message}`);return;}
+  let plan;
+  try{plan=planWalks(building,parseWalker({radius:$('#walker-radius').value,height:$('#walker-height').value,slope:$('#walker-slope').value,margin:$('#walker-margin').value}));}
+  catch(err){report(err.message);return;}
+  let body;
+  if(unreal){const {glb}=exportGltfFiles(building,{collision:true});let binary='';for(let i=0;i<glb.length;i+=0x8000)binary+=String.fromCharCode(...glb.subarray(i,i+0x8000));body={glb:btoa(binary),plan};}
+  else{const f=exportGodotFiles(building,{collision:true});body={main:f.tscnName,plan,files:[{name:f.tscnName,text:f.tscn},...f.doors.map(d=>({name:d.filename,text:d.tscn}))]};}
+  button.disabled=true;report(`Walking through the building in ${engine}…${unreal?' (Unreal takes about a minute to start)':''}`);
+  let response,answer;
+  try{
+    response=await fetch(`/api/${engine.toLowerCase()}-walk`,{method:'POST',headers:{'Content-Type':'application/json','X-Building-Editor':'1'},body:JSON.stringify(body)});
+    answer=await response.json();
+  }catch{
+    report(`The walking test needs the local editor server: start it with ${unreal?'UNREAL_BIN=/path/to/UnrealEditor-Cmd':'GODOT_BIN=/path/to/godot'} node server.mjs and open the editor from that address.`);return;
+  }finally{button.disabled=false;}
+  if(!response.ok||!answer?.ok){report(`Walking test in ${engine} did not run: ${answer?.error||`HTTP ${response.status}`}`);return;}
+  const walked=walkReport(plan,answer.result);
+  const line=(text,kind,target)=>{
+    const li=document.createElement('li'),message=document.createElement('span');li.className=kind;message.className='validation-message';message.textContent=text;li.append(message);
+    for(const t of target?diagnosticTargets(building,{message:text,targets:[target]}):[]){const go=document.createElement('button');go.type='button';go.textContent=t.label;go.addEventListener('click',()=>visitDiagnosticTarget(t));li.append(go);}
+    list.append(li);
+  };
+  for(const issue of walked.issues)line(issue.message,'validation-error',issue.target);
+  for(const text of walked.lowHeadroom)line(`Low headroom. ${text}`,'validation-warning');
+  for(const s of walked.skipped)line(`Not walked. ${s.name}: ${s.reason}`,'validation-warning',s.target);
+  report(`${walked.ok?'Walking test passed':'Walking test failed'} in ${unreal?'Unreal Engine':'Godot'} ${answer.engineVersion}: ${walkSummary(walked)}.`);
+}
+$('#godot-walk-btn').addEventListener('click',()=>walkInEngine('Godot'));
+$('#unreal-walk-btn').addEventListener('click',()=>walkInEngine('Unreal'));
 $('#download-renders-btn').addEventListener('click',()=>{
   if(!lastRenders)return;
   try{

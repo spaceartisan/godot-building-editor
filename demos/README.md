@@ -8,6 +8,7 @@ node cli.mjs new --ops demos/storefront.edit.json --out storefront.json --warnin
 
 ```powershell
 node cli.mjs godot-check storefront.json --require-collision --render --out renders
+node cli.mjs godot-check storefront.json --walk
 ```
 
 ```powershell

@@ -2,7 +2,9 @@
 
 ## Current direction: cleanup
 
-- [x] Smoother spirals (from Crownfall): overlapping collision pieces, a centre post with `postRadius`, and guards that leave the next stair's entrance open, for Godot and Unreal. L and U stairs keep their pieces, which did not catch.
+- [x] Smoother spirals (from Crownfall): overlapping collision pieces, a centre post with `postRadius`, and guards that leave the next stair's entrance open, for Godot and Unreal. L and U stairs keep their pieces.
+- [x] Walking test: `godot-check FILE --walk`, `unreal-check FILE --walk`, web **Walk in Godot** and **Walk in Unreal** (asked for by GeminiGame, Get Probed, RedneckVsEldritch and MiBFiles).
+- [ ] Found by the walking test: with a `safe_margin` of about 0.01 or more, a Godot body can catch at the top of straight, L and U stairs, where the ramp meets the edge of the upper floor. A short level end, as spirals have, would fix it; it changes the collision of every existing stair.
 - [x] Detailed elevators (`detail`: landing frames and buttons, car panels, handrails and controls, guide rails) in the CLI, web editor, Godot and Unreal. Not included: cables, counterweight, machine room, a pit below the bottom floor, numbers on the displays or buttons.
 - [x] Turning stairs (L, U, spiral) and ladders in the CLI, web editor, Godot and Unreal. Not included: handrails on the flights, winders in place of a landing, more than one turn, climbing scripts.
 - [x] `RevealFaces` (from the Dirtscape round): door and window reveals as their own slot in the wall `EdgeFaces` meshes, with the `EdgeFaces` material until a game layer names them.
@@ -44,7 +46,6 @@ Requested by the Dirtscape build and agreed to wait; architectural additions, so
 Also waiting for a go-ahead, from GeminiGame:
 
 - [ ] Platform `steps` on more than one edge (an array), and freestanding exterior ramps or a raised plinth without a dummy floor.
-- [ ] Capsule walking and headroom probes in `godot-check` for building scenes (today only elevators get physics probes there).
 - [ ] `roof.topY` (place a roof by its top), a `default` material key in game layers, and a facing (`yaw`) on markers.
 - [ ] An opening allowed to span a wall junction on purpose, and a lintel warning for wide openings.
 - [ ] Framed, glazed windows in a leaning wall (wall types can lean already, with `windowStyle: "empty"` openings).

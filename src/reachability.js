@@ -98,7 +98,7 @@ function platformSurfaces(view){
 export function analyzeReachability(building,options={}){
   const {cell,radius,minArea,margin,bodyHeight,stepHeight,starts=[]}={...REACHABILITY_DEFAULTS,...options};
   const floors=building.floors||[];
-  if(!floors.length)return {ok:true,settings:{cell,radius,minArea},floors:[],unreachable:[],stairIssues:[]};
+  if(!floors.length)return {ok:true,settings:{cell,radius,minArea},floors:[],unreachable:[],stairIssues:[],...(options.probe?{probe:{extent:null,at:()=>[]}}:{})};
   const ground=groundIndex(building);
   const views=floors.map((f,i)=>floorView(building,i));
   // Shared grid over everything authored, plus terrain margin.
@@ -113,7 +113,7 @@ export function analyzeReachability(building,options={}){
     for(const w of view.walls)for(const p of [w.a,w.b])grow(p.x,p.z);
     return coverage;
   });
-  if(!Number.isFinite(extent.minX))return {ok:true,settings:{cell,radius,minArea},floors:[],unreachable:[],stairIssues:[]};
+  if(!Number.isFinite(extent.minX))return {ok:true,settings:{cell,radius,minArea},floors:[],unreachable:[],stairIssues:[],...(options.probe?{probe:{extent:null,at:()=>[]}}:{})};
   const x0=extent.minX-margin,z0=extent.minZ-margin,nx=Math.ceil((extent.maxX+margin-x0)/cell),nz=Math.ceil((extent.maxZ+margin-z0)/cell),n=nx*nz;
   const centre=(i,j)=>({x:x0+(i+.5)*cell,z:z0+(j+.5)*cell});
   const cellOf=p=>{const i=Math.floor((p.x-x0)/cell),j=Math.floor((p.z-z0)/cell);return i<0||j<0||i>=nx||j>=nz?-1:j*nx+i;};
@@ -288,8 +288,11 @@ export function analyzeReachability(building,options={}){
     }
     report.push({floorId:f.id,label:f.label||`Floor ${fi+1}`,index:fi+1,ground:fi===ground,walkableArea:Math.round(walkableCells*cellArea*100)/100,reachedArea:Math.round(reachedCells*cellArea*100)/100});
   });
+  // For the walking test (walk-plan.js): what a walker can stand on at a plan
+  // point of a floor, heights above that floor, lowest level first.
+  const probe=options.probe?{extent,at(fi,x,z){const k=cellOf({x,z});return k<0?[]:floorLevels(fi).filter(l=>levels[l].grid[k]).map(l=>({level:l,height:levels[l].hi[k],terrain:l<floors.length&&!!terrains[fi]?.[k],reached:!!reached[l*n+k]}));}}:null;
   return {ok:!unreachable.some(u=>!u.expected)&&startReport.every(s=>s.ok),settings:{cell,radius,minArea,bodyHeight,stepHeight},starts:startReport,floors:report,unreachable,stairIssues,
-    note:'Static connectivity from open ground (and any route start points) through doors, empty passages, stairs, platform steps and elevators; walls/railings are inflated by the walker radius, shaped walls by their profile up to body height. Not a physics, headroom or door-swing check.'};
+    note:'Static connectivity from open ground (and any route start points) through doors, empty passages, stairs, platform steps and elevators; walls/railings are inflated by the walker radius, shaped walls by their profile up to body height. Not a physics, headroom or door-swing check (godot-check --walk and unreal-check --walk are).',...(probe?{probe}:{})};
 }
 
 // Validation-style warnings for callers that opt in (CLI validate --reachability).

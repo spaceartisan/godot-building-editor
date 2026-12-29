@@ -24,8 +24,10 @@ An AI rebuilt a fast-food restaurant, a log cabin and a diner with a service gar
 
 ### Also in 1.5.0
 
+- **Walking test** (asked for by four games). `godot-check FILE.building.json --walk` and `unreal-check FILE.building.json --walk` send a character up and down every stair, through every door and over every platform's steps, and check for floor and headroom on every half metre it can reach. Godot uses a `CharacterBody3D`, Unreal a real `Character` in Play In Editor, both on one plan (`src/walk-plan.js`). Set your player's size with `--walker-radius`, `--walker-height`, `--walker-slope` and, for Godot, `--walker-margin`. Web: **Walk in Godot**, **Walk in Unreal**, with a button to each faulty object.
+- **`unreal-check FILE.building.json`** exports and checks building files directly, as `godot-check` does, and takes `--timeout`.
 - **Smoother spirals and stacked stairs** (Crownfall, checked with walking bodies in Godot):
-  - **No more catching on seams.** A body with a wide `safe_margin` (0.02, Jolt) stopped on the way up a spiral, at the hidden edges between its convex pieces. The pieces now overlap, in Godot and in the `.glb`. L and U stairs did not catch and are unchanged.
+  - **No more catching on seams.** A body with a wide `safe_margin` (0.02, Jolt) stopped on the way up a spiral, at the hidden edges between its convex pieces. The pieces now overlap, in Godot and in the `.glb`. L and U stairs are unchanged; with a wide margin they can still catch at the top, where the ramp meets the upper floor (found by the walking test below; on the roadmap).
   - **A real centre post.** Spirals take `postRadius` (web **Post radius**). New ones get up to 0.45 m by default, because the treads beside the old 0.1 m post are too steep to climb. The post goes on 1.05 m above the floor like a newel, or joins the spiral stacked on it. With `entrance`, a new spiral's centre shifts by half its post radius.
   - **`stair.guard` leaves the next stair's entrance open**, for every kind of stair stacked in a stairwell; it used to rail across it. Remove a `railing.remove` that worked around this: that rail no longer exists.
   - Spirals already saved in a building file export exactly as before until `postRadius` is set; rebuilding from a recipe gives the new ones.

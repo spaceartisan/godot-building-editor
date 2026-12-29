@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderSceneFiles, godotRenderAvailability, RenderError } from './godot-render.mjs';
-import { renderGlbBytes, unrealRenderAvailability, resolveUnreal, UnrealError } from './unreal-check.mjs';
+import { renderGlbBytes, unrealRenderAvailability, resolveUnreal, walkUnrealBuildings, UnrealError } from './unreal-check.mjs';
+import { walkSceneFiles } from './godot-walk.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const portText=process.env.PORT??'5173';
 if(!/^\d+$/.test(portText)||Number(portText)>65535){
@@ -29,6 +30,28 @@ async function api(req,res,rel){
     availability??=godotRenderAvailability(process.env.GODOT_BIN);
     unrealAvailability??=unrealRenderAvailability(process.env.UNREAL_BIN);
     return json(res,200,{ok:true,godotRender:availability,unrealRender:unrealAvailability});
+  }
+  // Walk in Godot / Walk in Unreal: the export and its walk plan (src/walk-plan.js), as --walk runs
+  // them. Neither needs a display; each engine does one thing at a time.
+  const walk=/^\/api\/(godot|unreal)-walk$/.exec(rel)?.[1];
+  if(walk&&req.method==='POST'){
+    const unreal=walk==='unreal',name=unreal?'Unreal':'Godot';
+    if(unreal)unrealAvailability??=unrealRenderAvailability(process.env.UNREAL_BIN);else availability??=godotRenderAvailability(process.env.GODOT_BIN);
+    const engine=unreal?unrealAvailability:availability;
+    if(!engine.engineVersion)return json(res,503,{ok:false,error:engine.reason.replace(/to render in/,'to walk in')});
+    if(unreal?unrealRendering:rendering)return json(res,409,{ok:false,error:`${name} is already running; try again when it finishes.`});
+    if(!/^application\/json\b/.test(req.headers['content-type']||''))return json(res,415,{ok:false,error:'Expected application/json'});
+    if(unreal)unrealRendering=true;else rendering=true;
+    try{
+      const chunks=[];let size=0;
+      for await(const chunk of req){size+=chunk.length;if(size>MAX_BODY)return json(res,413,{ok:false,error:'Request too large (64 MiB limit)'});chunks.push(chunk);}
+      let body;try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{return json(res,400,{ok:false,error:'Invalid JSON'});}
+      if(unreal&&(typeof body?.glb!=='string'||!body.glb))return json(res,400,{ok:false,error:'Expected a base64 glb'});
+      const result=unreal?walkUnrealBuildings({unreal:resolveUnreal(process.env.UNREAL_BIN),buildings:[{glb:Buffer.from(body.glb,'base64'),plan:body.plan}]})[0]
+        :await walkSceneFiles({executable:process.env.GODOT_BIN,files:body?.files,main:body?.main,plan:body?.plan});
+      return json(res,200,{ok:true,engineVersion:engine.engineVersion,result});
+    }catch(e){return json(res,(e instanceof RenderError||e instanceof UnrealError)&&e.code===2?400:500,{ok:false,error:e.message});}
+    finally{if(unreal)unrealRendering=false;else rendering=false;}
   }
   // Render in Unreal: the web editor's .glb, imported and rendered as unreal-check --render does.
   if(rel==='/api/unreal-render'&&req.method==='POST'){

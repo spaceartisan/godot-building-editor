@@ -11,7 +11,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {spawnSync} from 'node:child_process';
+import {spawn,spawnSync} from 'node:child_process';
+import {createEditorHarness} from './qa/editor-harness.mjs';
+import {badBuilding,build,goodRecipe} from './qa/walk-fixture.mjs';
 import {elevatorRecipe} from './qa/elevator-fixture.mjs';
 import {resolveUnreal,autoViews} from './unreal-check.mjs';
 import {shopRecipe} from './qa/compiled-feedback-fixture.mjs';
@@ -124,6 +126,21 @@ try{
   assert.equal(unsaved.saved,false);assert.ok(unsaved.unsaved.includes('/Game/Maps/Town')&&unsaved.unsaved.filter(p=>p.startsWith('/Game/Buildings/shop/')).length>5,JSON.stringify(unsaved.unsaved));
   assert.equal(unsaved.main_entrance.length,2,JSON.stringify(unsaved.main_entrance));assert.deepEqual(first.unsaved,[]);
   console.log(`PASS unreal import --no-save: ${unsaved.unsaved.length} packages left to save are listed (the level and its assets); the main entrance door and its marker are tagged main_entrance`);
+
+  // unreal-check FILE --walk: an engine Character walks the same plans as godot-check --walk; the
+  // web's Walk in Unreal goes through the local server.
+  fs.writeFileSync(path.join(temp,'walk-good.json'),JSON.stringify(build(goodRecipe)));fs.writeFileSync(path.join(temp,'walk-bad.json'),JSON.stringify(badBuilding()));
+  const walked=cli(['unreal-check','walk-bad.json','walk-good.json','stairwell.json','lift.json',path.join(root,'examples/twostory.building.json'),'--walk'],1).walk;
+  assert.deepEqual(walked[0].failures.map(m=>m.split(': the walker')[0]).sort(),['Floor 1: Low door, one way','Floor 1: Low door, the other way','Floor 1: Steep stair, up']);
+  assert.equal(walked[1].walked,12);assert.ok(walked.slice(1).every(w=>w.ok&&w.probes>0),JSON.stringify(walked.map(w=>w.failures)));
+  const web=spawn(process.execPath,[path.join(root,'server.mjs')],{env:{...process.env,PORT:'0'},stdio:['ignore','pipe','pipe']});
+  try{
+    const base=await new Promise((resolve,reject)=>{let out='';web.stdout.on('data',d=>{out+=d;const m=/http:\/\/\S+/.exec(out);if(m)resolve(m[0]);});web.on('exit',c=>reject(new Error(`server exited ${c}`)));});
+    const e=await createEditorHarness({fetch:(url,init)=>fetch(base+url,init)});await e.loadBuildingData(badBuilding());await e.$('#unreal-walk-btn').click();
+    assert.match(e.$('#walk-status').textContent,/Walking test failed in Unreal Engine 5\..*5 of 8 walks finished/);
+    assert.deepEqual(e.$('#walk-results').children.slice(0,3).map(li=>li.children[0].textContent.split(': the walker')[0]).sort(),walked[0].failures.map(m=>m.split(': the walker')[0]).sort());
+  }finally{web.kill();}
+  console.log(`PASS unreal-check --walk: ${walked.reduce((n,w)=>n+w.walked,0)} walks by an Unreal Character over 5 buildings, stacked spirals included; a low door and a steep stair stop it; the web lists the same`);
 
   // unreal-check --render: every default view of a building with labelled rooms.
   cli(['export',path.join(root,'examples/courtyard_regions.building.json'),'--format','glb','--out','render-in']);

@@ -110,8 +110,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .file-button input { display: block; position: absolute; width: 1px; height: 1px; opacity: 0; }
 .panel { min-width: 0; scrollbar-gutter: stable; }
 input, select { min-width: 0; }
-#validation-results { padding-left: 18px; max-height: 220px; overflow-y: auto; overflow-wrap: anywhere; }
-#validation-results li { margin: 7px 0; }
+#validation-results, #walk-results { padding-left: 18px; max-height: 220px; overflow-y: auto; overflow-wrap: anywhere; }
+#validation-results li, #walk-results li { margin: 7px 0; }
 .validation-error { color: #f3a39b; }
 .validation-warning { color: #dbc28d; }
 #review-checks-btn { white-space: normal; }
@@ -119,7 +119,7 @@ input, select { min-width: 0; }
 #review-checks-btn[data-state="warning"] { color: #dbc28d; border-color: #a28d60; }
 #validation-summary { padding: 8px; border-left: 2px solid var(--accent); line-height: 1.5; }
 #validation-summary:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
-#validation-results:empty { display: none; }
+#validation-results:empty, #walk-results:empty { display: none; }
 .godot-render-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 6px 0; }
 .godot-render-results:empty { display: none; }
 .godot-render-results figure { margin: 0; }

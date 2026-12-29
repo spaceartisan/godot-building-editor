@@ -11,6 +11,7 @@ Building Studio serves Godot and Unreal Engine 5 alike. Godot gets `.tscn` scene
 | `export --out PROJECT/buildings/NAME --replace` (Godot imports the scenes it finds) | `unreal-import FILE.glb --project P.uproject --content /Game/… --level /Game/… --replace` |
 | `godot-check --assets DIR` | `unreal-check --assets DIR` |
 | `godot-check --render`, web **Render in Godot** | `unreal-check --render`, web **Render in Unreal** |
+| `godot-check FILE --walk`, web **Walk in Godot** | `unreal-check FILE --walk`, web **Walk in Unreal** |
 | `engine-assets` test suite, `GODOT_BIN` | `engine-unreal` test suite, `UNREAL_BIN` |
 
 Godot render layers (`layers` rules) have no Unreal counterpart: Unreal has no render-layer bitmask on meshes. Use `tags` rules there instead.
@@ -145,6 +146,8 @@ node cli.mjs unreal-check --assets NEW_DIR --require-collision
 node cli.mjs unreal-check --assets NEW_DIR --render --out RENDERS [--views FILE] [--surface-colors] [--replace]
 ```
 
+`unreal-check FILE.building.json --walk` exports, checks and then walks the buildings: engine `Character`s with their default movement (45 cm step height; your `--walker-radius`, `--walker-height` and `--walker-slope`) follow the walks of `godot-check --walk` in a Play In Editor session on the imported collision. It needs no display and adds about a minute. See [CLI.md](CLI.md).
+
 `--render` writes 1280 × 800 PNGs and `renders.json` with the same views as `godot-check --render` (four exterior diagonals, an aerial view and one eye-level view per labelled region, its eye moved out of collision; `--views` takes the same Godot-space file). It opens the Unreal editor (it needs a display) and adds only a sun, sky light, atmosphere, a light height fog and a camera headlamp; the template level's ground, sky and lights are removed, so buildings render on a plain sky as in Godot. `--surface-colors` uses Godot's diagnostic surface colours. In the web editor, **Render in Unreal** renders the current `.glb` export the same way through `server.mjs` started with `UNREAL_BIN`. The first run on a machine compiles shaders and takes longer.
 
 `qa/unreal-import-check.py` remains as a manual report script (slots, collision, metadata, the actor tree with locations, rotations and mobility, lights).
@@ -158,5 +161,5 @@ Re-exporting replaces the whole file, and the `_2`, `_3` suffixes follow travers
 - `gltf-tests.mjs` (core and cli suites): every catalog example and an elevator building against its own `.tscn`: each mesh node and `building_part`, a material per surface name, every box shape's world centre reproduced by its `UBX_` piece, every concave triangle inside a `UCX_` hull, `collision_pieces` on carriers, placeholder colours, collision layers and trigger boxes, unique names, counter-clockwise winding matching the normals, lights, deterministic bytes, and CLI/web parity.
 - `unreal-cli-tests.mjs` (core and cli suites, no Unreal needed): `unreal-check` and `unreal-import` usage and dependency errors, its default views, the game layer's `unreal` block and `groups` rules, the server's Unreal endpoints and the web **Render in Unreal** request.
 - `gltf-engine-tests.mjs` (engine-assets suite): Godot's own glTF importer reads nine exports back and compares them with the `.tscn`.
-- `unreal-engine-tests.mjs` (engine-unreal suite, `UNREAL_BIN`): `unreal-check` passes six buildings (including the elevator probes, and the `stairwell` demo with L, U and spiral stairs and a ladder) and fails a collision-less one; the setup script applies a full `unreal` block and adds nothing on a second run; `unreal-import` places a building in a saved level at a location and yaw, and `--replace` leaves one copy and the level's own actors; `unreal-check --render` writes every view. `release-check` runs it as the `engine-unreal` gate (`--unreal-engine auto|required|skip`, `--unreal PATH`).
+- `unreal-engine-tests.mjs` (engine-unreal suite, `UNREAL_BIN`): `unreal-check` passes six buildings (including the elevator probes, and the `stairwell` demo with L, U and spiral stairs and a ladder) and fails a collision-less one; the setup script applies a full `unreal` block and adds nothing on a second run; `unreal-import` places a building in a saved level at a location and yaw, and `--replace` leaves one copy and the level's own actors; `unreal-check --walk` walks a `Character` through five buildings and stops at a low door and a steep stair, from the CLI and the web; `unreal-check --render` writes every view. `release-check` runs it as the `engine-unreal` gate (`--unreal-engine auto|required|skip`, `--unreal PATH`).
 - Checked on Unreal Engine 5.8.4 on Windows; other engines and Unreal versions are unverified.

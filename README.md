@@ -53,6 +53,7 @@ Two consequences worth knowing:
 | [CLI.md](CLI.md) | Every command and flag |
 | [QUICKSTART.md](QUICKSTART.md) | Web workflow, Godot import, CLI recipes |
 | [GAME_LAYER.md](GAME_LAYER.md) | Per-game materials, render layers, door scripts and door children applied at export |
+| [CLI.md](CLI.md) `--walk` | The walking test: a character walks every stair, door and platform step of a building in Godot or Unreal (web **Walk in Godot**, **Walk in Unreal**) |
 | [GLTF.md](GLTF.md) | Unreal Engine 5: the `.glb` export, the Unreal setup script, scripted import into an existing level (`unreal-import`), `unreal-check` and **Render in Unreal** |
 | [AUTHORING_REVIEW.md](AUTHORING_REVIEW.md) | How to review an AI-authored building before delivering it |
 | [VALIDATION.md](VALIDATION.md), [PREVIEWS.md](PREVIEWS.md), [RELEASE_CHECKS.md](RELEASE_CHECKS.md) | Checks, previews and release gates |

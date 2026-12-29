@@ -251,6 +251,8 @@ The included `qa/previews/cli_stair_refresh.png` is a software review of this re
 {"op": "stair.add", "floorId": "floor_1", "id": "main", "value": {"shape": "u", "turn": "right", "entrance": {"x": 1, "z": -1}, "direction": "north", "width": 1.1, "run": 3.7, "style": "steps", "steps": 18}}
 ```
 
+Check them with your player's size: `godot-check FILE.building.json --walk` or `unreal-check FILE.building.json --walk` ([CLI.md](CLI.md)). With a `safe_margin` of about 0.01 or more, a Godot body can catch at the top of a straight, L or U stair, where the ramp meets the upper floor; at the default 0.001 it does not.
+
 Collision is smooth, as for straight steps: one convex shape per ramp and landing (three per spiral tread), in Godot and in the `.glb`. A spiral's pieces overlap, so a `CharacterBody3D` with a wide `safe_margin` (tested at 0.02, with Jolt) does not catch between them; there is no need to merge them after export. A ladder exports a body the player cannot walk through and **no climbing script**: use its `ClimbBottom` and `ClimbTop` markers and `climb_height`. The route check counts a ladder as a way up; a navigation mesh does not, so AI needs a link between the markers. [demos/stairwell.edit.json](demos/stairwell.edit.json) has one of each. The Godot suite walks a 0.3 m capsule up and down 32 of these stairs and two pairs of stacked spirals with the default 45° slope limit, and the spirals again under Jolt at 4.4 m/s with a 0.02 m margin.
 
 ### Stair creation and removal (0.18)

@@ -588,8 +588,10 @@ function mergeRectCells(cells=[]) {
   return merged;
 }
 
-export function unionRectAreas(rects=[]) {
-  const valid=(rects||[]).filter(r=>r?.polygon?areaSize(r)>1e-7:rectValid(r));
+// `computed` areas are what is left of a floor or ceiling after cuts: a strip
+// narrower than the 0.1 m an authored rectangle needs is still floor there.
+export function unionRectAreas(rects=[],computed=false) {
+  const valid=(rects||[]).filter(r=>r?.polygon?areaSize(r)>1e-7:computed?r&&r.maxX-r.minX>.001&&r.maxZ-r.minZ>.001:rectValid(r));
   if(valid.some(r=>r.polygon))return unionPolygonAreas(valid);
   if(!valid.length) return [];
   const xs=[...new Set(valid.flatMap(r=>[Number(r.minX),Number(r.maxX)]))].sort((a,b)=>a-b);
@@ -606,8 +608,8 @@ export function unionRectAreas(rects=[]) {
 
 export function subtractRectAreas(baseRects=[], blockerRects=[]) {
   if([...baseRects,...blockerRects].some(r=>r.polygon))return subtractPolygonAreas(unionPolygonAreas(baseRects),unionPolygonAreas(blockerRects));
-  const bases=unionRectAreas(baseRects);
-  const blockers=unionRectAreas(blockerRects);
+  const bases=unionRectAreas(baseRects,true);
+  const blockers=unionRectAreas(blockerRects,true);
   if(!bases.length) return [];
   if(!blockers.length) return bases;
   const xs=[...new Set([...bases,...blockers].flatMap(r=>[Number(r.minX),Number(r.maxX)]))].sort((a,b)=>a-b);

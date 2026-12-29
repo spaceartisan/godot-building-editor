@@ -6,7 +6,7 @@ import { sceneNameProblem, makeOmniLight, makeManualSurface, makeRectArea, floor
 import { proposeEndpointMove, proposeWallSplit } from './wall-edit.js';
 import { ELEVATOR_DETAILS } from './elevator-detail.js';
 import { stairGuardRailings } from './stair-guards.js';
-import { LADDER_DEFAULTS, STAIR_SHAPES, STAIR_STYLES, STAIR_TURNS, defaultStairLabel, fitSpiralPost, isLadder, normalizeStairShape, stairCentreForEntrance, stairShape, stairShapeProblem } from './stair-layouts.js';
+import { LADDER_DEFAULTS, STAIR_SHAPES, STAIR_STYLES, STAIR_TURNS, defaultStairLabel, fitSpiralPost, handrailProblem, isLadder, normalizeStairShape, stairCentreForEntrance, stairShape, stairShapeProblem } from './stair-layouts.js';
 import { wallSegmentProblem, proposePlatformUpdate, proposeCrenellation } from './authoring.js';
 import {proposeFloorStackEdit,keepFloorContacts} from './floor-stack.js';
 import {markerProblem} from './markers.js';
@@ -37,7 +37,7 @@ const fields={
   floor:['label','elevation','wallHeight','floorThickness','autoFloor','autoCeiling','boundaryMode','unreachableOk'],
   platform:['label',...rectKeys,'kind','height','covered','roofStyle','roofPitch','roofHeight','steps'],
   elevator:['label','x','z','width','depth','doorSide','doorWidth','doorHeight','bottomFloorId','topFloorId','skipFloorIds','detail'],
-  stair:['label','x','z','entrance','width','run','direction','style','shape','turn','crossRun','gap','postRadius','steps','blockBelow'],
+  stair:['label','x','z','entrance','width','run','direction','style','shape','turn','crossRun','gap','postRadius','steps','blockBelow','handrail'],
   wall:['label','role','height','a','b','wallTypeId','inwardSide','inwardToward'],
   // Building-level shared definitions (no floorId), as in the web dialogs.
   wallType:['label','stations'],
@@ -91,6 +91,7 @@ function checkValue(kind,value,action,where){
       else if(key==='gap')number(v,p,0,100);
       else if(key==='postRadius')number(v,p,.05,10);
       else if(key==='blockBelow'){if(typeof v!=='boolean')fail('Expected a boolean',p);}
+      else if(key==='handrail'){const problem=handrailProblem({width:100,handrail:v});if(problem)fail(problem,p);}
       else if(key==='steps'){number(v,p,2,512);if(!Number.isInteger(v))fail('Step count must be an integer',p);}
       else number(v,p,key==='width'?.5:key==='run'?(value.style==='ladder'?.5:1):key==='crossRun'?1:-1e6,['width','run','crossRun'].includes(key)?10000:1e6);
     }
@@ -519,6 +520,8 @@ function applyOperation(building,op,index){
     if(!ladder&&updated.run<1)fail('Stair run must be at least 1 m',`${p}/value/run`);
     if(shape==='spiral'&&value.style==='ramp')fail('A spiral stair has steps, not a ramp',`${p}/value/style`);
     if(shape==='spiral'&&Object.hasOwn(value,'run')&&value.run!==updated.width)fail("A spiral stair's width is its diameter; leave run out",`${p}/value/run`);
+    if(ladder&&value.handrail)fail('A ladder has no handrail',`${p}/value/handrail`);
+    if(shape==='spiral'&&value.handrail?.sides===(updated.turn==='left'?'left':'right'))fail("The inside of a spiral is its post; rail the outside with sides: auto",`${p}/value/handrail/sides`);
     if(action==='add'&&ladder)delete updated.shape;
     normalizeStairShape(updated);fitSpiralPost(updated,before,Object.hasOwn(value,'postRadius'));
     const problem=stairShapeProblem(updated);if(problem)fail(problem,p);

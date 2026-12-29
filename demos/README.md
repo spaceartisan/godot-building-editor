@@ -42,6 +42,7 @@ A house with a walkable roof terrace, a stair house with a handrail on its wall,
 | A roof over part of a floor | `roof.add` `type: "flat"` over the stair house. A flat roof is a 0.12 m slab with its underside at `baseY` (here the wall top, 3.18 + 2.6 m) | Guessing the height, so walls poke through |
 | A stair that arrives inside a room | `stair.add` `direction` is the way it climbs (`south`: toward +Z); `x`, `z` is the flight's centre. Leave clear floor past the top and before the bottom | A flight that ends against a wall; `validate --reachability` reports it |
 | A handrail on the wall beside a stair | `"handrail": {"wallRail": true}`: a slim rail on brackets on the west wall and a rail on posts on the open side; then `stair.guard` | Nothing on the wall side, or a pipe modelled in the game |
+| Glass railings round the terrace, a solid one on the lookout | `railing.add` with `style: "glass"` or `"solid"`; the game layer's `Glass` material covers the panes | Railing panels modelled in the game |
 | Split levels on one floor | Two `platform.add` decks, 0.54 m and 0.18 m up, touching along one edge; `steps` on the lookout; `railing.add` with `elevation: 0.54` so the rail stands on the deck | A dummy floor per level |
 | A wide sliding patio door | `doorStyle: "sliding"`, `leaves: 2`, 2.4 m wide | A hinged double door that swings into furniture |
 
@@ -56,7 +57,7 @@ A three-storey house with a roof terrace and one of every kind of stair, each wi
 | A spiral stair | `shape: "spiral"`; `width` is the diameter (2.7 m or more is comfortable), no `run`; the post in the middle is `postRadius` | Rotated boxes in the game engine, a post added by hand |
 | A ladder through a roof hatch | `style: "ladder"`; `ClimbBottom`/`ClimbTop` markers for the game's climbing | A very steep ramp |
 | Placing a stair by its first step | `"entrance": "hallStair"` (a named point) or `{"x", "z"}` | Working out the footprint's centre |
-| Handrails on flights and landings | `handrail` on the stair: `{}` for automatic (sides without a wall), or `sides`, `height`, `style` | Nothing (players walk off the side), or railings by hand, which cannot slope |
+| Handrails on flights and landings | `handrail` on the stair: `{}` for automatic (sides without a wall), or `sides`, `height`, `style` (`picket` on the hall stair, `cable` on the back stair) | Nothing (players walk off the side), or railings by hand, which cannot slope |
 | Guards around any opening | `stair.guard` with the stair's `id`, after every stair is added: the entrance of a stair stacked on it stays open, and it takes the style and height of the handrail | Railings by hand, or `railing.remove` afterwards |
 
 ## [lift_lobby.edit.json](lift_lobby.edit.json)

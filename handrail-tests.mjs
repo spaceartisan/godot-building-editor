@@ -13,9 +13,10 @@ import {applyTransaction} from './src/transactions.js';
 import {prepareDocument,inspectPlatform,inspectStair} from './src/diagnostics.js';
 import {validateBuilding} from './src/validation.js';
 import {floorView,makeEmptyBuilding,subtractRectAreas} from './src/model.js';
-import {collisionParts,exportGodotFiles,floorRectanglesForView} from './src/exporter.js';
+import {buildRailingMeshData,collisionParts,exportGodotFiles,floorRectanglesForView} from './src/exporter.js';
+import {buildGlb} from './src/gltf-export.js';
 import {handrailSolids,platformStepRails} from './src/stair-handrails.js';
-import {stairLocal,stairOpeningRects} from './src/stair-layouts.js';
+import {RAILING_STYLES,stairLocal,stairOpeningRects} from './src/stair-layouts.js';
 const root=path.dirname(fileURLToPath(import.meta.url)),near=(a,b,text,e=1e-6)=>assert.ok(Math.abs(a-b)<=e,`${text}: ${a}, expected ${b}`);
 const blank=()=>{const b=makeEmptyBuilding();b.floors[0].id='floor_1';return prepareDocument(b).building;};
 const room=(floorId,id)=>({op:'room.add',floorId,id,value:{minX:-6,maxX:6,minZ:-6,maxZ:6}});
@@ -28,7 +29,7 @@ const rails=b=>{const s=b.floors[0].stairs.at(-1),rise=inspectStair(b,0,s).rise;
 const reach=(solids,pick)=>solids.collision.flatMap(q=>q.points).map(pick);
 {
   let n=0;
-  for(const [kind,value] of Object.entries(KINDS))for(const direction of ['north','south','east','west'])for(const turn of value.shape?['left','right']:[undefined])for(const style of ['two_rail','picket','cross_brace']){
+  for(const [kind,value] of Object.entries(KINDS))for(const direction of ['north','south','east','west'])for(const turn of value.shape?['left','right']:[undefined])for(const style of RAILING_STYLES){
     const name=[kind,direction,turn,style].filter(Boolean).join(' '),r=edit([add({...value,direction,...(turn?{turn}:{}),x:.5,z:-.25,handrail:{sides:'both',height:.95,style}}),guard]);
     assert.equal(r.ok,true,name+JSON.stringify(r.errors));const {s,rise,solids}=rails(r.building);
     // 3 cm above its height, and a little more on a slope, where it is as thick measured across.
@@ -36,7 +37,7 @@ const reach=(solids,pick)=>solids.collision.flatMap(q=>q.points).map(pick);
     assert.ok(r.building.floors[1].railings.every(q=>q.height===.95&&q.style===style),`${name}: the guard matches the handrail`);
     // Inside the opening it climbs through, so it never meets the slab above.
     const open=stairOpeningRects(s);
-    for(const solid of [...solids.visual,...solids.collision]){
+    for(const solid of [...solids.visual,...solids.glass,...solids.collision]){
       for(const f of solid.faces){const [a,b,c]=f.indices.map(i=>solid.points[i]),cross=(b.y-a.y)*(c.z-a.z)-(b.z-a.z)*(c.y-a.y);assert.ok(Number.isFinite(cross+f.normal.x+f.normal.y+f.normal.z),name);
         // Convex: no point lies outside any face (the mitred beams of a spiral twist by 2 or 3 mm).
         const p=solid.points[f.indices[0]];assert.ok(solid.points.every(q=>(q.x-p.x)*f.normal.x+(q.y-p.y)*f.normal.y+(q.z-p.z)*f.normal.z<4e-3),`${name}: convex, faces outward`);}
@@ -138,9 +139,37 @@ const reach=(solids,pick)=>solids.collision.flatMap(q=>q.points).map(pick);
   console.log('PASS platform steps: railed on every edge, joined to the deck railing, wall beside, inspect, refusals, web panel');
 }
 {
+  // Glass, solid and cable: what is between the posts, on level railings and along flights; the collision stays the same.
+  const line={floorId:'floor_1',id:'q',op:'railing.add'},level=style=>buildRailingMeshData(edit([{...line,value:{a:{x:-2,z:0},b:{x:2,z:0},style}}]).building.floors[0].railings[0]),ys=m=>m.vertices.map(p=>p.y);
+  const glass=level('glass').glass;near(Math.min(...ys(glass)),.08,'pane, bottom');near(Math.max(...ys(glass)),.97,'pane, to the rail');near(Math.max(...glass.vertices.map(p=>Math.abs(p.z))),.006,'12 mm');
+  const deep=m=>m.vertices.filter(p=>Math.abs(p.z)<.03).map(p=>p.y);near(Math.min(...deep(level('solid').mesh)),0,'panel to the floor');
+  assert.deepEqual([...new Set(deep(level('cable').mesh).map(y=>Math.round((y+.005)*1000)))].filter(y=>y%100===10||y%100===0).length>=9,true,'nine cables');
+  // Half-way along the flight of a straight stair, from the wall-less left side: heights above the slope line.
+  const flight=style=>rails(edit([add({...KINDS.straight,x:0,z:0,handrail:{sides:'left',style}})]).building),plain=flight('two_rail'),nose=plain.rise/16,from=(list,rise)=>list.flatMap(q=>q.points).map(p=>p.y-rise*(2-p.z)/4);
+  for(const style of ['glass','solid','cable'])assert.deepEqual(flight(style).solids.collision,plain.solids.collision,`${style}: same collision`);
+  let q=flight('glass'),d=from(q.solids.glass,q.rise);near(Math.min(...d),nose+.05,'clear of the front edges of the steps');near(Math.max(...d),.97,'to the rail');assert.equal(plain.solids.glass.length,0);
+  q=flight('solid');assert.ok(q.solids.visual.some(s=>{const h=from([s],q.rise);return Math.abs(Math.min(...h))<1e-6&&Math.abs(Math.max(...h)-.97)<1e-6;}),'down to the steps');
+  assert.equal(flight('cable').solids.visual.length-flight('two_rail').solids.visual.length+1,Math.floor((.9-nose-.05)/.1+1e-6)+1,'a cable every 0.1 m');
+  // On porch steps a solid panel reaches the back of each tread; it goes on across the joint with a railing like it, not one of another style.
+  const steps=style=>{const b=edit([{op:'platform.add',floorId:'floor_1',id:'p',value:{kind:'deck',minX:8,maxX:12,minZ:-2,maxZ:2,steps:{edge:'maxZ',base:-.54,handrail:{style:'solid'}}}},{...line,value:{a:{x:8,z:2},b:{x:9.3,z:2},style}}]).building;return platformStepRails(floorView(b,0),b.floors[0].platforms[0]).solids.visual;};
+  near(Math.min(...steps('solid').flatMap(s=>s.points.map(p=>p.y))),0,'to the ground at the first step');assert.equal(steps('solid').length,steps('glass').length+1,'joined');
+  // Exported: glass on its own surface, translucent in the .glb; the others on Railing alone.
+  for(const style of ['glass','solid','cable']){
+    const b=edit([add({...KINDS.u,x:0,z:0,handrail:{style}}),guard,{...line,value:{a:{x:3,z:0},b:{x:5,z:0},style}}]).building;assert.ok(b.floors[1].railings.every(r=>r.style===style),'its guard matches');
+    const out=exportGodotFiles(b,{collision:true}),count=(out.tscn.match(/"name": "Glass"/g)||[]).length,glb=buildGlb([{name:out.tscnName,text:out.tscn},...out.doors.map(f=>({name:f.filename,text:f.tscn}))],out.tscnName).bytes,json=JSON.parse(Buffer.from(glb.buffer,glb.byteOffset+20,new DataView(glb.buffer,glb.byteOffset).getUint32(12,true)).toString('utf8'));
+    assert.equal(count,style==='glass'?2+b.floors[1].railings.length:0,style);const m=json.materials.find(q=>q.name==='Glass');assert.equal(m?.alphaMode,style==='glass'?'BLEND':undefined);
+  }
+  assert.match(JSON.stringify(edit([{...line,value:{a:{x:0,z:0},b:{x:2,z:0},style:'wood'}}]).errors),/glass/);
+  // Web: the railing panel offers all six and equals railing.update.
+  const start=edit([{...line,value:{a:{x:-2,z:0},b:{x:2,z:0}}}]).building,e=await createEditorHarness();await e.loadBuildingData(structuredClone(start));e.chooseSelection({type:'railing',id:'q'});
+  const select=e.$('#selection-form').children.find(n=>n.textContent.startsWith('Style')).querySelector('select');select.value='cable';await select.dispatch('change');
+  assert.deepEqual(e.snapshot().floors[0].railings[0],edit([{op:'railing.update',floorId:'floor_1',id:'q',value:{style:'cable'}}],start).building.floors[0].railings[0]);
+  console.log('PASS glass, solid and cable: railings, flights, porch steps, joints, surfaces in the scene and the .glb, web panel');
+}
+{
   const bad=(value,re)=>{const r=edit([add({x:0,z:0,...value})]);assert.equal(r.ok,false,JSON.stringify(value));assert.match(JSON.stringify(r.errors),re);};
   bad({...KINDS.straight,handrail:'both'},/handrail must be an object such as/);bad({...KINDS.straight,handrail:{side:'left'}},/Unknown handrail field: side. Accepted: sides, height, style, wallRail/);
-  bad({...KINDS.straight,handrail:{sides:'inner'}},/auto, both, left, right/);bad({...KINDS.straight,handrail:{height:3}},/0.4 to 2 m/);bad({...KINDS.straight,handrail:{style:'glass'}},/two_rail, picket, cross_brace/);
+  bad({...KINDS.straight,handrail:{sides:'inner'}},/auto, both, left, right/);bad({...KINDS.straight,handrail:{height:3}},/0.4 to 2 m/);bad({...KINDS.straight,handrail:{style:'wood'}},/two_rail, picket, cross_brace, glass, solid, cable/);
   bad({style:'ladder',handrail:{}},/ladder has no handrail/);bad({...KINDS.spiral,handrail:{sides:'right'}},/inside of a spiral is its post/);bad({...KINDS.straight,width:.6,handrail:{}},/only 0.42 m to walk between/);
   const made=edit([add({...KINDS.spiral,x:0,z:0,handrail:{sides:'left'}})]).building,update=(value,b)=>{const r=edit([{op:'stair.update',floorId:'floor_1',id:'s',value}],b);assert.equal(r.ok,true,JSON.stringify(r.errors));return r.building;};
   assert.equal(update({turn:'left'},made).floors[0].stairs[0].handrail.sides,'auto','the railed side became the inside');

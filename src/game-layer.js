@@ -9,7 +9,10 @@
 import { collisionParts, SHARED_COLLISION_BODY } from './exporter.js';
 export const GAME_LAYER_VERSION=1;
 // Values of metadata/building_part on exported mesh nodes; rules can select by part.
-export const BUILDING_PARTS=['exterior_wall','interior_wall','window','floor','ceiling','roof','ridge','gable','platform','post','beam','step','railing','stair','stair_blocker','ladder','door_frame','door_leaf','door_housing','elevator_shaft','elevator_car','elevator_door','elevator_fitting','elevator_button','elevator_display'];
+export const BUILDING_PARTS=['exterior_wall','interior_wall','window','floor','ceiling','roof','ridge','gable','platform','post','beam','step','railing','handrail','stair','stair_blocker','ladder','door_frame','door_leaf','door_housing','elevator_shaft','elevator_car','elevator_door','elevator_fitting','elevator_button','elevator_display'];
+// `handrail` selects the handrails of stairs and platform steps alone. Their nodes
+// say `railing`, so rules for railings go on taking them too.
+export const partFits=(want,part,path)=>want===part||want==='handrail'&&part==='railing'&&/(?:^|\/)Handrail(?:Body)?$/.test(path);
 const NAME=/^[A-Za-z_][A-Za-z0-9_]{0,63}$/;
 const fail=(message,where)=>{throw new Error(`${where?`${where}: `:''}${message}`);};
 const isObject=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
@@ -147,12 +150,14 @@ export function parseGameLayer(value){
     if(r.mask!==undefined&&(!Number.isInteger(r.mask)||r.mask<0||r.mask>0xFFFFFFFF))fail('mask must be a collision mask bitmask from 0 to 4294967295',`${at}/mask`);
     return {part,layer:r.layer,...(r.mask!==undefined?{mask:r.mask}:{}),in:inScope(r,at)};
   });
+  const all=collision.findIndex(r=>r.part==='railing'&&!r.in);
+  if(all>=0&&collision.slice(all).some(r=>r.part==='handrail'))fail('put the handrail rule before the railing rule: the first rule that fits wins, and railing takes handrails too','collision');
   return {version:GAME_LAYER_VERSION,materials,nodeMaterials,layers,groups,collision,scripts,doorChildren,...(data.unreal!==undefined?{unreal:parseUnreal(data.unreal)}:{})};
 }
 
 // groups rules add Godot groups to matching nodes' headers (merged with exported groups).
 function addGroups(block,path,part,layer,kind){
-  const add=[...new Set((layer.groups||[]).filter(r=>(!r.in||r.in===(kind==='door'?'doors':'building'))&&(!r.pattern||r.pattern.test(path))&&(!r.part||r.part===part)).flatMap(r=>r.groups))];
+  const add=[...new Set((layer.groups||[]).filter(r=>(!r.in||r.in===(kind==='door'?'doors':'building'))&&(!r.pattern||r.pattern.test(path))&&(!r.part||partFits(r.part,part,path))).flatMap(r=>r.groups))];
   if(!add.length)return block;
   const line=block.split('\n')[0],existing=/ groups=\[([^\]]*)\]/.exec(line),have=existing?[...existing[1].matchAll(/"([^"]+)"/g)].map(m=>m[1]):[];
   const all=[...have,...add.filter(g=>!have.includes(g))],text=` groups=[${all.map(g=>JSON.stringify(g)).join(', ')}]`;
@@ -167,7 +172,7 @@ function addGroups(block,path,part,layer,kind){
 function applyCollision(blocks,layer,kind){
   const rules=(layer.collision||[]).filter(r=>!r.in||r.in===(kind==='door'?'doors':'building'));
   if(!rules.length)return blocks;
-  const parts=collisionParts(blocks.join('\n\n')),ruleFor=path=>parts[path]?rules.find(r=>r.part===parts[path]):null;
+  const parts=collisionParts(blocks.join('\n\n')),ruleFor=path=>parts[path]?rules.find(r=>partFits(r.part,parts[path],path)):null;
   const header=block=>/^\[node name="([^"]+)"(?: type="([^"]+)")?(?: parent="([^"]+)")?/.exec(block);
   const pathOf=h=>h[3]===undefined?'.':h[3]==='.'?h[1]:`${h[3]}/${h[1]}`;
   const setLayers=(block,r)=>{
@@ -221,7 +226,7 @@ function applyToScene(text,layer,kind){
     }
     if(type==='MeshInstance3D'){
       const path=parent==='.'?name:`${parent}/${name}`,part=/^metadata\/building_part = "([^"]+)"$/m.exec(block)?.[1];
-      const scope=r=>(!r.in||r.in===(kind==='door'?'doors':'building'))&&(!r.pattern||r.pattern.test(path))&&(!r.part||r.part===part)&&doorFits(r.door,door);
+      const scope=r=>(!r.in||r.in===(kind==='door'?'doors':'building'))&&(!r.pattern||r.pattern.test(path))&&(!r.part||partFits(r.part,part,path))&&doorFits(r.door,door);
       let result=block;
       const names=surfaces.get(/^mesh = SubResource\("([^"]+)"\)$/m.exec(block)?.[1])||[],done=new Set();
       for(const rule of (layer.nodeMaterials||[]).filter(scope)){

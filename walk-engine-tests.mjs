@@ -11,7 +11,7 @@ import {planWalks,walkReport} from './src/walk-plan.js';
 import {exportGodotFiles} from './src/exporter.js';
 import {walkGodotScenes} from './godot-walk.mjs';
 import {createEditorHarness} from './qa/editor-harness.mjs';
-import {badBuilding,build,goodRecipe} from './qa/walk-fixture.mjs';
+import {badBuilding,besideRecipe,build,goodRecipe} from './qa/walk-fixture.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url));
 if(!process.env.GODOT_BIN)throw new Error('Set GODOT_BIN for the walking test');
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'walk-engine-'));
@@ -33,6 +33,12 @@ try{
   assert.ok(wide[0].failures.some(m=>/against Floor_01\/Geometry\/Stairs\/Staircase_002_Spiral\/WalkableRamp/.test(m)),'the blocking shape is named');
   assert.deepEqual(stopped(run(['godot-check','bad.json','--walk','--walker-slope','55','--walker-height','1.5'],0).walk[0]),[],'a shorter walker with a higher slope limit gets through');
   console.log('PASS faults found: a door too low, a stair too steep, the old spiral collision at a 0.02 m margin; the walker settings decide');
+
+  // Doors 1.05 m from a filled stair with handrails (GeminiGame), and too close to one.
+  fs.writeFileSync(path.join(temp,'beside.json'),JSON.stringify(build(besideRecipe())));fs.writeFileSync(path.join(temp,'tight.json'),JSON.stringify(build(besideRecipe(.35))));
+  const [roomy,tight]=run(['godot-check','beside.json','tight.json','--walk'],1).walk;assert.deepEqual(roomy.failures,[]);assert.equal(roomy.walked,8);
+  assert.ok(stopped(tight).some(m=>/Store door/.test(m))&&stopped(tight).some(m=>/Workshop door/.test(m)),JSON.stringify(tight.failures));
+  console.log('PASS doors beside a filled stair and its handrail are walked; a door the stair blocks still fails');
 
   // Every stair kind at the margins and body widths games use, in both physics engines.
   const kinds=[{x:-7,run:3.2},{x:-4,run:3.6,style:'ramp',direction:'south'},{x:-1,run:5},{x:3,z:-5,run:3.4,crossRun:3.4,shape:'l'},{x:7,z:-5,run:4,crossRun:3.6,shape:'l',turn:'left',style:'ramp'},{x:3,z:2,run:3.2,shape:'u'},{x:7,z:2,run:3.8,shape:'u',turn:'left',style:'ramp'}];

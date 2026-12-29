@@ -337,7 +337,10 @@ export function buildGlb(sceneFiles,rootFile,options={}){
   const walk=(n,parent,pm)=>{parentOf.set(n,parent);const l=localMatrix(n);local.set(n,l);const m=mmul(pm,l.m);world.set(n,m);for(const c of n.children)walk(c,n,m);};
   walk(root,null,IDENTITY);
   const isMesh=n=>n.type==='MeshInstance3D'&&n.props.mesh;
+  // A handrail and the fill beneath a stair have a mesh beside their body.
+  const OWN_MESH={HandrailBody:'Handrail',UnderStairBlocker:'UnderStairBlockerMesh'};
   const carrierFor=body=>{
+    const own=parentOf.get(body)?.children.find(n=>n.name===OWN_MESH[body.name]&&isMesh(n));if(own)return own;
     // Breadth-first from the body itself, then from each ancestor, never entering another body.
     const search=(start,skip)=>{const queue=[start];while(queue.length){const n=queue.shift();if(n!==start&&BODY_TYPES.has(n.type)&&n!==body)continue;if(isMesh(n))return n;for(const c of n.children)if(c!==skip)queue.push(c);}return null;};
     let found=search(body,null);for(let child=body,p=parentOf.get(body);!found&&p;child=p,p=parentOf.get(p))found=search(p,child);

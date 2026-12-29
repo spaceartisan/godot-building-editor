@@ -21,6 +21,16 @@ export const badRecipe=[
   {op:'stair.add',floorId:'floor_1',id:'steep',value:{label:'Steep stair',x:-3,z:0,width:1.2,run:2.4,direction:'north'}},
   {op:'stair.add',floorId:'floor_1',id:'old',value:{label:'Spiral',shape:'spiral',x:3,z:0,width:2.7,steps:18,direction:'north'}},
 ];
+// Doors that open towards a stair: 1.05 m from the tall end of its filled space,
+// and the same distance from its handrail. gap 0.35 m really is too tight.
+export const besideRecipe=(gap=1.05)=>[
+  room('floor_1','a'),door('front','Front door',4,1.1,2.1),{op:'floor.add-top',id:'f2',aboveFloorId:'floor_1'},room('f2','b'),
+  {op:'stair.add',floorId:'floor_1',id:'main',value:{label:'Main stair',x:0,z:0,width:1.2,run:4,direction:'north',style:'steps',blockBelow:true,handrail:{}}},
+  {op:'stair.guard',floorId:'floor_1',id:'main'},
+  ...[['tall',.69+gap,-1.2],['foot',-.69-gap,1.4]].flatMap(([id,x,z])=>[
+    {op:'wall.add',floorId:'floor_1',id:`w-${id}`,value:{role:'interior',a:{x,z:-3.5},b:{x,z:3.5}}},
+    {op:'opening.add',floorId:'floor_1',id,value:{type:'door',label:id==='tall'?'Store door':'Workshop door',wallId:`w-${id}`,at:{x,z},width:.9,height:2}}]),
+];
 export function build(recipe){
   const b=makeEmptyBuilding();b.floors[0].id='floor_1';
   const r=applyTransaction(prepareDocument(b).building,{version:1,operations:recipe});

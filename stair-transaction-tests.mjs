@@ -64,3 +64,8 @@ try{
   assert.deepEqual(fs.readFileSync(sourceFile),bytes);
   console.log(`PASS ${calls} stair CLI calls: dry-run/save/review, no partial output, entity inspection, actual web handlers/undo/reload and exact export parity`);
 }finally{fs.rmSync(temp,{recursive:true,force:true});}
+{
+  // A bare list, or anything else that is no recipe, is told the shape.
+  for(const [value,re] of [[[{op:'stair.update'}],/\{"version": 1, "operations": \[\.\.\.\]\}\. This one is a bare list/],['x',/not an object/],[null,/not an object/]])assert.match(applyTransaction({},value).errors[0].message,re);
+  console.log('PASS a bare list of operations is told the shape of a recipe');
+}

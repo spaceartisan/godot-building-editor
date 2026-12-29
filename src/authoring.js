@@ -1,4 +1,5 @@
 import { rectValid, wallLength, platformStepsProblem } from './model.js';
+import { fillHandrail } from './stair-layouts.js';
 
 // Shared by explicit platform edits in the web editor and CLI. Never mutate a
 // live entity before validating: normalization discards invalid rectangles.
@@ -22,6 +23,7 @@ export function proposePlatformUpdate(platform,patch){
   if(next.roofHeight==null)delete next.roofHeight;
   else if(typeof next.roofHeight!=='number'||!Number.isFinite(next.roofHeight)||next.roofHeight<.5||next.roofHeight>100)return {ok:false,reason:'Platform roofHeight must be 0.5 to 100 m above the floor'};
   if(next.steps==null)delete next.steps;
+  else if(typeof next.steps==='object'&&'handrail' in next.steps){const {handrail,...rest}=next.steps;next.steps=handrail==null?rest:{...rest,handrail:fillHandrail(handrail)};}
   {const problem=platformStepsProblem(next);if(problem)return {ok:false,reason:problem};}
   return {ok:true,platform:next};
 }

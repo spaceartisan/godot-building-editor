@@ -28,6 +28,12 @@ const LADDER_MAX_WIDTH=.6, LADDER_DEPTH=.05, LADDER_INSET=.05, RUNG_SPACING=.3, 
 // wall beside it), its height above the slope of the flight and its style.
 export const HANDRAIL_SIDES=['auto','both','left','right'], RAILING_STYLES=['two_rail','picket','cross_brace'];
 export const HANDRAIL_DEFAULTS={sides:'auto',height:1,style:'two_rail'};
+// wallRail (kept only when true): a side beside a wall gets a slim rail on brackets.
+export function fillHandrail(h){
+  if(!h||typeof h!=='object'||Array.isArray(h))return h;
+  const {wallRail,...rest}={...HANDRAIL_DEFAULTS,...h};
+  return wallRail===undefined||wallRail===false?rest:{...rest,wallRail};
+}
 export const HANDRAIL_INSET=.05, HANDRAIL_CLEAR=.5;
 const HANDRAIL_TAKES=.09;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -61,7 +67,7 @@ export function normalizeStairShape(s){
   if(isLadder(s)){delete s.shape;s.blockBelow=false;}
   if(s.handrail===null||isLadder(s))delete s.handrail;
   else if(s.handrail&&typeof s.handrail==='object'&&!Array.isArray(s.handrail)){
-    s.handrail={...HANDRAIL_DEFAULTS,...s.handrail};
+    s.handrail=fillHandrail(s.handrail);
     // The inside of a spiral is its post.
     if(stairShape(s)==='spiral'&&s.handrail.sides===(s.turn==='left'?'left':'right'))s.handrail.sides='auto';
   }
@@ -79,7 +85,8 @@ export function normalizeStairShape(s){
 export function handrailProblem(s){
   const h=s.handrail;if(h===undefined||h===null)return null;
   if(typeof h!=='object'||Array.isArray(h))return 'handrail must be an object such as {"sides": "auto"}, or null for none.';
-  const unknown=Object.keys(h).find(k=>!(k in HANDRAIL_DEFAULTS));if(unknown)return `Unknown handrail field: ${unknown}. Accepted: sides, height, style.`;
+  const unknown=Object.keys(h).find(k=>k!=='wallRail'&&!(k in HANDRAIL_DEFAULTS));if(unknown)return `Unknown handrail field: ${unknown}. Accepted: sides, height, style, wallRail.`;
+  if(h.wallRail!==undefined&&typeof h.wallRail!=='boolean')return 'Handrail wallRail must be true or false.';
   if(h.sides!==undefined&&!HANDRAIL_SIDES.includes(h.sides))return `Handrail sides must be ${HANDRAIL_SIDES.join(', ')}.`;
   if(h.style!==undefined&&!RAILING_STYLES.includes(h.style))return `Handrail style must be ${RAILING_STYLES.join(', ')}.`;
   if(h.height!==undefined&&!(typeof h.height==='number'&&h.height>=.4&&h.height<=2))return 'Handrail height must be 0.4 to 2 m.';
@@ -231,20 +238,24 @@ export function stairFlights(s,rise){
 
 // The lines a handrail can follow, in the local plan and climbing order: one per
 // side (a spiral: only the outside). Each part is a flight, on its slope, or a
-// level edge of the landing; `last` is the one that arrives on the floor above.
+// level edge of the landing; `out` is the side of the local plan it is on (-1 is
+// left of the climb there); `last` is the one that arrives on the floor above.
 export function stairRailLines(s,rise){
   if(isLadder(s))return [];
   const {width:w,run:R,cross:C,gap:g}=sizes(s),shape=stairShape(s),i=HANDRAIL_INSET,flights=stairFlights(s,rise),steps=s.style==='steps',left=stairSide(s)<0;
   const flight=(f,a,b,name,last)=>({name,...(steps?{steps:f.steps}:{}),last,points:[{...a,y:f.y0},{...b,y:f.y1}]}),p=(x,z)=>({x,z});
   // The local plan turns right, so its left is the outside of the turn.
   const outer=left?'right':'left',inner=left?'left':'right';
-  if(shape==='straight')return [-1,1].map(q=>({side:q<0?'left':'right',parts:[flight(flights[0],p(q*(w/2-i),R/2),p(q*(w/2-i),-R/2),'flight',true)]}));
+  // A platform's steps (stair-handrails.js): the rail starts at the nose of the
+  // first step and reaches the deck at its edge, which is the last riser.
+  if(s.nose)return [-1,1].map(q=>({side:q<0?'left':'right',out:q,parts:[{name:'flight',steps:s.steps,onNose:true,last:true,points:[{x:q*(w/2-i),y:s.nose,z:R/2},{x:q*(w/2-i),y:rise,z:-R/2}]}]}));
+  if(shape==='straight')return [-1,1].map(q=>({side:q<0?'left':'right',out:q,parts:[flight(flights[0],p(q*(w/2-i),R/2),p(q*(w/2-i),-R/2),'flight',true)]}));
   if(shape==='spiral'){
     const n=stepCount(s),r=w/2,cut=Math.max(1,Math.ceil(SPIRAL_SWEEP/n/(Math.PI/12))),m=n*cut;
-    return [{side:outer,parts:[{name:'flight',curved:true,steps:n,last:true,points:Array.from({length:m+1},(_,k)=>{const a=SPIRAL_SWEEP*k/m;return {x:-r*Math.cos(a),y:rise*k/m,z:-r*Math.sin(a)};})}]}];
+    return [{side:outer,out:-1,parts:[{name:'flight',curved:true,steps:n,last:true,points:Array.from({length:m+1},(_,k)=>{const a=SPIRAL_SWEEP*k/m;return {x:-r*Math.cos(a),y:rise*k/m,z:-r*Math.sin(a)};})}]}];
   }
   const [one,two]=flights,y=one.y1,z0=-R/2,edge=(...pts)=>pts.slice(1).map((b,k)=>({name:'landing',last:false,points:[{...pts[k],y},{...b,y}]}));
-  const line=(which,a,b,corners,c,d)=>({side:which,parts:[flight(one,a,b,'first flight',false),...edge(b,...corners,c),flight(two,c,d,'second flight',true)]});
+  const line=(which,a,b,corners,c,d)=>({side:which,out:which===outer?-1:1,parts:[flight(one,a,b,'first flight',false),...edge(b,...corners,c),flight(two,c,d,'second flight',true)]});
   if(shape==='l'){
     const x0=-C/2;
     return [line(outer,p(x0+i,R/2),p(x0+i,z0+w),[p(x0+i,z0+i)],p(x0+w,z0+i),p(C/2,z0+i)),line(inner,p(x0+w-i,R/2),p(x0+w-i,z0+w),[p(x0+w-i,z0+w-i)],p(x0+w,z0+w-i),p(C/2,z0+w-i))];
@@ -365,6 +376,8 @@ export function ladderClimb(s,rise){
   const {run}=sizes(s),z=-run/2;
   return {bottom:{x:0,y:0,z:z+LADDER_INSET+LADDER_DEPTH+CLIMB_STANDOFF},top:{x:0,y:rise,z:z-CLIMB_STANDOFF}};
 }
+// The ends of one side's line, in the world.
+export function stairRailSide(s,which){const {parts}=stairRailLines(s,1).find(l=>l.side===which);return {a:place(s,parts[0].points[0]),b:place(s,parts.at(-1).points.at(-1))};}
 // The handrail lines of the plan symbol, before walls close any of them.
 export const stairRailPlan=s=>s.handrail?stairRailLines(s,1).filter(l=>!['left','right'].includes(s.handrail.sides)||l.side===s.handrail.sides).map(l=>[l.parts[0].points[0],...l.parts.flatMap(q=>q.points.slice(1))].map(q=>place(s,q))):[];
 // Lines of the plan symbol: tread edges, and the walking line from the

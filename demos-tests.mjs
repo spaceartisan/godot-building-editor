@@ -9,7 +9,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {applyTransaction} from './src/transactions.js';
-import {prepareDocument} from './src/diagnostics.js';
+import {prepareDocument,inspectPlatform,inspectStair} from './src/diagnostics.js';
 import {makeEmptyBuilding} from './src/model.js';
 import {exportGodotFiles} from './src/exporter.js';
 import {parseGameLayer,gameLayerSurfaceGaps} from './src/game-layer.js';
@@ -41,6 +41,9 @@ for(const name of recipes){
   assert.equal(t.roofSections.length,1,'one flat roof over the stair house');
   const decks=t.floors[1].platforms;assert.deepEqual(decks.map(p=>p.height),[.54,.18],'split levels');
   assert.equal(t.floors[1].railings.find(r=>r.id==='lookout-rail').elevation,.54);
+  // Rails on a wall and on porch steps.
+  const rail=inspectStair(t,0,t.floors[0].stairs[0]).handrail;assert.deepEqual([rail.railedSides.length,rail.wallRails.length,rail.skipped],[1,1,[]]);assert.ok(t.floors[1].railings.some(r=>r.id.includes('-guard-')));
+  assert.deepEqual(inspectPlatform(b,0,f.platforms.find(p=>p.id==='stoop')).steps.handrail.railedSides,['left','right']);
   const w=built['stairwell.edit.json'],stairs=w.floors.flatMap(q=>q.stairs);
   assert.deepEqual(stairs.map(q=>q.shape??q.style),['l','u','spiral','ladder'],'every kind of stair');
   assert.deepEqual(stairs.map(q=>q.handrail?.style),['picket','two_rail','two_rail',undefined],'handrails on every flight');

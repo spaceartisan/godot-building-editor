@@ -10,11 +10,11 @@ import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {createEditorHarness} from './qa/editor-harness.mjs';
 import {applyTransaction} from './src/transactions.js';
-import {prepareDocument,inspectStair} from './src/diagnostics.js';
+import {prepareDocument,inspectPlatform,inspectStair} from './src/diagnostics.js';
 import {validateBuilding} from './src/validation.js';
 import {floorView,makeEmptyBuilding,subtractRectAreas} from './src/model.js';
 import {collisionParts,exportGodotFiles,floorRectanglesForView} from './src/exporter.js';
-import {handrailSolids} from './src/stair-handrails.js';
+import {handrailSolids,platformStepRails} from './src/stair-handrails.js';
 import {stairLocal,stairOpeningRects} from './src/stair-layouts.js';
 const root=path.dirname(fileURLToPath(import.meta.url)),near=(a,b,text,e=1e-6)=>assert.ok(Math.abs(a-b)<=e,`${text}: ${a}, expected ${b}`);
 const blank=()=>{const b=makeEmptyBuilding();b.floors[0].id='floor_1';return prepareDocument(b).building;};
@@ -23,7 +23,7 @@ const house=[room('floor_1','r'),{op:'floor.add-top',id:'up',aboveFloorId:'floor
 const base=applyTransaction(blank(),{version:1,operations:house}).building,edit=(operations,b=base)=>applyTransaction(b,{version:1,operations});
 const add=(value,id='s')=>({op:'stair.add',floorId:'floor_1',id,value:{direction:'north',...value}}),guard={op:'stair.guard',floorId:'floor_1',id:'s'};
 const KINDS={straight:{width:1.2,run:4,style:'steps',steps:16},ramp:{width:1.4,run:6,style:'ramp'},l:{shape:'l',width:1.2,run:3.6,crossRun:3.4,style:'steps',steps:16},u:{shape:'u',width:1.2,run:3.8,gap:.2,style:'steps',steps:16},spiral:{shape:'spiral',width:2.7,steps:16}};
-const rails=b=>{const s=b.floors[0].stairs.at(-1),rise=inspectStair(b,0,s).rise;return {s,rise,solids:handrailSolids(floorView(b,0),s,rise,b.floors[1].railings)};};
+const rails=b=>{const s=b.floors[0].stairs.at(-1),rise=inspectStair(b,0,s).rise;return {s,rise,solids:handrailSolids(floorView(b,0),s,rise,b.floors[1])};};
 // Points of the panels, in plan from the stair's centre: node frame, climbing toward -Z.
 const reach=(solids,pick)=>solids.collision.flatMap(q=>q.points).map(pick);
 {
@@ -84,8 +84,62 @@ const reach=(solids,pick)=>solids.collision.flatMap(q=>q.points).map(pick);
   console.log('PASS the handrail meets the guard above');
 }
 {
+  // wallRail: a slim rail on the wall instead of nothing. The wall's face is at -0.61, the bar's middle 6.5 cm from it.
+  const wall=(id,a,b,floorId='floor_1',extra={})=>({op:'wall.add',floorId,id,value:{a,b,...extra}}),line=[{x:-.7,z:2.4},{x:-.7,z:-2.4}],stair=(value,handrail)=>add({...value,x:0,z:0,handrail:{wallRail:true,...handrail}});
+  const see=ops=>{const b=edit(ops).building,q=rails(b);return {...q,b,h:inspectStair(b,0,q.s).handrail,wall:q.solids?q.solids.visual.flatMap(v=>v.points).filter(p=>p.x<-.4):[]};};
+  let q=see([wall('w',...line),wall('up-w',...line,'up'),stair(KINDS.straight)]);
+  assert.deepEqual(q.h,{sides:'auto',height:1,style:'two_rail',wallRail:true,railedSides:['right'],wallRails:[{side:'left',part:'flight'}],skipped:[],clearWidth:1.02});
+  near(Math.min(...q.wall.map(p=>p.x)),-.61,'to the face of the wall');assert.ok(Math.max(...q.wall.map(p=>p.x))<-.52,'slim');near(Math.max(...q.wall.map(p=>p.y)),q.rise+1,'as high as a rail on posts',.04);
+  near(Math.min(...q.wall.map(p=>p.z)),-2,'to the top',.03);near(Math.max(...q.wall.map(p=>p.z)),2,'from the first step',.03);assert.ok(q.solids.collision.flatMap(v=>v.points).every(p=>p.x>0),'the wall is its collision');
+  // No wall on the floor above: it stops below the top of the one it is on.
+  q=see([wall('w',...line),stair(KINDS.straight)]);assert.ok(Math.max(...q.wall.map(p=>p.y))<=2.8);near(Math.min(...q.wall.map(p=>p.z)),2-1.75*4/q.rise,'where it passes the wall',.03);
+  // Not across a door: on past its frame.
+  const door=(at,width)=>({op:'opening.add',floorId:'floor_1',id:'d',value:{type:'door',wallId:'w',at,width,height:2.1}});
+  q=see([wall('w',...line),wall('up-w',...line,'up'),door({x:-.7,z:1.2},.8),stair(KINDS.straight)]);assert.ok(!q.wall.some(p=>p.z>.69&&p.z<1.71),'open in front of the door');assert.equal(q.h.wallRails.length,1,'0.26 m before it is too short for a rail');
+  // Round the corner of an L in one piece; both sides of a stair between walls; a shaped wall has no face for it.
+  const corner=['floor_1','up'].flatMap(at=>[wall(at+'-w',{x:-1.8,z:2.4},{x:-1.8,z:-1.9},at),wall(at+'-n',{x:-1.8,z:-1.9},{x:2,z:-1.9},at)]);q=see([...corner,stair(KINDS.l)]);
+  assert.deepEqual(q.h.wallRails,['first flight','landing','landing','second flight'].map(part=>({side:'left',part})));assert.deepEqual([q.h.railedSides,q.h.skipped],[['right'],[]]);
+  q=see([wall('w',...line),wall('e',{x:.7,z:2.4},{x:.7,z:-2.4}),stair(KINDS.straight,{sides:'both'})]);assert.deepEqual([q.h.railedSides,q.h.wallRails.map(r=>r.side),q.solids.collision],[[],['left','right'],[]]);
+  assert.match(exportGodotFiles(q.b,{collision:true}).tscn,/name="Handrail" type="MeshInstance3D"/);assert.doesNotMatch(exportGodotFiles(q.b,{collision:true}).tscn,/HandrailBody/);
+  assert.equal('wallRail' in edit([add({...KINDS.straight,x:0,z:0,handrail:{wallRail:false}})]).building.floors[0].stairs[0].handrail,false,'off is not stored');
+  assert.match(JSON.stringify(edit([stair(KINDS.straight,{wallRail:'yes'})]).errors),/wallRail must be true or false/);
+  console.log('PASS wall rails: on the face, round corners, past doors, up to the top of the wall, no collision');
+}
+{
+  // Platform steps: 0.54 m above the ground in 3 risers, so 2 treads of 0.28 m.
+  const deck=(edge,handrail,extra={})=>({op:'platform.add',floorId:'floor_1',id:'p',value:{kind:'deck',minX:8,maxX:12,minZ:-2,maxZ:2,steps:{edge,base:-.54,...(handrail===undefined?{}:{handrail})},...extra}});
+  for(const edge of ['minX','maxX','minZ','maxZ']){
+    const b=edit([deck(edge,{sides:'both'})]).building,view=floorView(b,0),r=platformStepRails(view,b.floors[0].platforms[0]),ys=r.solids.visual.flatMap(q=>q.points.map(p=>p.y)),pts=r.solids.collision.flatMap(q=>q.points);
+    near(r.rise,.54,edge);near(Math.max(...ys),1.54+.03*Math.hypot(.56,.36)/.56,`${edge}: 1 m above the deck where it arrives`);near(Math.min(...ys),.17,`${edge}: posts stand on the first tread`);
+    near(Math.max(...pts.map(p=>p.x)),.59,edge);near(Math.min(...pts.map(p=>p.x)),-.59,edge);near(Math.max(...pts.map(p=>p.z)),.28,edge);near(Math.min(...pts.map(p=>p.z)),-.28,edge);
+    // Node frame: -Z climbs to the deck, on every edge.
+    const {x,z,direction}=r.stair,d={north:[0,-1],south:[0,1],east:[1,0],west:[-1,0]}[direction],end=[x+d[0]*.28,z+d[1]*.28],p=b.floors[0].platforms[0];near(edge.endsWith('X')?end[0]:end[1],p[edge],`${edge}: reaches the edge`);
+    const text=exportGodotFiles(b,{collision:true}).tscn;assert.match(text,/Deck_001\w*_StepRails"/);assert.equal(Object.entries(collisionParts(text)).filter(([k,v])=>k.endsWith('StepRails/HandrailBody')&&v==='railing').length,1);
+    assert.doesNotMatch(exportGodotFiles(edit([deck(edge)]).building,{collision:true}).tscn,/Handrail/,'off unless asked');
+  }
+  // Seen while climbing: steps on the south edge climb north, so left is west.
+  let b=edit([deck('maxZ',{sides:'left'})]).building,p=b.floors[0].platforms[0];assert.ok(platformStepRails(floorView(b,0),p).solids.collision.flatMap(q=>q.points).every(q=>q.x<0));
+  assert.deepEqual(inspectPlatform(b,0,p).steps,{edge:'maxZ',base:-.54,handrail:{sides:'left',height:1,style:'two_rail',railedSides:['left'],skipped:[],clearWidth:1.11}});
+  // The deck's own railing beside the steps is joined, at the deck's height only.
+  const rail=(elevation)=>({op:'railing.add',floorId:'floor_1',id:'r',value:{a:{x:8,z:2},b:{x:9.3,z:2},elevation}}),far=ops=>{const b=edit(ops).building;return Math.min(...platformStepRails(floorView(b,0),b.floors[0].platforms[0]).solids.collision.flatMap(q=>q.points.map(p=>p.x)));};
+  near(far([deck('maxZ',{}),rail(0)]),-.7,'joined to the deck railing');near(far([deck('maxZ',{}),rail(.5)]),-.59,'not to one at another height');
+  // Steps beside a house wall: automatic leaves that side out, wallRail puts a rail on it.
+  const beside=h=>{const b=edit([{...deck('maxZ',h),value:{...deck('maxZ',h).value,minX:6.09,maxX:8,minZ:-4,maxZ:0,steps:{edge:'maxZ',base:-.54,at:6.7,handrail:h}}}]).building;return inspectPlatform(b,0,b.floors[0].platforms[0]).steps.handrail;};
+  assert.deepEqual([beside({}).railedSides,beside({}).skipped],[['right'],[{side:'left',part:'flight',by:'wall'}]]);assert.deepEqual(beside({wallRail:true}).wallRails,[{side:'left',part:'flight'}]);
+  const bad=(h,re,extra)=>{const r=edit([deck('maxZ',h,extra)]);assert.equal(r.ok,false);assert.match(JSON.stringify(r.errors),re);};
+  bad('both',/handrail must be an object/);bad({side:'left'},/Unknown handrail field: side/);bad({height:3},/0.4 to 2 m/);bad({},/widen the stair or rail one side/,{steps:{edge:'maxZ',base:-.54,width:.6,handrail:{}}});
+  b=edit([{op:'platform.update',floorId:'floor_1',id:'p',value:{steps:{edge:'maxZ',base:-.54,handrail:null}}}],b).building;assert.deepEqual(b.floors[0].platforms[0].steps,{edge:'maxZ',base:-.54});
+  // Web: the platform panel gives what platform.update does, and moving the steps to another edge keeps the rail.
+  const e=await createEditorHarness();await e.loadBuildingData(structuredClone(b));e.chooseSelection({type:'platform',id:'p'});
+  const row=label=>e.$('#selection-form').children.find(n=>n.textContent.startsWith(label)),change=async(label,value)=>{const n=row(label).querySelector('input, select');n.value=value;await n.dispatch('change');return e.snapshot().floors[0].platforms[0].steps;};
+  const same=steps=>edit([{op:'platform.update',floorId:'floor_1',id:'p',value:{steps}}],b).building.floors[0].platforms[0].steps;
+  assert.equal(row('Handrail style'),undefined);assert.deepEqual(await change('Handrail','both'),same({edge:'maxZ',base:-.54,handrail:{sides:'both'}}));assert.deepEqual(await change('Handrail style','picket'),same({edge:'maxZ',base:-.54,handrail:{sides:'both',style:'picket'}}));
+  assert.deepEqual(await change('Steps','minX'),same({edge:'minX',base:-.54,handrail:{sides:'both',style:'picket'}}));assert.deepEqual(await change('Handrail',''),same({edge:'minX',base:-.54}));
+  console.log('PASS platform steps: railed on every edge, joined to the deck railing, wall beside, inspect, refusals, web panel');
+}
+{
   const bad=(value,re)=>{const r=edit([add({x:0,z:0,...value})]);assert.equal(r.ok,false,JSON.stringify(value));assert.match(JSON.stringify(r.errors),re);};
-  bad({...KINDS.straight,handrail:'both'},/handrail must be an object such as/);bad({...KINDS.straight,handrail:{side:'left'}},/Unknown handrail field: side. Accepted: sides, height, style/);
+  bad({...KINDS.straight,handrail:'both'},/handrail must be an object such as/);bad({...KINDS.straight,handrail:{side:'left'}},/Unknown handrail field: side. Accepted: sides, height, style, wallRail/);
   bad({...KINDS.straight,handrail:{sides:'inner'}},/auto, both, left, right/);bad({...KINDS.straight,handrail:{height:3}},/0.4 to 2 m/);bad({...KINDS.straight,handrail:{style:'glass'}},/two_rail, picket, cross_brace/);
   bad({style:'ladder',handrail:{}},/ladder has no handrail/);bad({...KINDS.spiral,handrail:{sides:'right'}},/inside of a spiral is its post/);bad({...KINDS.straight,width:.6,handrail:{}},/only 0.42 m to walk between/);
   const made=edit([add({...KINDS.spiral,x:0,z:0,handrail:{sides:'left'}})]).building,update=(value,b)=>{const r=edit([{op:'stair.update',floorId:'floor_1',id:'s',value}],b);assert.equal(r.ok,true,JSON.stringify(r.errors));return r.building;};
@@ -124,6 +178,7 @@ const reach=(solids,pick)=>solids.collision.flatMap(q=>q.points).map(pick);
   assert.equal(row('Handrail style'),undefined);assert.deepEqual(await change('Handrail','auto'),same({handrail:{}}));assert.deepEqual(await change('Handrail style','picket'),same({handrail:{style:'picket'}}));
   assert.deepEqual(await change('Handrail height',.9),same({handrail:{style:'picket',height:.9}}));let s=await change('Handrail height',5);assert.equal(s.handrail.height,.9,'refused');assert.match(e.$('#status-text').textContent,/0.4 to 2 m/);
   await e.$('#guard-stair-btn').click();assert.ok(e.snapshot().floors[1].railings.every(q=>q.style==='picket'&&q.height===.9),'its guard matches');
+  {const box=e.$('#selection-form').children.filter(n=>n.className.includes('checkbox')).at(-1).querySelector('input');box.checked=true;await box.dispatch('change');assert.deepEqual(e.snapshot().floors[0].stairs[0],same({handrail:{style:'picket',height:.9,wallRail:true}}));await e.$('#undo-btn').click();e.chooseSelection({type:'stair',id:'s'});}
   s=await change('Handrail','');assert.equal('handrail' in s,false);await e.$('#undo-btn').click();assert.equal(e.snapshot().floors[0].stairs[0].handrail.style,'picket');assert.deepEqual(e.errors??[],[]);
   console.log('PASS CLI recipe and inspect; web panel adds, changes, removes and undoes the same handrail');
 }

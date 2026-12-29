@@ -64,8 +64,8 @@ All operations except `building.update` require `op` and `id`; `building.update`
 | `floor.duplicate` | `sourceFloorId`; optional `value`, `removeAffectedStairs` | Copies a floor above itself, as the web **Duplicate** does (stairs and floor roofs are not copied). Copied walls, openings, lights, markers, regions, footprints, platforms and railings get IDs `<new floor id>-<original id>`, so recipes are reproducible. Copying a copy replaces the source floor's prefix rather than stacking it (`l5-x` from `l4-x`, not `l5-l4-x`) unless that would make two IDs equal. |
 | `floor.move` | `direction` (`up`, `down`); optional `removeAffectedStairs` | Swaps the floor with its neighbour, as the web **Move up/down** do, preserving level gaps. |
 | `floor.remove` | Optional booleans `removeContents`, `removeAffectedStairs` | Removes any floor (not only the top), with the same guards as `floor.remove-top`. A removed floor that a lift skips is also dropped from its `skipFloorIds` (web **Delete floor** too). |
-| `platform.update` | `value` with `label`, `minX`, `maxX`, `minZ`, `maxZ`, `height`, `kind`, `covered`, `roofStyle`, `roofPitch`, `roofHeight` and/or `steps` | Updates an existing platform. Kind changes set the default coverage unless explicitly overridden. IDs and ownership remain fixed. |
-| `platform.add` | `value` with `minX`, `maxX`, `minZ`, `maxZ`; optional `label`, `height`, `kind`, `covered`, `roofStyle`, `roofPitch`, `roofHeight`, `steps` | Creates a platform with the specified new ID. Defaults: porch, height offset 0, covered, constructor label. Decks default to uncovered. |
+| `platform.update` | `value` with `label`, `minX`, `maxX`, `minZ`, `maxZ`, `height`, `kind`, `covered`, `roofStyle`, `roofPitch`, `roofHeight` and/or `steps` (with its `handrail`; the whole object is replaced) | Updates an existing platform. Kind changes set the default coverage unless explicitly overridden. IDs and ownership remain fixed. |
+| `platform.add` | `value` with `minX`, `maxX`, `minZ`, `maxZ`; optional `label`, `height`, `kind`, `covered`, `roofStyle`, `roofPitch`, `roofHeight`, `steps` (`{edge, at, width, base, handrail}`) | Creates a platform with the specified new ID. Defaults: porch, height offset 0, covered, constructor label. Decks default to uncovered. |
 | `platform.remove` | No value | Removes only the selected platform. Automatic coverage/supports regenerate; independent pieces remain authored objects. |
 | `stair.update` | `value` with `label`, `x`, `z` (or `entrance`), `width`, `run`, `direction`, `style`, `shape`, `turn`, `crossRun`, `gap`, `postRadius`, `steps`, `blockBelow` and/or `handrail` (`null` removes it) | Updates the existing stair within its owning floor. Requires an adjacent upper floor. IDs and ownership cannot change. |
 | `stair.add` | `value` with `x`, `z` (the centre of its footprint in plan) or `entrance: {x, z}` (the middle of the first step's front edge), `width`, `run`, `direction` (the way it climbs: north toward −Z); optional label/style/steps/blockBelow, and `shape`/`turn`/`crossRun`/`gap`/`postRadius` for stairs that turn; `style: "ladder"` for a ladder (see **Turning stairs and ladders**); `handrail` for rails on the flights and landings (see **Handrails**) | Adds a flight with the specified new ID. Requires an adjacent upper floor. Defaults: ramp, 12 steps retained, blocked underside, constructor label. |
@@ -161,7 +161,7 @@ The image command needs the optional canvas backend. The included `qa/previews/c
 
 ### Platform creation and removal (0.20)
 
-`platform.add` requires a new `id`, an existing `floorId`, and all four rectangle bounds. `steps: {edge, at, width, base}` adds steps up to the deck on one edge (`minX`, `maxX`, `minZ` or `maxZ`); `at` is the centre along that edge (default its middle) and `width` defaults to 1.2 m (at least 0.5 m, and the steps must fit along the edge). Risers are about 0.18 m with 0.28 m treads, each step a solid block with collision. They start at the floor; `base` starts them somewhere else, in metres relative to the floor, so a building on piers 0.7 m up gets steps down to the ground with `base: -0.7` (also for a deck level with the floor, `height: 0`). The platform must be at least 0.15 m above the base. `steps: null` removes them. `--reachability` walks the deck and its steps, and warns about a raised platform with no way up. Optional fields use the same limits as platform updates below. Defaults come from the shared constructor: `kind:"porch"`, `height:0`, `covered:true`, label `Porch`. A deck defaults to `covered:false` and label `Deck`. Explicit coverage and labels win. The new platform is appended; existing IDs, order and metadata remain intact. Inverted or sub-0.1 m rectangles are rejected rather than silently sorted. IDs must remain unique across the owning floor's object collections; there is no implicit floor creation or ownership transfer.
+`platform.add` requires a new `id`, an existing `floorId`, and all four rectangle bounds. `steps: {edge, at, width, base, handrail}` adds steps up to the deck on one edge (`minX`, `maxX`, `minZ` or `maxZ`); `at` is the centre along that edge (default its middle) and `width` defaults to 1.2 m (at least 0.5 m, and the steps must fit along the edge). Risers are about 0.18 m with 0.28 m treads, each step a solid block with collision. They start at the floor; `base` starts them somewhere else, in metres relative to the floor, so a building on piers 0.7 m up gets steps down to the ground with `base: -0.7` (also for a deck level with the floor, `height: 0`). The platform must be at least 0.15 m above the base. `steps: null` removes them. `handrail: {}` inside `steps` rails their sides (see **Handrails**). `--reachability` walks the deck and its steps, and warns about a raised platform with no way up. Optional fields use the same limits as platform updates below. Defaults come from the shared constructor: `kind:"porch"`, `height:0`, `covered:true`, label `Porch`. A deck defaults to `covered:false` and label `Deck`. Explicit coverage and labels win. The new platform is appended; existing IDs, order and metadata remain intact. Inverted or sub-0.1 m rectangles are rejected rather than silently sorted. IDs must remain unique across the owning floor's object collections; there is no implicit floor creation or ownership transfer.
 
 `platform.remove` accepts no value object. It removes exactly the selected platform; the exporter regenerates automatic floor cutouts, automatic roof participation and generated supports using the remaining platforms. A surviving overlapping platform keeps its cutout and coverage. Removing all platforms restores the original automatic slab where no other cut or override remains. Independent manual floors, ceilings, roofs and railings retain their own geometry and collision. Coverage is still subject to the building's automatic-roof setting, higher floors and independent roof overrides.
 
@@ -257,7 +257,7 @@ Collision is smooth, as for straight steps: one convex shape per ramp and landin
 
 ### Handrails
 
-`stair.guard` rails the hole in the floor above. `handrail` rails the stair itself, so that nobody walks off the side of a flight or a landing. Every stair but a ladder takes it, in `stair.add` or `stair.update`:
+`stair.guard` rails the hole in the floor above. `handrail` rails the stair itself, so that nobody walks off the side of a flight or a landing. Every stair but a ladder takes it, in `stair.add` or `stair.update`. For a rail on the wall beside a stair see **Rails on walls** below, and for a porch or deck **Rails on platform steps**:
 
 ```json
 [{"op": "stair.add", "floorId": "floor_1", "id": "main", "value": {"entrance": {"x": 0, "z": 2}, "direction": "north", "width": 1.2, "run": 4, "style": "steps", "handrail": {}}},
@@ -269,12 +269,37 @@ Collision is smooth, as for straight steps: one convex shape per ramp and landin
 | `sides` | `auto` (default), `both`, `left`, `right` | Seen while climbing. `auto` rails both sides but leaves out each flight or landing edge that has a wall beside it: along 80% of it, within half the wall's thickness + 0.25 m, and full height or as high as the rail |
 | `height` | 0.4 to 2 m, default 1 | Above the slope of the flight, so about 0.8 m above the front edges of the steps, and level with a guard of the same height at the top |
 | `style` | `two_rail` (default), `picket`, `cross_brace` | As for railings. Pickets stand on the steps |
+| `wallRail` | `true`, `false` (default) | Puts a slim round rail on brackets on the walls beside the stair, where `auto` would leave the side empty (see **Rails on walls**) |
 
 - `{}` takes every default. `null` in `stair.update` removes the handrail; another object replaces the whole one, so repeat the fields you keep. Stairs have no handrail unless you ask for one.
 - Use it with `stair.guard`: the guard takes the handrail's height and style unless you give others, and the two are joined at the top, in either order.
 - On L and U stairs it goes round the landing; the inner rail of a U also closes the landing across the gap. On a spiral it stands on the outer edge of the treads (the inside is the post, so `sides` may not name it), and `auto` rails it even beside a wall.
 - Each rail takes 0.09 m of a flight's `width`; a stair must keep 0.5 m between them. `inspect` gives the stair's `handrail` with `railedSides`, `skipped` (what `auto` left to a wall) and `clearWidth`. On a spiral the rail takes no width, but it keeps wide players from leaning over the edge: for a radius of 0.4 m make it 3.2 m wide or more, and check with `--walk --walker-radius 0.4`.
 - It exports in the stair's node as `Handrail` (surface `Railing`) and `HandrailBody` (one upright convex panel per straight piece), both of the part `railing`, so game-layer materials and `collision` rules for railings apply to it, in Godot and in the `.glb`.
+
+#### Rails on walls
+
+`"handrail": {"wallRail": true}` puts a rail on the wall wherever a wall closes a side, and rails on posts everywhere else. For a stair between two walls it gives a rail on both.
+
+- The bar is 44 mm thick and stands 65 mm off the wall's face, at `height` above the slope. It goes round the corner of a landing in one piece and turns into the wall at its ends. `style` is for the rails on posts only.
+- It needs an upright wall face. It leaves out doorways (and 0.14 m each side for the frame), and where it climbs past the top of the wall it goes on only if the floor above has a wall in the same line. A wall with a sloped profile (`wallTypeId`) gets none; `inspect` then says `by: "shaped wall"` in `skipped`. Windows are not left out: keep them clear of the rail.
+- It has no collision, since the wall holds the player. The `Handrail` mesh is the same node as for rails on posts, with surface `Railing`.
+- `inspect` lists `wallRails` as `{side, part}`. The outside of a spiral is round and never has one.
+
+#### Rails on platform steps
+
+The steps of a porch or deck take the same object, inside `steps`:
+
+```json
+[{"op": "platform.add", "floorId": "floor_1", "id": "porch", "value": {"kind": "porch", "minX": -2, "maxX": 2, "minZ": 5, "maxZ": 7, "steps": {"edge": "maxZ", "base": -0.54, "width": 1.4, "handrail": {}}}},
+ {"op": "railing.add", "floorId": "floor_1", "id": "porch-rail-west", "value": {"a": {"x": -2, "z": 7}, "b": {"x": -0.7, "z": 7}}},
+ {"op": "railing.add", "floorId": "floor_1", "id": "porch-rail-east", "value": {"a": {"x": 0.7, "z": 7}, "b": {"x": 2, "z": 7}}}]
+```
+
+- Left and right are seen while climbing to the deck. Here `height` is measured above the front edges of the steps and above the deck where the rail arrives, so it is level with a `railing.add` of the same height.
+- The deck's own railing is still `railing.add`, with `elevation` equal to the deck's height. A railing that ends within 0.2 m of the rail's top, as above, is joined to it. Give both the same `style`.
+- `platform.update` replaces the whole `steps` object, so repeat `edge`, `base` and `width` when you add a handrail. `handrail: null` or leaving it out removes it.
+- Exported in a node `<platform>_StepRails` with a `Handrail` mesh and a `HandrailBody`. `inspect` reports `steps.handrail` with `railedSides`, `skipped` and `clearWidth`, as for stairs.
 
 ### Stair creation and removal (0.18)
 

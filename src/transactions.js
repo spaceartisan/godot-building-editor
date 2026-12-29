@@ -79,7 +79,7 @@ function checkValue(kind,value,action,where){
       else if(key==='roofStyle'){if(v!==null)choice(v,['extend','lean-to'],p);}
       else if(key==='roofPitch'){if(v!==null)number(v,p,3,45);}
       else if(key==='roofHeight'){if(v!==null)number(v,p,.5,100);}
-      else if(key==='steps'){if(v!==null){keys(v,['edge','at','width','base'],p);if(v.edge===undefined)fail('Missing required field: edge',p);choice(v.edge,['minX','maxX','minZ','maxZ'],`${p}/edge`);for(const k of ['at','width','base'])if(v[k]!==undefined)number(v[k],`${p}/${k}`);}}
+      else if(key==='steps'){if(v!==null){keys(v,['edge','at','width','base','handrail'],p);if(v.edge===undefined)fail('Missing required field: edge',p);choice(v.edge,['minX','maxX','minZ','maxZ'],`${p}/edge`);for(const k of ['at','width','base'])if(v[k]!==undefined)number(v[k],`${p}/${k}`);if(v.handrail){const problem=handrailProblem({width:100,handrail:v.handrail});if(problem)fail(problem,`${p}/handrail`);}}}
       else number(v,p,key==='height'?-10000:-1e6,key==='height'?10000:1e6);
     }
     else if(kind==='stair'){

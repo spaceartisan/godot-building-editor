@@ -4,7 +4,7 @@ import { roofBoxParts, roofWithSupport, roofInteriorBlockers, roofAttachmentBloc
 import { boundsOfBuilding, boundsOfStructuralFloor, constrainedOpening, floorElevation, floorView, findWall, manualCeilingRectanglesAtLevel, manualFloorRectanglesAtLevel, pointOnWall, rectValid, roofSectionsForFloor, stairFootprint, storyHeight, structuralFloorRectangles, subtractRectAreas, splitWallIntoSolidSegments, wallLength } from './model.js';
 
 import { stairOpenings, platformStepBoxes } from './model.js';
-import { handrailSolids } from './stair-handrails.js';
+import { handrailSolids, platformStepRails } from './stair-handrails.js';
 import { isStraightFlight, stairSolids } from './stair-layouts.js';
 import { elevatorLayout, elevatorYaw, elevatorFloorRange, elevatorProblem } from './elevators.js';
 import { buildExteriorMeshData, buildProfileMeshData, hasProfileWalls, openingAnchor, floorRectanglesForView, buildDoorMeshData, storyCeilingRectangles } from './exporter.js';
@@ -285,6 +285,8 @@ export class Preview3D{
       const body=p.kind==='deck'?deckBody:porchBody, top=p.kind==='deck'?deckTop:porchTop, capT=Math.min(.03,Math.max(.018,view.floorThickness*.18));
       addObj(objs,{x:w,y:view.floorThickness,z:d},{x:(p.minX+p.maxX)/2,y,z:(p.minZ+p.maxZ)/2},{x:0,y:0,z:0},body,{strokeAlpha:.46});
       addObj(objs,{x:Math.max(.08,w-.05),y:capT,z:Math.max(.08,d-.05)},{x:(p.minX+p.maxX)/2,y:topY-capT/2,z:(p.minZ+p.maxZ)/2},{x:0,y:0,z:0},top,{strokeAlpha:.16,castShadow:false});
+      const stepRails=platformStepRails(view,p);
+      for(const {points,faces} of stepRails?.solids.visual||[])addObj(objs,{x:.1,y:.1,z:.1},{x:stepRails.stair.x,y:elevation+stepRails.base,z:stepRails.stair.z},{x:0,y:stairYaw(stepRails.stair.direction),z:0},'#d8c7a1',{vertices:points,faces:faces.map(f=>f.indices),strokeAlpha:.2});
       for(const step of platformStepBoxes(p))addObj(objs,step.size,{x:step.pos.x,y:elevation+step.pos.y,z:step.pos.z},{x:0,y:0,z:0},body,{strokeAlpha:.4});
       const support=coveredPlatformSupports(view,p),leanTo=leanToRoof(this.building,floorIndex,view,p);
       if(leanTo){const part=leanTo.part;pushRoofPreview(objs,{...part,name:'PorchRoof',pos:{...part.pos,y:elevation+part.pos.y}},[],floorIndex);Object.assign(objs.at(-1),{category:'roof',floorIndex});}
@@ -303,7 +305,7 @@ export class Preview3D{
     }
 
     for(const stair of view.stairs||[]){
-      const rails=handrailSolids(view,stair,storyHeight(view),this.building?.floors[floorIndex+1]?.railings);
+      const rails=handrailSolids(view,stair,storyHeight(view),this.building?.floors[floorIndex+1]);
       for(const {points,faces} of rails?.visual||[])addObj(objs,{x:.1,y:.1,z:.1},{x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},{x:0,y:stairYaw(stair.direction),z:0},'#d8c7a1',{vertices:points,faces:faces.map(f=>f.indices),strokeAlpha:.2});
       if(!isStraightFlight(stair)){
         const yaw=stairYaw(stair.direction),pos={x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},solids=stairSolids(stair,storyHeight(view),Math.max(.06,Math.min(.18,Number(view.floorThickness)||.18)),this.building?.floors[floorIndex+1]?.stairs);

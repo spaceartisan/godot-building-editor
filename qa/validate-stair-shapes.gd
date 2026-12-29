@@ -22,8 +22,9 @@ class Walk:
 	var stalled: int = 0
 	var end_y: float
 	var item: String
+	var speed: float
 
-func start_walk(offset: Vector3, path: Array, start_y: float, end_y: float, item: String) -> Walk:
+func start_walk(offset: Vector3, path: Array, start_y: float, end_y: float, item: String, margin: float, speed: float) -> Walk:
 	walks += 1
 	var walk: Walk = Walk.new()
 	walk.body = CharacterBody3D.new()
@@ -39,6 +40,8 @@ func start_walk(offset: Vector3, path: Array, start_y: float, end_y: float, item
 	walk.body.collision_mask = 1
 	# floor_max_angle stays at Godot's default, 45 degrees.
 	walk.body.floor_snap_length = 0.3
+	walk.body.safe_margin = margin
+	walk.speed = speed
 	for point: Array in path:
 		walk.path.append(Vector2(point[0] + offset.x, point[1] + offset.z))
 	walk.end_y = end_y
@@ -57,7 +60,7 @@ func step(walk: Walk, delta: float) -> bool:
 	if to.length() < 0.06:
 		walk.target += 1
 		return true
-	var heading: Vector2 = to.normalized() * minf(2.0, to.length() / delta)
+	var heading: Vector2 = to.normalized() * minf(walk.speed, to.length() / delta)
 	var before: Vector3 = walk.body.position
 	walk.body.velocity = Vector3(heading.x, -1.0 if walk.body.is_on_floor() else walk.body.velocity.y - 9.8 * delta, heading.y)
 	walk.body.move_and_slide()
@@ -106,8 +109,8 @@ func run_checks() -> void:
 			var path: Array = item.path
 			var back: Array = path.duplicate()
 			back.reverse()
-			running.append(start_walk(instance.position, path, float(item.bottomY), float(item.topY), item.name + " up"))
-			running.append(start_walk(instance.position, back, float(item.topY), float(item.bottomY), item.name + " down"))
+			running.append(start_walk(instance.position, path, float(item.bottomY), float(item.topY), item.name + " up", float(item.margin), float(item.speed)))
+			running.append(start_walk(instance.position, back, float(item.topY), float(item.bottomY), item.name + " down", float(item.margin), float(item.speed)))
 	for frame: int in 3600:
 		await physics_frame
 		var moving: bool = false
@@ -117,6 +120,6 @@ func run_checks() -> void:
 			break
 	for walk: Walk in running:
 		check(walk.target == walk.path.size(), walk.item + ": stopped at " + str(walk.body.position) + " before point " + str(walk.target))
-		check(absf(walk.body.position.y - walk.end_y) < 0.06, walk.item + ": ended at height " + str(walk.body.position.y) + ", not " + str(walk.end_y))
+		check(absf(walk.body.position.y - walk.end_y) < 0.06 + walk.body.safe_margin, walk.item + ": ended at height " + str(walk.body.position.y) + ", not " + str(walk.end_y))
 	print("STAIR SHAPES: ", walks, " walks; ", ladders, " ladders; ", failures, " failures")
 	quit(0 if failures == 0 else 1)

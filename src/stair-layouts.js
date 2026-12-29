@@ -13,14 +13,16 @@
 //   the far end of `run`. It arrives beside its entrance.
 // - spiral: `width` is the diameter of its square footprint. The treads take
 //   three quarters of it; the last quarter is floor at both ends: the walker
-//   enters from it below and steps off onto it above.
+//   enters from it below and steps off onto it above. It winds round a post of
+//   `postRadius` (0.1 m in files saved without one).
 // - ladder (style): a hatch width x run, with the ladder on its far edge.
 export const STAIR_SHAPES=['straight','l','u','spiral'];
 export const STAIR_STYLES=['ramp','steps','ladder'];
 export const STAIR_TURNS=['left','right'];
 export const STAIR_SHAPE_LABELS={straight:'Straight',l:'L (quarter turn)',u:'U (half turn)',spiral:'Spiral'};
 export const LADDER_DEFAULTS={width:.8,run:.9};
-export const U_GAP=.1, SPIRAL_MIN_WIDTH=1.4, SPIRAL_MIN_STEPS=8, SPIRAL_POLE=.1, SPIRAL_SWEEP=Math.PI*1.5, MIN_FLIGHT=.5;
+export const U_GAP=.1, SPIRAL_MIN_WIDTH=1.4, SPIRAL_MIN_STEPS=8, SPIRAL_POLE=.1, SPIRAL_MIN_POST=.05, SPIRAL_MIN_LANE=.6, SPIRAL_SWEEP=Math.PI*1.5, MIN_FLIGHT=.5;
+const NEWEL_HEIGHT=1.05, SPIRAL_DIP=.015, SPIRAL_LEVEL=.5, RAMP_LEVEL=.08, RAMP_LEVEL_SLOPE=44.5;
 const LADDER_MAX_WIDTH=.6, LADDER_DEPTH=.05, LADDER_INSET=.05, RUNG_SPACING=.3, CLIMB_STANDOFF=.35;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
@@ -34,17 +36,30 @@ const sizes=s=>{
   return {width,run,cross:Math.max(.1,Number(s.crossRun)||run),gap:Math.max(0,Number(s.gap??U_GAP)||0)};
 };
 
+// A spiral's post. Beside a thin one the treads are too steep to climb, so a new
+// spiral gets a post up to 0.45 m thick that leaves treads 0.9 m wide.
+const spiralPost=s=>Number(s.postRadius)||SPIRAL_POLE;
+export const defaultSpiralPost=width=>Number(Math.max(SPIRAL_POLE,Math.min(.45,width/2-.9)).toFixed(3));
+// The post of a spiral that is new or became one. A post nobody chose follows
+// a new width (`before` is the stair as it was).
+export function fitSpiralPost(s,before,chosen=false){
+  if(stairShape(s)!=='spiral'||chosen)return s;
+  const was=before&&stairShape(before)==='spiral';
+  if(!was||(before.width!==s.width&&before.postRadius===defaultSpiralPost(before.width)))s.postRadius=defaultSpiralPost(s.width);
+  return s;
+}
+
 // Fill the defaults of a stair's own shape and drop fields that belong to
 // another one, so a saved stair says only what it is.
 export function normalizeStairShape(s){
   if(isLadder(s)){delete s.shape;s.blockBelow=false;}
   if(s.shape==='straight')delete s.shape;
   const shape=stairShape(s);
-  if(shape==='straight'){if(s.shape===undefined)for(const k of ['turn','crossRun','gap'])delete s[k];return s;}
+  if(shape==='straight'){delete s.postRadius;if(s.shape===undefined)for(const k of ['turn','crossRun','gap'])delete s[k];return s;}
   s.turn??='right';
   if(shape==='l')s.crossRun??=s.run;else delete s.crossRun;
   if(shape==='u')s.gap??=U_GAP;else delete s.gap;
-  if(shape==='spiral'){s.style='steps';s.run=s.width;}
+  if(shape==='spiral'){s.style='steps';s.run=s.width;}else delete s.postRadius;
   return s;
 }
 
@@ -63,6 +78,7 @@ export function stairShapeProblem(s){
     if(!(w>=SPIRAL_MIN_WIDTH&&w<=20))return `A spiral stair's width is its diameter, ${SPIRAL_MIN_WIDTH} to 20 m.`;
     if(s.style==='ramp')return 'A spiral stair has steps, not a ramp.';
     if(Number(s.steps)<SPIRAL_MIN_STEPS)return `A spiral stair needs at least ${SPIRAL_MIN_STEPS} steps.`;
+    if(s.postRadius!==undefined&&!(typeof s.postRadius==='number'&&s.postRadius>=SPIRAL_MIN_POST&&s.postRadius<=w/2-SPIRAL_MIN_LANE+1e-9))return `The postRadius of a spiral ${w} m wide must be ${SPIRAL_MIN_POST} to ${Number((w/2-SPIRAL_MIN_LANE).toFixed(3))} m, which leaves treads at least ${SPIRAL_MIN_LANE} m wide.`;
     return null;
   }
   if(!(run>=least))return `The run of ${shape==='l'?'an L':'a U'} stair includes its landing (${w} m deep, the stair's width), so it must be at least ${Number((w+MIN_FLIGHT).toFixed(3))} m.`;
@@ -88,8 +104,9 @@ function localPlan(s,m=0){
       outline:[p(g/2,R/2),p(-X-m,R/2),p(-X-m,z0-m),p(X+m,z0-m),p(X+m,R/2)]};
   }
   if(shape==='spiral'){
-    const h=w/2;
-    return {across:w,along:w,rects:[r(-h,h,-h,0),r(0,h,0,h)],opening:[r(-h-m,h+m,-h-m,0),r(0,h+m,0,h+m)],bottom:{...p(-h/2,0),dir:p(0,-1),width:h},top:{...p(0,h/2),dir:p(-1,0),width:h},
+    // The middle of the treads between the post and the outer edge.
+    const h=w/2,post=s.postRadius===undefined?0:spiralPost(s),mid=(h+post)/2;
+    return {across:w,along:w,rects:[r(-h,h,-h,0),r(0,h,0,h)],opening:[r(-h-m,h+m,-h-m,0),r(0,h+m,0,h+m)],bottom:{...p(-mid,0),dir:p(0,-1),width:h-post},top:{...p(0,mid),dir:p(-1,0),width:h-post},
       outline:[p(0,0),p(-h-m,0),p(-h-m,-h-m),p(h+m,-h-m),p(h+m,h+m),p(0,h+m)]};
   }
   const x=w/2,z=R/2,foot=isLadder(s)?-z+LADDER_INSET+LADDER_DEPTH:z;
@@ -109,10 +126,15 @@ export const stairPlanSize=s=>{const {across,along}=localPlan(s);return {across,
 // Rectangles the stair stands on, and the ones it opens in the floor above.
 export const stairRects=s=>localPlan(s).rects.map(r=>placeRect(s,r));
 export const stairOpeningRects=(s,margin=.06)=>localPlan(s,margin).opening.map(r=>placeRect(s,r));
+// Where a chosen post stands in the corner of a spiral's landings, on both floors.
+export function spiralPostRects(s){
+  if(stairShape(s)!=='spiral'||s.postRadius===undefined)return [];
+  const post=spiralPost(s);return [placeRect(s,{minX:-post,maxX:0,minZ:0,maxZ:post})];
+}
 // Rectangles a walker on the lower floor cannot stand on: the whole stair, but
 // only the ladder itself in a hatch.
 export function stairBlockedRects(s){
-  if(!isLadder(s))return stairRects(s);
+  if(!isLadder(s))return [...stairRects(s),...spiralPostRects(s)];
   const {width,run}=sizes(s),x=ladderWidth(width)/2;
   return [placeRect(s,{minX:-x,maxX:x,minZ:-run/2,maxZ:-run/2+LADDER_INSET+LADDER_DEPTH})];
 }
@@ -133,19 +155,39 @@ export function stairCentreForEntrance(s,entrance){
   return {x:Number(entrance.x)-bottom.x,z:Number(entrance.z)-bottom.z};
 }
 
-// A spiral is walked 60% of the way from its pole to its outer edge. Its
-// collision is as steep as at 90% of that radius anywhere a walker there touches.
-const spiralWalk=w=>SPIRAL_POLE+(w/2-SPIRAL_POLE)*.6;
+// A spiral is walked 60% of the way from its post to its outer edge. A walker
+// there touches it as far in as 90% of that radius, where it is steeper.
+const spiralWalk=(w,post)=>post+(w/2-post)*.6;
 const ladderWidth=width=>Math.min(LADDER_MAX_WIDTH,width-.1);
 const stepCount=s=>Math.max(2,Math.round(Number(s.steps)||12));
-// Flights in climbing order: steps, plan length and heights. A spiral's length
-// is measured where a walker on it feels the steepest slope.
+// The smooth ramp under a straight flight ends level: a body that is still on
+// the slope when it reaches the edge of the floor or landing above catches on
+// that edge, at a collision margin of 0.01 m or more, or on a steep stair. The
+// rest of the ramp is a little steeper for it, so the level end is shorter on a
+// steep flight and gone on one steeper than RAMP_LEVEL_SLOPE: it never takes a
+// stair past the usual 45 degree limit.
+export const rampLevel=(length,lift)=>{const level=Math.min(RAMP_LEVEL,length-lift/Math.tan(RAMP_LEVEL_SLOPE*Math.PI/180));return level>.005?level:0;};
+// Its convex collision, as points: `plan(d0,d1)` gives the corners of the
+// flight between two distances from its foot, t is the thickness measured
+// straight down. `tuck` carries the underside on below the floor above, so that
+// a ray straight down the seam between the two still hits something.
+export function rampCollision(plan,length,y0,y1,t,tuck=0){
+  const level=rampLevel(length,y1-y0),at=(list,ys)=>list.map((p,i)=>({x:p.x,y:ys[i],z:p.z})),ends=plan(0,length);
+  return [...at(plan(0,length+tuck),[y0-t,y0-t,...Array(2).fill(y1-t+tuck*(y1-y0)/length)]),...at(ends,[y0,y0,y1,y1]),...(level?at(plan(length-level,length-level).slice(0,2),[y1,y1]):[])];
+}
+// Flights in climbing order: steps, plan length and heights, and the slope of
+// the ramp a walker is on. A spiral's length is measured where a walker on it
+// feels the steepest slope.
 export function stairFlights(s,rise){
   const {width:w,run:R,cross:C}=sizes(s),shape=stairShape(s),n=stepCount(s);
-  const flight=(steps,length,y0,y1)=>({steps,length,y0,y1,slopeDegrees:Math.atan2(y1-y0,length)*180/Math.PI,treadDepth:length/steps});
+  const flight=(steps,length,y0,y1)=>({steps,length,y0,y1,slopeDegrees:Math.atan2(y1-y0,length-rampLevel(length,y1-y0))*180/Math.PI,treadDepth:length/steps});
   if(isLadder(s))return [];
   if(shape==='straight')return [flight(n,R,0,rise)];
-  if(shape==='spiral')return [flight(n,SPIRAL_SWEEP*spiralWalk(w)*.9,0,rise)];
+  if(shape==='spiral'){
+    // The level end of its ramp (spiralRamp) leaves the rest to climb the rise.
+    const length=SPIRAL_SWEEP*spiralWalk(w,spiralPost(s))*.9,climb=s.postRadius===undefined?length:length*(1-SPIRAL_LEVEL/n);
+    return [{...flight(n,length,0,rise),slopeDegrees:Math.atan2(rise,climb)*180/Math.PI}];
+  }
   const first=R-w,second=shape==='l'?C-w:first,n1=clamp(Math.round(n*first/(first+second)),1,n-1),y=rise*n1/n;
   return [flight(n1,first,0,y),flight(n-n1,second,y,rise)];
 }
@@ -173,10 +215,44 @@ function outward(solid){
   return {points,faces};
 }
 
+// The ramp a spiral is walked on, in convex pieces: three rings per tread. The
+// ramp is twisted and engines take the convex hull of a shape, so one hull per
+// tread would carry the steep part beside the post across the walking line.
+// Each piece also reaches a tread into both neighbours, a little below their
+// surface: where pieces only meet, a body with a wide collision margin catches
+// the hidden edge of the next one. Half of the last tread is level, so a body
+// has left the slope before it touches the edge of the floor above. A spiral
+// saved without a post keeps the plain pieces it always had.
+function spiralRamp(s,rise,thickness,at){
+  const {width:w}=sizes(s),post=spiralPost(s),outer=w/2,n=stepCount(s),step=SPIRAL_SWEEP/n,walk=spiralWalk(w,post);
+  const plain=s.postRadius===undefined,height=i=>rise*Math.min(1,i/(n-(plain?0:SPIRAL_LEVEL))),rings=[post,Math.max(walk*.7,(post+walk*.9)/2),walk*.9,outer],pieces=[];
+  for(let i=0;i<n;i++)for(let k=0;k<3;k++){
+    if(plain){
+      const h=rise/n,a=i*step,b=a+step,plan=[at(rings[k],a),at(rings[k+1],a),at(rings[k+1],b),at(rings[k],b)],tops=[h*i,h*i,h*(i+1),h*(i+1)];
+      pieces.push({points:column(plan,tops.map(y=>y-thickness),tops).points,faces:[]});continue;
+    }
+    const points=[],put=(r,j,drop)=>{const p=at(r,j*step);points.push({x:p.x,y:height(j)-drop,z:p.z});};
+    for(const r of [rings[k],rings[k+1]]){
+      for(const j of i<n-1?[i,i+1]:[i,n-SPIRAL_LEVEL,n]){put(r,j,0);put(r,j,thickness);}
+      if(i>0)put(r,i-1,SPIRAL_DIP);
+      if(i<n-1)put(r,i+2,SPIRAL_DIP);
+    }
+    pieces.push({points,faces:[]});
+  }
+  return pieces;
+}
+// How high a spiral's post stands above its foot. It goes on past the floor
+// above like a rail post, or a body would come to rest on its rim, unless
+// another spiral stands on it (`above`: the stairs of that floor).
+function spiralPostTop(s,rise,above=[]){
+  if(s.postRadius===undefined)return rise-.01;
+  const next=above.find(o=>o!==s&&stairShape(o)==='spiral'&&Math.hypot(o.x-s.x,o.z-s.z)<.01);
+  return !next?rise+NEWEL_HEIGHT:spiralPost(next)>=spiralPost(s)?rise:rise-.01;
+}
 // Solids of a turning stair or ladder in its node's frame (turned by its
 // direction's yaw): `visual`, `collision` (smooth ramps and flat landings, as
-// for straight steps) and `blocker` (the fill beneath, when blockBelow is on).
-export function stairSolids(s,rise,thickness){
+// for straight steps; ramps are hulls of points, without faces) and `blocker` (the fill beneath, when blockBelow is on).
+export function stairSolids(s,rise,thickness,above=[]){
   const {width:w,run:R,cross:C,gap:g}=sizes(s),shape=stairShape(s),steps=s.style==='steps',fill=s.blockBelow!==false&&!isLadder(s);
   const visual=[],collision=[],blocker=[],n=stepCount(s),h=rise/n,clearance=Math.max(.035,thickness*.65);
   const board=Math.max(.035,Math.min(.08,h*.28)),riser=depth=>Math.max(.025,Math.min(.055,depth*.18));
@@ -186,28 +262,22 @@ export function stairSolids(s,rise,thickness){
     for(let i=1;i<=rungs;i++)visual.push(box(-x+.05,x-.05,z+.008,z+LADDER_DEPTH-.008,rise*i/rungs-.034,rise*i/rungs));
     collision.push(box(-x,x,z,z+LADDER_DEPTH,0,rise));
   }else if(shape==='spiral'){
-    const outer=w/2,step=SPIRAL_SWEEP/n,at=(r,a)=>({x:-r*Math.cos(a),z:-r*Math.sin(a)});
+    const post=spiralPost(s),outer=w/2,step=SPIRAL_SWEEP/n,at=(r,a)=>({x:-r*Math.cos(a),z:-r*Math.sin(a)});
     for(let i=0;i<n;i++){
-      const a=i*step,b=a+step,mid=(a+b)/2,plan=[at(SPIRAL_POLE,a),at(outer,a),at(outer,mid),at(outer,b),at(SPIRAL_POLE,b)],top=h*(i+1),slope=drop=>[h*i,h*i,h*(i+.5),top,top].map(y=>Math.max(0,y-drop));
+      const a=i*step,b=a+step,mid=(a+b)/2,plan=[at(post,a),at(outer,a),at(outer,mid),at(outer,b),at(post,b)],top=h*(i+1),slope=drop=>[h*i,h*i,h*(i+.5),top,top].map(y=>Math.max(0,y-drop));
       visual.push(column(plan,top-board,top));
       const back=riser(step*outer)/outer;
-      visual.push(column([at(SPIRAL_POLE,a),at(outer,a),at(outer,a+back),at(SPIRAL_POLE,a+back)],top-h,top-board));
-      // The ramp over a tread is twisted, and engines take the convex hull of a
-      // shape: one hull per tread would carry the steep part beside the pole
-      // across the walking line, so the tread is split into rings there.
-      const rings=[SPIRAL_POLE,spiralWalk(w)*.7,spiralWalk(w)*.9,outer];
-      for(let k=0;k<3;k++)collision.push(column([at(rings[k],a),at(rings[k+1],a),at(rings[k+1],b),at(rings[k],b)],[h*i,h*i,top,top].map(y=>y-thickness),[h*i,h*i,top,top]));
+      visual.push(column([at(post,a),at(outer,a),at(outer,a+back),at(post,a+back)],top-h,top-board));
       if(fill)for(const k of [[0,1,3],[0,3,4]])blocker.push(column(k.map(j=>plan[j]),0,k.map(j=>slope(clearance)[j])));
     }
-    // The pole ends just under the floor above, whose corner it touches.
-    const pole=column(Array.from({length:8},(_,i)=>at(SPIRAL_POLE/Math.cos(Math.PI/8),(i+.5)*Math.PI/4)),0,rise-.01);
-    visual.push(pole);collision.push(pole);
+    const sides=post>.15?20:8,pole=column(Array.from({length:sides},(_,i)=>at(post/Math.cos(Math.PI/sides),(i+.5)*2*Math.PI/sides)),0,spiralPostTop(s,rise,above));
+    visual.push(pole);collision.push(...spiralRamp(s,rise,thickness,at),pole);
   }else{
     const [one,two]=stairFlights(s,rise);
     const flight=({x,z},dir,f)=>{
       const across={x:-dir.z,z:dir.x},pt=(u,d)=>({x:x+across.x*u+dir.x*d,z:z+across.z*u+dir.z*d}),plan=(d0,d1)=>[pt(-w/2,d0),pt(w/2,d0),pt(w/2,d1),pt(-w/2,d1)];
       const L=f.length,lift=f.y1-f.y0,t=thickness*Math.hypot(L,lift)/L,slab=column(plan(0,L),[f.y0-t,f.y0-t,f.y1-t,f.y1-t],[f.y0,f.y0,f.y1,f.y1]);
-      collision.push(slab);
+      collision.push({points:rampCollision(plan,L,f.y0,f.y1,t),faces:[]});
       if(!steps)visual.push(slab);
       else for(let i=0;i<f.steps;i++){
         const depth=L/f.steps,top=f.y0+lift*(i+1)/f.steps;
@@ -241,10 +311,10 @@ export function stairPlanLines(s){
   if(isLadder(s)){
     const x=ladderWidth(w)/2,z=-R/2+LADDER_INSET;treads.push([p(-x,z),p(x,z)],[p(-x,z+LADDER_DEPTH),p(x,z+LADDER_DEPTH)]);path=[p(0,R/2),p(0,-R/2)];
   }else if(shape==='spiral'){
-    const n=stepCount(s),at=(r,k)=>p(-r*Math.cos(SPIRAL_SWEEP*k),-r*Math.sin(SPIRAL_SWEEP*k)),h=w/2;
-    for(let i=0;i<=n;i++)treads.push([at(SPIRAL_POLE,i/n),at(h,i/n)]);
+    const n=stepCount(s),post=spiralPost(s),at=(r,k)=>p(-r*Math.cos(SPIRAL_SWEEP*k),-r*Math.sin(SPIRAL_SWEEP*k)),h=w/2;
+    for(let i=0;i<=n;i++)treads.push([at(post,i/n),at(h,i/n)]);
     for(let i=0;i<n;i++)treads.push([at(h,i/n),at(h,(i+1)/n)]);
-    path=Array.from({length:19},(_,i)=>at(spiralWalk(w),i/18));
+    path=Array.from({length:19},(_,i)=>at(spiralWalk(w,post),i/18));
   }else{
     const flights=stairFlights(s,1),lines=(x,z,dx,dz,f)=>{for(let i=s.style==='steps'?0:f.steps;i<=f.steps;i++){const d=f.length*i/f.steps,a=p(x+dx*d,z+dz*d);treads.push([p(a.x-dz*w/2,a.z+dx*w/2),p(a.x+dz*w/2,a.z-dx*w/2)]);}};
     const z0=-R/2,x0=shape==='l'?-C/2+w/2:shape==='u'?-(w+g)/2:0;

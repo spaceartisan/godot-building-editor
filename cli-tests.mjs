@@ -114,5 +114,20 @@ try{
     assert.equal(json(['new','--ops',bad,'--out',path.join(temp,'recipe/bad.json')],1).ok,false);assert.equal(fs.existsSync(path.join(temp,'recipe/bad.json')),false);
     console.log('PASS new --ops (one-step recipe equals new + edit), dry run, --replace re-runs only onto building JSON outputs');
   }
+  {
+    // An existing output names --replace, where that command takes it.
+    const once=write('again/shop.building.json',JSON.parse(before)),out=path.join(temp,'again/scenes');run(['export',once,'--out',out]);
+    assert.match(json(['export',once,'--out',out],3).error,/already exists; add --replace to replace a previous output, or choose a new path/);
+    const report=write('again/report.json','{}');assert.doesNotMatch(JSON.stringify(json(['validate',once,'--out',report],3)),/--replace/);
+    // LLM_GUIDE's "Look here first" list: what it names must exist.
+    const guide=fs.readFileSync(path.join(root,'LLM_GUIDE.md'),'utf8').replace(/\r/g,''),start=guide.indexOf('## Look here first'),end=guide.indexOf('## 1. ');assert.ok(start>0&&end>start);
+    const list=guide.slice(start,end),rest=guide.slice(end),help=run(['--help']).stdout,transactions=fs.readFileSync(path.join(root,'TRANSACTIONS.md'),'utf8');
+    for(const flag of new Set(list.match(/--[a-z][a-z-]+/g)))assert.ok(help.includes(flag),`${flag} is not in --help`);
+    for(const op of new Set(list.match(/\b(?:building|floor|room|stair|platform|wall|opening)\.(?:add|update|guard)\b/g)))assert.ok(transactions.includes(`\`${op}\``)||transactions.includes(op),op);
+    for(const [,section,names] of list.matchAll(/§([45]), ((?:\*\*[^*]+\*\*(?:, )?)+)/g))for(const [,name] of names.matchAll(/\*\*([^*]+)\*\*/g)){
+      const from=rest.indexOf(`## ${section}. `),to=rest.indexOf(`## ${Number(section)+1}. `);assert.ok(rest.slice(from,to).includes(name),`section ${section} has no "${name}"`);
+    }
+    console.log('PASS an existing output names --replace; the guide\'s list of existing features names real options, operations and sections');
+  }
   console.log(`PASS ${commands} CLI subprocess checks`);
 }finally{fs.rmSync(temp,{recursive:true,force:true});}

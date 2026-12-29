@@ -36,7 +36,8 @@ func run_checks() -> void:
 		for lateral: float in [-half_width + 0.05, 0.0, half_width - 0.05]:
 			for fraction: float in [0.0, 0.02, 0.25, 0.5, 0.75, 0.98, 1.0]:
 				var point: Vector3 = centre + heading * ((fraction - 0.5) * item.run) + side * lateral
-				var expected_y: float = item.bottomY + fraction * item.rise
+				# The last 0.08 m of the ramp is level.
+				var expected_y: float = item.bottomY + minf(fraction * item.run / (item.run - 0.08), 1.0) * item.rise
 				# Start above the upper slab: a stale hole or ceiling must fail.
 				var hit: Dictionary = ray(world, Vector3(point.x, top_y + 0.4, point.z), Vector3(point.x, expected_y - 0.4, point.z))
 				check(not hit.is_empty(), item.scene + ": missing ramp support")

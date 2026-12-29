@@ -71,6 +71,15 @@ export function renderPreparedScenes({executable,prepared,views=null,extraViews=
 // Web editor route: render exported scene texts (as produced by the web export)
 // after the same asset safety checks the CLI applies to --assets directories.
 export async function renderSceneFiles({executable,files,views=null,extraViews=[],colorMode='materials',timeoutSeconds=300}){
+  return withSceneFiles(files,prepared=>{
+    const extra=extraViews?.length?parseViews(JSON.stringify({views:extraViews})):[];
+    if(views===null&&extra.some(v=>/^(exterior-|aerial$|floor-)/.test(v.name)))throw new RenderError('Extra view names must not collide with automatic view names',2);
+    return renderPreparedScenes({executable,prepared,views:views===null?null:parseViews(JSON.stringify({views})),extraViews:extra,colorMode,timeoutSeconds});
+  });
+}
+
+// Scene texts from the web page, checked like an --assets directory, for run(prepared).
+export async function withSceneFiles(files,run){
   const { prepareAssetDirectory } = await import('./asset-check.mjs');
   if(!Array.isArray(files)||!files.length||files.length>1000)throw new RenderError('Expected 1–1000 scene files',2);
   const temp=fs.mkdtempSync(path.join(os.tmpdir(),'building-render-input-'));
@@ -83,9 +92,7 @@ export async function renderSceneFiles({executable,files,views=null,extraViews=[
     }
     let prepared;
     try{prepared=prepareAssetDirectory(temp);}catch(e){throw new RenderError(e.message,2);}
-    const extra=extraViews?.length?parseViews(JSON.stringify({views:extraViews})):[];
-    if(views===null&&extra.some(v=>/^(exterior-|aerial$|floor-)/.test(v.name)))throw new RenderError('Extra view names must not collide with automatic view names',2);
-    return renderPreparedScenes({executable,prepared,views:views===null?null:parseViews(JSON.stringify({views})),extraViews:extra,colorMode,timeoutSeconds});
+    return run(prepared);
   }finally{fs.rmSync(temp,{recursive:true,force:true});}
 }
 

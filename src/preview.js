@@ -303,7 +303,7 @@ export class Preview3D{
 
     for(const stair of view.stairs||[]){
       if(!isStraightFlight(stair)){
-        const yaw=stairYaw(stair.direction),pos={x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},solids=stairSolids(stair,storyHeight(view),Math.max(.06,Math.min(.18,Number(view.floorThickness)||.18)));
+        const yaw=stairYaw(stair.direction),pos={x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},solids=stairSolids(stair,storyHeight(view),Math.max(.06,Math.min(.18,Number(view.floorThickness)||.18)),this.building?.floors[floorIndex+1]?.stairs);
         for(const [list,color,strokeAlpha] of [[solids.blocker,'#554432',.3],[solids.visual,'#765e43',.42]])list.forEach(({points,faces},i)=>addObj(objs,{x:.1,y:.1,z:.1},pos,{x:0,y:yaw,z:0},color,{vertices:points,faces:faces.map(f=>f.indices),strokeAlpha,variation:.97+(i%2)*.035}));
         continue;
       }

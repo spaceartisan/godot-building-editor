@@ -20,13 +20,14 @@ import {
 import { exteriorDoors, downloadGodotTscn, downloadText, downloadBinary, makeStoredZip, exportGodotFiles, isExteriorWall, exteriorWallOutsideSign } from './exporter.js';
 import { exportGltfFiles } from './gltf-export.js';
 import { createCheckReport, checkReportFilename } from './check-report.js';
+import { parseWalker, planWalks, walkReport, walkSummary } from './walk-plan.js';
 import { reachabilityWarnings, parseRouteStarts, parseWalkerRadius } from './reachability.js';
 import { leanToRoof } from './platform-roof.js';
 import { snapPlanPoint, samePoint, wallSegmentProblem, wallJunctions, proposePlatformUpdate, proposeCrenellation, CRENELLATION_DEFAULTS } from './authoring.js';
 import { endpointMoveTargets, proposeEndpointMove, proposeWallSplit } from './wall-edit.js';
 import { ELEVATOR_DETAIL_LABELS } from './elevator-detail.js';
 import { stairGuardRailings } from './stair-guards.js';
-import { LADDER_DEFAULTS, STAIR_SHAPE_LABELS, defaultStairLabel, isLadder, isStraightFlight, normalizeStairShape, stairCentreForEntrance, stairPlanLines, stairRects, stairShape, stairShapeProblem } from './stair-layouts.js';
+import { LADDER_DEFAULTS, SPIRAL_POLE, STAIR_SHAPE_LABELS, defaultStairLabel, fitSpiralPost, isLadder, isStraightFlight, normalizeStairShape, stairCentreForEntrance, stairPlanLines, stairRects, stairShape, stairShapeProblem } from './stair-layouts.js';
 import { roofPolygonBounds, convexOutline } from './roof-outline.js';
 import { DOOR_LEAF_STYLES, doorLeafCount } from './opening-shapes.js';
 import { parseGameLayer, gameLayerSurfaceGaps } from './game-layer.js';
@@ -269,13 +270,13 @@ function draftStair(from,to,label=''){
   const ladder=newStairStyle==='ladder',s=makeStair(from,to,newStairWidth,ladder?'steps':newStairStyle,newStairSteps,label);s.blockBelow=newStairBlockBelow;
   if(ladder)Object.assign(s,{style:'ladder',run:LADDER_DEFAULTS.run,x:from.x,z:from.z},label?{}:{label:'Ladder'});
   else if(newStairShape!=='straight')Object.assign(s,{shape:newStairShape,turn:newStairTurn});
-  normalizeStairShape(s);
+  normalizeStairShape(s);fitSpiralPost(s);
   if(stairShape(s)!=='straight')Object.assign(s,stairCentreForEntrance(s,from));
   return s;
 }
 // Change a stair's shape or sizes only when they still fit together.
 function editStair(s,change,message){
-  const next=normalizeStairShape({...s,...change}),problem=stairShapeProblem(next);
+  const next=fitSpiralPost(normalizeStairShape({...s,...change}),s,'postRadius' in change),problem=stairShapeProblem(next);
   if(problem){setStatus(`Stair unchanged: ${problem}`);refreshSelection();return;}
   for(const key of Object.keys(s))if(!(key in next))delete s[key];
   Object.assign(s,next);commit(message);refreshSelection();
@@ -792,7 +793,7 @@ function refreshSelection(){
     for(const [key,label] of [['x','Marker X'],['y','Height above floor (m)'],['z','Marker Z']])form.append(numInput(label,marker.position[key],v=>change({position:{...marker.position,[key]:v}})));
     const help=document.createElement('p');help.className='muted compact-help';help.textContent='Exports as Marker3D under this floor. Notes stay in the building JSON. World Y: '+(floorElevation(building,activeFloorIndex)+marker.position.y).toFixed(2)+' m';form.append(help);
   }else if(selected.type==='light'){const l=f.lights.find(x=>x.id===selected.id);if(!l){selected=null;return refreshSelection();}form.append(textInput('Name',l.label,v=>{l.label=v||'Light';commit('Light updated');}),numInput('X',l.position.x,v=>{l.position.x=v;commit('Light moved');}),numInput('Y / height',l.position.y,v=>{l.position.y=v;commit('Light moved');}),numInput('Z',l.position.z,v=>{l.position.z=v;commit('Light moved');}),colorInput('Color',l.color,v=>{l.color=v;commit('Light color updated');}),numInput('Energy',l.energy,v=>{l.energy=Math.max(0,v);commit('Light updated');},'.05'),numInput('Range',l.range,v=>{l.range=Math.max(.1,v);commit('Light updated');}),checkboxInput('Shadows enabled',l.shadows,v=>{l.shadows=v;commit('Light updated');}));
-  }else if(selected.type==='stair'){const s=f.stairs.find(x=>x.id===selected.id);if(!s){selected=null;return refreshSelection();}form.append(textInput('Name',s.label,v=>{s.label=v||defaultStairLabel(s);commit('Stair updated');}));const ladder=isLadder(s),shape=stairShape(s);if(shape!=='spiral')form.append(selectInput('Style',s.style||'ramp',[['ramp','Ramp'],['steps','Steps'],['ladder','Ladder']],v=>editStair(s,{style:v,...(v==='ladder'?{...LADDER_DEFAULTS,shape:'straight'}:ladder?{width:1.2,run:4}:{})},'Stair style updated')));if(!ladder){form.append(selectInput('Shape',shape,Object.entries(STAIR_SHAPE_LABELS),v=>editStair(s,{shape:v,...(shape==='spiral'?{width:1.2,run:4}:v==='spiral'?{width:Math.max(s.width,2.4),steps:Math.max(s.steps||12,16)}:{})},'Stair shape updated')));if(shape!=='straight')form.append(selectInput('Turn',s.turn,[['left','Left'],['right','Right']],v=>editStair(s,{turn:v},'Stair turn updated')));form.append(checkboxInput('Block space below',s.blockBelow!==false,v=>{s.blockBelow=v;commit('Under-stair blocking updated');refreshSelection();}));}form.append(numInput('Center X',s.x,v=>{s.x=v;commit('Stair moved');}),numInput('Center Z',s.z,v=>{s.z=v;commit('Stair moved');}),numInput(shape==='spiral'?'Width (diameter)':'Width',s.width,v=>editStair(s,{width:Math.max(.5,v)},'Stair updated')));if(shape!=='spiral')form.append(numInput('Run',s.run,v=>editStair(s,{run:Math.max(ladder?.6:1,v)},'Stair updated')));if(shape==='l')form.append(numInput('Cross run',s.crossRun,v=>editStair(s,{crossRun:v},'Stair updated')));if(shape==='u')form.append(numInput('Gap between flights',s.gap,v=>editStair(s,{gap:Math.max(0,v)},'Stair updated')));if(s.style==='steps')form.append(numInput('Step count',s.steps||12,v=>editStair(s,{steps:Math.max(2,Math.round(v))},'Step count updated'),'1'));form.append(selectInput('Ascent direction',s.direction,[["north","North (-Z)"],["south","South (+Z)"],["east","East (+X)"],["west","West (-X)"]],v=>{s.direction=v;commit('Stair updated');}));if(building.floors[activeFloorIndex+1]){
+  }else if(selected.type==='stair'){const s=f.stairs.find(x=>x.id===selected.id);if(!s){selected=null;return refreshSelection();}form.append(textInput('Name',s.label,v=>{s.label=v||defaultStairLabel(s);commit('Stair updated');}));const ladder=isLadder(s),shape=stairShape(s);if(shape!=='spiral')form.append(selectInput('Style',s.style||'ramp',[['ramp','Ramp'],['steps','Steps'],['ladder','Ladder']],v=>editStair(s,{style:v,...(v==='ladder'?{...LADDER_DEFAULTS,shape:'straight'}:ladder?{width:1.2,run:4}:{})},'Stair style updated')));if(!ladder){form.append(selectInput('Shape',shape,Object.entries(STAIR_SHAPE_LABELS),v=>editStair(s,{shape:v,...(shape==='spiral'?{width:1.2,run:4}:v==='spiral'?{width:Math.max(s.width,2.4),steps:Math.max(s.steps||12,16)}:{})},'Stair shape updated')));if(shape!=='straight')form.append(selectInput('Turn',s.turn,[['left','Left'],['right','Right']],v=>editStair(s,{turn:v},'Stair turn updated')));form.append(checkboxInput('Block space below',s.blockBelow!==false,v=>{s.blockBelow=v;commit('Under-stair blocking updated');refreshSelection();}));}form.append(numInput('Center X',s.x,v=>{s.x=v;commit('Stair moved');}),numInput('Center Z',s.z,v=>{s.z=v;commit('Stair moved');}),numInput(shape==='spiral'?'Width (diameter)':'Width',s.width,v=>editStair(s,{width:Math.max(.5,v)},'Stair updated')));if(shape!=='spiral')form.append(numInput('Run',s.run,v=>editStair(s,{run:Math.max(ladder?.6:1,v)},'Stair updated')));if(shape==='l')form.append(numInput('Cross run',s.crossRun,v=>editStair(s,{crossRun:v},'Stair updated')));if(shape==='u')form.append(numInput('Gap between flights',s.gap,v=>editStair(s,{gap:Math.max(0,v)},'Stair updated')));if(shape==='spiral')form.append(numInput('Post radius',s.postRadius??SPIRAL_POLE,v=>editStair(s,{postRadius:v},'Stair updated')));if(s.style==='steps')form.append(numInput('Step count',s.steps||12,v=>editStair(s,{steps:Math.max(2,Math.round(v))},'Step count updated'),'1'));form.append(selectInput('Ascent direction',s.direction,[["north","North (-Z)"],["south","South (+Z)"],["east","East (+X)"],["west","West (-X)"]],v=>{s.direction=v;commit('Stair updated');}));if(building.floors[activeFloorIndex+1]){
       // Guard opening shares stair.guard: rails on the floor above around the open sides.
       const guard=document.createElement('button');guard.type='button';guard.id='guard-stair-btn';guard.textContent='Guard opening above';
       guard.addEventListener('click',()=>{
@@ -802,7 +803,7 @@ function refreshSelection(){
         const upper=building.floors[activeFloorIndex+1];(upper.railings ||= []).push(...result.railings);
         const problem=validateBuilding(building).errors[0];
         if(problem){upper.railings.splice(upper.railings.length-result.railings.length);setStatus(`Opening not guarded: ${problem.message}`);return;}
-        commit(`Added ${result.railings.length} guard railing${result.railings.length===1?'':'s'} on Floor ${activeFloorIndex+2}${result.skipped.length?` (${result.skipped.map(q=>`${q.side} closed by ${q.by}`).join(', ')})`:''}`);
+        commit(`Added ${result.railings.length} guard railing${result.railings.length===1?'':'s'} on Floor ${activeFloorIndex+2}${result.skipped.length?` (${result.skipped.map(q=>`${q.side} ${q.by==='stair'?'left open for the next stair':`closed by ${q.by}`}`).join(', ')})`:''}`);
       });
       form.append(guard);
     }const sm=document.createElement('div');sm.className='muted';sm.textContent=`${s.style==='steps'?'Visible steps':'Smooth ramp'} with a smooth WalkableRamp collision. ${s.blockBelow!==false?'A visible/collidable solid fill blocks the underside.':'The underside is open.'} Opens Floor ${activeFloorIndex+2} slab/ceiling.`;form.append(sm);
@@ -1203,6 +1204,42 @@ async function renderInUnreal(){
   report(`${body.images.length} views rendered by Unreal Engine ${body.engineVersion} from the .glb export, imported and set up with building_studio_setup.py (no game layer); only a sun, sky light, atmosphere and a camera headlamp were added.`);
 }
 $('#unreal-render-btn').addEventListener('click',()=>renderInUnreal());
+// Walk in Godot / Walk in Unreal: a character walks this building's stairs, doors
+// and platform steps, as godot-check --walk and unreal-check --walk do, with the
+// same plan and wording (walk-plan.js).
+async function walkInEngine(engine){
+  const unreal=engine==='Unreal',button=$(unreal?'#unreal-walk-btn':'#godot-walk-btn'),status=$('#walk-status'),list=$('#walk-results'),report=text=>{status.textContent=text;setStatus(text);};
+  list.replaceChildren();
+  const result=showValidation();
+  if(result.errors.length){revealValidation();report(`Walking test blocked: ${result.errors[0].message}`);return;}
+  let plan;
+  try{plan=planWalks(building,parseWalker({radius:$('#walker-radius').value,height:$('#walker-height').value,slope:$('#walker-slope').value,margin:$('#walker-margin').value}));}
+  catch(err){report(err.message);return;}
+  let body;
+  if(unreal){const {glb}=exportGltfFiles(building,{collision:true});let binary='';for(let i=0;i<glb.length;i+=0x8000)binary+=String.fromCharCode(...glb.subarray(i,i+0x8000));body={glb:btoa(binary),plan};}
+  else{const f=exportGodotFiles(building,{collision:true});body={main:f.tscnName,plan,files:[{name:f.tscnName,text:f.tscn},...f.doors.map(d=>({name:d.filename,text:d.tscn}))]};}
+  button.disabled=true;report(`Walking through the building in ${engine}…${unreal?' (Unreal takes about a minute to start)':''}`);
+  let response,answer;
+  try{
+    response=await fetch(`/api/${engine.toLowerCase()}-walk`,{method:'POST',headers:{'Content-Type':'application/json','X-Building-Editor':'1'},body:JSON.stringify(body)});
+    answer=await response.json();
+  }catch{
+    report(`The walking test needs the local editor server: start it with ${unreal?'UNREAL_BIN=/path/to/UnrealEditor-Cmd':'GODOT_BIN=/path/to/godot'} node server.mjs and open the editor from that address.`);return;
+  }finally{button.disabled=false;}
+  if(!response.ok||!answer?.ok){report(`Walking test in ${engine} did not run: ${answer?.error||`HTTP ${response.status}`}`);return;}
+  const walked=walkReport(plan,answer.result);
+  const line=(text,kind,target)=>{
+    const li=document.createElement('li'),message=document.createElement('span');li.className=kind;message.className='validation-message';message.textContent=text;li.append(message);
+    for(const t of target?diagnosticTargets(building,{message:text,targets:[target]}):[]){const go=document.createElement('button');go.type='button';go.textContent=t.label;go.addEventListener('click',()=>visitDiagnosticTarget(t));li.append(go);}
+    list.append(li);
+  };
+  for(const issue of walked.issues)line(issue.message,'validation-error',issue.target);
+  for(const text of walked.lowHeadroom)line(`Low headroom. ${text}`,'validation-warning');
+  for(const s of walked.skipped)line(`Not walked. ${s.name}: ${s.reason}`,'validation-warning',s.target);
+  report(`${walked.ok?'Walking test passed':'Walking test failed'} in ${unreal?'Unreal Engine':'Godot'} ${answer.engineVersion}: ${walkSummary(walked)}.`);
+}
+$('#godot-walk-btn').addEventListener('click',()=>walkInEngine('Godot'));
+$('#unreal-walk-btn').addEventListener('click',()=>walkInEngine('Unreal'));
 $('#download-renders-btn').addEventListener('click',()=>{
   if(!lastRenders)return;
   try{

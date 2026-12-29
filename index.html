@@ -152,7 +152,7 @@
                     <option value="left">Left</option>
                   </select>
                 </label>
-                <label>Width <input id="new-stair-width" type="number" min="0.5" step="0.1" value="2.4" title="Width of one flight or ramp. For a spiral, its diameter (1.4 m or more); for a ladder, the width of its hatch." /></label>
+                <label>Width <input id="new-stair-width" type="number" min="0.5" step="0.1" value="2.4" title="Width of one flight or ramp. For a spiral, its diameter (1.4 m or more; 2.7 m is comfortable); for a ladder, the width of its hatch." /></label>
                 <label id="new-stair-steps-row">Step count <input id="new-stair-steps" type="number" min="2" step="1" value="12" title="Number of visible treads: the total over both flights of an L or U stair. A spiral needs at least 8." /></label>
                 <label class="checkbox" id="new-stair-block-row"><input id="new-stair-block-below" type="checkbox" checked /> Block space below</label>
                 <p class="muted compact-help">Adds a visible solid fill beneath the stairs/ramp and a matching collision blocker. Turn off to leave the underside open.</p>
@@ -452,6 +452,17 @@
           <p id="godot-render-status" class="muted compact-help" role="status" aria-live="polite"></p>
           <div id="godot-render-results" class="godot-render-results"></div>
           <button id="download-renders-btn" type="button" hidden>Download renders (ZIP)</button>
+          <button id="godot-walk-btn" type="button" title="A character walks up and down every stair and platform step and through every door in Godot. Same as godot-check --walk. Needs the local server started with GODOT_BIN.">Walk in Godot</button>
+          <button id="unreal-walk-btn" type="button" title="The same walks with an Unreal Engine Character in Play In Editor. Same as unreal-check --walk. Needs the local server started with UNREAL_BIN.">Walk in Unreal</button>
+          <details>
+            <summary>Walker size (optional)</summary>
+            <label title="Radius of your player's capsule in metres (0.1 to 1). Same as --walker-radius.">Radius <input id="walker-radius" type="number" min="0.1" max="1" step="0.05" placeholder="0.3" /></label>
+            <label title="Height of your player in metres (0.5 to 3). Same as --walker-height.">Height <input id="walker-height" type="number" min="0.5" max="3" step="0.1" placeholder="1.8" /></label>
+            <label title="Steepest slope the player climbs in degrees (10 to 80). Same as --walker-slope.">Slope limit <input id="walker-slope" type="number" min="10" max="80" step="1" placeholder="45" /></label>
+            <label title="Godot only: the safe_margin of your CharacterBody3D (0.0001 to 0.1). A wide margin catches on edges. Same as --walker-margin.">Safe margin (Godot) <input id="walker-margin" type="number" min="0.0001" max="0.1" step="0.001" placeholder="0.001" /></label>
+          </details>
+          <p id="walk-status" class="muted compact-help" role="status" aria-live="polite"></p>
+          <ul id="walk-results" class="muted"></ul>
         </section>
       </aside>
     </main>

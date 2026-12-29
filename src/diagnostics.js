@@ -40,7 +40,7 @@ export function inspectStair(building,index,stair){
     footprint:stairFootprint(stair),openingFootprint:isStraightFlight(stair)?stairOpeningFootprint(stair):stairFootprint(stair,.06),
     // Middle of the first step's edge and of the edge at the floor above, with the way the walker heads there.
     entrance:point(bottom),arrival:point(top),
-    ...(isStraightFlight(stair)?{}:{...Object.fromEntries(['shape','turn','crossRun','gap'].filter(k=>stair[k]!==undefined).map(k=>[k,stair[k]])),openings:stairOpenings(stair),flights,...(flights.length>1?{landingY:bottomY+flights[0].y1}:{})}),
+    ...(isStraightFlight(stair)?{}:{...Object.fromEntries(['shape','turn','crossRun','gap','postRadius'].filter(k=>stair[k]!==undefined).map(k=>[k,stair[k]])),openings:stairOpenings(stair),flights,...(flights.length>1?{landingY:bottomY+flights[0].y1}:{})}),
     verification:'Derived geometry only; landing/slope warnings are separate and do not certify character clearance.'};
 }
 

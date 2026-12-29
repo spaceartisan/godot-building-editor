@@ -113,8 +113,8 @@ _surfaces = [{
 } ]
 blend_shape_mode = 0
 
-[sub_resource type="BoxShape3D" id="StairRampShape_6"]
-size = Vector3(1.2, 0.18, 7.10211)
+[sub_resource type="ConvexPolygonShape3D" id="StairRampShape_6"]
+points = PackedVector3Array(-0.6, -0.21306, 3, 0.6, -0.21306, 3, 0.6, 3.64793, -3.09631, -0.6, 3.64793, -3.09631, -0.6, 0, 3, 0.6, 0, 3, 0.6, 3.8, -3, -0.6, 3.8, -3, -0.6, 3.8, -2.92, 0.6, 3.8, -2.92)
 
 [sub_resource type="ConvexPolygonShape3D" id="UnderStairShape_7"]
 points = PackedVector3Array(-0.6, 0, 3, 0.6, 0, 3, -0.6, 0, -3, 0.6, 0, -3, -0.6, 3.683, -3, 0.6, 3.683, -3)
@@ -253,8 +253,8 @@ _surfaces = [{
 } ]
 blend_shape_mode = 0
 
-[sub_resource type="BoxShape3D" id="StairRampShape_20"]
-size = Vector3(1.2, 0.18, 6.54709)
+[sub_resource type="ConvexPolygonShape3D" id="StairRampShape_20"]
+points = PackedVector3Array(-0.6, -0.19641, 3, 0.6, -0.19641, 3, 0.6, 2.45504, -3.07203, -0.6, 2.45504, -3.07203, -0.6, 0, 3, 0.6, 0, 3, 0.6, 2.62, -3, -0.6, 2.62, -3, -0.6, 2.62, -2.92, 0.6, 2.62, -2.92)
 
 [sub_resource type="ConvexPolygonShape3D" id="UnderStairShape_21"]
 points = PackedVector3Array(-0.6, 0, 3, 0.6, 0, 3, -0.6, 0, -3, 0.6, 0, -3, -0.6, 2.503, -3, 0.6, 2.503, -3)
@@ -450,8 +450,6 @@ collision_layer = 1
 collision_mask = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_01/Geometry/Stairs/Staircase_001_Lower_flight/WalkableRamp"]
-position = Vector3(0, 1.82397, -0.04815)
-rotation = Vector3(0.56457, 0, 0)
 shape = SubResource("StairRampShape_6")
 
 [node name="UnderStairBlocker" type="StaticBody3D" parent="Floor_01/Geometry/Stairs/Staircase_001_Lower_flight"]
@@ -574,8 +572,6 @@ collision_layer = 1
 collision_mask = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_02/Geometry/Stairs/Staircase_001_Upper_flight/WalkableRamp"]
-position = Vector3(0, 1.22752, -0.03602)
-rotation = Vector3(0.41171, 0, 0)
 shape = SubResource("StairRampShape_20")
 
 [node name="UnderStairBlocker" type="StaticBody3D" parent="Floor_02/Geometry/Stairs/Staircase_001_Upper_flight"]

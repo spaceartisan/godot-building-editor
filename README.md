@@ -48,11 +48,12 @@ Two consequences worth knowing:
 | File | What it covers |
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | Rules for agents working on or with the tool |
-| [LLM_GUIDE.md](LLM_GUIDE.md) | Capabilities, the scripted workflow, recipes (thicker walls, porches, parapets, mansards), export node names, geometry rules |
+| [LLM_GUIDE.md](LLM_GUIDE.md) | A list of often-requested features that already exist, capabilities, the scripted workflow, recipes (thicker walls, porches, parapets, mansards), export node names, geometry rules |
 | [TRANSACTIONS.md](TRANSACTIONS.md) | Every operation and field |
 | [CLI.md](CLI.md) | Every command and flag |
 | [QUICKSTART.md](QUICKSTART.md) | Web workflow, Godot import, CLI recipes |
 | [GAME_LAYER.md](GAME_LAYER.md) | Per-game materials, render layers, door scripts and door children applied at export |
+| [CLI.md](CLI.md) `--walk` | The walking test: a character walks every stair, door and platform step of a building in Godot or Unreal (web **Walk in Godot**, **Walk in Unreal**) |
 | [GLTF.md](GLTF.md) | Unreal Engine 5: the `.glb` export, the Unreal setup script, scripted import into an existing level (`unreal-import`), `unreal-check` and **Render in Unreal** |
 | [AUTHORING_REVIEW.md](AUTHORING_REVIEW.md) | How to review an AI-authored building before delivering it |
 | [VALIDATION.md](VALIDATION.md), [PREVIEWS.md](PREVIEWS.md), [RELEASE_CHECKS.md](RELEASE_CHECKS.md) | Checks, previews and release gates |
@@ -156,7 +157,7 @@ The building data model now supports multiple stacked floors. Use the **Floors**
 
 Floor elevations are spaced by the story wall height plus the inter-story floor slab thickness, preventing upper slabs from intersecting the walls below. Door scenes, windows, lights, wall meshes, collision, floor slabs, and automatic ceilings are generated under their corresponding `Floor_XX` node. Automatic roofs are evaluated spatially, so any exposed story region can receive a roof even when a higher floor exists elsewhere.
 
-Use the **Stairs / Ramp** tool on any floor that has an upper level. Drag from the bottom toward the upper landing. Pick the **Stair style** (ramp, steps or ladder) and the **Shape** (straight, L, U or spiral) with its **Turn** first; L and U stairs start where the drag starts, and a spiral or ladder takes only its direction from the drag. The CLI takes the same as `stair.add` fields ([TRANSACTIONS.md](TRANSACTIONS.md)). Each straight ramp exports as one baked `ArrayMesh` plus a matching convex collision shape:
+Use the **Stairs / Ramp** tool on any floor that has an upper level. Drag from the bottom toward the upper landing. Pick the **Stair style** (ramp, steps or ladder) and the **Shape** (straight, L, U or spiral) with its **Turn** first; L and U stairs start where the drag starts, and a spiral or ladder takes only its direction from the drag. For stairs stacked in a stairwell, draw them all first and then use **Guard opening above**: it leaves the entrance of the next stair open. The CLI takes the same as `stair.add` fields ([TRANSACTIONS.md](TRANSACTIONS.md)). Each straight ramp exports as one baked `ArrayMesh` plus a matching convex collision shape:
 
 ```text
 Staircase_001
@@ -165,9 +166,9 @@ Staircase_001
     └── CollisionShape3D
 ```
 
-`WalkableRamp` uses collision layer `1`; its mask is `1` in Generic and `2` in GET PROBED. A game layer's `collision` rules set other layers by part, for stairs and for walls, floors and the rest ([GAME_LAYER.md](GAME_LAYER.md)). Ramp style uses a thin sloped slab; stepped style uses visible treads and risers with smooth ramp walking collision. **Block below** optionally fills and collides with the under-stair volume. The upper automatic floor is split around the stair footprint, retaining side clearance while meeting the upper landing without a gap. Diagonal drags select a cardinal direction while keeping the clicked lower centerline.
+`WalkableRamp` uses collision layer `1`; its mask is `1` in Generic and `2` in GET PROBED. A game layer's `collision` rules set other layers by part, for stairs and for walls, floors and the rest ([GAME_LAYER.md](GAME_LAYER.md)). Ramp style uses a thin sloped slab; stepped style uses visible treads and risers with smooth ramp walking collision. The walking ramp ends level for its last 0.08 m, so that bodies do not catch on the edge of the floor above. **Block below** optionally fills and collides with the under-stair volume. The upper automatic floor is split around the stair footprint, retaining side clearance while meeting the upper landing without a gap. Diagonal drags select a cardinal direction while keeping the clicked lower centerline.
 
-Turning stairs have the same nodes, with one convex shape per ramp, landing or part of a spiral tread. A ladder is `Ladder_001` with `LadderMesh`, a `LadderBody` and the markers `ClimbBottom` and `ClimbTop`; the climbing itself is your game's.
+Turning stairs have the same nodes, with one convex shape per ramp, landing or part of a spiral tread; a spiral's pieces overlap so that bodies do not catch on seams. A spiral winds round a post (**Post radius**, `postRadius`) that goes on above the floor like a newel. A ladder is `Ladder_001` with `LadderMesh`, a `LadderBody` and the markers `ClimbBottom` and `ClimbTop`; the climbing itself is your game's.
 
 Manual floors remain explicitly authored objects: arrange their rectangles around the stair opening yourself (see `examples/manual_upper_stairwell.building.json`).
 
@@ -249,7 +250,7 @@ For optional engine-side checks, set `GODOT_BIN` to your Godot 4 executable and 
 ### Limits still requiring inspection
 
 - Topology warnings are not a full polygon repair or room-detection system. Automatic footprints require valid closed exterior loops; use explicit footprints for open or branched layouts.
-- Stair checks do not replace testing your game's character capsule, headroom, step/slope settings or gameplay movement.
+- Walk each building with your player's size: `godot-check FILE --walk` or `unreal-check FILE --walk` (web: **Walk in Godot**, **Walk in Unreal**). It covers capsule size, headroom, slope and collision margin, but not your game's own movement code, ladders, lift rides or furniture.
 - Automatic polygon footprints derive from exterior wall loops, not arbitrary room inference. Independent authored surface footprints remain rectangular; manual roofs may follow a polygon (flat or hip).
 - Lighting limits depend on the target renderer and scene. This release preserves existing mesh separation; it does not promise unlimited lights or introduce a new lighting allocator.
 - Release gates run headless in Godot 4.5.1 on Linux and Godot 4.7 on Windows ([RELEASE_CHECKS.md](RELEASE_CHECKS.md)); for other Godot versions, check new features such as elevators with `godot-check --assets` in your own version. The included canvas previews are generated by the editor renderer, not Godot screenshots.

@@ -8,6 +8,7 @@ node cli.mjs new --ops demos/storefront.edit.json --out storefront.json --warnin
 
 ```powershell
 node cli.mjs godot-check storefront.json --require-collision --render --out renders
+node cli.mjs godot-check storefront.json --walk
 ```
 
 ```powershell
@@ -50,10 +51,10 @@ A three-storey house with a roof terrace and one of every kind of stair, each wi
 | --- | --- | --- |
 | An L stair in a hall | `stair.add` `shape: "l"`, `turn`; `run` and `crossRun` include the landing | Two flights and a platform at half height, or a dummy floor |
 | A U stair in a stairwell | `shape: "u"`; it arrives beside its entrance | A long straight flight that does not fit |
-| A spiral stair | `shape: "spiral"`; `width` is the diameter, no `run` | Rotated boxes in the game engine |
+| A spiral stair | `shape: "spiral"`; `width` is the diameter (2.7 m or more is comfortable), no `run`; the post in the middle is `postRadius` | Rotated boxes in the game engine, a post added by hand |
 | A ladder through a roof hatch | `style: "ladder"`; `ClimbBottom`/`ClimbTop` markers for the game's climbing | A very steep ramp |
 | Placing a stair by its first step | `"entrance": "hallStair"` (a named point) or `{"x", "z"}` | Working out the footprint's centre |
-| Guards around any opening | `stair.guard` with the stair's `id` | Railings by hand |
+| Guards around any opening | `stair.guard` with the stair's `id`, after every stair is added: the entrance of a stair stacked on it stays open | Railings by hand, or `railing.remove` afterwards |
 
 ## [lift_lobby.edit.json](lift_lobby.edit.json)
 

@@ -19,7 +19,7 @@ In the web editor, run the first command and open the result with **Open**.
 
 ## [storefront.edit.json](storefront.edit.json)
 
-A shop raised 0.54 m off the ground, with an office behind it.
+A shop raised 0.54 m off the ground, with an office behind it and railed steps up to the front doors.
 
 | Feature | How | Often done instead |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ A shop raised 0.54 m off the ground, with an office behind it.
 
 ## [roof_terrace.edit.json](roof_terrace.edit.json)
 
-A house with a walkable roof terrace, a stair house and a raised lookout.
+A house with a walkable roof terrace, a stair house with a handrail on its wall, and a raised lookout.
 
 | Feature | How | Often done instead |
 | --- | --- | --- |

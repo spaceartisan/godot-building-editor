@@ -190,6 +190,7 @@ function checkValue(kind,value,action,where){
 // any point field (a, b, at, point, polygon corners) may give a name instead.
 const POINT_FIELDS=['a','b','at','point','entrance'];
 export function resolveNamedPoints(transaction){
+  if(!object(transaction))fail(`A recipe is an object: {"version": 1, "operations": [...]}. This one is ${Array.isArray(transaction)?'a bare list; put the list in "operations"':'not an object'}`,'transaction');
   if(transaction?.points===undefined)return transaction;
   const points=transaction.points;
   if(!object(points))fail('points must be an object of {x, z} by name','transaction/points');
@@ -330,7 +331,20 @@ export function documentDiff(before,after,path=''){
   return [{...entry,op:'replace',before:structuredClone(before),after:structuredClone(after)}];
 }
 
-function applyOperation(building,op,index){
+// A guard leaves the entrance of the next stair open also when that stair comes
+// later in the recipe. Recipes that take the rail across it away by hand keep it.
+function guardWithLaterStairs(building,fi,op,later){
+  const guard=b=>stairGuardRailings(b,fi,op.id,op.value||{}),now=guard(building),upper=building.floors[fi+1];
+  const coming=upper?later.filter(q=>q.op==='stair.add'&&q.floorId===upper.id):[];if(!now.ok||!coming.length)return now;
+  const next=structuredClone(building);
+  // The stairs alone; one that does not fit is reported at its own operation.
+  if(next.floors[fi+2])for(const q of coming)try{applyOperation(next,q,0);}catch{/* reported later */}
+  const then=guard(next);if(!then.ok)return now;
+  const gone=now.railings.filter(r=>!then.railings.some(t=>t.id===r.id)).map(r=>r.id);
+  return later.some(q=>/^railing\./.test(q.op)&&q.floorId===upper.id&&gone.includes(q.id))?now:then;
+}
+
+function applyOperation(building,op,index,later=[]){
   const p=`operations/${index}`,[kind,action]=op.op.split('.');
   if(kind==='room'){
     // Corners from the web Room tool's addRoom; each side goes through wall.add
@@ -457,7 +471,7 @@ function applyOperation(building,op,index){
     floor.openings.push(...result.openings);return;
   }
   if(action==='guard'){
-    const result=stairGuardRailings(building,fi,op.id,op.value||{});
+    const result=guardWithLaterStairs(building,fi,op,later);
     if(!result.ok)fail(result.reason,p);
     const upper=building.floors[fi+1];(upper.railings ||= []).push(...result.railings);return;
   }
@@ -659,7 +673,7 @@ export function applyTransaction(source,transaction,{warningsAsErrors=false,sour
     report.normalizationChanges=documentDiff(source,prepared.building);
     let building=structuredClone(prepared.building);
     transaction.operations.forEach((op,index)=>{
-      const stackChange=applyOperation(building,op,index);if(stackChange)report.floorStackChanges.push({operationIndex:index,...stackChange});report.operations.push({index,op:op.op,id:op.id,...(op.floorId?{floorId:op.floorId}:{})});
+      const stackChange=applyOperation(building,op,index,transaction.operations.slice(index+1));if(stackChange)report.floorStackChanges.push({operationIndex:index,...stackChange});report.operations.push({index,op:op.op,id:op.id,...(op.floorId?{floorId:op.floorId}:{})});
     });
     const validation=validateBuilding(building,{roofDiagnostics:true});
     report.errors=validation.errors;

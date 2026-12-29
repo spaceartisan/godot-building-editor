@@ -187,6 +187,14 @@ const DIRECTIONS={north:[0,-1],south:[0,1],east:[1,0],west:[-1,0]};
     assert.equal(r.building.floors[2].railings.length,alone.length,`${name}: the top opening is railed all round`);
     const again=edit([guard('floor_1','s')],r.building);assert.equal(again.ok,true,name+JSON.stringify(again.errors));assert.deepEqual(again.building.floors[1].railings,r.building.floors[1].railings,'guarding twice adds nothing');n++;
   }
+  // In a recipe the guard may come before the next stair (MedievalPubg's lighthouse), unless the recipe takes the rail away itself.
+  for(const kind of ['spiral','u'])for(const direction of Object.keys(DIRECTIONS)){
+    const v={...KINDS[kind],direction,x:0,z:0},next={...add(v,'s2'),floorId:'up'},after=edit([add(v),next,guard('floor_1','s'),guard('up','s2')],three),before=edit([add(v),guard('floor_1','s'),next,guard('up','s2')],three);
+    assert.equal(before.ok,true,JSON.stringify(before.errors));assert.deepEqual(before.building,after.building,`${kind} ${direction}: the same in either order`);assert.deepEqual(before.warnings,after.warnings);
+    const all=edit([add(v),guard('floor_1','s')],three).building.floors[1].railings.map(q=>q.id),gone=all.filter(id=>!after.building.floors[1].railings.some(q=>q.id===id));
+    for(const id of gone){const old=edit([add(v),guard('floor_1','s'),next,{op:'railing.remove',floorId:'up',id}],three);assert.equal(old.ok,true,JSON.stringify(old.errors));assert.equal(old.building.floors[1].railings.length,all.length-1);}
+  }
+  assert.match(JSON.stringify(edit([add({...KINDS.spiral,x:0,z:0}),guard('floor_1','s'),{op:'stair.add',floorId:'up',id:'s2',value:{x:0}}],three).errors),/operations\/2/,'a later stair that does not fit is reported at its own operation');
   // A stair that starts beside the rail but climbs away from the opening leaves it closed.
   const away=edit([add({...KINDS.spiral,x:0,z:0}),{op:'stair.add',floorId:'up',id:'s2',value:{entrance:{x:-.75,z:.1},direction:'south',width:1,run:4}},guard('floor_1','s')],three).building;
   assert.equal(away.floors[1].railings.length,edit([add({...KINDS.spiral,x:0,z:0}),guard('floor_1','s')],three).building.floors[1].railings.length);

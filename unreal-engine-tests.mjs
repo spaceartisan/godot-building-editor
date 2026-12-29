@@ -13,7 +13,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {spawn,spawnSync} from 'node:child_process';
 import {createEditorHarness} from './qa/editor-harness.mjs';
-import {badBuilding,build,goodRecipe} from './qa/walk-fixture.mjs';
+import {badBuilding,besideRecipe,build,goodRecipe} from './qa/walk-fixture.mjs';
 import {elevatorRecipe} from './qa/elevator-fixture.mjs';
 import {resolveUnreal,autoViews} from './unreal-check.mjs';
 import {shopRecipe} from './qa/compiled-feedback-fixture.mjs';
@@ -57,10 +57,10 @@ try{
   // building_studio_setup.py with a full unreal block, run twice.
   // The top-level collision rules (NOBODY CAME) put exterior walls on layer 2 and floors on layer 8, which the
   // collisionProfiles layer rules then see; a door filter adds a Pair child to double doors only.
-  const layer={version:1,collision:[{part:'exterior_wall',layer:2},{part:'floor',layer:8}],unreal:{materials:{OutsideFaces:'/Engine/BasicShapes/BasicShapeMaterial',EdgeFaces:'/Engine/BasicShapes/BasicShapeMaterial'},
+  const layer={version:1,collision:[{part:'exterior_wall',layer:2},{part:'floor',layer:8},{part:'handrail',layer:16},{part:'railing',layer:32}],unreal:{materials:{OutsideFaces:'/Engine/BasicShapes/BasicShapeMaterial',EdgeFaces:'/Engine/BasicShapes/BasicShapeMaterial'},
     // Interior reveals get their own material, exterior ones fall back to EdgeFaces; the first matching rule wins, as in Godot.
     nodeMaterials:[{part:'door_leaf',material:'/Engine/EngineMaterials/WorldGridMaterial'},{part:'door_leaf',material:'/Engine/BasicShapes/BasicShapeMaterial'},{part:'interior_wall',surface:'RevealFaces',material:'/Engine/EngineMaterials/WorldGridMaterial'}],tags:[{part:'roof',tags:['roofs']}],
-    collisionProfiles:[{layer:4,profile:'BlockAllDynamic'},{layer:2,profile:'InvisibleWall'},{layer:8,profile:'OverlapAllDynamic'}],scripts:{door:'/Script/Engine.ArrowComponent',elevator:'/Script/Engine.BillboardComponent'},
+    collisionProfiles:[{layer:4,profile:'BlockAllDynamic'},{layer:2,profile:'InvisibleWall'},{layer:8,profile:'OverlapAllDynamic'},{layer:16,profile:'OverlapAll'},{layer:32,profile:'BlockAll'}],scripts:{door:'/Script/Engine.ArrowComponent',elevator:'/Script/Engine.BillboardComponent'},
     doorChildren:[{name:'Use',actor:'/Script/Engine.TargetPoint'},{name:'Pair',actor:'/Script/Engine.TargetPoint',door:{leaves:2}}]}};
   fs.writeFileSync(path.join(temp,'layer.json'),JSON.stringify(layer));
   cli(['export',path.join(root,'examples/farmhouse.building.json'),'--out','layer-check','--game-layer',path.join(temp,'layer.json')]);// the same file is valid for Godot too
@@ -69,7 +69,8 @@ try{
   const slideDoor=(id,x,extra)=>({op:'opening.add',floorId:'floor_1',id,value:{type:'door',wallId:'r-north',at:{x,z:-4},width:1,height:2.1,doorStyle:'sliding',...extra}});
   fs.writeFileSync(path.join(temp,'slide.edit.json'),JSON.stringify({version:1,operations:[{op:'building.update',value:{name:'Sliders'}},{op:'room.add',floorId:'floor_1',id:'r',value:{minX:-6,maxX:6,minZ:-4,maxZ:4}},slideDoor('one',-3),slideDoor('two',2,{width:1.8,leaves:2})]}));
   cli(['new','--ops','slide.edit.json','--out','slide.json']);cli(['export','slide.json','--format','glb','--out','slide']);
-  const files=['good/farmhouse/farmhouse.glb','good/ramp/stair_ramp_north.glb','good/lift/new_building.glb','slide/sliders.glb'].map(f=>path.join(temp,f));
+  fs.writeFileSync(path.join(temp,'beside.json'),JSON.stringify({...build(besideRecipe()),name:'Beside'}));cli(['export','beside.json','--format','glb','--out','beside']);
+  const files=['good/farmhouse/farmhouse.glb','good/ramp/stair_ramp_north.glb','good/lift/new_building.glb','slide/sliders.glb','beside/beside.glb'].map(f=>path.join(temp,f));
   const uproject=path.join(work,'SetupCheck.uproject');
   fs.writeFileSync(uproject,JSON.stringify({FileVersion:3,Plugins:[{Name:'PythonScriptPlugin',Enabled:true},{Name:'Interchange',Enabled:true},{Name:'InterchangeEditor',Enabled:true}]}));
   fs.writeFileSync(path.join(work,'job.json'),JSON.stringify({files,layer,setup:path.join(root,'unreal','building_studio_setup.py')}));
@@ -78,6 +79,7 @@ try{
   assert.ok(fs.existsSync(report),(r.stdout||'').split('\n').filter(l=>/LogPython: Error/.test(l)).join('\n'));
   const b=JSON.parse(fs.readFileSync(report,'utf8')).buildings;
   const farm=b['farmhouse.glb'],ramp=b['stair_ramp_north.glb'],lift=b['new_building.glb'],sliders=b['sliders.glb'];
+  const {handrails,handrails_profiled,guards,guards_profiled}=b['beside.glb'];assert.deepEqual([handrails,handrails_profiled,guards>0,guards_profiled],[1,1,true,guards],'a handrail rule sets handrails apart from guards');
   assert.equal(sliders.moving,6,'one Slide and a Slide/Slide2 pair, each with its DoorMesh, are Movable');
   for(const [name,x] of Object.entries(b)){
     assert.equal(x.moving_static,0,`${name}: moving parts Movable`);assert.equal(x.group_tagged,x.group_nodes,`${name}: groups become tags`);
@@ -130,7 +132,7 @@ try{
   // unreal-check FILE --walk: an engine Character walks the same plans as godot-check --walk; the
   // web's Walk in Unreal goes through the local server.
   fs.writeFileSync(path.join(temp,'walk-good.json'),JSON.stringify(build(goodRecipe)));fs.writeFileSync(path.join(temp,'walk-bad.json'),JSON.stringify(badBuilding()));
-  const walked=cli(['unreal-check','walk-bad.json','walk-good.json','stairwell.json','lift.json',path.join(root,'examples/twostory.building.json'),'--walk'],1).walk;
+  const walked=cli(['unreal-check','walk-bad.json','walk-good.json','beside.json','stairwell.json','lift.json',path.join(root,'examples/twostory.building.json'),'--walk'],1).walk;
   assert.deepEqual(walked[0].failures.map(m=>m.split(': the walker')[0]).sort(),['Floor 1: Low door, one way','Floor 1: Low door, the other way','Floor 1: Steep stair, up']);
   assert.equal(walked[1].walked,12);assert.ok(walked.slice(1).every(w=>w.ok&&w.probes>0),JSON.stringify(walked.map(w=>w.failures)));
   const web=spawn(process.execPath,[path.join(root,'server.mjs')],{env:{...process.env,PORT:'0'},stdio:['ignore','pipe','pipe']});
@@ -140,7 +142,7 @@ try{
     assert.match(e.$('#walk-status').textContent,/Walking test failed in Unreal Engine 5\..*5 of 8 walks finished/);
     assert.deepEqual(e.$('#walk-results').children.slice(0,3).map(li=>li.children[0].textContent.split(': the walker')[0]).sort(),walked[0].failures.map(m=>m.split(': the walker')[0]).sort());
   }finally{web.kill();}
-  console.log(`PASS unreal-check --walk: ${walked.reduce((n,w)=>n+w.walked,0)} walks by an Unreal Character over 5 buildings, stacked spirals included; a low door and a steep stair stop it; the web lists the same`);
+  console.log(`PASS unreal-check --walk: ${walked.reduce((n,w)=>n+w.walked,0)} walks by an Unreal Character over 6 buildings, stacked spirals and doors beside a filled stair included; a low door and a steep stair stop it; the web lists the same`);
 
   // unreal-check --render: every default view of a building with labelled rooms.
   cli(['export',path.join(root,'examples/courtyard_regions.building.json'),'--format','glb','--out','render-in']);

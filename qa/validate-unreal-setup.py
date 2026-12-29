@@ -26,7 +26,7 @@ for index, path in enumerate(job["files"]):
     c = {"first": first, "second": second, "group_nodes": 0, "group_tagged": 0, "moving": 0, "moving_static": 0, "door_roots": 0, "door_components": 0,
          "door_children": 0, "elevator_roots": 0, "elevator_components": 0, "trigger_nodes": 0, "triggers": 0, "outside_slots": 0, "outside_bound": 0,
          "door_leaves": 0, "door_leaves_bound": 0, "reveal_slots": 0, "reveal_bound": 0, "layer4_carriers": 0, "layer4_profiled": 0, "roof_tagged": 0, "roofs": 0,
-         "wall_carriers": 0, "wall_profiled": 0, "floor_carriers": 0, "floor_profiled": 0, "double_roots": 0, "pair_children": 0, "pair_on_single": 0}
+         "handrails": 0, "handrails_profiled": 0, "guards": 0, "guards_profiled": 0, "wall_carriers": 0, "wall_profiled": 0, "floor_carriers": 0, "floor_profiled": 0, "double_roots": 0, "pair_children": 0, "pair_on_single": 0}
     material = lambda comp, i: comp.get_material(i).get_path_name() if comp.get_material(i) else ""
     for n in nodes:
         a = actors.get(n["label"])
@@ -84,6 +84,10 @@ for index, path in enumerate(job["files"]):
                     if extras.get("building_part") == part:
                         c[key + "_carriers"] += 1
                         c[key + "_profiled"] += str(comp.get_collision_profile_name()) == profile
+            if "collision_pieces" in extras and extras.get("building_part") == "railing":
+                key, profile = ("handrails", "OverlapAll") if n["godot"] == "Handrail" else ("guards", "BlockAll")
+                c[key] += 1
+                c[key + "_profiled"] += str(comp.get_collision_profile_name()) == profile
             if "collision_pieces" in extras and int(extras.get("collision_layer", 1)) & 4:
                 c["layer4_carriers"] += 1
                 c["layer4_profiled"] += str(comp.get_collision_profile_name()) == "BlockAllDynamic"

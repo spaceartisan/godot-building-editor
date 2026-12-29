@@ -1,6 +1,7 @@
 import { floorView, floorElevation, platformStepBoxes, rectValid } from './model.js';
 import { analyzeReachability, REACHABILITY_DEFAULTS, WALKER_RADIUS_RANGE } from './reachability.js';
 import { isLadder, isStraightFlight, stairEnds, stairPlanLines } from './stair-layouts.js';
+import { stairObstacles } from './walk-obstacles.js';
 
 // The walking test: which walks and standing probes a character does in the
 // exported building. Godot (qa/walk-buildings.gd) and Unreal (qa/walk-unreal.py)
@@ -36,12 +37,19 @@ export function planWalks(building,settings={}){
   const {probe}=analyzeReachability(building,{radius,bodyHeight:walker.height,probe:true});
   const walks=[],skipped=[],probes=[],floors=building.floors||[];
   const near=(fi,p,height)=>probe.at(fi,p.x,p.z).filter(c=>c.terrain||Math.abs(c.height-height)<=REACHABILITY_DEFAULTS.stepHeight+1e-6)[0];
+  const obstacles=stairObstacles(building),step=REACHABILITY_DEFAULTS.stepHeight;
   // The farthest standing place along dir from p, between `from` and `to`; the
   // way there has to be clear in plan too. Short of something in the way (a wall
   // behind a stair's foot) it keeps the collision margin and half a cell off it.
-  const stand=(fi,p,dir,from,to,height)=>{
-    const places=[];let blocked=false;
-    for(let d=from;d<=to+1e-6;d+=.05){const q={x:p.x+dir.x*d,z:p.z+dir.z*d},cell=near(fi,q,height);if(!cell){blocked=true;break;}places.push({...q,d,height:cell.terrain?height:cell.height,terrain:cell.terrain});}
+  // A handrail, a flight or the filled space beneath one ends the way as well, but
+  // only beyond `free`: one closer than that really is in the way, and the walk
+  // goes on to run into it.
+  const stand=(fi,p,dir,from,to,height,{own=null,free=from}={})=>{
+    const places=[],base=floorElevation(building,fi);let blocked=false,open=null;
+    for(let d=from;d<=to+1e-6;d+=.05){const q={x:p.x+dir.x*d,z:p.z+dir.z*d},cell=near(fi,q,height);if(!cell){blocked=true;break;}const y=cell.terrain?height:cell.height;
+      if(open===null&&obstacles.hit(q,base+y+step,base+y+walker.height,radius+walker.margin,own))open=places.length;
+      places.push({...q,d,height:y,terrain:cell.terrain});}
+    if(open!==null){const last=places[open-1],place=last&&places.slice(0,open).findLast(q=>q.d<=last.d-walker.margin-.05+1e-6);if(place&&place.d>=free-1e-6)return place;}
     const last=places.at(-1);if(!blocked||!last)return last||null;
     return places.findLast(q=>q.d<=last.d-walker.margin-.05+1e-6)||places[0];
   };
@@ -63,7 +71,7 @@ export function planWalks(building,settings={}){
         up={north:{x:0,z:-1},south:{x:0,z:1},east:{x:1,z:0},west:{x:-1,z:0}}[s.direction]||{x:0,z:-1};down=back(up);
         const half=Number(s.run)/2;line=[{x:s.x-up.x*half,z:s.z-up.z*half},{x:s.x+up.x*half,z:s.z+up.z*half}];
       }else{const ends=stairEnds(s);line=stairPlanLines(s,radius+walker.margin).path;down=back(ends.bottom.dir);up=ends.top.dir;}
-      const foot=stand(fi,line[0],down,.15,FAR+radius,0),head=stand(fi+1,line.at(-1),up,.15,FAR+radius,0);
+      const own={own:s},foot=stand(fi,line[0],down,.15,FAR+radius,0,own),head=stand(fi+1,line.at(-1),up,.15,FAR+radius,0,own);
       if(!foot||!head){skipped.push({name:label,reason:`its ${foot?'upper arrival':'lower entrance'} is blocked in the plan (see the route check)`,target});continue;}
       const upperY=floorElevation(building,fi+1);
       add(label,['up','down'],[foot,...line,head],y+foot.height,upperY+head.height,{step:false,target,
@@ -75,7 +83,7 @@ export function planWalks(building,settings={}){
       const dx=w.b.x-w.a.x,dz=w.b.z-w.a.z,length=Math.hypot(dx,dz);if(length<1e-6)continue;
       const label=`${floorName}: ${o.label||o.id}`,target={type:'opening',id:o.id,floorId:f.id},c={x:w.a.x+dx*o.t,z:w.a.z+dz*o.t},n={x:-dz/length,z:dx/length};
       if(Number(o.width)<=radius*2){skipped.push({name:label,reason:`it is ${o.width} m wide, too narrow for a ${radius*2} m wide walker`,target});continue;}
-      const reach=Math.max(.02,Number(view.wallThickness)||.18)/2,a=stand(fi,c,n,reach+NEAR,reach+radius+FAR,0),b=stand(fi,c,back(n),reach+NEAR,reach+radius+FAR,0);
+      const reach=Math.max(.02,Number(view.wallThickness)||.18)/2,through={free:reach+radius},a=stand(fi,c,n,reach+NEAR,reach+radius+FAR,0,through),b=stand(fi,c,back(n),reach+NEAR,reach+radius+FAR,0,through);
       if(!a||!b){skipped.push({name:label,reason:'there is no free floor on one side of it in the plan',target});continue;}
       add(label,['one way','the other way'],[a,c,b],y+a.height,y+b.height,{target,pads:[[a,n],[b,back(n)]].filter(([p])=>p.terrain).map(([p,dir])=>pad(c,dir,p.d,y))});
     }

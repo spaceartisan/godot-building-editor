@@ -204,6 +204,18 @@ const reach=(solids,pick)=>solids.collision.flatMap(q=>q.points).map(pick);
   console.log('PASS picket spacing and top rail surface: railings, flights, walls, guards, porch steps, scene, .glb, refusals, web panels');
 }
 {
+  // Game layers tell handrails from other railings; without a handrail rule, railing takes both. In the .glb each body rides on its own mesh.
+  const b=edit([add({...KINDS.straight,x:0,z:0,blockBelow:true,handrail:{}}),guard,{op:'platform.add',floorId:'floor_1',id:'p',value:{kind:'deck',minX:8,maxX:12,minZ:-2,maxZ:2,steps:{edge:'maxZ',base:-.54,handrail:{}}}}]).building,files=exportGodotFiles(b,{collision:true});
+  const layered=spec=>applyGameLayer(files,parseGameLayer({version:1,...spec})).tscn,rail={part:'railing',layer:2},hand={part:'handrail',layer:8},body=(t,name)=>[...t.matchAll(new RegExp(`\\[node name="${name}" type="StaticBody3D"[^\\]]*\\]\\ncollision_layer = (\\d+)`,'g'))].map(m=>Number(m[1]));
+  let t=layered({collision:[hand,rail]});assert.deepEqual(body(t,'HandrailBody'),[8,8]);assert.ok(body(t,'Collision_Layer2').length>=1);assert.equal(body(t,'Collision_Layer8').length,0);assert.deepEqual(body(t,'WalkableRamp'),[1]);
+  assert.deepEqual(body(layered({collision:[rail]}),'HandrailBody'),[2,2]);assert.deepEqual(body(layered({collision:[hand]}),'HandrailBody'),[8,8]);
+  assert.throws(()=>layered({collision:[rail,hand]}),/put the handrail rule before the railing rule/);
+  t=layered({nodeMaterials:[{part:'handrail',material:'res://oak.tres'}],groups:[{part:'handrail',groups:['rails']}]});assert.equal((t.match(/^material_override = /gm)||[]).length,2);assert.equal((t.match(/^\[node name="Handrail"[^\]]*groups=\["rails"\]/gm)||[]).length,2);
+  const glb=buildGlb([{name:files.tscnName,text:layered({collision:[hand,rail,{part:'stair_blocker',layer:32}]})}],files.tscnName).bytes,nodes=JSON.parse(Buffer.from(glb.buffer,glb.byteOffset+20,new DataView(glb.buffer,glb.byteOffset).getUint32(12,true)).toString('utf8')).nodes,layers=name=>nodes.filter(n=>(n.extras?.godot_name||n.name)===name).map(n=>n.extras?.collision_layer);
+  assert.deepEqual(layers('Handrail'),[8,8]);assert.deepEqual(layers('UnderStairBlockerMesh'),[32]);assert.deepEqual(layers('Steps').concat(layers('RampMesh')),[1]);
+  console.log('PASS game layer: handrail apart from railing for collision, materials and groups; own collision carriers in the .glb');
+}
+{
   const bad=(value,re)=>{const r=edit([add({x:0,z:0,...value})]);assert.equal(r.ok,false,JSON.stringify(value));assert.match(JSON.stringify(r.errors),re);};
   bad({...KINDS.straight,handrail:'both'},/handrail must be an object such as/);bad({...KINDS.straight,handrail:{side:'left'}},/Unknown handrail field: side. Accepted: sides, height, style, wallRail, picketSpacing, topRailSurface/);
   bad({...KINDS.straight,handrail:{sides:'inner'}},/auto, both, left, right/);bad({...KINDS.straight,handrail:{height:3}},/0.4 to 2 m/);bad({...KINDS.straight,handrail:{style:'wood'}},/two_rail, picket, cross_brace, glass, solid, cable/);

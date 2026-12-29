@@ -1349,7 +1349,7 @@ export function buildStairMeshData(building, stair, above=[]) {
   return {mesh:writer,blockerMesh,width,run,rise,style,steps,blockBelow,rampThickness,slope,angle,rampCenter,blockerRise};
 }
 
-function stairYaw(direction){
+export function stairYaw(direction){
   if(direction==='south') return Math.PI;
   if(direction==='east') return -Math.PI/2;
   if(direction==='west') return Math.PI/2;

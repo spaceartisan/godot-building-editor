@@ -11,7 +11,7 @@ import {spawn,spawnSync} from 'node:child_process';
 import {WALKER_DEFAULTS,checkWalkPlan,parseWalker,planWalks,walkReport,walkSummary} from './src/walk-plan.js';
 import {projectPhysics} from './godot-walk.mjs';
 import {createEditorHarness} from './qa/editor-harness.mjs';
-import {badBuilding,badRecipe,build,goodRecipe} from './qa/walk-fixture.mjs';
+import {badBuilding,badRecipe,besideRecipe,build,goodRecipe} from './qa/walk-fixture.mjs';
 const root=path.dirname(fileURLToPath(import.meta.url)),temp=fs.mkdtempSync(path.join(os.tmpdir(),'walk-plan-'));
 const env={...process.env};delete env.GODOT_BIN;delete env.UNREAL_BIN;
 try{
@@ -27,6 +27,16 @@ try{
   const bad=planWalks(badBuilding());assert.match(bad.skipped.find(s=>/Thin door/.test(s.name)).reason,/0\.55 m wide, too narrow for a 0\.6 m wide walker/);
   assert.ok(planWalks(badBuilding(),parseWalker({radius:.2})).walks.some(w=>/Thin door/.test(w.name)),'a slimmer walker tries the thin door');
   console.log(`PASS walk plan: ${plan.walks.length} walks both ways over stairs, doors and platform steps, ${plan.probes.length} standing places on 3 floors, ladders and thin doors listed`);
+
+  // Walks end short of a stair's filled space and its handrail, a body's width clear; without them they go on.
+  const reach=(b,label)=>Math.min(...planWalks(b).walks.filter(w=>w.name===`Floor 1: ${label}, one way`).flatMap(w=>w.path.map(p=>Math.abs(p[0])))),beside=build(besideRecipe());
+  const open=structuredClone(beside);open.floors[0].stairs[0].blockBelow=false;delete open.floors[0].stairs[0].handrail;
+  const railless=structuredClone(beside);delete railless.floors[0].stairs[0].handrail;
+  for(const [b,label,clear] of [[beside,'Store door',.6],[railless,'Store door',.6],[beside,'Workshop door',.6]]){const x=reach(b,label);assert.ok(x>clear+.3&&x<clear+.75,`${label}: ${x}`);}
+  assert.ok(reach(open,'Store door')<=reach(beside,'Store door')+1e-9);
+  // A stair that leaves no room to get through the door is not planned away: the walk still runs into it.
+  const tight=build(besideRecipe(.35)),into=reach(tight,'Store door');assert.ok(into<.9,`${into}`);assert.equal(planWalks(tight).walks.length,planWalks(beside).walks.length);
+  console.log('PASS doors beside a stair: walks end clear of the filled space and the handrail, and still run into a stair that blocks the door');
 
   assert.deepEqual(parseWalker({radius:' ',height:undefined}),WALKER_DEFAULTS);assert.deepEqual(parseWalker({radius:'.4',margin:'0.02',slope:'50',height:'2'}),{...WALKER_DEFAULTS,radius:.4,margin:.02,slope:50,height:2});
   for(const [values,message] of [[{radius:2},/radius must be a number from 0\.1 to 1/],[{height:'tall'},/height/],[{slope:90},/slope/],[{margin:1},/margin/],[{radius:.5,height:.8},/twice its radius/]])assert.throws(()=>parseWalker(values),message);

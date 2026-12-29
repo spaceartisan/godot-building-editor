@@ -91,6 +91,12 @@ def door_fits(rule, node):
             and (want.get("minWidth") is None or door["width"] >= want["minWidth"] - 1e-6)
             and (want.get("maxWidth") is None or door["width"] <= want["maxWidth"] + 1e-6))
 
+def part_fits(want, node):
+    # "handrail" selects the handrails of stairs and platform steps alone, as
+    # partFits in src/game-layer.js; "railing" takes them too.
+    part = node["extras"].get("building_part")
+    return want == part or (want == "handrail" and part == "railing" and node["godot"] == "Handrail")
+
 def selects(rule, node):
     if not door_fits(rule, node):
         return False
@@ -99,7 +105,7 @@ def selects(rule, node):
         return False
     if "match" in rule and not fnmatch.fnmatchcase(node["path"], rule["match"].replace("[", "[[]")):
         return False
-    if "part" in rule and rule["part"] != node["extras"].get("building_part"):
+    if "part" in rule and not part_fits(rule["part"], node):
         return False
     return True
 
@@ -131,7 +137,7 @@ def carrier_layer(layer, node):
     for rule in (layer or {}).get("collision", []):
         if rule.get("in") and rule["in"] != ("doors" if node["kind"] == "door" else "building"):
             continue
-        if rule["part"] == node["extras"].get("building_part"):
+        if part_fits(rule["part"], node):
             return rule["layer"]
     return int(node["extras"].get("collision_layer", 1))
 

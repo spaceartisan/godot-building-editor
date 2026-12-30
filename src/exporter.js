@@ -460,14 +460,14 @@ export function buildDoorMeshData(building, opening) {
   addLocalBoxToMesh(frame,{x:frameWidth,y:height-frameWidth,z:frameDepth},{x:-(width-frameWidth)/2,y:-frameWidth/2,z:0});
   addLocalBoxToMesh(frame,{x:frameWidth,y:height-frameWidth,z:frameDepth},{x:(width-frameWidth)/2,y:-frameWidth/2,z:0});
 
-  const panel=meshWriter(),glass=isGlazedDoor(safe)?meshWriter():null;
+  const panel=meshWriter(),glass=isGlazedDoor(safe)?meshWriter():null,strip=doorLeafCount(safe)===2?meshWriter():null;
   const frontZ=panelThickness/2+detailDepth/2;
   const backZ=-frontZ;
   if(style==='sliding'){
-    for(const leaf of slidingLeaves({innerWidth,innerHeight,panelThickness,panelCenterY},doorLeafCount(safe)))addSlidingLeaf(panel,null,leaf,{innerHeight,panelThickness,detailDepth,panelCenterY},leaf.x,glass);
+    for(const leaf of slidingLeaves({innerWidth},doorLeafCount(safe)))addSlidingLeaf(panel,null,leaf,{innerHeight,panelThickness,detailDepth,panelCenterY},leaf.x,glass,strip);
   }else if(style==='closet'){
-    const centerGap=Math.min(.025,innerWidth*.04);
-    const leafWidth=Math.max(.03,(innerWidth-centerGap)/2);
+    const {centerGap,leafWidth}=hingedPair(innerWidth);
+    addMeetingStrip(strip,-centerGap/2,centerGap,{innerHeight,panelThickness,panelCenterY});
     addLocalBoxToMesh(panel,{x:leafWidth,y:innerHeight,z:panelThickness},{x:-(leafWidth+centerGap)/2,y:panelCenterY,z:0});
     addLocalBoxToMesh(panel,{x:leafWidth,y:innerHeight,z:panelThickness},{x:(leafWidth+centerGap)/2,y:panelCenterY,z:0});
     const bandW=Math.max(.03,leafWidth*.78),bandH=Math.max(.018,Math.min(.035,innerHeight*.025));
@@ -477,7 +477,8 @@ export function buildDoorMeshData(building, opening) {
       addLocalBoxToMesh(panel,{x:bandW,y:bandH,z:detailDepth},{x:sx*(leafWidth+centerGap)/2,y,z:backZ});
     }
   }else if(doorLeafCount(safe)===2){
-    const centerGap=Math.min(.025,innerWidth*.04),leafWidth=Math.max(.03,(innerWidth-centerGap)/2);
+    const {centerGap,leafWidth}=hingedPair(innerWidth);
+    addMeetingStrip(strip,-centerGap/2,centerGap,{innerHeight,panelThickness,panelCenterY});
     for(const side of ['left','right'])addStyledDoorLeaf(panel,null,style,{leafWidth,innerHeight,panelThickness,detailDepth,panelCenterY},side,(side==='left'?-1:1)*(leafWidth+centerGap)/2,glass);
   }else if(glass){
     addGlazedLeaf(panel,glass,innerWidth,{innerHeight,panelThickness,panelCenterY});
@@ -511,7 +512,7 @@ export function buildDoorMeshData(building, opening) {
       addLocalBoxToMesh(hardware,{x:.025,y:.18,z:.028},{x:handleX,y:handleY,z});
     }
   }else if(doorLeafCount(safe)===2){
-    const centerGap=Math.min(.025,innerWidth*.04),leafWidth=Math.max(.03,(innerWidth-centerGap)/2);
+    const {centerGap,leafWidth}=hingedPair(innerWidth);
     for(const side of ['left','right'])addStyledDoorLeaf(null,hardware,style,{leafWidth,innerHeight,panelThickness,detailDepth,panelCenterY},side,(side==='left'?-1:1)*(leafWidth+centerGap)/2);
   }else{
     const knobX=innerWidth/2-Math.min(.11,innerWidth*.14);
@@ -521,7 +522,7 @@ export function buildDoorMeshData(building, opening) {
     addLocalBoxToMesh(hardware,{x:k,y:k,z:k},{x:knobX,y:knobY,z:knobZ});
     addLocalBoxToMesh(hardware,{x:k,y:k,z:k},{x:knobX,y:knobY,z:-knobZ});
   }
-  return { frame, panel, hardware, ...(glass?{glass}:{}), width, height, style, frameWidth, frameDepth, panelThickness, detailDepth, innerWidth, innerHeight, panelCenterY };
+  return { frame, panel, hardware, ...(glass?{glass}:{}), ...(strip?{strip}:{}), width, height, style, frameWidth, frameDepth, panelThickness, detailDepth, innerWidth, innerHeight, panelCenterY };
 }
 
 
@@ -549,6 +550,19 @@ export function buildRollupDoorMeshData(building,safe){
 // panels on both faces and a knob near the meeting edge (+X on the left leaf).
 // A glazed leaf: 9 cm stiles and top rail, a 20 cm kick rail and one 12 mm pane.
 // The pane fills the leaf's middle, so the leaf still collides as one box.
+// The two leaves of a hinged pair stand a little apart. The left one carries a
+// thinner strip across that distance and MEETING_LAP into the other leaf: the
+// closed pair shows a groove, not a slit, and either leaf can open first. The
+// strip has the frame's material, or the two leaves would look like one slab.
+const MEETING_LAP=.002;
+export function hingedPair(innerWidth){
+  const centerGap=Math.min(.025,innerWidth*.04);
+  return {centerGap,leafWidth:Math.max(.03,(innerWidth-centerGap)/2)};
+}
+function addMeetingStrip(writer,x,gap,{innerHeight,panelThickness,panelCenterY}){
+  const width=gap+MEETING_LAP;
+  addLocalBoxToMesh(writer,{x:width,y:innerHeight,z:panelThickness*.5},{x:x+width/2,y:panelCenterY,z:0});
+}
 function addGlazedLeaf(panel,glass,width,{innerHeight,panelThickness,panelCenterY},cx=0){
   const stile=Math.min(.09,width*.2),top=Math.min(.09,innerHeight*.12),kick=Math.min(.2,innerHeight*.15),y0=panelCenterY-innerHeight/2,paneH=innerHeight-top-kick,paneY=y0+kick+paneH/2,paneW=width-stile*2;
   for(const sx of [-1,1])addLocalBoxToMesh(panel,{x:stile,y:innerHeight,z:panelThickness},{x:cx+sx*(width-stile)/2,y:panelCenterY,z:0});
@@ -574,20 +588,22 @@ function addStyledDoorLeaf(panel,hardware,style,{leafWidth,innerHeight,panelThic
 // Double exterior/room doors (leaves: 2) export like closet pairs: each leaf in
 // its own hinge's local coordinates.
 // Sliding (pocket) doors: one leaf, or two that part in the middle. Each leaf
-// slides along the wall (local X) by `travel` toward `dir`, into the wall.
+// slides along the wall (local X) by `travel` toward `dir`, into the wall. The
+// left leaf of a pair has a meeting strip as wide as `strip`; `travel` clears it.
 export function slidingLeaves({innerWidth},count){
   if(count!==2)return [{x:0,width:innerWidth,travel:innerWidth,dir:-1}];
-  const gap=Math.min(.012,innerWidth*.02),width=Math.max(.03,(innerWidth-gap)/2),travel=width+gap/2;
-  return [{x:-(width+gap)/2,width,travel,dir:-1},{x:(width+gap)/2,width,travel,dir:1}];
+  const gap=Math.min(.012,innerWidth*.02),width=Math.max(.03,(innerWidth-gap)/2),travel=width+gap+MEETING_LAP;
+  return [{x:-(width+gap)/2,width,travel,dir:-1,strip:gap},{x:(width+gap)/2,width,travel,dir:1}];
 }
 // A flat leaf with a recessed-pull look: a slim vertical bar on both faces at the leading edge.
-function addSlidingLeaf(panel,hardware,leaf,{innerHeight,panelThickness,detailDepth,panelCenterY},cx=0,glass=null){
+function addSlidingLeaf(panel,hardware,leaf,{innerHeight,panelThickness,detailDepth,panelCenterY},cx=0,glass=null,strip=null){
   if(panel&&glass)addGlazedLeaf(panel,glass,leaf.width,{innerHeight,panelThickness,panelCenterY},cx);
   else if(panel){
     addLocalBoxToMesh(panel,{x:leaf.width,y:innerHeight,z:panelThickness},{x:cx,y:panelCenterY,z:0});
     const railH=Math.max(.03,Math.min(.06,innerHeight*.03));
     for(const z of [panelThickness/2+detailDepth/2,-(panelThickness/2+detailDepth/2)])addLocalBoxToMesh(panel,{x:leaf.width*.9,y:railH,z:detailDepth},{x:cx,y:panelCenterY,z});
   }
+  if(strip&&leaf.strip)addMeetingStrip(strip,cx+leaf.width/2,leaf.strip,{innerHeight,panelThickness,panelCenterY});
   if(hardware){
     const pullX=cx-leaf.dir*(leaf.width/2-Math.min(.06,leaf.width*.12)),pullZ=panelThickness/2+.008;
     for(const z of [pullZ,-pullZ])addLocalBoxToMesh(hardware,{x:.022,y:Math.min(.32,innerHeight*.16),z:.016},{x:pullX,y:panelCenterY,z});
@@ -598,8 +614,8 @@ export function buildDoubleDoorLeafMeshData(building,opening){
   const base=buildDoorMeshData(building,opening);
   if(!base||base.custom||doorLeafCount(opening)!==2)return null;
   if(base.style==='closet')return buildClosetDoorLeafMeshData(building,opening);
-  const centerGap=Math.min(.025,base.innerWidth*.04),leafWidth=Math.max(.03,(base.innerWidth-centerGap)/2);
-  const makeLeaf=side=>{const panel=meshWriter(),hardware=meshWriter(),glass=base.glass?meshWriter():null;addStyledDoorLeaf(panel,hardware,base.style,{...base,leafWidth},side,0,glass);return {panel,hardware,glass};};
+  const {centerGap,leafWidth}=hingedPair(base.innerWidth);
+  const makeLeaf=side=>{const panel=meshWriter(),hardware=meshWriter(),glass=base.glass?meshWriter():null,strip=side==='left'?meshWriter():null;addStyledDoorLeaf(panel,hardware,base.style,{...base,leafWidth},side,0,glass);if(strip)addMeetingStrip(strip,leafWidth/2,centerGap,base);return {panel,hardware,glass,strip};};
   return {...base,centerGap,leafWidth,left:makeLeaf('left'),right:makeLeaf('right')};
 }
 
@@ -609,12 +625,12 @@ export function buildDoubleDoorLeafMeshData(building,opening){
 export function buildClosetDoorLeafMeshData(building, opening) {
   const base=buildDoorMeshData(building,opening);
   if(!base || base.style!=='closet') return null;
-  const centerGap=Math.min(.025,base.innerWidth*.04);
-  const leafWidth=Math.max(.03,(base.innerWidth-centerGap)/2);
+  const {centerGap,leafWidth}=hingedPair(base.innerWidth);
   const makeLeaf=(side)=>{
     const panel=meshWriter();
     const hardware=meshWriter();
     addLocalBoxToMesh(panel,{x:leafWidth,y:base.innerHeight,z:base.panelThickness},{x:0,y:base.panelCenterY,z:0});
+    const strip=side==='left'?meshWriter():null;if(strip)addMeetingStrip(strip,leafWidth/2,centerGap,base);
 
     const frontZ=base.panelThickness/2+base.detailDepth/2;
     const backZ=-frontZ;
@@ -633,7 +649,7 @@ export function buildClosetDoorLeafMeshData(building, opening) {
     for(const z of [handleZ,-handleZ]){
       addLocalBoxToMesh(hardware,{x:.025,y:.18,z:.028},{x:handleX,y:base.panelCenterY,z});
     }
-    return {panel,hardware};
+    return {panel,hardware,strip};
   };
   return { ...base, centerGap, leafWidth, left:makeLeaf('left'), right:makeLeaf('right') };
 }
@@ -1605,7 +1621,7 @@ export function exportDoorTscn(building, opening, options={}) {
   addRes('StandardMaterial3D',matHardware,['albedo_color = Color(0.58, 0.48, 0.24, 1)','metallic = 0.45','roughness = 0.38']);
 
   if(data.glass)addRes('StandardMaterial3D','Material_DoorGlass',['transparency = 1','albedo_color = Color(0.30, 0.50, 0.58, 0.32)','roughness = 0.12']);
-  const pane=glass=>glass?[{mesh:glass,materialId:'Material_DoorGlass',surfaceName:'Glass'}]:[];
+  const pane=glass=>glass?[{mesh:glass,materialId:'Material_DoorGlass',surfaceName:'Glass'}]:[],meeting=strip=>strip?[{mesh:strip,materialId:matFrame,surfaceName:'Frame'}]:[];
 
   const frameRes=arrayMeshResource(data.frame,matFrame,'DoorFrameMesh','Frame');
   if(frameRes) resources.push(frameRes.text);
@@ -1651,14 +1667,14 @@ export function exportDoorTscn(building, opening, options={}) {
     // Pocket leaves: Slide (and Slide2) move along X; sync_to_physics off as for hinged leaves.
     const leafY=data.height/2,collisionY=data.height/2+data.panelCenterY;interactionY=collisionY;
     slidingLeaves(data,isDouble?2:1).forEach((leaf,i)=>{
-      const node=i?'Slide2':'Slide',panel=meshWriter(),hardware=meshWriter(),glass=data.glass?meshWriter():null,meshId=`DoorLeaf${i?'Right':''}Mesh`,shapeId=`DoorShape${i?'Right':''}`;
-      addSlidingLeaf(panel,hardware,leaf,data,0,glass);
-      const res=multiSurfaceArrayMeshResource([{mesh:panel,materialId:matDoor,surfaceName:'Door'},{mesh:hardware,materialId:matHardware,surfaceName:'Hardware'},...pane(glass)],meshId);if(res)resources.push(res.text);
-      addRes('BoxShape3D',shapeId,[`size = ${v3(leaf.width,data.innerHeight,data.panelThickness)}`]);
+      const node=i?'Slide2':'Slide',panel=meshWriter(),hardware=meshWriter(),glass=data.glass?meshWriter():null,strip=leaf.strip?meshWriter():null,meshId=`DoorLeaf${i?'Right':''}Mesh`,shapeId=`DoorShape${i?'Right':''}`,lap=leaf.strip?leaf.strip+MEETING_LAP:0;
+      addSlidingLeaf(panel,hardware,leaf,data,0,glass,strip);
+      const res=multiSurfaceArrayMeshResource([{mesh:panel,materialId:matDoor,surfaceName:'Door'},{mesh:hardware,materialId:matHardware,surfaceName:'Hardware'},...pane(glass),...meeting(strip)],meshId);if(res)resources.push(res.text);
+      addRes('BoxShape3D',shapeId,[`size = ${v3(leaf.width+lap,data.innerHeight,data.panelThickness)}`]);
       nodes.push(`[node name="${node}" type="Node3D" parent="."]\nposition = ${v3(leaf.x,0,0)}\neditor_description = "Slides along local ${leaf.dir<0?'-':'+'}X by leaf_travel to open."\nmetadata/leaf_travel = ${fmt(leaf.travel)}\nmetadata/slide_direction = ${leaf.dir}`);
       if(res)nodes.push(`[node name="DoorMesh" type="MeshInstance3D" parent="${node}"]\nposition = ${v3(0,leafY,0)}\nmesh = SubResource("${meshId}")${partMeta('door_leaf')}`);
       nodes.push(`[node name="AnimatableBody3D" type="AnimatableBody3D" parent="${node}"]\nsync_to_physics = false\ncollision_layer = ${profile.doorLayer}\ncollision_mask = ${profile.bodyMask}`);
-      nodes.push(`[node name="CollisionShape3D" type="CollisionShape3D" parent="${node}/AnimatableBody3D"]\nposition = ${v3(0,collisionY,0)}\nshape = SubResource("${shapeId}")`);
+      nodes.push(`[node name="CollisionShape3D" type="CollisionShape3D" parent="${node}/AnimatableBody3D"]\nposition = ${v3(lap/2,collisionY,0)}\nshape = SubResource("${shapeId}")`);
     });
   }else if(data.custom){
     const leafRes=arrayMeshResource(data.panel,matDoor,'DoorLeafMesh','Door');if(leafRes)resources.push(leafRes.text);
@@ -1679,7 +1695,7 @@ export function exportDoorTscn(building, opening, options={}) {
     const pair=buildDoubleDoorLeafMeshData(building,opening);
     const leftRes=multiSurfaceArrayMeshResource([
       {mesh:pair.left.panel,materialId:matDoor,surfaceName:'Door'},
-      {mesh:pair.left.hardware,materialId:matHardware,surfaceName:'Hardware'},...pane(pair.left.glass)
+      {mesh:pair.left.hardware,materialId:matHardware,surfaceName:'Hardware'},...pane(pair.left.glass),...meeting(pair.left.strip)
     ],'DoorLeafLeftMesh');
     const rightRes=multiSurfaceArrayMeshResource([
       {mesh:pair.right.panel,materialId:matDoor,surfaceName:'Door'},
@@ -1687,7 +1703,9 @@ export function exportDoorTscn(building, opening, options={}) {
     ],'DoorLeafRightMesh');
     if(leftRes) resources.push(leftRes.text);
     if(rightRes) resources.push(rightRes.text);
-    addRes('BoxShape3D','DoorShapeLeft',[`size = ${v3(pair.leafWidth,pair.innerHeight,pair.panelThickness)}`]);
+    // The left leaf's box takes in its meeting strip: closed doors leave no slit for a ray.
+    const strip=pair.centerGap+MEETING_LAP;
+    addRes('BoxShape3D','DoorShapeLeft',[`size = ${v3(pair.leafWidth+strip,pair.innerHeight,pair.panelThickness)}`]);
     addRes('BoxShape3D','DoorShapeRight',[`size = ${v3(pair.leafWidth,pair.innerHeight,pair.panelThickness)}`]);
 
     const leftHingeX=-pair.innerWidth/2;
@@ -1703,7 +1721,7 @@ export function exportDoorTscn(building, opening, options={}) {
     nodes.push(`[node name="Hinge" type="Node3D" parent="."]\nposition = ${v3(leftHingeX,0,0)}`);
     if(leftRes) nodes.push(`[node name="DoorMesh" type="MeshInstance3D" parent="Hinge"]\nposition = ${v3(leftLeafX,leafY,0)}\nmesh = SubResource("DoorLeafLeftMesh")${partMeta('door_leaf')}`);
     nodes.push(`[node name="AnimatableBody3D" type="AnimatableBody3D" parent="Hinge"]\nsync_to_physics = false\ncollision_layer = ${profile.doorLayer}\ncollision_mask = ${profile.bodyMask}`);
-    nodes.push(`[node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge/AnimatableBody3D"]\nposition = ${v3(leftLeafX,collisionY,0)}\nshape = SubResource("DoorShapeLeft")`);
+    nodes.push(`[node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge/AnimatableBody3D"]\nposition = ${v3(leftLeafX+strip/2,collisionY,0)}\nshape = SubResource("DoorShapeLeft")`);
 
     nodes.push(`[node name="Hinge2" type="Node3D" parent="."]\nposition = ${v3(rightHingeX,0,0)}`);
     if(rightRes) nodes.push(`[node name="DoorMesh" type="MeshInstance3D" parent="Hinge2"]\nposition = ${v3(rightLeafX,leafY,0)}\nmesh = SubResource("DoorLeafRightMesh")${partMeta('door_leaf')}`);

@@ -208,6 +208,8 @@ func _tint_doors(root: Node) -> void:
 		for i in mi.mesh.get_surface_count():
 			var slot := (mi.mesh as ArrayMesh).surface_get_name(i) if mi.mesh is ArrayMesh else ""
 			var key := slot if part.begins_with("elevator_") and ELEVATOR_TINTS.has(slot) else part
+			if part == "door_leaf" and slot == "Frame": # The strip where a pair of leaves meets.
+				key = "door_frame"
 			if mi.get_active_material(i) == null and materials.has(key):
 				mi.set_surface_override_material(i, materials[key])
 

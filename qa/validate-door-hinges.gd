@@ -23,6 +23,14 @@ func settle() -> void:
 	for i in 3:
 		await physics_frame
 
+# The line where the leaves of a closed pair meet: nothing gets through, at 1 mm steps.
+func seam_closed(world: World3D, y: float) -> bool:
+	for i in range(-20, 21):
+		if hit(world, Vector3(i * 0.001, y, 1), Vector3(i * 0.001, y, -1)) == "":
+			return false
+	return true
+
+
 func run_checks() -> void:
 	var scenes: Array = JSON.parse_string(FileAccess.get_file_as_string("res://cases.json"))
 	var leaves := 0
@@ -51,6 +59,8 @@ func run_checks() -> void:
 			for s in slides:
 				leaves += 1
 				check(hit(world, Vector3(s.x, s.y, 1), Vector3(s.x, s.y, -1)) == s.name, "%s closed: %s leaf missing" % [scene, s.name])
+			if slides.size() == 2:
+				check(seam_closed(world, slides[0].y), "%s closed: a slit between the leaves" % scene)
 			for s in slides:
 				(s.node as Node3D).position.x = s.x + s.move
 			await settle()
@@ -69,6 +79,8 @@ func run_checks() -> void:
 			leaves += 1
 			var leaf_x: float = h.x + h.offset
 			check(hit(world, Vector3(leaf_x, h.y, 1), Vector3(leaf_x, h.y, -1)) == h.name, "%s closed: %s leaf missing" % [scene, h.name])
+		if hinges.size() == 2:
+			check(seam_closed(world, hinges[0].y), "%s closed: a slit between the leaves" % scene)
 		for h in hinges:
 			(h.node as Node3D).rotation_degrees.y = 90.0
 		await settle()

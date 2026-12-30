@@ -7,7 +7,7 @@ import { stairOpenings, platformStepBoxes } from './model.js';
 import { handrailSolids, platformStepRails, railingInfill } from './stair-handrails.js';
 import { PICKET_SPACING, RAILING_STYLES, outward, stairSolids } from './stair-layouts.js';
 import { elevatorLayout, elevatorYaw, elevatorFloorRange, elevatorProblem } from './elevators.js';
-import { buildExteriorMeshData, buildProfileMeshData, hasProfileWalls, openingAnchor, floorRectanglesForView, buildDoorMeshData, buildWindowMeshData, storyCeilingRectangles } from './exporter.js';
+import { buildExteriorMeshData, buildProfileMeshData, hasProfileWalls, openingAnchor, floorRectanglesForView, buildDoorMeshData, buildWindowMeshData, storyCeilingRectangles, hingedPair } from './exporter.js';
 import {openingShapeFor,doorLeafCount,isGlazedDoor} from './opening-shapes.js';
 // Every edit rebuilds the whole preview; shaped-wall meshes are the slowest
 // part, so reuse them while a floor's content (ignoring labels) is unchanged.
@@ -254,14 +254,15 @@ export class Preview3D{
         if(isGlazedDoor(o)){
           // The exported leaf itself: its frame, pulls and pane of glass.
           const data=buildDoorMeshData(view,o);
-          for(const [key,look] of [['frame',{color:o.doorStyle==='exterior'?'#574033':'#6f6250',strokeAlpha:0,uniformFog:true}],['panel',{color:o.doorStyle==='exterior'?'#74442b':'#937a58',strokeAlpha:0,uniformFog:true}],['hardware',{color:'#8a8f94',strokeAlpha:0,uniformFog:true,castShadow:false}],['glass',{...GLASS_LOOK,strokeAlpha:0}]]){const vertices=data[key].vertices.map(q=>({x:p.x+dx*q.x+nx*q.z,y:elevation+o.height/2+q.y,z:p.z+dz*q.x+nz*q.z})),faces=[];for(let i=0;i<vertices.length;i+=3)faces.push([i,i+2,i+1]);objs.push({mesh:{vertices,faces},...look});}
+          for(const [key,look] of [['frame',{color:o.doorStyle==='exterior'?'#574033':'#6f6250',strokeAlpha:0,uniformFog:true}],['panel',{color:o.doorStyle==='exterior'?'#74442b':'#937a58',strokeAlpha:0,uniformFog:true}],['hardware',{color:'#8a8f94',strokeAlpha:0,uniformFog:true,castShadow:false}],['strip',{color:o.doorStyle==='exterior'?'#574033':'#6f6250',strokeAlpha:0,uniformFog:true}],['glass',{...GLASS_LOOK,strokeAlpha:0}]]){if(!data[key])continue;const vertices=data[key].vertices.map(q=>({x:p.x+dx*q.x+nx*q.z,y:elevation+o.height/2+q.y,z:p.z+dz*q.x+nz*q.z})),faces=[];for(let i=0;i<vertices.length;i+=3)faces.push([i,i+2,i+1]);objs.push({mesh:{vertices,faces},...look});}
           continue;
         }
         const t=Math.max(.025,view.doorMesh?.panelThickness||.045), fw=Math.max(.05,view.doorMesh?.frameWidth||.09), inner=Math.max(.05,o.width-fw*2);
         const frameColor=o.doorStyle==='exterior'?'#574033':'#6f6250';
         const panelColor=o.doorStyle==='closet'?'#b0a690':o.doorStyle==='exterior'?'#74442b':'#937a58';
         const at=(lx,ly,oz=0)=>({x:p.x+dx*lx+nx*oz, y:elevation+ly, z:p.z+dz*lx+nz*oz});
-        const pair=o.doorStyle!=='closet'&&doorLeafCount(o)===2,gap=Math.min(.025,inner*.04),leaf=(inner-gap)/2;
+        const pair=o.doorStyle!=='closet'&&doorLeafCount(o)===2,{centerGap:gap,leafWidth:leaf}=hingedPair(inner);
+        if(pair)addObj(objs,{x:gap,y:o.height-fw,z:t*.5},at(0,(o.height-fw)/2),{x:0,y:ry,z:0},frameColor,{strokeAlpha:0}); // The meeting strip.
         if(pair)for(const sx of [-1,1])addObj(objs,{x:leaf,y:o.height-fw,z:t},at(sx*(leaf+gap)/2,(o.height-fw)/2),{x:0,y:ry,z:0},panelColor,{strokeAlpha:.4});
         else addObj(objs,{x:inner,y:o.height-fw,z:t},at(0,(o.height-fw)/2),{x:0,y:ry,z:0},panelColor,{strokeAlpha:.4});
         addObj(objs,{x:fw,y:o.height,z:t*.95},at(-(o.width-fw)/2,o.height/2),{x:0,y:ry,z:0},frameColor,{strokeAlpha:.35});

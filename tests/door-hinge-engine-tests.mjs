@@ -26,7 +26,7 @@ try{
   spawnSync(process.env.GODOT_BIN,['--headless','--path',temp,'--import'],{encoding:'utf8',timeout:90000});
   const r=spawnSync(process.env.GODOT_BIN,['--headless','--path',temp,'--script','check.gd'],{encoding:'utf8',timeout:90000,maxBuffer:4000000});
   assert.equal(r.status,0,JSON.stringify({error:r.error?.message,signal:r.signal,stdout:r.stdout,stderr:r.stderr}));assert.doesNotMatch(r.stderr||'',/SCRIPT ERROR|ERROR:/);
-  assert.match(r.stdout,/DOOR HINGE CHECK: 5 doors; 8 leaves; 32 physics rays; 0 failures/);
+  assert.match(r.stdout,/DOOR HINGE CHECK: 5 doors; 8 leaves; 155 physics rays; 0 failures/);
   console.log(r.stdout.trim().split('\n').filter(l=>/DOOR HINGE CHECK/.test(l)).join('\n'));
   // The same doors as exported before the fix (sync_to_physics left at Godot's default) fail: the collision stays shut.
   for(const n of fs.readdirSync(path.join(temp,'assets','doors'))){const f=path.join(temp,'assets','doors',n);fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/\nsync_to_physics = false/g,''));}

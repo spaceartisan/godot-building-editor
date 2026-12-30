@@ -87,7 +87,9 @@ if JOB_FILE and not getattr(unreal, "_building_render_registered", False):
                     if lift and slot in ELEVATOR_TINTS:
                         component.set_material(i, color_material("Tint_" + slot, ELEVATOR_TINTS[slot]))
                     elif part in DOOR_TINTS:
-                        component.set_material(i, color_material("Tint_" + part, DOOR_TINTS[part]))
+                        # The strip where a pair of leaves meets has the frame's material.
+                        key = "door_frame" if part == "door_leaf" and slot == "Frame" else part
+                        component.set_material(i, color_material("Tint_" + key, DOOR_TINTS[key]))
 
     def load_job():
         current = job["jobs"][state["job"]]

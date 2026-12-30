@@ -67,6 +67,221 @@
       }
     },
     {
+      "op": "wallType.add",
+      "id": "bay",
+      "value": {
+        "label": "Glazed entrance bay",
+        "stations": [
+          {
+            "height": 0,
+            "offset": 0,
+            "thickness": 0.3
+          },
+          {
+            "height": 0.72,
+            "offset": 0,
+            "thickness": 0.3
+          },
+          {
+            "height": 0.8,
+            "offset": -0.35,
+            "thickness": 0.3
+          },
+          {
+            "height": 0.9,
+            "offset": -0.4,
+            "thickness": 0.3
+          },
+          {
+            "height": 1,
+            "offset": 0,
+            "thickness": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "op": "wallType.add",
+      "id": "tube",
+      "value": {
+        "label": "Sky bridge tube",
+        "stations": [
+          {
+            "height": 0,
+            "offset": 0,
+            "thickness": 0.3
+          },
+          {
+            "height": 0.12,
+            "offset": -0.26,
+            "thickness": 0.3
+          },
+          {
+            "height": 0.3,
+            "offset": -0.5,
+            "thickness": 0.3
+          },
+          {
+            "height": 0.5,
+            "offset": -0.56,
+            "thickness": 0.3
+          },
+          {
+            "height": 0.7,
+            "offset": -0.5,
+            "thickness": 0.3
+          },
+          {
+            "height": 0.88,
+            "offset": -0.26,
+            "thickness": 0.3
+          },
+          {
+            "height": 1,
+            "offset": 0,
+            "thickness": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "op": "wallType.add",
+      "id": "tube_collar",
+      "value": {
+        "label": "Sky bridge collar",
+        "stations": [
+          {
+            "height": 0,
+            "offset": 0,
+            "thickness": 0.3
+          },
+          {
+            "height": 0.12,
+            "offset": -0.13,
+            "thickness": 0.3
+          },
+          {
+            "height": 0.3,
+            "offset": -0.25,
+            "thickness": 0.3
+          },
+          {
+            "height": 0.5,
+            "offset": -0.28,
+            "thickness": 0.3
+          },
+          {
+            "height": 0.7,
+            "offset": -0.25,
+            "thickness": 0.3
+          },
+          {
+            "height": 0.88,
+            "offset": -0.13,
+            "thickness": 0.3
+          },
+          {
+            "height": 1,
+            "offset": 0,
+            "thickness": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "op": "wallType.add",
+      "id": "skylight",
+      "value": {
+        "label": "Atrium skylight",
+        "stations": [
+          {
+            "height": 0,
+            "offset": 0,
+            "thickness": 0.3
+          },
+          {
+            "height": 0.237,
+            "offset": 0.228,
+            "thickness": 0.3
+          },
+          {
+            "height": 0.461,
+            "offset": 0.899,
+            "thickness": 0.3
+          },
+          {
+            "height": 0.659,
+            "offset": 1.975,
+            "thickness": 0.3
+          },
+          {
+            "height": 0.82,
+            "offset": 3.398,
+            "thickness": 0.3
+          },
+          {
+            "height": 0.936,
+            "offset": 5.088,
+            "thickness": 0.3
+          },
+          {
+            "height": 1,
+            "offset": 6.95,
+            "thickness": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "op": "openingShape.add",
+      "id": "skyglass",
+      "value": {
+        "label": "Skylight pane",
+        "points": [
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 0.951,
+            "y": 0.320457797
+          },
+          {
+            "x": 0.874,
+            "y": 0.603719599
+          },
+          {
+            "x": 0.771,
+            "y": 0.834048641
+          },
+          {
+            "x": 0.649,
+            "y": 1
+          },
+          {
+            "x": 0.351,
+            "y": 1
+          },
+          {
+            "x": 0.229,
+            "y": 0.834048641
+          },
+          {
+            "x": 0.126,
+            "y": 0.603719599
+          },
+          {
+            "x": 0.049,
+            "y": 0.320457797
+          },
+          {
+            "x": 0,
+            "y": 0
+          }
+        ]
+      }
+    },
+    {
       "op": "openingShape.add",
       "id": "arch",
       "value": {
@@ -3258,6 +3473,42 @@
       }
     },
     {
+      "op": "wall.update",
+      "floorId": "floor_1",
+      "id": "ext_4",
+      "value": {
+        "wallTypeId": "bay",
+        "inwardToward": {
+          "x": 0,
+          "z": 10
+        }
+      }
+    },
+    {
+      "op": "wall.update",
+      "floorId": "floor_1",
+      "id": "ext_5",
+      "value": {
+        "wallTypeId": "bay",
+        "inwardToward": {
+          "x": 0,
+          "z": 10
+        }
+      }
+    },
+    {
+      "op": "wall.update",
+      "floorId": "floor_1",
+      "id": "ext_6",
+      "value": {
+        "wallTypeId": "bay",
+        "inwardToward": {
+          "x": 0,
+          "z": 10
+        }
+      }
+    },
+    {
       "op": "wall.add",
       "floorId": "floor_1",
       "id": "rot_1",
@@ -4147,7 +4398,9 @@
         "label": "Shop 1 door",
         "width": 2,
         "height": 2.6,
-        "doorStyle": "exterior"
+        "doorStyle": "sliding",
+        "leaves": 2,
+        "glazed": true
       }
     },
     {
@@ -4212,7 +4465,9 @@
         "label": "Shop 2 door",
         "width": 2,
         "height": 2.6,
-        "doorStyle": "exterior"
+        "doorStyle": "sliding",
+        "leaves": 2,
+        "glazed": true
       }
     },
     {
@@ -4277,7 +4532,9 @@
         "label": "Shop 3 door",
         "width": 2,
         "height": 2.6,
-        "doorStyle": "exterior"
+        "doorStyle": "sliding",
+        "leaves": 2,
+        "glazed": true
       }
     },
     {
@@ -4342,7 +4599,9 @@
         "label": "Shop 4 door",
         "width": 2,
         "height": 2.6,
-        "doorStyle": "exterior"
+        "doorStyle": "sliding",
+        "leaves": 2,
+        "glazed": true
       }
     },
     {
@@ -4407,7 +4666,9 @@
         "label": "Shop 5 door",
         "width": 2,
         "height": 2.6,
-        "doorStyle": "exterior"
+        "doorStyle": "sliding",
+        "leaves": 2,
+        "glazed": true
       }
     },
     {
@@ -4472,7 +4733,9 @@
         "label": "Shop 6 door",
         "width": 2,
         "height": 2.6,
-        "doorStyle": "exterior"
+        "doorStyle": "sliding",
+        "leaves": 2,
+        "glazed": true
       }
     },
     {
@@ -4537,7 +4800,9 @@
         "label": "Shop 7 door",
         "width": 2,
         "height": 2.6,
-        "doorStyle": "exterior"
+        "doorStyle": "sliding",
+        "leaves": 2,
+        "glazed": true
       }
     },
     {
@@ -4602,7 +4867,9 @@
         "label": "Shop 8 door",
         "width": 2,
         "height": 2.6,
-        "doorStyle": "exterior"
+        "doorStyle": "sliding",
+        "leaves": 2,
+        "glazed": true
       }
     },
     {
@@ -4895,7 +5162,118 @@
         "label": "Main entrance",
         "width": 3.2,
         "height": 3,
-        "doorStyle": "exterior"
+        "doorStyle": "sliding",
+        "leaves": 2,
+        "glazed": true,
+        "mainEntrance": true
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "floor_1",
+      "id": "w_bay_front_w",
+      "value": {
+        "type": "window",
+        "wallId": "ext_5",
+        "at": {
+          "x": -2.75,
+          "z": 26
+        },
+        "label": "Bay front glazing",
+        "width": 1.7,
+        "height": 3.9,
+        "sill": 0.3,
+        "windowStyle": "four_pane"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "floor_1",
+      "id": "w_bay_front_e",
+      "value": {
+        "type": "window",
+        "wallId": "ext_5",
+        "at": {
+          "x": 2.75,
+          "z": 26
+        },
+        "label": "Bay front glazing",
+        "width": 1.7,
+        "height": 3.9,
+        "sill": 0.3,
+        "windowStyle": "four_pane"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "floor_1",
+      "id": "w_bay_w_n",
+      "value": {
+        "type": "window",
+        "wallId": "ext_6",
+        "at": {
+          "x": -8.9,
+          "z": 21.1
+        },
+        "label": "Bay glazing",
+        "width": 2.4,
+        "height": 3.9,
+        "sill": 0.3,
+        "windowStyle": "four_pane"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "floor_1",
+      "id": "w_bay_w_s",
+      "value": {
+        "type": "window",
+        "wallId": "ext_6",
+        "at": {
+          "x": -5.1,
+          "z": 24.9
+        },
+        "label": "Bay glazing",
+        "width": 2.4,
+        "height": 3.9,
+        "sill": 0.3,
+        "windowStyle": "four_pane"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "floor_1",
+      "id": "w_bay_e_n",
+      "value": {
+        "type": "window",
+        "wallId": "ext_4",
+        "at": {
+          "x": 8.9,
+          "z": 21.1
+        },
+        "label": "Bay glazing",
+        "width": 2.4,
+        "height": 3.9,
+        "sill": 0.3,
+        "windowStyle": "four_pane"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "floor_1",
+      "id": "w_bay_e_s",
+      "value": {
+        "type": "window",
+        "wallId": "ext_4",
+        "at": {
+          "x": 5.1,
+          "z": 24.9
+        },
+        "label": "Bay glazing",
+        "width": 2.4,
+        "height": 3.9,
+        "sill": 0.3,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -4912,7 +5290,9 @@
         "label": "Bay west door",
         "width": 1.4,
         "height": 2.6,
-        "doorStyle": "exterior"
+        "doorStyle": "sliding",
+        "leaves": 2,
+        "glazed": true
       }
     },
     {
@@ -4929,7 +5309,9 @@
         "label": "Bay east door",
         "width": 1.4,
         "height": 2.6,
-        "doorStyle": "exterior"
+        "doorStyle": "sliding",
+        "leaves": 2,
+        "glazed": true
       }
     },
     {
@@ -4946,7 +5328,9 @@
         "label": "West side entrance",
         "width": 2,
         "height": 2.8,
-        "doorStyle": "exterior"
+        "doorStyle": "sliding",
+        "leaves": 2,
+        "glazed": true
       }
     },
     {
@@ -4963,7 +5347,9 @@
         "label": "East side entrance",
         "width": 2,
         "height": 2.8,
-        "doorStyle": "exterior"
+        "doorStyle": "sliding",
+        "leaves": 2,
+        "glazed": true
       }
     },
     {
@@ -5437,6 +5823,72 @@
       "id": "l2-d_side_e"
     },
     {
+      "op": "opening.update",
+      "floorId": "l2",
+      "id": "l2-w_bay_front_w",
+      "value": {
+        "height": 3.3
+      }
+    },
+    {
+      "op": "opening.update",
+      "floorId": "l2",
+      "id": "l2-w_bay_front_e",
+      "value": {
+        "height": 3.3
+      }
+    },
+    {
+      "op": "opening.update",
+      "floorId": "l2",
+      "id": "l2-w_bay_w_n",
+      "value": {
+        "height": 3.3
+      }
+    },
+    {
+      "op": "opening.update",
+      "floorId": "l2",
+      "id": "l2-w_bay_w_s",
+      "value": {
+        "height": 3.3
+      }
+    },
+    {
+      "op": "opening.update",
+      "floorId": "l2",
+      "id": "l2-w_bay_e_n",
+      "value": {
+        "height": 3.3
+      }
+    },
+    {
+      "op": "opening.update",
+      "floorId": "l2",
+      "id": "l2-w_bay_e_s",
+      "value": {
+        "height": 3.3
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "l2",
+      "id": "w_bay_mid",
+      "value": {
+        "type": "window",
+        "wallId": "l2-ext_5",
+        "at": {
+          "x": 0,
+          "z": 26
+        },
+        "label": "Bay front glazing",
+        "width": 3,
+        "height": 3.3,
+        "sill": 0.3,
+        "windowStyle": "four_pane"
+      }
+    },
+    {
       "op": "region.add",
       "floorId": "l2",
       "id": "r_atrium",
@@ -5557,8 +6009,9 @@
           "z": 6.908394
         },
         "label": "Atrium rail 1",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5575,8 +6028,9 @@
           "z": 8.626587
         },
         "label": "Atrium rail 2",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5593,8 +6047,9 @@
           "z": 10.029485
         },
         "label": "Atrium rail 3",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5611,8 +6066,9 @@
           "z": 11.021484
         },
         "label": "Atrium rail 4",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5629,8 +6085,9 @@
           "z": 11.534981
         },
         "label": "Atrium rail 5",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5647,8 +6104,9 @@
           "z": 11.534981
         },
         "label": "Atrium rail 6",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5665,8 +6123,9 @@
           "z": 11.021484
         },
         "label": "Atrium rail 7",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5683,8 +6142,9 @@
           "z": 10.029485
         },
         "label": "Atrium rail 8",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5701,8 +6161,9 @@
           "z": 8.626587
         },
         "label": "Atrium rail 9",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5719,8 +6180,9 @@
           "z": 6.908394
         },
         "label": "Atrium rail 10",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5737,8 +6199,9 @@
           "z": 4.991999
         },
         "label": "Atrium rail 11",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5755,8 +6218,9 @@
           "z": 3.008001
         },
         "label": "Atrium rail 12",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5773,8 +6237,9 @@
           "z": 1.091606
         },
         "label": "Atrium rail 13",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5791,8 +6256,9 @@
           "z": -0.626587
         },
         "label": "Atrium rail 14",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5809,8 +6275,9 @@
           "z": -2.029485
         },
         "label": "Atrium rail 15",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5827,8 +6294,9 @@
           "z": -3.021484
         },
         "label": "Atrium rail 16",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5845,8 +6313,9 @@
           "z": -3.534981
         },
         "label": "Atrium rail 17",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5863,8 +6332,9 @@
           "z": -3.534981
         },
         "label": "Atrium rail 18",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5881,8 +6351,9 @@
           "z": -3.021484
         },
         "label": "Atrium rail 19",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5899,8 +6370,9 @@
           "z": -2.029485
         },
         "label": "Atrium rail 20",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5917,8 +6389,9 @@
           "z": -0.626587
         },
         "label": "Atrium rail 21",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5935,8 +6408,9 @@
           "z": 1.091606
         },
         "label": "Atrium rail 22",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5953,8 +6427,9 @@
           "z": 3.008001
         },
         "label": "Atrium rail 23",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -5971,8 +6446,9 @@
           "z": 4.991999
         },
         "label": "Atrium rail 24",
-        "style": "picket",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     }
   ]

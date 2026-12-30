@@ -169,15 +169,17 @@ def check_file(path, index):
             for d in doors:
                 c = d.get_actor_location()
                 c = unreal.Vector(c.x, c.y, spot.z + 100)
-                hit, _, who = trace(world, c - across, c + across)
+                hit, at, who = trace(world, c - across, c + across)
                 report["rays"] += 1
                 if not hit or who not in leaves(d):
-                    fail("%s: closed landing door %s does not block its half of the opening (hit %s)" % (landing["label"], _godot(nodes, d), who.get_actor_label() if who else "nothing"))
+                    fail("%s: closed landing door %s does not block its half of the opening (hit %s)" % (landing["label"], _godot(nodes, d), "%s of %s, %.0f cm from the door" % (who.get_actor_label(), who.get_attach_parent_actor().get_actor_label() if who.get_attach_parent_actor() else "nothing", (at - c).length()) if who else "nothing"))
             car.set_actor_location(unreal.Vector(home.x, home.y, spot.z), False, False)
             travel = float(landing["extras"].get("leaf_travel", 0)) * 100
             moved = []
             for leaf, amount in [(d, travel) for d in doors] + [(d, car_travel) for d in leaves(car) if _godot(nodes, d) in ("CarDoorLeft", "CarDoorRight")]:
+                # A property is a live view of the door's position: keep a copy to close it again.
                 rel = leaf.get_editor_property("root_component").get_editor_property("relative_location")
+                rel = unreal.Vector(rel.x, rel.y, rel.z)
                 sign = 1 if rel.x >= 0 else -1
                 leaf.set_actor_relative_location(unreal.Vector(rel.x + sign * amount, rel.y, rel.z), False, False)
                 moved.append((leaf, rel))
@@ -188,6 +190,8 @@ def check_file(path, index):
                 fail("%s: an open door leaf still blocks the way into the car (hit %s)" % (landing["label"], who.get_actor_label()))
             for leaf, rel in moved:
                 leaf.set_actor_relative_location(rel, False, False)
+                if (leaf.get_editor_property("root_component").get_editor_property("relative_location") - rel).length() > 0.1:
+                    fail("%s: %s did not close again after the check" % (landing["label"], leaf.get_actor_label()))
         car.set_actor_location(home, False, False)
     return report
 

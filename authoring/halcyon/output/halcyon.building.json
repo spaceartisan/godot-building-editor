@@ -2682,7 +2682,13 @@
           "direction": "north",
           "style": "steps",
           "steps": 20,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         },
         {
           "id": "st_e_b2",
@@ -2694,12 +2700,18 @@
           "direction": "north",
           "style": "steps",
           "steps": 20,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         },
         {
           "id": "ramp_cars",
           "label": "Car ramp",
-          "x": 20,
+          "x": 6,
           "z": 0,
           "width": 3.5,
           "run": 12,
@@ -3598,7 +3610,13 @@
           "direction": "south",
           "style": "steps",
           "steps": 20,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         },
         {
           "id": "st_e_b1",
@@ -3610,7 +3628,13 @@
           "direction": "south",
           "style": "steps",
           "steps": 20,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         }
       ],
       "slabs": [],
@@ -3748,11 +3772,11 @@
           "id": "ramp_cars-guard-west",
           "label": "Ramp rail west",
           "a": {
-            "x": 13.940000000000001,
+            "x": -0.05999999999999961,
             "z": -1.81
           },
           "b": {
-            "x": 13.940000000000001,
+            "x": -0.05999999999999961,
             "z": 1.81
           },
           "height": 1,
@@ -3762,11 +3786,11 @@
           "id": "ramp_cars-guard-north",
           "label": "Ramp rail north",
           "a": {
-            "x": 13.940000000000001,
+            "x": -0.05999999999999961,
             "z": -1.81
           },
           "b": {
-            "x": 26,
+            "x": 12,
             "z": -1.81
           },
           "height": 1,
@@ -3776,11 +3800,11 @@
           "id": "ramp_cars-guard-south",
           "label": "Ramp rail south",
           "a": {
-            "x": 13.940000000000001,
+            "x": -0.05999999999999961,
             "z": 1.81
           },
           "b": {
-            "x": 26,
+            "x": 12,
             "z": 1.81
           },
           "height": 1,
@@ -3850,7 +3874,9 @@
             "x": 4,
             "z": 26
           },
-          "id": "ext_4"
+          "id": "ext_4",
+          "wallTypeId": "bay",
+          "inwardSide": "right"
         },
         {
           "label": "Podium wall 5",
@@ -3864,7 +3890,9 @@
             "x": -4,
             "z": 26
           },
-          "id": "ext_5"
+          "id": "ext_5",
+          "wallTypeId": "bay",
+          "inwardSide": "right"
         },
         {
           "label": "Podium wall 6",
@@ -3878,7 +3906,9 @@
             "x": -10,
             "z": 20
           },
-          "id": "ext_6"
+          "id": "ext_6",
+          "wallTypeId": "bay",
+          "inwardSide": "right"
         },
         {
           "label": "Podium wall 7",
@@ -4592,11 +4622,13 @@
         },
         {
           "label": "Shop 1 door",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "shopfront",
           "width": 2,
           "height": 2.6,
+          "leaves": 2,
+          "glazed": true,
           "t": 0.0625,
           "id": "d_shop_1"
         },
@@ -4624,11 +4656,13 @@
         },
         {
           "label": "Shop 2 door",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "shopfront",
           "width": 2,
           "height": 2.6,
+          "leaves": 2,
+          "glazed": true,
           "t": 0.1875,
           "id": "d_shop_2"
         },
@@ -4656,11 +4690,13 @@
         },
         {
           "label": "Shop 3 door",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "shopfront",
           "width": 2,
           "height": 2.6,
+          "leaves": 2,
+          "glazed": true,
           "t": 0.3125,
           "id": "d_shop_3"
         },
@@ -4688,11 +4724,13 @@
         },
         {
           "label": "Shop 4 door",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "shopfront",
           "width": 2,
           "height": 2.6,
+          "leaves": 2,
+          "glazed": true,
           "t": 0.4375,
           "id": "d_shop_4"
         },
@@ -4720,11 +4758,13 @@
         },
         {
           "label": "Shop 5 door",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "shopfront",
           "width": 2,
           "height": 2.6,
+          "leaves": 2,
+          "glazed": true,
           "t": 0.5625,
           "id": "d_shop_5"
         },
@@ -4752,11 +4792,13 @@
         },
         {
           "label": "Shop 6 door",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "shopfront",
           "width": 2,
           "height": 2.6,
+          "leaves": 2,
+          "glazed": true,
           "t": 0.6875,
           "id": "d_shop_6"
         },
@@ -4784,11 +4826,13 @@
         },
         {
           "label": "Shop 7 door",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "shopfront",
           "width": 2,
           "height": 2.6,
+          "leaves": 2,
+          "glazed": true,
           "t": 0.8125,
           "id": "d_shop_7"
         },
@@ -4816,11 +4860,13 @@
         },
         {
           "label": "Shop 8 door",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "shopfront",
           "width": 2,
           "height": 2.6,
+          "leaves": 2,
+          "glazed": true,
           "t": 0.9375,
           "id": "d_shop_8"
         },
@@ -4888,51 +4934,128 @@
         },
         {
           "label": "Main entrance",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "ext_5",
           "width": 3.2,
           "height": 3,
+          "leaves": 2,
+          "glazed": true,
+          "mainEntrance": true,
           "t": 0.5,
           "id": "d_main"
         },
         {
+          "label": "Bay front glazing",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "ext_5",
+          "width": 1.7,
+          "height": 3.9,
+          "t": 0.84375,
+          "id": "w_bay_front_w"
+        },
+        {
+          "label": "Bay front glazing",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "ext_5",
+          "width": 1.7,
+          "height": 3.9,
+          "t": 0.15625,
+          "id": "w_bay_front_e"
+        },
+        {
+          "label": "Bay glazing",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "ext_6",
+          "width": 2.4,
+          "height": 3.9,
+          "t": 0.816666667,
+          "id": "w_bay_w_n"
+        },
+        {
+          "label": "Bay glazing",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "ext_6",
+          "width": 2.4,
+          "height": 3.9,
+          "t": 0.183333333,
+          "id": "w_bay_w_s"
+        },
+        {
+          "label": "Bay glazing",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "ext_4",
+          "width": 2.4,
+          "height": 3.9,
+          "t": 0.183333333,
+          "id": "w_bay_e_n"
+        },
+        {
+          "label": "Bay glazing",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "ext_4",
+          "width": 2.4,
+          "height": 3.9,
+          "t": 0.816666667,
+          "id": "w_bay_e_s"
+        },
+        {
           "label": "Bay west door",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "ext_6",
           "width": 1.4,
           "height": 2.6,
+          "leaves": 2,
+          "glazed": true,
           "t": 0.5,
           "id": "d_bay_w"
         },
         {
           "label": "Bay east door",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "ext_4",
           "width": 1.4,
           "height": 2.6,
+          "leaves": 2,
+          "glazed": true,
           "t": 0.5,
           "id": "d_bay_e"
         },
         {
           "label": "West side entrance",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "ext_8",
           "width": 2,
           "height": 2.8,
+          "leaves": 2,
+          "glazed": true,
           "t": 0.5,
           "id": "d_side_w"
         },
         {
           "label": "East side entrance",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "ext_2",
           "width": 2,
           "height": 2.8,
+          "leaves": 2,
+          "glazed": true,
           "t": 0.5,
           "id": "d_side_e"
         },
@@ -5338,6 +5461,158 @@
           "shadows": false,
           "group": "building_lights",
           "id": "light_r_bay"
+        },
+        {
+          "label": "Concourse light",
+          "position": {
+            "x": -22,
+            "y": 4.1,
+            "z": -7
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.94,
+            "b": 0.85
+          },
+          "energy": 1.2,
+          "range": 11,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_floor_1_mall_-22_-7"
+        },
+        {
+          "label": "Concourse light",
+          "position": {
+            "x": -22,
+            "y": 4.1,
+            "z": 10
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.94,
+            "b": 0.85
+          },
+          "energy": 1.2,
+          "range": 11,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_floor_1_mall_-22_10"
+        },
+        {
+          "label": "Concourse light",
+          "position": {
+            "x": -12,
+            "y": 4.1,
+            "z": -7
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.94,
+            "b": 0.85
+          },
+          "energy": 1.2,
+          "range": 11,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_floor_1_mall_-12_-7"
+        },
+        {
+          "label": "Concourse light",
+          "position": {
+            "x": -12,
+            "y": 4.1,
+            "z": 10
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.94,
+            "b": 0.85
+          },
+          "energy": 1.2,
+          "range": 11,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_floor_1_mall_-12_10"
+        },
+        {
+          "label": "Concourse light",
+          "position": {
+            "x": 12,
+            "y": 4.1,
+            "z": -7
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.94,
+            "b": 0.85
+          },
+          "energy": 1.2,
+          "range": 11,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_floor_1_mall_12_-7"
+        },
+        {
+          "label": "Concourse light",
+          "position": {
+            "x": 12,
+            "y": 4.1,
+            "z": 10
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.94,
+            "b": 0.85
+          },
+          "energy": 1.2,
+          "range": 11,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_floor_1_mall_12_10"
+        },
+        {
+          "label": "Concourse light",
+          "position": {
+            "x": 22,
+            "y": 4.1,
+            "z": -7
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.94,
+            "b": 0.85
+          },
+          "energy": 1.2,
+          "range": 11,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_floor_1_mall_22_-7"
+        },
+        {
+          "label": "Concourse light",
+          "position": {
+            "x": 22,
+            "y": 4.1,
+            "z": 10
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.94,
+            "b": 0.85
+          },
+          "energy": 1.2,
+          "range": 11,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_floor_1_mall_22_10"
         }
       ],
       "stairs": [
@@ -5351,7 +5626,13 @@
           "direction": "north",
           "style": "steps",
           "steps": 27,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         },
         {
           "id": "st_e_floor_1",
@@ -5363,7 +5644,13 @@
           "direction": "north",
           "style": "steps",
           "steps": 27,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         }
       ],
       "slabs": [],
@@ -5778,7 +6065,9 @@
             "x": 4,
             "z": 26
           },
-          "id": "l2-ext_4"
+          "id": "l2-ext_4",
+          "wallTypeId": "bay",
+          "inwardSide": "right"
         },
         {
           "label": "Podium wall 5",
@@ -5792,7 +6081,9 @@
             "x": -4,
             "z": 26
           },
-          "id": "l2-ext_5"
+          "id": "l2-ext_5",
+          "wallTypeId": "bay",
+          "inwardSide": "right"
         },
         {
           "label": "Podium wall 6",
@@ -5806,7 +6097,9 @@
             "x": -10,
             "z": 20
           },
-          "id": "l2-ext_6"
+          "id": "l2-ext_6",
+          "wallTypeId": "bay",
+          "inwardSide": "right"
         },
         {
           "label": "Podium wall 7",
@@ -6092,11 +6385,13 @@
       "openings": [
         {
           "label": "Shop 1 door",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "l2-shopfront",
           "width": 2,
           "height": 2.6,
+          "leaves": 2,
+          "glazed": true,
           "t": 0.0625,
           "id": "l2-d_shop_1"
         },
@@ -6124,11 +6419,13 @@
         },
         {
           "label": "Shop 2 door",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "l2-shopfront",
           "width": 2,
           "height": 2.6,
+          "leaves": 2,
+          "glazed": true,
           "t": 0.1875,
           "id": "l2-d_shop_2"
         },
@@ -6156,11 +6453,13 @@
         },
         {
           "label": "Shop 3 door",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "l2-shopfront",
           "width": 2,
           "height": 2.6,
+          "leaves": 2,
+          "glazed": true,
           "t": 0.3125,
           "id": "l2-d_shop_3"
         },
@@ -6188,11 +6487,13 @@
         },
         {
           "label": "Shop 4 door",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "l2-shopfront",
           "width": 2,
           "height": 2.6,
+          "leaves": 2,
+          "glazed": true,
           "t": 0.4375,
           "id": "l2-d_shop_4"
         },
@@ -6220,11 +6521,13 @@
         },
         {
           "label": "Shop 5 door",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "l2-shopfront",
           "width": 2,
           "height": 2.6,
+          "leaves": 2,
+          "glazed": true,
           "t": 0.5625,
           "id": "l2-d_shop_5"
         },
@@ -6252,11 +6555,13 @@
         },
         {
           "label": "Shop 6 door",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "l2-shopfront",
           "width": 2,
           "height": 2.6,
+          "leaves": 2,
+          "glazed": true,
           "t": 0.6875,
           "id": "l2-d_shop_6"
         },
@@ -6284,11 +6589,13 @@
         },
         {
           "label": "Shop 7 door",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "l2-shopfront",
           "width": 2,
           "height": 2.6,
+          "leaves": 2,
+          "glazed": true,
           "t": 0.8125,
           "id": "l2-d_shop_7"
         },
@@ -6316,11 +6623,13 @@
         },
         {
           "label": "Shop 8 door",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "l2-shopfront",
           "width": 2,
           "height": 2.6,
+          "leaves": 2,
+          "glazed": true,
           "t": 0.9375,
           "id": "l2-d_shop_8"
         },
@@ -6385,6 +6694,72 @@
           "height": 2.2,
           "t": 0.104166667,
           "id": "l2-d_core_e_s"
+        },
+        {
+          "label": "Bay front glazing",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "l2-ext_5",
+          "width": 1.7,
+          "height": 3.3,
+          "t": 0.84375,
+          "id": "l2-w_bay_front_w"
+        },
+        {
+          "label": "Bay front glazing",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "l2-ext_5",
+          "width": 1.7,
+          "height": 3.3,
+          "t": 0.15625,
+          "id": "l2-w_bay_front_e"
+        },
+        {
+          "label": "Bay glazing",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "l2-ext_6",
+          "width": 2.4,
+          "height": 3.3,
+          "t": 0.816666667,
+          "id": "l2-w_bay_w_n"
+        },
+        {
+          "label": "Bay glazing",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "l2-ext_6",
+          "width": 2.4,
+          "height": 3.3,
+          "t": 0.183333333,
+          "id": "l2-w_bay_w_s"
+        },
+        {
+          "label": "Bay glazing",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "l2-ext_4",
+          "width": 2.4,
+          "height": 3.3,
+          "t": 0.183333333,
+          "id": "l2-w_bay_e_n"
+        },
+        {
+          "label": "Bay glazing",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "l2-ext_4",
+          "width": 2.4,
+          "height": 3.3,
+          "t": 0.816666667,
+          "id": "l2-w_bay_e_s"
         },
         {
           "label": "West window",
@@ -6539,6 +6914,17 @@
           "height": 2.4,
           "t": 0.2,
           "id": "l2-w_s_34"
+        },
+        {
+          "label": "Bay front glazing",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "l2-ext_5",
+          "width": 3,
+          "height": 3.3,
+          "t": 0.5,
+          "id": "w_bay_mid"
         }
       ],
       "lights": [
@@ -6769,6 +7155,234 @@
           "shadows": false,
           "group": "building_lights",
           "id": "light_l2-r_bay"
+        },
+        {
+          "label": "Concourse light",
+          "position": {
+            "x": -22,
+            "y": 3.6,
+            "z": -7
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.94,
+            "b": 0.85
+          },
+          "energy": 1.2,
+          "range": 11,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_l2_mall_-22_-7"
+        },
+        {
+          "label": "Concourse light",
+          "position": {
+            "x": -22,
+            "y": 3.6,
+            "z": 10
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.94,
+            "b": 0.85
+          },
+          "energy": 1.2,
+          "range": 11,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_l2_mall_-22_10"
+        },
+        {
+          "label": "Concourse light",
+          "position": {
+            "x": -12,
+            "y": 3.6,
+            "z": -7
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.94,
+            "b": 0.85
+          },
+          "energy": 1.2,
+          "range": 11,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_l2_mall_-12_-7"
+        },
+        {
+          "label": "Concourse light",
+          "position": {
+            "x": -12,
+            "y": 3.6,
+            "z": 10
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.94,
+            "b": 0.85
+          },
+          "energy": 1.2,
+          "range": 11,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_l2_mall_-12_10"
+        },
+        {
+          "label": "Concourse light",
+          "position": {
+            "x": 12,
+            "y": 3.6,
+            "z": -7
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.94,
+            "b": 0.85
+          },
+          "energy": 1.2,
+          "range": 11,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_l2_mall_12_-7"
+        },
+        {
+          "label": "Concourse light",
+          "position": {
+            "x": 12,
+            "y": 3.6,
+            "z": 10
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.94,
+            "b": 0.85
+          },
+          "energy": 1.2,
+          "range": 11,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_l2_mall_12_10"
+        },
+        {
+          "label": "Concourse light",
+          "position": {
+            "x": 22,
+            "y": 3.6,
+            "z": -7
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.94,
+            "b": 0.85
+          },
+          "energy": 1.2,
+          "range": 11,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_l2_mall_22_-7"
+        },
+        {
+          "label": "Concourse light",
+          "position": {
+            "x": 22,
+            "y": 3.6,
+            "z": 10
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.94,
+            "b": 0.85
+          },
+          "energy": 1.2,
+          "range": 11,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_l2_mall_22_10"
+        },
+        {
+          "label": "Atrium glow",
+          "position": {
+            "x": -8.8,
+            "y": 2.2,
+            "z": 4
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.8,
+            "b": 0.5
+          },
+          "energy": 1.6,
+          "range": 8,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_l2_atrium_1"
+        },
+        {
+          "label": "Atrium glow",
+          "position": {
+            "x": 8.8,
+            "y": 2.2,
+            "z": 4
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.8,
+            "b": 0.5
+          },
+          "energy": 1.6,
+          "range": 8,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_l2_atrium_2"
+        },
+        {
+          "label": "Atrium glow",
+          "position": {
+            "x": 0,
+            "y": 2.2,
+            "z": -4.8
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.8,
+            "b": 0.5
+          },
+          "energy": 1.6,
+          "range": 8,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_l2_atrium_3"
+        },
+        {
+          "label": "Atrium glow",
+          "position": {
+            "x": 0,
+            "y": 2.2,
+            "z": 12.8
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.8,
+            "b": 0.5
+          },
+          "energy": 1.6,
+          "range": 8,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_l2_atrium_4"
         }
       ],
       "stairs": [
@@ -6782,7 +7396,13 @@
           "direction": "south",
           "style": "steps",
           "steps": 25,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         },
         {
           "id": "st_e_l2",
@@ -6794,7 +7414,13 @@
           "direction": "south",
           "style": "steps",
           "steps": 25,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         }
       ],
       "slabs": [],
@@ -7059,7 +7685,8 @@
             "z": 6.908394
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_1"
         },
         {
@@ -7073,7 +7700,8 @@
             "z": 8.626587
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_2"
         },
         {
@@ -7087,7 +7715,8 @@
             "z": 10.029485
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_3"
         },
         {
@@ -7101,7 +7730,8 @@
             "z": 11.021484
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_4"
         },
         {
@@ -7115,7 +7745,8 @@
             "z": 11.534981
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_5"
         },
         {
@@ -7129,7 +7760,8 @@
             "z": 11.534981
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_6"
         },
         {
@@ -7143,7 +7775,8 @@
             "z": 11.021484
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_7"
         },
         {
@@ -7157,7 +7790,8 @@
             "z": 10.029485
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_8"
         },
         {
@@ -7171,7 +7805,8 @@
             "z": 8.626587
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_9"
         },
         {
@@ -7185,7 +7820,8 @@
             "z": 6.908394
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_10"
         },
         {
@@ -7199,7 +7835,8 @@
             "z": 4.991999
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_11"
         },
         {
@@ -7213,7 +7850,8 @@
             "z": 3.008001
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_12"
         },
         {
@@ -7227,7 +7865,8 @@
             "z": 1.091606
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_13"
         },
         {
@@ -7241,7 +7880,8 @@
             "z": -0.626587
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_14"
         },
         {
@@ -7255,7 +7895,8 @@
             "z": -2.029485
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_15"
         },
         {
@@ -7269,7 +7910,8 @@
             "z": -3.021484
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_16"
         },
         {
@@ -7283,7 +7925,8 @@
             "z": -3.534981
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_17"
         },
         {
@@ -7297,7 +7940,8 @@
             "z": -3.534981
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_18"
         },
         {
@@ -7311,7 +7955,8 @@
             "z": -3.021484
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_19"
         },
         {
@@ -7325,7 +7970,8 @@
             "z": -2.029485
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_20"
         },
         {
@@ -7339,7 +7985,8 @@
             "z": -0.626587
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_21"
         },
         {
@@ -7353,7 +8000,8 @@
             "z": 1.091606
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_22"
         },
         {
@@ -7367,7 +8015,8 @@
             "z": 3.008001
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_23"
         },
         {
@@ -7381,7 +8030,8 @@
             "z": 4.991999
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_atrium_24"
         },
         {
@@ -7813,6 +8463,262 @@
             "z": 12
           },
           "id": "e_x19s"
+        },
+        {
+          "label": "Skylight 1",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": 8.042439,
+            "z": 5.599741
+          },
+          "b": {
+            "x": 6.818051,
+            "z": 8.555676
+          },
+          "wallTypeId": "skylight",
+          "inwardSide": "right",
+          "id": "sky_1"
+        },
+        {
+          "label": "Skylight 2",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": 6.818051,
+            "z": 8.555676
+          },
+          "b": {
+            "x": 4.555676,
+            "z": 10.818051
+          },
+          "wallTypeId": "skylight",
+          "inwardSide": "right",
+          "id": "sky_2"
+        },
+        {
+          "label": "Skylight 3",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": 4.555676,
+            "z": 10.818051
+          },
+          "b": {
+            "x": 1.599741,
+            "z": 12.042439
+          },
+          "wallTypeId": "skylight",
+          "inwardSide": "right",
+          "id": "sky_3"
+        },
+        {
+          "label": "Skylight 4",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": 1.599741,
+            "z": 12.042439
+          },
+          "b": {
+            "x": -1.599741,
+            "z": 12.042439
+          },
+          "wallTypeId": "skylight",
+          "inwardSide": "right",
+          "id": "sky_4"
+        },
+        {
+          "label": "Skylight 5",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -1.599741,
+            "z": 12.042439
+          },
+          "b": {
+            "x": -4.555676,
+            "z": 10.818051
+          },
+          "wallTypeId": "skylight",
+          "inwardSide": "right",
+          "id": "sky_5"
+        },
+        {
+          "label": "Skylight 6",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -4.555676,
+            "z": 10.818051
+          },
+          "b": {
+            "x": -6.818051,
+            "z": 8.555676
+          },
+          "wallTypeId": "skylight",
+          "inwardSide": "right",
+          "id": "sky_6"
+        },
+        {
+          "label": "Skylight 7",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -6.818051,
+            "z": 8.555676
+          },
+          "b": {
+            "x": -8.042439,
+            "z": 5.599741
+          },
+          "wallTypeId": "skylight",
+          "inwardSide": "right",
+          "id": "sky_7"
+        },
+        {
+          "label": "Skylight 8",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -8.042439,
+            "z": 5.599741
+          },
+          "b": {
+            "x": -8.042439,
+            "z": 2.400259
+          },
+          "wallTypeId": "skylight",
+          "inwardSide": "right",
+          "id": "sky_8"
+        },
+        {
+          "label": "Skylight 9",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -8.042439,
+            "z": 2.400259
+          },
+          "b": {
+            "x": -6.818051,
+            "z": -0.555676
+          },
+          "wallTypeId": "skylight",
+          "inwardSide": "right",
+          "id": "sky_9"
+        },
+        {
+          "label": "Skylight 10",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -6.818051,
+            "z": -0.555676
+          },
+          "b": {
+            "x": -4.555676,
+            "z": -2.818051
+          },
+          "wallTypeId": "skylight",
+          "inwardSide": "right",
+          "id": "sky_10"
+        },
+        {
+          "label": "Skylight 11",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -4.555676,
+            "z": -2.818051
+          },
+          "b": {
+            "x": -1.599741,
+            "z": -4.042439
+          },
+          "wallTypeId": "skylight",
+          "inwardSide": "right",
+          "id": "sky_11"
+        },
+        {
+          "label": "Skylight 12",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -1.599741,
+            "z": -4.042439
+          },
+          "b": {
+            "x": 1.599741,
+            "z": -4.042439
+          },
+          "wallTypeId": "skylight",
+          "inwardSide": "right",
+          "id": "sky_12"
+        },
+        {
+          "label": "Skylight 13",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": 1.599741,
+            "z": -4.042439
+          },
+          "b": {
+            "x": 4.555676,
+            "z": -2.818051
+          },
+          "wallTypeId": "skylight",
+          "inwardSide": "right",
+          "id": "sky_13"
+        },
+        {
+          "label": "Skylight 14",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": 4.555676,
+            "z": -2.818051
+          },
+          "b": {
+            "x": 6.818051,
+            "z": -0.555676
+          },
+          "wallTypeId": "skylight",
+          "inwardSide": "right",
+          "id": "sky_14"
+        },
+        {
+          "label": "Skylight 15",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": 6.818051,
+            "z": -0.555676
+          },
+          "b": {
+            "x": 8.042439,
+            "z": 2.400259
+          },
+          "wallTypeId": "skylight",
+          "inwardSide": "right",
+          "id": "sky_15"
+        },
+        {
+          "label": "Skylight 16",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": 8.042439,
+            "z": 2.400259
+          },
+          "b": {
+            "x": 8.042439,
+            "z": 5.599741
+          },
+          "wallTypeId": "skylight",
+          "inwardSide": "right",
+          "id": "sky_16"
         }
       ],
       "openings": [
@@ -7898,155 +8804,155 @@
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.15,
           "id": "w_w_n31"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.85,
           "id": "w_w_s31"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.35,
           "id": "w_w_n27"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.65,
           "id": "w_w_s27"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.625,
           "id": "w_w_n21.5"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.375,
           "id": "w_w_s21.5"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "w_w_n16.5"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "w_w_s16.5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "w_w_e-9"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.291666667,
           "id": "w_w_e-5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.708333333,
           "id": "w_w_e5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "w_w_e9"
         },
         {
           "label": "West outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "w_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "w_w_w-9"
         },
         {
           "label": "West outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "w_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "w_w_w9"
         },
@@ -8142,155 +9048,155 @@
         },
         {
           "label": "East north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "e_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.15,
           "id": "e_w_n31"
         },
         {
           "label": "East south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "e_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.85,
           "id": "e_w_s31"
         },
         {
           "label": "East north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "e_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.35,
           "id": "e_w_n27"
         },
         {
           "label": "East south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "e_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.65,
           "id": "e_w_s27"
         },
         {
           "label": "East north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "e_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.625,
           "id": "e_w_n21.5"
         },
         {
           "label": "East south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "e_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.375,
           "id": "e_w_s21.5"
         },
         {
           "label": "East north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "e_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "e_w_n16.5"
         },
         {
           "label": "East south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "e_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "e_w_s16.5"
         },
         {
           "label": "East inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "e_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "e_w_e-9"
         },
         {
           "label": "East inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "e_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.291666667,
           "id": "e_w_e-5"
         },
         {
           "label": "East inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "e_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.708333333,
           "id": "e_w_e5"
         },
         {
           "label": "East inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "e_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "e_w_e9"
         },
         {
           "label": "East outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "e_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "e_w_w-9"
         },
         {
           "label": "East outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "e_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "e_w_w9"
         },
@@ -8303,6 +9209,198 @@
           "height": 2.4,
           "t": 0.5,
           "id": "e_d_end"
+        },
+        {
+          "label": "Skylight pane 1",
+          "sill": 0.758,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "sky_1",
+          "width": 2.751,
+          "height": 2.237,
+          "shapeId": "skyglass",
+          "t": 0.499999856,
+          "id": "w_sky_1"
+        },
+        {
+          "label": "Skylight pane 2",
+          "sill": 0.758,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "sky_2",
+          "width": 2.751,
+          "height": 2.237,
+          "shapeId": "skyglass",
+          "t": 0.5,
+          "id": "w_sky_2"
+        },
+        {
+          "label": "Skylight pane 3",
+          "sill": 0.758,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "sky_3",
+          "width": 2.751,
+          "height": 2.237,
+          "shapeId": "skyglass",
+          "t": 0.500000144,
+          "id": "w_sky_3"
+        },
+        {
+          "label": "Skylight pane 4",
+          "sill": 0.758,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "sky_4",
+          "width": 2.751,
+          "height": 2.237,
+          "shapeId": "skyglass",
+          "t": 0.5,
+          "id": "w_sky_4"
+        },
+        {
+          "label": "Skylight pane 5",
+          "sill": 0.758,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "sky_5",
+          "width": 2.751,
+          "height": 2.237,
+          "shapeId": "skyglass",
+          "t": 0.499999856,
+          "id": "w_sky_5"
+        },
+        {
+          "label": "Skylight pane 6",
+          "sill": 0.758,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "sky_6",
+          "width": 2.751,
+          "height": 2.237,
+          "shapeId": "skyglass",
+          "t": 0.5,
+          "id": "w_sky_6"
+        },
+        {
+          "label": "Skylight pane 7",
+          "sill": 0.758,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "sky_7",
+          "width": 2.751,
+          "height": 2.237,
+          "shapeId": "skyglass",
+          "t": 0.500000144,
+          "id": "w_sky_7"
+        },
+        {
+          "label": "Skylight pane 8",
+          "sill": 0.758,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "sky_8",
+          "width": 2.751,
+          "height": 2.237,
+          "shapeId": "skyglass",
+          "t": 0.5,
+          "id": "w_sky_8"
+        },
+        {
+          "label": "Skylight pane 9",
+          "sill": 0.758,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "sky_9",
+          "width": 2.751,
+          "height": 2.237,
+          "shapeId": "skyglass",
+          "t": 0.499999856,
+          "id": "w_sky_9"
+        },
+        {
+          "label": "Skylight pane 10",
+          "sill": 0.758,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "sky_10",
+          "width": 2.751,
+          "height": 2.237,
+          "shapeId": "skyglass",
+          "t": 0.5,
+          "id": "w_sky_10"
+        },
+        {
+          "label": "Skylight pane 11",
+          "sill": 0.758,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "sky_11",
+          "width": 2.751,
+          "height": 2.237,
+          "shapeId": "skyglass",
+          "t": 0.500000144,
+          "id": "w_sky_11"
+        },
+        {
+          "label": "Skylight pane 12",
+          "sill": 0.758,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "sky_12",
+          "width": 2.751,
+          "height": 2.237,
+          "shapeId": "skyglass",
+          "t": 0.5,
+          "id": "w_sky_12"
+        },
+        {
+          "label": "Skylight pane 13",
+          "sill": 0.758,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "sky_13",
+          "width": 2.751,
+          "height": 2.237,
+          "shapeId": "skyglass",
+          "t": 0.499999856,
+          "id": "w_sky_13"
+        },
+        {
+          "label": "Skylight pane 14",
+          "sill": 0.758,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "sky_14",
+          "width": 2.751,
+          "height": 2.237,
+          "shapeId": "skyglass",
+          "t": 0.5,
+          "id": "w_sky_14"
+        },
+        {
+          "label": "Skylight pane 15",
+          "sill": 0.758,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "sky_15",
+          "width": 2.751,
+          "height": 2.237,
+          "shapeId": "skyglass",
+          "t": 0.500000144,
+          "id": "w_sky_15"
+        },
+        {
+          "label": "Skylight pane 16",
+          "sill": 0.758,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "sky_16",
+          "width": 2.751,
+          "height": 2.237,
+          "shapeId": "skyglass",
+          "t": 0.5,
+          "id": "w_sky_16"
         }
       ],
       "lights": [
@@ -8423,7 +9521,7 @@
         {
           "label": "West lobby light",
           "position": {
-            "x": -26.5,
+            "x": -25.3,
             "y": 2.8000000000000003,
             "z": 0
           },
@@ -8594,7 +9692,7 @@
         {
           "label": "East lobby light",
           "position": {
-            "x": 26.5,
+            "x": 25.3,
             "y": 2.8000000000000003,
             "z": 0
           },
@@ -8875,6 +9973,82 @@
           "shadows": false,
           "group": "building_lights",
           "id": "light_terrace_30_14"
+        },
+        {
+          "label": "Atrium glow",
+          "position": {
+            "x": -8.8,
+            "y": 0.5,
+            "z": 4
+          },
+          "color": {
+            "a": 1,
+            "r": 0.5,
+            "g": 0.75,
+            "b": 1
+          },
+          "energy": 1.6,
+          "range": 8,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_l3_atrium_1"
+        },
+        {
+          "label": "Atrium glow",
+          "position": {
+            "x": 8.8,
+            "y": 0.5,
+            "z": 4
+          },
+          "color": {
+            "a": 1,
+            "r": 0.5,
+            "g": 0.75,
+            "b": 1
+          },
+          "energy": 1.6,
+          "range": 8,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_l3_atrium_2"
+        },
+        {
+          "label": "Atrium glow",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "z": -4.8
+          },
+          "color": {
+            "a": 1,
+            "r": 0.5,
+            "g": 0.75,
+            "b": 1
+          },
+          "energy": 1.6,
+          "range": 8,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_l3_atrium_3"
+        },
+        {
+          "label": "Atrium glow",
+          "position": {
+            "x": 0,
+            "y": 0.5,
+            "z": 12.8
+          },
+          "color": {
+            "a": 1,
+            "r": 0.5,
+            "g": 0.75,
+            "b": 1
+          },
+          "energy": 1.6,
+          "range": 8,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_l3_atrium_4"
         }
       ],
       "stairs": [
@@ -8888,7 +10062,13 @@
           "direction": "north",
           "style": "steps",
           "steps": 20,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         },
         {
           "id": "st_e_l3",
@@ -8900,7 +10080,13 @@
           "direction": "north",
           "style": "steps",
           "steps": 20,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         }
       ],
       "slabs": [
@@ -9103,6 +10289,82 @@
           "maxZ": 20,
           "kind": "courtyard",
           "effect": "label"
+        },
+        {
+          "id": "r_skylight_void",
+          "label": "Skylight void",
+          "minX": -8.042439,
+          "maxX": 8.042439,
+          "minZ": -4.042439,
+          "maxZ": 12.042439,
+          "kind": "room",
+          "effect": "void",
+          "polygon": [
+            {
+              "x": 8.042439,
+              "z": 5.599741
+            },
+            {
+              "x": 6.818051,
+              "z": 8.555676
+            },
+            {
+              "x": 4.555676,
+              "z": 10.818051
+            },
+            {
+              "x": 1.599741,
+              "z": 12.042439
+            },
+            {
+              "x": -1.599741,
+              "z": 12.042439
+            },
+            {
+              "x": -4.555676,
+              "z": 10.818051
+            },
+            {
+              "x": -6.818051,
+              "z": 8.555676
+            },
+            {
+              "x": -8.042439,
+              "z": 5.599741
+            },
+            {
+              "x": -8.042439,
+              "z": 2.400259
+            },
+            {
+              "x": -6.818051,
+              "z": -0.555676
+            },
+            {
+              "x": -4.555676,
+              "z": -2.818051
+            },
+            {
+              "x": -1.599741,
+              "z": -4.042439
+            },
+            {
+              "x": 1.599741,
+              "z": -4.042439
+            },
+            {
+              "x": 4.555676,
+              "z": -2.818051
+            },
+            {
+              "x": 6.818051,
+              "z": -0.555676
+            },
+            {
+              "x": 8.042439,
+              "z": 2.400259
+            }
+          ]
         }
       ],
       "platforms": [],
@@ -9118,7 +10380,8 @@
             "z": -20
           },
           "height": 1.1,
-          "style": "cross_brace",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_terrace_1"
         },
         {
@@ -9132,7 +10395,8 @@
             "z": 20
           },
           "height": 1.1,
-          "style": "cross_brace",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_terrace_2"
         },
         {
@@ -9146,7 +10410,8 @@
             "z": 20
           },
           "height": 1.1,
-          "style": "cross_brace",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_terrace_3"
         },
         {
@@ -9160,7 +10425,8 @@
             "z": -20
           },
           "height": 1.1,
-          "style": "cross_brace",
+          "style": "glass",
+          "topRailSurface": true,
           "id": "rail_terrace_4"
         },
         {
@@ -9705,155 +10971,155 @@
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.15,
           "id": "l4-w_w_n31"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.85,
           "id": "l4-w_w_s31"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.35,
           "id": "l4-w_w_n27"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.65,
           "id": "l4-w_w_s27"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.625,
           "id": "l4-w_w_n21.5"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.375,
           "id": "l4-w_w_s21.5"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l4-w_w_n16.5"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l4-w_w_s16.5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l4-w_w_e-9"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.291666667,
           "id": "l4-w_w_e-5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.708333333,
           "id": "l4-w_w_e5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l4-w_w_e9"
         },
         {
           "label": "West outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-w_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l4-w_w_w-9"
         },
         {
           "label": "West outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-w_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l4-w_w_w9"
         },
@@ -9939,155 +11205,155 @@
         },
         {
           "label": "East north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-e_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.15,
           "id": "l4-e_w_n31"
         },
         {
           "label": "East south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-e_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.85,
           "id": "l4-e_w_s31"
         },
         {
           "label": "East north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-e_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.35,
           "id": "l4-e_w_n27"
         },
         {
           "label": "East south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-e_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.65,
           "id": "l4-e_w_s27"
         },
         {
           "label": "East north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-e_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.625,
           "id": "l4-e_w_n21.5"
         },
         {
           "label": "East south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-e_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.375,
           "id": "l4-e_w_s21.5"
         },
         {
           "label": "East north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-e_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l4-e_w_n16.5"
         },
         {
           "label": "East south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-e_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l4-e_w_s16.5"
         },
         {
           "label": "East inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-e_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l4-e_w_e-9"
         },
         {
           "label": "East inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-e_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.291666667,
           "id": "l4-e_w_e-5"
         },
         {
           "label": "East inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-e_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.708333333,
           "id": "l4-e_w_e5"
         },
         {
           "label": "East inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-e_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l4-e_w_e9"
         },
         {
           "label": "East outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-e_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l4-e_w_w-9"
         },
         {
           "label": "East outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l4-e_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l4-e_w_w9"
         },
@@ -10232,7 +11498,7 @@
         {
           "label": "West lobby light",
           "position": {
-            "x": -26.5,
+            "x": -25.3,
             "y": 2.8000000000000003,
             "z": 0
           },
@@ -10403,7 +11669,7 @@
         {
           "label": "East lobby light",
           "position": {
-            "x": 26.5,
+            "x": 25.3,
             "y": 2.8000000000000003,
             "z": 0
           },
@@ -10469,7 +11735,13 @@
           "direction": "south",
           "style": "steps",
           "steps": 20,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         },
         {
           "id": "st_e_l4",
@@ -10481,7 +11753,13 @@
           "direction": "south",
           "style": "steps",
           "steps": 20,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         }
       ],
       "slabs": [],
@@ -11182,155 +12460,155 @@
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.15,
           "id": "l5-w_w_n31"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.85,
           "id": "l5-w_w_s31"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.35,
           "id": "l5-w_w_n27"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.65,
           "id": "l5-w_w_s27"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.625,
           "id": "l5-w_w_n21.5"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.375,
           "id": "l5-w_w_s21.5"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l5-w_w_n16.5"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l5-w_w_s16.5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l5-w_w_e-9"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.291666667,
           "id": "l5-w_w_e-5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.708333333,
           "id": "l5-w_w_e5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l5-w_w_e9"
         },
         {
           "label": "West outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-w_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l5-w_w_w-9"
         },
         {
           "label": "West outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-w_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l5-w_w_w9"
         },
@@ -11416,155 +12694,155 @@
         },
         {
           "label": "East north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-e_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.15,
           "id": "l5-e_w_n31"
         },
         {
           "label": "East south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-e_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.85,
           "id": "l5-e_w_s31"
         },
         {
           "label": "East north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-e_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.35,
           "id": "l5-e_w_n27"
         },
         {
           "label": "East south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-e_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.65,
           "id": "l5-e_w_s27"
         },
         {
           "label": "East north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-e_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.625,
           "id": "l5-e_w_n21.5"
         },
         {
           "label": "East south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-e_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.375,
           "id": "l5-e_w_s21.5"
         },
         {
           "label": "East north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-e_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l5-e_w_n16.5"
         },
         {
           "label": "East south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-e_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l5-e_w_s16.5"
         },
         {
           "label": "East inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-e_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l5-e_w_e-9"
         },
         {
           "label": "East inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-e_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.291666667,
           "id": "l5-e_w_e-5"
         },
         {
           "label": "East inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-e_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.708333333,
           "id": "l5-e_w_e5"
         },
         {
           "label": "East inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-e_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l5-e_w_e9"
         },
         {
           "label": "East outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-e_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l5-e_w_w-9"
         },
         {
           "label": "East outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l5-e_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l5-e_w_w9"
         },
@@ -11709,7 +12987,7 @@
         {
           "label": "West lobby light",
           "position": {
-            "x": -26.5,
+            "x": -25.3,
             "y": 2.8000000000000003,
             "z": 0
           },
@@ -11880,7 +13158,7 @@
         {
           "label": "East lobby light",
           "position": {
-            "x": 26.5,
+            "x": 25.3,
             "y": 2.8000000000000003,
             "z": 0
           },
@@ -11946,7 +13224,13 @@
           "direction": "north",
           "style": "steps",
           "steps": 20,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         },
         {
           "id": "st_e_l5",
@@ -11958,7 +13242,13 @@
           "direction": "north",
           "style": "steps",
           "steps": 20,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         }
       ],
       "slabs": [],
@@ -12660,7 +13950,7 @@
           "id": "l6-e_x19s"
         },
         {
-          "label": "Sky bridge north",
+          "label": "Sky bridge north west stub",
           "role": "exterior",
           "height": null,
           "a": {
@@ -12668,24 +13958,148 @@
             "z": -2
           },
           "b": {
+            "x": -13.5,
+            "z": -2
+          },
+          "id": "bridge_n_stub_w"
+        },
+        {
+          "label": "Sky bridge north west collar",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -13.5,
+            "z": -2
+          },
+          "b": {
+            "x": -13,
+            "z": -2
+          },
+          "wallTypeId": "tube_collar",
+          "inwardSide": "right",
+          "id": "bridge_n_collar_w"
+        },
+        {
+          "label": "Sky bridge north",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -13,
+            "z": -2
+          },
+          "b": {
+            "x": 13,
+            "z": -2
+          },
+          "wallTypeId": "tube",
+          "inwardSide": "right",
+          "id": "bridge_n"
+        },
+        {
+          "label": "Sky bridge north east collar",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": 13,
+            "z": -2
+          },
+          "b": {
+            "x": 13.5,
+            "z": -2
+          },
+          "wallTypeId": "tube_collar",
+          "inwardSide": "right",
+          "id": "bridge_n_collar_e"
+        },
+        {
+          "label": "Sky bridge north east stub",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": 13.5,
+            "z": -2
+          },
+          "b": {
             "x": 14,
             "z": -2
           },
-          "id": "bridge_n"
+          "id": "bridge_n_stub_e"
+        },
+        {
+          "label": "Sky bridge south west stub",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -13.5,
+            "z": 2
+          },
+          "b": {
+            "x": -14,
+            "z": 2
+          },
+          "id": "bridge_s_stub_w"
+        },
+        {
+          "label": "Sky bridge south west collar",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -13,
+            "z": 2
+          },
+          "b": {
+            "x": -13.5,
+            "z": 2
+          },
+          "wallTypeId": "tube_collar",
+          "inwardSide": "right",
+          "id": "bridge_s_collar_w"
         },
         {
           "label": "Sky bridge south",
           "role": "exterior",
           "height": null,
           "a": {
+            "x": 13,
+            "z": 2
+          },
+          "b": {
+            "x": -13,
+            "z": 2
+          },
+          "wallTypeId": "tube",
+          "inwardSide": "right",
+          "id": "bridge_s"
+        },
+        {
+          "label": "Sky bridge south east collar",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": 13.5,
+            "z": 2
+          },
+          "b": {
+            "x": 13,
+            "z": 2
+          },
+          "wallTypeId": "tube_collar",
+          "inwardSide": "right",
+          "id": "bridge_s_collar_e"
+        },
+        {
+          "label": "Sky bridge south east stub",
+          "role": "exterior",
+          "height": null,
+          "a": {
             "x": 14,
             "z": 2
           },
           "b": {
-            "x": -14,
+            "x": 13.5,
             "z": 2
           },
-          "id": "bridge_s"
+          "id": "bridge_s_stub_e"
         }
       ],
       "openings": [
@@ -12771,155 +14185,155 @@
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.15,
           "id": "l6-w_w_n31"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.85,
           "id": "l6-w_w_s31"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.35,
           "id": "l6-w_w_n27"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.65,
           "id": "l6-w_w_s27"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.625,
           "id": "l6-w_w_n21.5"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.375,
           "id": "l6-w_w_s21.5"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l6-w_w_n16.5"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l6-w_w_s16.5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.3,
           "id": "l6-w_w_e-9"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.700000001,
           "id": "l6-w_w_e-5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-w_ext_2_south",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.299999999,
           "id": "l6-w_w_e5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-w_ext_2_south",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.7,
           "id": "l6-w_w_e9"
         },
         {
           "label": "West outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-w_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l6-w_w_w-9"
         },
         {
           "label": "West outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-w_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l6-w_w_w9"
         },
@@ -13015,155 +14429,155 @@
         },
         {
           "label": "East north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-e_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.15,
           "id": "l6-e_w_n31"
         },
         {
           "label": "East south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-e_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.85,
           "id": "l6-e_w_s31"
         },
         {
           "label": "East north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-e_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.35,
           "id": "l6-e_w_n27"
         },
         {
           "label": "East south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-e_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.65,
           "id": "l6-e_w_s27"
         },
         {
           "label": "East north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-e_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.625,
           "id": "l6-e_w_n21.5"
         },
         {
           "label": "East south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-e_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.375,
           "id": "l6-e_w_s21.5"
         },
         {
           "label": "East north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-e_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l6-e_w_n16.5"
         },
         {
           "label": "East south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-e_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l6-e_w_s16.5"
         },
         {
           "label": "East inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-e_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.3,
           "id": "l6-e_w_e-9"
         },
         {
           "label": "East inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-e_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.700000001,
           "id": "l6-e_w_e-5"
         },
         {
           "label": "East inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-e_ext_2_south",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.299999999,
           "id": "l6-e_w_e5"
         },
         {
           "label": "East inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-e_ext_2_south",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.7,
           "id": "l6-e_w_e9"
         },
         {
           "label": "East outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-e_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l6-e_w_w-9"
         },
         {
           "label": "East outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l6-e_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l6-e_w_w9"
         },
@@ -13179,113 +14593,113 @@
         },
         {
           "label": "Bridge glazing north",
-          "sill": 0.3,
-          "windowStyle": "plain",
+          "sill": 0.35,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "bridge_n",
-          "width": 3.6,
-          "height": 2.4,
-          "t": 0.142857143,
-          "id": "w_bridge_n-10"
+          "width": 4.7,
+          "height": 2.5,
+          "t": 0.107692308,
+          "id": "w_bridge_n-10.2"
         },
         {
           "label": "Bridge glazing south",
-          "sill": 0.3,
-          "windowStyle": "plain",
+          "sill": 0.35,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "bridge_s",
-          "width": 3.6,
-          "height": 2.4,
-          "t": 0.857142857,
-          "id": "w_bridge_s-10"
+          "width": 4.7,
+          "height": 2.5,
+          "t": 0.892307692,
+          "id": "w_bridge_s-10.2"
         },
         {
           "label": "Bridge glazing north",
-          "sill": 0.3,
-          "windowStyle": "plain",
+          "sill": 0.35,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "bridge_n",
-          "width": 3.6,
-          "height": 2.4,
-          "t": 0.32142857099999994,
-          "id": "w_bridge_n-5"
+          "width": 4.7,
+          "height": 2.5,
+          "t": 0.303846154,
+          "id": "w_bridge_n-5.1"
         },
         {
           "label": "Bridge glazing south",
-          "sill": 0.3,
-          "windowStyle": "plain",
+          "sill": 0.35,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "bridge_s",
-          "width": 3.6,
-          "height": 2.4,
-          "t": 0.678571429,
-          "id": "w_bridge_s-5"
+          "width": 4.7,
+          "height": 2.5,
+          "t": 0.6961538459999999,
+          "id": "w_bridge_s-5.1"
         },
         {
           "label": "Bridge glazing north",
-          "sill": 0.3,
-          "windowStyle": "plain",
+          "sill": 0.35,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "bridge_n",
-          "width": 3.6,
-          "height": 2.4,
+          "width": 4.7,
+          "height": 2.5,
           "t": 0.5,
           "id": "w_bridge_n0"
         },
         {
           "label": "Bridge glazing south",
-          "sill": 0.3,
-          "windowStyle": "plain",
+          "sill": 0.35,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "bridge_s",
-          "width": 3.6,
-          "height": 2.4,
+          "width": 4.7,
+          "height": 2.5,
           "t": 0.5,
           "id": "w_bridge_s0"
         },
         {
           "label": "Bridge glazing north",
-          "sill": 0.3,
-          "windowStyle": "plain",
+          "sill": 0.35,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "bridge_n",
-          "width": 3.6,
-          "height": 2.4,
-          "t": 0.678571429,
-          "id": "w_bridge_n5"
+          "width": 4.7,
+          "height": 2.5,
+          "t": 0.6961538459999999,
+          "id": "w_bridge_n5.1"
         },
         {
           "label": "Bridge glazing south",
-          "sill": 0.3,
-          "windowStyle": "plain",
+          "sill": 0.35,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "bridge_s",
-          "width": 3.6,
-          "height": 2.4,
-          "t": 0.32142857099999994,
-          "id": "w_bridge_s5"
+          "width": 4.7,
+          "height": 2.5,
+          "t": 0.303846154,
+          "id": "w_bridge_s5.1"
         },
         {
           "label": "Bridge glazing north",
-          "sill": 0.3,
-          "windowStyle": "plain",
+          "sill": 0.35,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "bridge_n",
-          "width": 3.6,
-          "height": 2.4,
-          "t": 0.857142857,
-          "id": "w_bridge_n10"
+          "width": 4.7,
+          "height": 2.5,
+          "t": 0.892307692,
+          "id": "w_bridge_n10.2"
         },
         {
           "label": "Bridge glazing south",
-          "sill": 0.3,
-          "windowStyle": "plain",
+          "sill": 0.35,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "bridge_s",
-          "width": 3.6,
-          "height": 2.4,
-          "t": 0.142857143,
-          "id": "w_bridge_s10"
+          "width": 4.7,
+          "height": 2.5,
+          "t": 0.107692308,
+          "id": "w_bridge_s10.2"
         }
       ],
       "lights": [
@@ -13406,7 +14820,7 @@
         {
           "label": "West lobby light",
           "position": {
-            "x": -26.5,
+            "x": -25.3,
             "y": 2.8000000000000003,
             "z": 0
           },
@@ -13577,7 +14991,7 @@
         {
           "label": "East lobby light",
           "position": {
-            "x": 26.5,
+            "x": 25.3,
             "y": 2.8000000000000003,
             "z": 0
           },
@@ -13700,7 +15114,13 @@
           "direction": "south",
           "style": "steps",
           "steps": 20,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         },
         {
           "id": "st_e_l6",
@@ -13712,7 +15132,13 @@
           "direction": "south",
           "style": "steps",
           "steps": 20,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         }
       ],
       "slabs": [],
@@ -14435,155 +15861,155 @@
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.15,
           "id": "l7-w_w_n31"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.85,
           "id": "l7-w_w_s31"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.35,
           "id": "l7-w_w_n27"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.65,
           "id": "l7-w_w_s27"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.625,
           "id": "l7-w_w_n21.5"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.375,
           "id": "l7-w_w_s21.5"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l7-w_w_n16.5"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l7-w_w_s16.5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l7-w_w_e-9"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.291666667,
           "id": "l7-w_w_e-5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.708333333,
           "id": "l7-w_w_e5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l7-w_w_e9"
         },
         {
           "label": "West outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-w_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l7-w_w_w-9"
         },
         {
           "label": "West outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-w_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l7-w_w_w9"
         },
@@ -14669,155 +16095,155 @@
         },
         {
           "label": "East north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-e_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.15,
           "id": "l7-e_w_n31"
         },
         {
           "label": "East south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-e_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.85,
           "id": "l7-e_w_s31"
         },
         {
           "label": "East north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-e_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.35,
           "id": "l7-e_w_n27"
         },
         {
           "label": "East south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-e_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.65,
           "id": "l7-e_w_s27"
         },
         {
           "label": "East north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-e_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.625,
           "id": "l7-e_w_n21.5"
         },
         {
           "label": "East south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-e_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.375,
           "id": "l7-e_w_s21.5"
         },
         {
           "label": "East north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-e_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l7-e_w_n16.5"
         },
         {
           "label": "East south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-e_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l7-e_w_s16.5"
         },
         {
           "label": "East inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-e_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l7-e_w_e-9"
         },
         {
           "label": "East inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-e_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.291666667,
           "id": "l7-e_w_e-5"
         },
         {
           "label": "East inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-e_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.708333333,
           "id": "l7-e_w_e5"
         },
         {
           "label": "East inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-e_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l7-e_w_e9"
         },
         {
           "label": "East outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-e_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l7-e_w_w-9"
         },
         {
           "label": "East outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l7-e_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l7-e_w_w9"
         },
@@ -14962,7 +16388,7 @@
         {
           "label": "West lobby light",
           "position": {
-            "x": -26.5,
+            "x": -25.3,
             "y": 2.8000000000000003,
             "z": 0
           },
@@ -15133,7 +16559,7 @@
         {
           "label": "East lobby light",
           "position": {
-            "x": 26.5,
+            "x": 25.3,
             "y": 2.8000000000000003,
             "z": 0
           },
@@ -15199,7 +16625,13 @@
           "direction": "north",
           "style": "steps",
           "steps": 20,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         },
         {
           "id": "st_e_l7",
@@ -15211,7 +16643,13 @@
           "direction": "north",
           "style": "steps",
           "steps": 20,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         }
       ],
       "slabs": [],
@@ -15758,155 +17196,155 @@
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l8-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.15,
           "id": "l8-w_w_n31"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l8-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.85,
           "id": "l8-w_w_s31"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l8-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.35,
           "id": "l8-w_w_n27"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l8-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.65,
           "id": "l8-w_w_s27"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l8-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.625,
           "id": "l8-w_w_n21.5"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l8-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.375,
           "id": "l8-w_w_s21.5"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l8-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l8-w_w_n16.5"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l8-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l8-w_w_s16.5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l8-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l8-w_w_e-9"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l8-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.291666667,
           "id": "l8-w_w_e-5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l8-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.708333333,
           "id": "l8-w_w_e5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l8-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l8-w_w_e9"
         },
         {
           "label": "West outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l8-w_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l8-w_w_w-9"
         },
         {
           "label": "West outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l8-w_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l8-w_w_w9"
         },
@@ -16040,7 +17478,7 @@
         {
           "label": "West lobby light",
           "position": {
-            "x": -26.5,
+            "x": -25.3,
             "y": 2.8000000000000003,
             "z": 0
           },
@@ -16106,7 +17544,13 @@
           "direction": "south",
           "style": "steps",
           "steps": 20,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         }
       ],
       "slabs": [
@@ -16242,7 +17686,7 @@
             "z": -12
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "cable",
           "id": "rail_east_roof_1"
         },
         {
@@ -16256,7 +17700,7 @@
             "z": 12
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "cable",
           "id": "rail_east_roof_2"
         },
         {
@@ -16270,7 +17714,7 @@
             "z": 12
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "cable",
           "id": "rail_east_roof_3"
         },
         {
@@ -16284,7 +17728,7 @@
             "z": -12
           },
           "height": 1.1,
-          "style": "picket",
+          "style": "cable",
           "id": "rail_east_roof_4"
         },
         {
@@ -16645,155 +18089,155 @@
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l9-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.15,
           "id": "l9-w_w_n31"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l9-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.85,
           "id": "l9-w_w_s31"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l9-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.35,
           "id": "l9-w_w_n27"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l9-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.65,
           "id": "l9-w_w_s27"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l9-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.625,
           "id": "l9-w_w_n21.5"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l9-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.375,
           "id": "l9-w_w_s21.5"
         },
         {
           "label": "West north window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l9-w_ext_1",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l9-w_w_n16.5"
         },
         {
           "label": "West south window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l9-w_ext_3",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l9-w_w_s16.5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l9-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l9-w_w_e-9"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l9-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.291666667,
           "id": "l9-w_w_e-5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l9-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.708333333,
           "id": "l9-w_w_e5"
         },
         {
           "label": "West inner window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l9-w_ext_2",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l9-w_w_e9"
         },
         {
           "label": "West outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l9-w_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.875,
           "id": "l9-w_w_w-9"
         },
         {
           "label": "West outer window",
-          "sill": 0.9,
-          "windowStyle": "plain",
+          "sill": 0.7,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "l9-w_ext_4",
-          "width": 1.6,
-          "height": 1.5,
+          "width": 2.4,
+          "height": 1.9,
           "t": 0.125,
           "id": "l9-w_w_w9"
         },
@@ -16927,7 +18371,7 @@
         {
           "label": "West lobby light",
           "position": {
-            "x": -26.5,
+            "x": -25.3,
             "y": 2.8000000000000003,
             "z": 0
           },
@@ -17164,9 +18608,209 @@
         }
       ],
       "id": "bulge"
+    },
+    {
+      "label": "Glazed entrance bay",
+      "stations": [
+        {
+          "height": 0,
+          "offset": 0,
+          "thickness": 0.3
+        },
+        {
+          "height": 0.72,
+          "offset": 0,
+          "thickness": 0.3
+        },
+        {
+          "height": 0.8,
+          "offset": -0.35,
+          "thickness": 0.3
+        },
+        {
+          "height": 0.9,
+          "offset": -0.4,
+          "thickness": 0.3
+        },
+        {
+          "height": 1,
+          "offset": 0,
+          "thickness": 0.3
+        }
+      ],
+      "id": "bay"
+    },
+    {
+      "label": "Sky bridge tube",
+      "stations": [
+        {
+          "height": 0,
+          "offset": 0,
+          "thickness": 0.3
+        },
+        {
+          "height": 0.12,
+          "offset": -0.26,
+          "thickness": 0.3
+        },
+        {
+          "height": 0.3,
+          "offset": -0.5,
+          "thickness": 0.3
+        },
+        {
+          "height": 0.5,
+          "offset": -0.56,
+          "thickness": 0.3
+        },
+        {
+          "height": 0.7,
+          "offset": -0.5,
+          "thickness": 0.3
+        },
+        {
+          "height": 0.88,
+          "offset": -0.26,
+          "thickness": 0.3
+        },
+        {
+          "height": 1,
+          "offset": 0,
+          "thickness": 0.3
+        }
+      ],
+      "id": "tube"
+    },
+    {
+      "label": "Sky bridge collar",
+      "stations": [
+        {
+          "height": 0,
+          "offset": 0,
+          "thickness": 0.3
+        },
+        {
+          "height": 0.12,
+          "offset": -0.13,
+          "thickness": 0.3
+        },
+        {
+          "height": 0.3,
+          "offset": -0.25,
+          "thickness": 0.3
+        },
+        {
+          "height": 0.5,
+          "offset": -0.28,
+          "thickness": 0.3
+        },
+        {
+          "height": 0.7,
+          "offset": -0.25,
+          "thickness": 0.3
+        },
+        {
+          "height": 0.88,
+          "offset": -0.13,
+          "thickness": 0.3
+        },
+        {
+          "height": 1,
+          "offset": 0,
+          "thickness": 0.3
+        }
+      ],
+      "id": "tube_collar"
+    },
+    {
+      "label": "Atrium skylight",
+      "stations": [
+        {
+          "height": 0,
+          "offset": 0,
+          "thickness": 0.3
+        },
+        {
+          "height": 0.237,
+          "offset": 0.228,
+          "thickness": 0.3
+        },
+        {
+          "height": 0.461,
+          "offset": 0.899,
+          "thickness": 0.3
+        },
+        {
+          "height": 0.659,
+          "offset": 1.975,
+          "thickness": 0.3
+        },
+        {
+          "height": 0.82,
+          "offset": 3.398,
+          "thickness": 0.3
+        },
+        {
+          "height": 0.936,
+          "offset": 5.088,
+          "thickness": 0.3
+        },
+        {
+          "height": 1,
+          "offset": 6.95,
+          "thickness": 0.3
+        }
+      ],
+      "id": "skylight"
     }
   ],
   "openingShapes": [
+    {
+      "label": "Skylight pane",
+      "points": [
+        {
+          "x": 1,
+          "y": 0
+        },
+        {
+          "x": 0.951,
+          "y": 0.320457797
+        },
+        {
+          "x": 0.874,
+          "y": 0.603719599
+        },
+        {
+          "x": 0.771,
+          "y": 0.834048641
+        },
+        {
+          "x": 0.649,
+          "y": 1
+        },
+        {
+          "x": 0.351,
+          "y": 1
+        },
+        {
+          "x": 0.229,
+          "y": 0.834048641
+        },
+        {
+          "x": 0.126,
+          "y": 0.603719599
+        },
+        {
+          "x": 0.049,
+          "y": 0.320457797
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "id": "skyglass"
+    },
     {
       "label": "Round arch",
       "points": [
@@ -17240,6 +18884,64 @@
         }
       ],
       "id": "arch"
+    }
+  ],
+  "elevators": [
+    {
+      "id": "lift_w1",
+      "label": "West lift 1",
+      "width": 2.6,
+      "depth": 2.2,
+      "doorWidth": 0.9,
+      "doorHeight": 2.1,
+      "doorSide": "maxX",
+      "detail": "detailed",
+      "x": -27.75,
+      "z": -1.4,
+      "bottomFloorId": "b2",
+      "topFloorId": "l9"
+    },
+    {
+      "id": "lift_w2",
+      "label": "West lift 2",
+      "width": 2.6,
+      "depth": 2.2,
+      "doorWidth": 0.9,
+      "doorHeight": 2.1,
+      "doorSide": "maxX",
+      "detail": "detailed",
+      "x": -27.75,
+      "z": 1.4,
+      "bottomFloorId": "b2",
+      "topFloorId": "l9"
+    },
+    {
+      "id": "lift_e1",
+      "label": "East lift 1",
+      "width": 2.6,
+      "depth": 2.2,
+      "doorWidth": 0.9,
+      "doorHeight": 2.1,
+      "doorSide": "minX",
+      "detail": "detailed",
+      "x": 27.75,
+      "z": -1.4,
+      "bottomFloorId": "b2",
+      "topFloorId": "l8"
+    },
+    {
+      "id": "lift_e2",
+      "label": "East lift 2",
+      "width": 2.6,
+      "depth": 2.2,
+      "doorWidth": 0.9,
+      "doorHeight": 2.1,
+      "doorSide": "minX",
+      "detail": "detailed",
+      "x": 27.75,
+      "z": 1.4,
+      "bottomFloorId": "b2",
+      "topFloorId": "l8"
     }
   ]
 }

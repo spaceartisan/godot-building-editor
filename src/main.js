@@ -29,9 +29,10 @@ import { ELEVATOR_DETAIL_LABELS } from './elevator-detail.js';
 import { stairGuardRailings } from './stair-guards.js';
 import { HANDRAIL_DEFAULTS, LADDER_DEFAULTS, PICKET_SPACING, RAILING_STYLE_LABELS, SPIRAL_POLE, STAIR_SHAPE_LABELS, defaultStairLabel, fitSpiralPost, isLadder, isStraightFlight, normalizeStairShape, stairCentreForEntrance, stairPlanLines, stairRailPlan, stairRects, stairShape, stairShapeProblem, railingOptionsProblem, tidyRailing } from './stair-layouts.js';
 import { roofPolygonBounds, convexOutline } from './roof-outline.js';
-import { DOOR_LEAF_STYLES, doorLeafCount } from './opening-shapes.js';
+import { DOOR_LEAF_STYLES, doorLeafCount, hasFlatBottom } from './opening-shapes.js';
 import { parseGameLayer, gameLayerSurfaceGaps } from './game-layer.js';
 import { WebPreview3D as Preview3D, webReviewDescription } from './preview-web.js';
+import { createWorkspace } from './workspace.js';
 import { createHistory } from './history.js';
 import { assertValidBuilding, validateBuilding } from './validation.js';
 
@@ -60,6 +61,7 @@ let showFloorBelow=true;
 let newMarkerHeight=0;
 let newWallTypeId='',wallTypeEditor=null;
 let newOpeningShapeId='',openingShapeEditor=null;
+let workspace=null;
 let crenelDraft={...CRENELLATION_DEFAULTS};
 let splitDraft=null; // {wallId, distance} for Split wall; another wall defaults to its midpoint.
 let routeResult=null,lastRenders=null;
@@ -96,7 +98,6 @@ $('#preview-overlay').addEventListener('change',e=>preview.setReview({overlay:e.
 $('#preview-roof').addEventListener('change',e=>preview.setReview({roof:e.target.value||undefined}));
 $('#preview-frame').addEventListener('click',()=>preview.frame(building,activeFloorIndex));
 $('#preview-floor').addEventListener('change',e=>changeActiveFloor(e.target.value));
-document.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',()=>$('#preview-view').parentElement.classList.toggle('review-active',btn.dataset.view==='preview')));
 
 const exampleGroups=new Map();
 for(const entry of EXAMPLE_CATALOG){
@@ -435,6 +436,7 @@ function renderSelectionCandidates(){
 }
 function chooseSelection(next,keepCandidates=false){
   if(groupDrag||selectionBox)cancelDrawing();
+  if(next)workspace?.show('properties'); // also when it was selected already
   lastPick=next;
   if(selectionIntent?.toggle){const items=selectionItems(),key=next&&selectionKey(next);return setGroupSelection(!next?items:items.some(s=>selectionKey(s)===key)?items.filter(s=>selectionKey(s)!==key):[...items,next],keepCandidates);}
   if(selectionIntent?.preserve&&next&&selectionItems().some(s=>selectionKey(s)===selectionKey(next)))return;
@@ -670,7 +672,22 @@ canvas.addEventListener('pointercancel',()=>{cancelDrawing();drawPlan();setStatu
 canvas.addEventListener('pointerleave',()=>{if(!panState&&!regionStart&&!roomStart&&!stairStart&&!slabStart&&!surfaceStart&&!platformStart&&!roofStart&&!railingStart){snapHit=null;drawPlan();}});
 canvas.addEventListener('wheel',e=>{e.preventDefault();if(groupDrag||selectionBox||endpointDrag)return;clearSelectionCandidates();const before=screenToWorld(pointerPos(e)),factor=e.deltaY<0?1.12:.89;view.scale=Math.max(12,Math.min(180,view.scale*factor));const after=worldToScreen(before),p=pointerPos(e);view.panX+=p.x-after.x;view.panY+=p.y-after.y;drawPlan();},{passive:false});
 window.addEventListener('keydown',e=>{if(wallTypeEditor?.isOpen()||openingShapeEditor?.isOpen())return;if(e.key!=='Escape'&&(e.target?.matches?.('input,select,textarea')||e.target?.isContentEditable))return;const mod=e.ctrlKey||e.metaKey;if(tool==='region'&&newRegionShape==='polygon'&&regionPoints.length&&!mod){if(e.key==='Enter'){e.preventDefault();finishPolygonRegion();return;}if(e.key==='Backspace'){e.preventDefault();undoRegionCorner();return;}}if(mod&&!e.altKey&&e.key.toLowerCase()==='z'){e.preventDefault();restoreHistory(e.shiftKey?'redo':'undo');return;}if(mod&&!e.altKey&&e.key.toLowerCase()==='y'){e.preventDefault();restoreHistory('redo');return;}if(e.key==='Delete'){const tag=e.target?.tagName?.toLowerCase();if(tag==='input'||tag==='select'||tag==='textarea'||e.target?.isContentEditable)return;if(selected){e.preventDefault();deleteSelectedEntity();}return;}if(e.key==='Escape'){$('.file-menu').open=false;cancelDrawing();if(tool!=='select'){setTool('select');}else{setStatus(selected?`Selected ${selectedDescription()}`:'Ready');drawPlan();}}});
-function syncToolOptionVisibility(){const groups=[...document.querySelectorAll('.tool-default-group')];let any=false;for(const g of groups){const tools=(g.dataset.tools||'').split(/\s+/).filter(Boolean),show=tools.includes(tool);g.hidden=!show;if(show)any=true;}const section=$('#tool-defaults-section');section.hidden=!any;const label=$('#tool-defaults-tool');if(label)label.textContent=any?`· ${document.querySelector(`#tool-grid button[data-tool="${tool}"]`)?.textContent||tool}`:'';}
+// What to do with the pointer, shown under the tools while a tool is active.
+const TOOL_HINTS={
+  select:'Click an object to edit it in Properties, drag it to move it, or drag a box around several. Delete removes the selection.',
+  wall:'Click point after point. Click the first point to close the outline; Esc ends the run.',
+  room:'Drag from corner to corner: four walls.',
+  region:'Drag a rectangle, or click polygon corners, then name it in Properties.',
+  door:'Click a wall to place a door.',window:'Click a wall to place a window.',
+  light:'Click to place a light.',marker:'Click to place a named point.',
+  stair:'Drag from the foot of the stairs in the direction of climb. It needs a floor above.',
+  slab:'Drag a rectangle. It replaces the automatic floor outline of this floor.',
+  'manual-floor':'Drag a rectangle: a slab at its own height.','manual-ceiling':'Drag a rectangle: a ceiling at its own height.',
+  platform:'Drag a rectangle beside the building.',railing:'Drag a line.',
+  elevator:'Click to place a shaft from this floor to the next. Select it to change its size, doors and floors.',
+  roof:'Drag a rectangle: a roof at its own height.'
+};
+function syncToolOptionVisibility(){const groups=[...document.querySelectorAll('.tool-default-group')];let any=false;for(const g of groups){const tools=(g.dataset.tools||'').split(/\s+/).filter(Boolean),show=tools.includes(tool);g.hidden=!show;if(show)any=true;}const section=$('#tool-defaults-section');section.hidden=!any;const label=$('#tool-defaults-tool');if(label)label.textContent=any?`· ${(document.querySelector(`#tool-grid button[data-tool="${tool}"]`)?.textContent||tool).trim()}`:'';$('#tool-hint').textContent=TOOL_HINTS[tool]||'';}
 function setTool(next){tool=next;cancelDrawing();if(next!=='select'&&selected){selected=null;refreshSelection();}syncRegionList();syncMarkerList();document.querySelectorAll('#tool-grid button').forEach(b=>(b.classList.toggle('active',b.dataset.tool===tool),b.setAttribute('aria-pressed',String(b.dataset.tool===tool))));syncToolOptionVisibility();setStatus(next==='select'?'Select tool — click an object to edit it':`${next.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase())} tool`);drawPlan();}
 document.querySelectorAll('#tool-grid button').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
 
@@ -754,7 +771,11 @@ function updateRoofSettings(roof,patch,status){
   if(errors.length){for(const key of Object.keys(roof))delete roof[key];Object.assign(roof,before);setStatus(errors[0].message);refreshSelection();return;}
   commit(status);
 }
+// Selecting or drawing another object opens its properties; editing the same one leaves the tabs alone.
+let shownSelection=null;
+function revealSelection(){const key=selected?`${activeFloorIndex}:${selectionKey(selected)}`:null;if(key&&key!==shownSelection)workspace?.show('properties');shownSelection=key;}
 function refreshSelection(){
+  revealSelection();
   if(!selected)multiSelection=[];
   const items=selectionItems();$('#group-controls').hidden=!items.length;
   $('#delete-group-btn').hidden=items.length<2;
@@ -843,7 +864,7 @@ function refreshSelection(){
     for(const [edge,label] of [['minX','West edge'],['maxX','East edge'],['minZ','North edge'],['maxZ','South edge']])form.append(selectInput(label,r.edgeModes?.[edge]||'overhang',[['overhang','Use roof overhang'],['flush','Flush with footprint']],v=>updateRoofSettings(r,{edgeModes:{...(r.edgeModes||{}),[edge]:v}},'Roof edge updated')));
     const rm=document.createElement('div');rm.className='muted';rm.textContent='Attachment trims this roof’s slabs against the selected host. The host stays intact. Review gable end fills separately. Flush edges remove overhang including slab thickness.';form.append(rm);}
   }else if(selected.type==='railing'){const r=f.railings.find(x=>x.id===selected.id);if(!r){selected=null;return refreshSelection();}form.append(textInput('Name',r.label,v=>{r.label=v||'Railing';commit('Railing updated');}),selectInput('Style',r.style||'two_rail',Object.entries(RAILING_STYLE_LABELS),v=>{r.style=v;commit('Railing style updated');refreshSelection();}),...railingOptionInputs(r,patch=>updateRailing(r,patch)),numInput('Start X',r.a.x,v=>{r.a.x=v;commit('Railing updated');}),numInput('Start Z',r.a.z,v=>{r.a.z=v;commit('Railing updated');}),numInput('End X',r.b.x,v=>{r.b.x=v;commit('Railing updated');}),numInput('End Z',r.b.z,v=>{r.b.z=v;commit('Railing updated');}),numInput('Height',r.height||1,v=>{r.height=Math.max(.4,v);commit('Railing updated');}),numInput('Elevation above floor',r.elevation||0,v=>{const e=Math.max(-100,Math.min(100,v));if(e)r.elevation=e;else delete r.elevation;commit('Railing elevation updated');}));
-  }else{const o=f.openings.find(x=>x.id===selected.id);if(!o){selected=null;return refreshSelection();}form.append(textInput('Label',o.label,v=>{o.label=v;commit('Opening updated');}),numInput('Position along wall %',o.t*100,v=>updateOpening(o,{t:v/100},'Opening moved'),'1'),numInput('Width',o.width,v=>updateOpening(o,{width:v},'Opening width updated')),numInput('Height',o.height,v=>updateOpening(o,{height:v},'Opening height updated')));if(o.type==='window')form.append(selectInput('Window style',o.windowStyle||'plain',[['plain','Plain'],['double_hung','Double-hung'],['four_pane','Four-pane'],['empty','Empty opening']] ,v=>{o.windowStyle=v;commit('Window style updated');}),numInput('Sill height',o.sill,v=>updateOpening(o,{sill:v},'Window sill updated')));if(o.type==='door'){form.append(selectInput('Doorway shape',o.shapeId||'',[['','Rectangle'],...(building.openingShapes||[]).map(s=>[s.id,s.label])],v=>updateOpening(o,{shapeId:v||undefined},'Doorway shape updated')));const edit=document.createElement('button');edit.type='button';edit.textContent=o.shapeId?'Edit shared doorway shape…':'Create doorway shape…';edit.addEventListener('click',()=>openingShapeEditor.open(o.shapeId||'',[o.id]));form.append(edit);}if(o.type==='door')form.append(selectInput('Door type',o.doorStyle||'room',[["exterior","Exterior door"],["room","Room door"],["closet","Closet door"],["sliding","Sliding door"],["rollup","Roll-up door"],["empty","Empty opening"]],v=>updateOpening(o,{doorStyle:v,...(v!=='rollup'&&o.openFraction!==undefined?{openFraction:undefined}:{})},'Door type updated')));if(o.type==='door'&&o.doorStyle==='rollup')form.append(numInput('Open fraction',o.openFraction||0,v=>updateOpening(o,{openFraction:Math.max(0,Math.min(1,v))||undefined},'Roll-up door opening updated')));if(o.type==='door'&&DOOR_LEAF_STYLES.includes(o.doorStyle||'room')&&!o.shapeId){const leaves=selectInput('Leaves',String(doorLeafCount(o)),[['1','Single leaf'],['2','Double leaf (Hinge + Hinge2)']],v=>updateOpening(o,{leaves:v==='2'?2:undefined},v==='2'?'Door set to two leaves':'Door set to one leaf'));leaves.querySelector('select').id='door-leaves';form.append(leaves);}
+  }else{const o=f.openings.find(x=>x.id===selected.id);if(!o){selected=null;return refreshSelection();}form.append(textInput('Label',o.label,v=>{o.label=v;commit('Opening updated');}),numInput('Position along wall %',o.t*100,v=>updateOpening(o,{t:v/100},'Opening moved'),'1'),numInput('Width',o.width,v=>updateOpening(o,{width:v},'Opening width updated')),numInput('Height',o.height,v=>updateOpening(o,{height:v},'Opening height updated')));if(o.type==='window')form.append(selectInput('Window style',o.windowStyle||'plain',[['plain','Plain'],['double_hung','Double-hung'],['four_pane','Four-pane'],['empty','Empty opening']] ,v=>updateOpening(o,{windowStyle:v},'Window style updated')),numInput('Sill height',o.sill,v=>updateOpening(o,{sill:v},'Window sill updated')));{const kind=o.type==='door'?'Doorway':'Window';form.append(selectInput(`${kind} shape`,o.shapeId||'',[['','Rectangle'],...(building.openingShapes||[]).filter(s=>o.type==='window'||s.id===o.shapeId||hasFlatBottom(s)).map(s=>[s.id,s.label])],v=>updateOpening(o,{shapeId:v||undefined,...(v&&o.glazed?{glazed:undefined}:{})},`${kind} shape updated`)));const edit=document.createElement('button');edit.type='button';edit.textContent=`${o.shapeId?'Edit shared':'Create'} ${kind.toLowerCase()} shape…`;edit.addEventListener('click',()=>openingShapeEditor.open(o.shapeId||'',[o.id]));form.append(edit);}if(o.type==='door')form.append(selectInput('Door type',o.doorStyle||'room',[["exterior","Exterior door"],["room","Room door"],["closet","Closet door"],["sliding","Sliding door"],["rollup","Roll-up door"],["empty","Empty opening"]],v=>updateOpening(o,{doorStyle:v,...(DOOR_LEAF_STYLES.includes(v)?{}:{glazed:undefined}),...(v!=='rollup'&&o.openFraction!==undefined?{openFraction:undefined}:{})},'Door type updated')));if(o.type==='door'&&o.doorStyle==='rollup')form.append(numInput('Open fraction',o.openFraction||0,v=>updateOpening(o,{openFraction:Math.max(0,Math.min(1,v))||undefined},'Roll-up door opening updated')));if(o.type==='door'&&DOOR_LEAF_STYLES.includes(o.doorStyle||'room')&&!o.shapeId){const leaves=selectInput('Leaves',String(doorLeafCount(o)),[['1','Single leaf'],['2','Double leaf (Hinge + Hinge2)']],v=>updateOpening(o,{leaves:v==='2'?2:undefined},v==='2'?'Door set to two leaves':'Door set to one leaf'));leaves.querySelector('select').id='door-leaves';form.append(leaves);const glazed=checkboxInput('Glass panels',o.glazed===true,v=>updateOpening(o,{glazed:v||undefined},v?'Door glazed':'Door made solid'));glazed.querySelector('input').id='door-glazed';form.append(glazed);}
     if(o.type==='door'){
       const main=checkboxInput('Main entrance',o.mainEntrance===true,v=>updateOpening(o,{mainEntrance:v||undefined},v?'Door marked as the main entrance':'Main entrance mark removed'));main.querySelector('input').id='door-main-entrance';form.append(main);
       const entry=exteriorDoors(building).find(d=>d.id===o.id&&d.floorId===f.id);
@@ -853,22 +874,22 @@ function refreshSelection(){
   const del=document.createElement('button');del.className='danger';del.textContent='Delete selection';del.style.marginTop='12px';del.title='Delete the selected item (Delete key)';del.addEventListener('click',deleteSelectedEntity);form.append(del);
 }
 function syncOpeningShapeControls(){
-  if(!(building.openingShapes||[]).some(s=>s.id===newOpeningShapeId))newOpeningShapeId='';
+  if(!(building.openingShapes||[]).some(s=>s.id===newOpeningShapeId&&hasFlatBottom(s)))newOpeningShapeId='';
   const select=$('#new-opening-shape');select.replaceChildren();
-  for(const [value,label] of [['','Rectangle'],...(building.openingShapes||[]).map(s=>[s.id,s.label])]){const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o);}select.value=newOpeningShapeId;
+  for(const [value,label] of [['','Rectangle'],...(building.openingShapes||[]).filter(hasFlatBottom).map(s=>[s.id,s.label])]){const o=document.createElement('option');o.value=value;o.textContent=label;select.append(o);}select.value=newOpeningShapeId;
 }
 function saveOpeningShape(shape,targets,isNew){
   const candidate=structuredClone(building);candidate.openingShapes ||= [];candidate.version=10;
   if(isNew){shape.id=uid('opening_shape');candidate.openingShapes.push(shape);}else{const i=candidate.openingShapes.findIndex(s=>s.id===shape.id);if(i<0)return 'Shape no longer exists.';candidate.openingShapes[i]=shape;}
   for(const o of candidate.floors[activeFloorIndex].openings)if(targets.includes(o.id))o.shapeId=shape.id;
   const errors=validateBuilding(candidate).errors;if(errors.length)return errors[0].message;
-  building=candidate;newOpeningShapeId=shape.id;commit('Doorway shape saved');return null;
+  building=candidate;newOpeningShapeId=shape.id;commit('Opening shape saved');return null;
 }
 function removeOpeningShape(id){
   const candidate=structuredClone(building);candidate.openingShapes=(candidate.openingShapes||[]).filter(s=>s.id!==id);if(!candidate.openingShapes.length){delete candidate.openingShapes;candidate.version=9;}
   for(const f of candidate.floors)for(const o of f.openings)if(o.shapeId===id)delete o.shapeId;
   const errors=validateBuilding(candidate).errors;if(errors.length)return errors[0].message;
-  building=candidate;commit('Doorway shape deleted; its openings are rectangular');return null;
+  building=candidate;commit('Opening shape deleted; its openings are rectangular');return null;
 }
 $('#new-opening-shape').addEventListener('change',e=>newOpeningShapeId=e.target.value);
 $('#opening-shapes-btn').addEventListener('click',()=>openingShapeEditor.open(newOpeningShapeId));
@@ -952,7 +973,7 @@ function bindNum(id,set){$(id).addEventListener('change',e=>{
   const v=e.target.valueAsNumber;
   // Default wall height and slab reach floors without their own; touching floors stay touching (CLI building.update).
   if(['#wall-height','#floor-thickness'].includes(id))editStructure(()=>{const before=structuredClone(building);set(v);keepFloorContacts(before,building);});
-  else if(['#door-frame-width','#door-frame-depth','#door-panel-thickness'].includes(id))editStructure(()=>set(v));
+  else if(['#door-frame-width','#door-frame-depth','#door-panel-thickness','#window-frame-width'].includes(id))editStructure(()=>set(v));
   else{
     const before=structuredClone(building);set(v);
     const result=validateBuilding(building);
@@ -999,7 +1020,7 @@ bindPlacementNumber('#new-manual-ceiling-thickness',()=>newManualCeilingThicknes
 
 $('#roof-type').addEventListener('change',e=>{building.roof.type=e.target.value;commit('Roof updated');});$('#roof-ridge-axis').addEventListener('change',e=>{if(e.target.value)building.roof.ridgeAxis=e.target.value;else delete building.roof.ridgeAxis;commit('Roof ridge axis updated');});bindNum('#roof-pitch',v=>building.roof.pitch=Math.max(5,Math.min(70,v)));bindNum('#roof-overhang',v=>building.roof.overhang=Math.max(0,v));bindNum('#roof-flat-top',v=>{if(v>0)building.roof.flatTopHeight=Math.min(100,v);else delete building.roof.flatTopHeight;});
 bindNum('#ceiling-thickness',v=>{building.ceiling.thickness=Math.max(.02,v);newManualCeilingThickness=building.ceiling.thickness;$('#new-manual-ceiling-thickness').value=newManualCeilingThickness;});
-$('#window-mesh-toggle').addEventListener('change',e=>{building.windowMesh.enabled=e.target.checked;commit('Window meshes updated');});bindNum('#window-frame-width',v=>building.windowMesh.frameWidth=Math.max(.02,v));bindNum('#window-frame-depth',v=>building.windowMesh.frameDepth=Math.max(.02,v));bindNum('#window-glass-thickness',v=>building.windowMesh.glassThickness=Math.max(.005,v));
+$('#window-mesh-toggle').addEventListener('change',e=>{editStructure(()=>building.windowMesh.enabled=e.target.checked,'Window meshes updated');});bindNum('#window-frame-width',v=>building.windowMesh.frameWidth=Math.max(.02,v));bindNum('#window-frame-depth',v=>building.windowMesh.frameDepth=Math.max(.02,v));bindNum('#window-glass-thickness',v=>building.windowMesh.glassThickness=Math.max(.005,v));
 $('#door-mesh-toggle').addEventListener('change',e=>{editStructure(()=>building.doorMesh.enabled=e.target.checked,'Door meshes updated');});bindNum('#door-frame-width',v=>building.doorMesh.frameWidth=Math.max(.03,v));bindNum('#door-frame-depth',v=>building.doorMesh.frameDepth=Math.max(.03,v));bindNum('#door-panel-thickness',v=>building.doorMesh.panelThickness=Math.max(.02,v));bindNum('#door-detail-depth',v=>building.doorMesh.detailDepth=Math.max(.005,v));
 
 function changeActiveFloor(value){cancelDrawing();activeFloorIndex=Math.max(0,Math.min(building.floors.length-1,Number(value)||0));selected=null;newRoofBaseY=defaultRoofBaseY();syncManualSurfaceDefaults();$('#new-roof-base-y').value=newRoofBaseY;$('#new-manual-floor-y').value=newManualFloorY;$('#new-manual-ceiling-y').value=newManualCeilingY;fitPlan();preview.frame(building,activeFloorIndex);renderEditorState(`Editing ${floor().label}`);}
@@ -1102,7 +1123,7 @@ function showValidation(){
   const counts=`${r.errors.length} errors, ${r.warnings.length} warnings`;
   summary.textContent=r.errors.length?`${counts}. Resolve errors before exporting.`:r.warnings.length?`${counts}. Export is allowed; review the authoring warnings.`:'No issues found by the current checks. Review your exported scene in Godot.';
   review.textContent=r.errors.length?`Checks: ${r.errors.length} error${r.errors.length===1?'':'s'}`:r.warnings.length?`Checks: ${r.warnings.length} warning${r.warnings.length===1?'':'s'}`:'Checks: clear';
-  review.dataset.state=r.errors.length?'error':r.warnings.length?'warning':'clear';review.setAttribute('aria-label',`Review building checks: ${counts}`);
+  review.dataset.state=r.errors.length?'error':r.warnings.length?'warning':'clear';review.setAttribute('aria-label',`Review building checks: ${counts}`);$('#tab-checks').dataset.state=review.dataset.state;
   return r;
 }
 function visitDiagnosticTarget(reference){
@@ -1111,20 +1132,20 @@ function visitDiagnosticTarget(reference){
   const target=resolveDiagnosticTarget(building,reference);if(!target)return;
   setTool('select');selectionFilter='all';$('#selection-filter').value='all';
   if(target.floorId)changeActiveFloor(building.floors.findIndex(f=>f.id===target.floorId));
-  document.querySelector('[data-view="plan"]').click();
+  if(!$('#plan-view').classList.contains('active'))document.querySelector('[data-view="plan"]').click();
   if(target.type==='elevator'){
     // Elevators are edited in their panel; show the lowest floor they serve and their footprint.
     const e=building.elevators.find(v=>v.id===target.id),{bottom}=elevatorFloorRange(building,e),r=elevatorFootprint(e);
     chooseSelection(null);changeActiveFloor(bottom);const {w,h}=dims();view.scale=Math.max(1,Math.min(90,Math.min(w,h)/Math.max(6,r.maxX-r.minX+6,r.maxZ-r.minZ+6)));
     view.panX=-(r.minX+r.maxX)/2*view.scale;view.panY=-(r.minZ+r.maxZ)/2*view.scale;drawPlan();
-    document.querySelector('details[data-section="elevators"]').open=true;
+    workspace.show('objects');document.querySelector('details[data-section="elevators"]').open=true;
     const entry=[...$('#elevator-list').children].find(c=>c.dataset?.elevatorId===e.id);
     if(entry){entry.scrollIntoView?.({block:'nearest'});entry.querySelector?.('input')?.focus({preventScroll:true});}
   }else if(target.type==='floor'){
-    chooseSelection(null);fitPlan();document.querySelector('details[data-section="floors"]').open=true;
+    chooseSelection(null);fitPlan();workspace.show('floor');document.querySelector('details[data-section="floors"]').open=true;
     $('#floor-label').focus({preventScroll:true});$('#floor-label').scrollIntoView({block:'nearest'});
   }else{
-    chooseSelection({type:target.type,id:target.id});
+    chooseSelection({type:target.type,id:target.id});workspace.show('properties');
     const bounds=selectionBounds(building,activeFloorIndex,selected);
     if(bounds&&Object.values(bounds).every(Number.isFinite)){
       const {w,h}=dims();view.scale=Math.max(1,Math.min(90,Math.min(w/Math.max(4,bounds.maxX-bounds.minX+2),h/Math.max(4,bounds.maxZ-bounds.minZ+2))));
@@ -1134,7 +1155,7 @@ function visitDiagnosticTarget(reference){
   }
   setStatus(`${target.label.replace(/^Show /,'Reviewing ')}. Inspection only; no geometry changed.`);
 }
-function revealValidation(){const summary=$('#validation-summary');summary.focus({preventScroll:true});summary.scrollIntoView({block:'nearest'});}
+function revealValidation(){workspace.show('checks');const summary=$('#validation-summary');summary.focus({preventScroll:true});summary.scrollIntoView({block:'nearest'});}
 $('#route-radius').addEventListener('change',()=>{if(!$('#route-check-toggle').checked)return;showValidation();drawPlan();setStatus(`Route check with a ${routeResult?.settings?.radius??'0.25'} m walker radius: ${routeResult?`${routeResult.unreachable.filter(u=>!u.expected).length} unreachable areas`:'resolve errors first'}.`);});
 $('#route-start').addEventListener('change',()=>{if(!$('#route-check-toggle').checked)return;showValidation();drawPlan();setStatus(`Route check from ${routeResult?.starts?.length||0} start point(s): ${routeResult?`${routeResult.unreachable.filter(u=>!u.expected).length} unreachable areas`:'resolve errors first'}.`);});
 $('#route-check-toggle').addEventListener('change',e=>{
@@ -1149,7 +1170,7 @@ $('#download-check-report-btn').addEventListener('click',()=>{
     setStatus(`Check report downloaded: ${report.counts.errors} errors, ${report.counts.warnings} warnings. Save the building JSON separately.`);
   }catch(err){setStatus(`Check report download failed: ${err.message}`);}
 });
-// Export options from the Godot Export panel (CLI: --no-collision, --no-markers, --placeholders, --share-door-scenes).
+// Export options from the Export tab (CLI: --no-collision, --no-markers, --placeholders, --share-door-scenes).
 function exportOptionsFromUi(){return {collision:$('#collision-toggle').checked,markers:$('#markers-toggle').checked,placeholderMaterials:$('#placeholder-materials-toggle').checked,shareDoorScenes:$('#share-doors-toggle').checked,...(gameLayer?{gameLayer}:{})};}
 // Optional game layer (CLI --game-layer): kept for this browser only, applied to
 // exported packages. Render in Godot keeps the plain export (godot-check rules).
@@ -1282,7 +1303,7 @@ $('#export-btn').addEventListener('click',()=>{
     if(result.errors.length){revealValidation();setStatus(`Export blocked: ${result.errors[0].message}`);return;}
     const files=downloadGodotTscn(building,exportOptionsFromUi()),gaps=gameLayerSurfaceGaps(files,gameLayer);
     if(result.warnings.length)revealValidation();
-    setStatus(`Godot package exported. ${result.warnings.length} authoring warnings; see Godot Export.${gaps.length?` Note: the game layer leaves these surfaces without a material: ${gaps.join(', ')}.`:''}`);
+    setStatus(`Godot package exported. ${result.warnings.length} authoring warnings; see Checks.${gaps.length?` Note: the game layer leaves these surfaces without a material: ${gaps.join(', ')}.`:''}`);
   }catch(err){revealValidation();setStatus(`Export blocked: ${err.message}`);}
 });
 // glTF for Unreal and other engines (CLI export --format glb): the same scenes,
@@ -1295,14 +1316,17 @@ $('#export-glb-btn').addEventListener('click',()=>{
     const {gameLayer:_,...options}=exportOptionsFromUi(),f=exportGltfFiles(building,options);
     downloadBinary(f.glbName,new Blob([f.glb],{type:'model/gltf-binary'}));
     if(result.warnings.length)revealValidation();
-    setStatus(`glTF exported (${f.glbName}): ${f.stats.meshes} meshes, ${f.stats.boxCollision+f.stats.convexCollision+f.stats.concaveCollision} collision pieces, ${f.stats.lights} lights. ${result.warnings.length} authoring warnings; see Godot Export.${gameLayer?' Apply the game layer in Unreal with unreal/building_studio_setup.py (GLTF.md).':''}`);
+    setStatus(`glTF exported (${f.glbName}): ${f.stats.meshes} meshes, ${f.stats.boxCollision+f.stats.convexCollision+f.stats.concaveCollision} collision pieces, ${f.stats.lights} lights. ${result.warnings.length} authoring warnings; see Checks.${gameLayer?' Apply the game layer in Unreal with unreal/building_studio_setup.py (GLTF.md).':''}`);
   }catch(err){revealValidation();setStatus(`Export blocked: ${err.message}`);}
 });
-document.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b===btn));cancelDrawing();const plan=btn.dataset.view==='plan';$('#plan-view').classList.toggle('active',plan);$('#preview-view').classList.toggle('active',!plan);if(!plan){preview.resize();preview.rebuild(building,activeFloorIndex);}}));
+document.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b===btn));cancelDrawing();const view=btn.dataset.view,shell=$('#preview-view').parentElement;$('#plan-view').classList.toggle('active',view!=='preview');$('#preview-view').classList.toggle('active',view!=='plan');shell.classList.toggle('review-active',view!=='plan');shell.classList.toggle('split',view==='split');if(view!=='preview'){resizePlan();if(view==='split')fitPlan();}if(view!=='plan'){preview.resize();preview.rebuild(building,activeFloorIndex);}}));
 
 function bindCollapsibleState(){for(const d of document.querySelectorAll('details.collapsible[data-section]')){const key=`building_studio_section_${d.dataset.section}`;try{const saved=localStorage.getItem(key)??localStorage.getItem(`get_probed_building_editor_section_${d.dataset.section}`);if(saved==='open')d.open=true;else if(saved==='closed')d.open=false;d.addEventListener('toggle',()=>localStorage.setItem(key,d.open?'open':'closed'));}catch{}}}
 openingShapeEditor=createOpeningShapeEditor({document,$,getBuilding:()=>building,save:saveOpeningShape,remove:removeOpeningShape});
 wallTypeEditor=createWallTypeEditor({document,$,getBuilding:()=>building,save:saveWallType,remove:removeWallType});
-bindCollapsibleState();
+workspace=createWorkspace({document,window,storage:localStorage});
+document.querySelectorAll('[data-clicks]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.clicks).click()));
+document.addEventListener('pointerdown',e=>{const menu=$('.view-menu');if(menu.open&&!menu.contains(e.target))menu.open=false;});
+bindCollapsibleState();syncToolOptionVisibility();
 newRoofBaseY=defaultRoofBaseY();syncManualSurfaceDefaults();newRoofPitch=building.roof.pitch;newRoofOverhang=building.roof.overhang;
 syncControls();showValidation();resizePlan();fitPlan();preview.rebuild(building,activeFloorIndex);preview.frame(building);updateSummary();refreshSelection();updateHistoryButtons();

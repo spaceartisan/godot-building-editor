@@ -13,7 +13,10 @@
         "run": 5,
         "direction": "north",
         "style": "steps",
-        "steps": 22
+        "steps": 22,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -33,7 +36,10 @@
         "run": 4.6,
         "direction": "south",
         "style": "steps",
-        "steps": 19
+        "steps": 19,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -53,7 +59,10 @@
         "run": 4.6,
         "direction": "north",
         "style": "steps",
-        "steps": 19
+        "steps": 19,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -73,7 +82,10 @@
         "run": 4.6,
         "direction": "south",
         "style": "steps",
-        "steps": 19
+        "steps": 19,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -93,7 +105,10 @@
         "run": 5,
         "direction": "north",
         "style": "steps",
-        "steps": 22
+        "steps": 22,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -113,7 +128,10 @@
         "run": 4.6,
         "direction": "south",
         "style": "steps",
-        "steps": 19
+        "steps": 19,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -133,7 +151,10 @@
         "run": 4.6,
         "direction": "north",
         "style": "steps",
-        "steps": 19
+        "steps": 19,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -153,13 +174,36 @@
         "run": 4.6,
         "direction": "south",
         "style": "steps",
-        "steps": 19
+        "steps": 19,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
       "op": "stair.guard",
       "floorId": "l4",
       "id": "st-e-l4"
+    },
+    {
+      "op": "stair.add",
+      "floorId": "floor_1",
+      "id": "st-grand",
+      "value": {
+        "label": "Grand stair",
+        "x": 0,
+        "z": 5.3,
+        "width": 2.4,
+        "run": 5,
+        "direction": "north",
+        "style": "steps",
+        "steps": 24,
+        "handrail": {
+          "sides": "both",
+          "style": "glass",
+          "topRailSurface": true
+        }
+      }
     },
     {
       "op": "elevator.add",

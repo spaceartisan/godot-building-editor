@@ -19,6 +19,7 @@ Focus on cleanup of the web builder and Linux CLI: reproducible bugs, usability,
 - Reuse shared model, validation and exporter code. Avoid divergent web/CLI geometry rules.
 - The tool serves Godot and Unreal Engine: an export-side feature built for one engine (materials, collision, metadata, door and elevator rigs, setup, checks, renders) is also done for the other, unless that is impossible, in which case say why in the docs. Godot gets `.tscn` scenes; Unreal gets the `.glb` ([GLTF.md](GLTF.md)) plus `unreal/building_studio_setup.py`, checked with `qa/unreal-import-check.py`.
 - Every capability must be available in both the web editor and the CLI, backed by the same shared code. Features that need a local process (such as Godot rendering) reach the web editor through `server.mjs`. Add web-handler and CLI tests for both routes.
+- Tests are in `tests/`, listed by suite in `test-suites.mjs` (add new ones there). Run them from the repository root: `npm test`, or one file with `node tests/<name>-tests.mjs`. Their fixtures and engine scripts are in `qa/`.
 - Choose verification appropriate to the change. Report actual engine versions and skipped/unavailable checks. DOM-handler tests do not establish browser layout; software previews do not establish Godot rendering or physics.
 - Do not overwrite user outputs, regenerate supplied fixtures casually, or modify generated scenes to hide an exporter defect.
 

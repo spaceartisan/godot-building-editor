@@ -1,4 +1,5 @@
-import {openingShapeProblem,openingShapePreset,shapedDoorLayout} from './opening-shapes.js';
+import {openingShapeProblem,openingShapePreset,shapedDoorLayout,hasFlatBottom} from './opening-shapes.js';
+import {windowLayout} from './window-frames.js';
 import {createHistory} from './history.js';
 
 export function createOpeningShapeEditor({document,$,getBuilding,save,remove}){
@@ -28,7 +29,14 @@ export function createOpeningShapeEditor({document,$,getBuilding,save,remove}){
     if(!$('#opening-shape-frame-preview').checked){feedback.textContent='Outline only. The frame preview does not change your doorway style.';return null;}
     const problem=openingShapeProblem(draft);if(problem){feedback.textContent='Frame preview unavailable until the outline is valid.';return null;}
     const size=dimensions();if(!size.valid){feedback.dataset.fit='error';feedback.textContent='Enter preview dimensions between 0.1 and 1,000 metres.';return null;}
+    const target=getBuilding().floors.flatMap(f=>f.openings).find(o=>targets.includes(o.id)),forWindow=target?target.type==='window':!hasFlatBottom(draft);
+    if(!forWindow&&!hasFlatBottom(draft)){feedback.dataset.fit='error';feedback.textContent='A doorway needs a flat bottom edge at floor level. This outline suits windows only.';return null;}
     try{
+      if(forWindow){
+        const layout=windowLayout({...getBuilding(),openingShapes:[draft]},{type:'window',shapeId:draft.id,width:size.width,height:size.height,windowStyle:'plain'});
+        feedback.dataset.fit='ok';feedback.textContent=`Window frame fits the ${size.width} × ${size.height} m preview. Frame ${(layout.frameWidth*100).toFixed(1)} cm all round. Each affected window is validated at its own size when saved.`;
+        return {layout:{...layout,panel:layout.inner},window:true,...size};
+      }
       const layout=shapedDoorLayout({...getBuilding(),openingShapes:[draft]},{shapeId:draft.id,width:size.width,height:size.height,doorStyle:'room'});
       feedback.dataset.fit='ok';feedback.textContent=`Frame fits the ${size.width} × ${size.height} m preview. Frame ${(layout.frameWidth*100).toFixed(1)} cm · panel gap 6 mm. Each affected doorway is validated at its own size when saved.`;
       return {layout,...size};
@@ -51,7 +59,7 @@ export function createOpeningShapeEditor({document,$,getBuilding,save,remove}){
       outline(normalized(preview.layout.panel));ctx.fillStyle='#83b8c6';ctx.fill();ctx.strokeStyle='#bde8ef';ctx.stroke();
     }
     (drawing||draft.points).forEach((p,i)=>{if(!Number.isFinite(p.x)||!Number.isFinite(p.y))return;const q=pixel(p);ctx.beginPath();ctx.arc(q.x,q.y,i===selected?7:5,0,Math.PI*2);ctx.fillStyle=i===selected?'#fff1ac':'#f2bd68';ctx.fill();ctx.font='12px sans-serif';ctx.fillText(String(i+1),q.x+9,q.y-7);});
-    ctx.fillStyle='#dce8ed';ctx.font='13px sans-serif';ctx.textAlign='center';ctx.fillText('Front view · left = wall A, right = wall B',300,18);ctx.fillText(preview?'Slate = frame · blue = panel · no raised threshold':'Floor level · no raised threshold',300,370);
+    ctx.fillStyle='#dce8ed';ctx.font='13px sans-serif';ctx.textAlign='center';ctx.fillText('Front view · left = wall A, right = wall B',300,18);ctx.fillText(preview?.window?'Slate = frame · blue = glass':preview?'Slate = frame · blue = panel · no raised threshold':hasFlatBottom(draft)?'Floor level · no raised threshold':'No flat bottom · windows only',300,370);
   }
   function render(){
     $('#opening-shape-name').value=draft.label;
@@ -73,7 +81,7 @@ export function createOpeningShapeEditor({document,$,getBuilding,save,remove}){
     $('#opening-shape-finish').hidden=!drawing;$('#opening-shape-back').hidden=!drawing;$('#opening-shape-back').disabled=!drawing?.length;
     $('#opening-shape-undo').disabled=!history?.canUndo();$('#opening-shape-redo').disabled=!history?.canRedo();
     const count=getBuilding().floors.flatMap(f=>f.openings).filter(o=>o.shapeId===draft.id).length;
-    $('#opening-shape-usage').textContent=`Used by ${count} openings. Saving updates this shared shape${targets.length?' and applies it to the selected doorway':''}. ${targets.length?'Save as new assigns an independent copy to the selected doorway.':'Save as new creates an independent shape for future doors.'} Width and height are set separately on each doorway.`;
+    $('#opening-shape-usage').textContent=`Used by ${count} openings. Saving updates this shared shape${targets.length?' and applies it to the selected opening':''}. ${targets.length?'Save as new assigns an independent copy to the selected doorway.':'Save as new creates an independent shape for future doors.'} Width and height are set separately on each doorway.`;
     message(drawing?'Click corners in order, then Finish drawing. The last edge closes automatically.':openingShapeProblem(draft)||'Drag corners or edit their percentages. Add corner splits the edge after the selected point.');draw();
   }
   function load(id){cancelDrag();draft=structuredClone((getBuilding().openingShapes||[]).find(s=>s.id===id)||{id:'new',label:'New doorway shape',points:openingShapePreset('clipped')});drawing=null;selected=0;history=createHistory(snapshot());$('#opening-shape-preset').value='';render();}

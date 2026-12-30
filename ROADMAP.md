@@ -65,8 +65,10 @@ Focus on web/CLI usability, reproducible defects, consistency, maintainability a
 - [x] Shape-aware moving panel collision and stationary frame collision.
 - [x] Web shared edits/cancel/delete/undo, JSON schema 10, CLI shape assignment and example.
 - [x] Dialog draft history, independent copies, live frame/panel inset preview and input/pointer refinements (0.32).
-- [ ] Shaped double/closet panels and nonrectangular windows.
-- [ ] Frames/panels following wall bends and independently shaped frame cross-sections.
+- [x] Glazed doors, and the four older showcases rebuilt with the newer features (lifts, curved glass, spirals, arches, glass rails).
+- [x] Nonrectangular windows; window frames, glass and collision following wall bends ([Analemma](authoring/analemma/FINDINGS.md)).
+- [ ] Shaped double/closet panels.
+- [ ] Door panels on bent walls and independently shaped frame cross-sections.
 - [x] Live browser layout/focus checks (Chromium 141) and Godot 4.7 verification (Windows).
 
 ## Fitted partitions (0.28)

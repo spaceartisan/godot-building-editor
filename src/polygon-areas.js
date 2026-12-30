@@ -66,7 +66,7 @@ export function mergeConvexAreas(areas){
 }
 // Even/odd scan bands support concave outlines, disconnected buildings and
 // enclosed courtyards. Validated non-crossing wall edges bound trapezoids.
-export function wallPolygonAreas(walls){
+export function wallPolygonAreas(walls,merge=true){
   const zs=[...new Set(walls.flatMap(w=>[w.a.z,w.b.z]))].sort((a,b)=>a-b),out=[];
   const xAt=(w,z)=>w.a.x+(z-w.a.z)*(w.b.x-w.a.x)/(w.b.z-w.a.z);
   for(let i=0;i<zs.length-1;i++){
@@ -74,7 +74,7 @@ export function wallPolygonAreas(walls){
     const edges=walls.filter(w=>Math.min(w.a.z,w.b.z)<mid&&Math.max(w.a.z,w.b.z)>mid).sort((a,b)=>xAt(a,mid)-xAt(b,mid));
     for(let j=0;j<edges.length;j+=2){const l=edges[j],r=edges[j+1];if(!r)continue;const a=polygonArea([{x:xAt(l,z0),z:z0},{x:xAt(r,z0),z:z0},{x:xAt(r,z1),z:z1},{x:xAt(l,z1),z:z1}]);if(a)out.push(a);}
   }
-  return mergeConvexAreas(out);
+  return merge?mergeConvexAreas(out):out;
 }
 // Only exposed segments; cancel shared partial edges after boolean cuts.
 export function polygonBoundary(areas){

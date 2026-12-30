@@ -115,6 +115,8 @@ if JOB_FILE and not getattr(unreal, "_building_walk_registered", False):
             results.append(result)
             for i, (x, y, z, _) in enumerate(plan["probes"]):
                 at, who = trace(world, to_unreal(plan, x, y + 0.4, z), to_unreal(plan, x, y - 0.06, z), helpers)
+                if at is None:  # a ray can slip between two floor pieces that touch; no walker can
+                    at, who = trace(world, to_unreal(plan, x + 0.02, y + 0.4, z + 0.02), to_unreal(plan, x + 0.02, y - 0.06, z + 0.02), helpers)
                 if at is None:
                     result["missing"].append(i)
                     continue

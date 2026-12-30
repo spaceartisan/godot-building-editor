@@ -31,7 +31,7 @@ node cli.mjs release-check --canvas skip --engine skip --json
 | Gate | Execution |
 | --- | --- |
 | `syntax` | Node syntax checks for every included `.js` and `.mjs` module |
-| `infrastructure` | All core scripts (68; `test-suites.mjs` is the list), including turning stairs and ladders, angled/fitted Standard junctions, concave roof envelopes, wall profiles, polygon geometry and web group/floor/marker handlers, deterministic fixture regeneration, source preservation and HTTP checks |
+| `infrastructure` | All core scripts (70; `test-suites.mjs` is the list), including turning stairs and ladders, angled/fitted Standard junctions, concave roof envelopes, wall profiles, polygon geometry and web group/floor/marker handlers, deterministic fixture regeneration, source preservation and HTTP checks |
 | `catalog` | All 33 examples against their expected warnings, attachments, doors and configured coverage areas |
 | `preview-render` | Both optional CLI and interactive-canvas rendering suites |
 | `godot-fixtures` | The bundled scene loader and authored physics/roof checks |
@@ -87,7 +87,7 @@ The v1.2.5 archive includes `release-report.json` beside the `building-editor/` 
 
 Regression cases cover skipped/required/broken dependencies, controlled all-gate success, child failure, copy mutation with original preservation, bad JSON, invalid syntax, timeout, cancellation, UTF-8/output limits, POSIX descendant termination, report boundary/symlink checks and eight actual CLI preflight cases. The full production command is also executed for this release.
 
-Doorway outline coverage includes 4,874 CPU wall/panel probes, clipped/arched/concave outlines, shaped walls, reversed and rotated walls, and shared web dialog draw/edit/cancel/delete/undo handlers. The separate doorway Godot suite checks 14 scenes and 1,262 physics rays, including retained corner collision, clear passages, stationary frames and moved panel collision. These counts are separate from the established wall-profile and roof suites. Browser CSS/layout and Godot 4.7 remain outside this Linux/Godot 4.5.1 gate.
+Doorway outline coverage includes 4,874 CPU wall/panel probes, clipped/arched/concave outlines, shaped walls, reversed and rotated walls, and shared web dialog draw/edit/cancel/delete/undo handlers. The separate doorway Godot suite checks 16 scenes and 1,342 physics rays, including retained corner collision, clear passages, stationary frames and moved panel collision. These counts are separate from the established wall-profile and roof suites. Browser CSS/layout and Godot 4.7 remain outside this Linux/Godot 4.5.1 gate.
 
 The v0.32 dialog regressions additionally exercise isolated draft undo/redo, numeric-input identity, text undo routing, pointer cancellation/lost capture, outside-bounds selection, unfinished drawing state, preview-size feedback and copying one shared opening type without changing other users. Geometry and engine suites remain regression gates; that pass added no export geometry or new example plan.
 

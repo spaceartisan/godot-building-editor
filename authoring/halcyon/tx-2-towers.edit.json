@@ -379,10 +379,10 @@
           "z": -12
         },
         "label": "West north window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -397,10 +397,10 @@
           "z": 12
         },
         "label": "West south window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -415,10 +415,10 @@
           "z": -12
         },
         "label": "West north window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -433,10 +433,10 @@
           "z": 12
         },
         "label": "West south window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -451,10 +451,10 @@
           "z": -12
         },
         "label": "West north window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -469,10 +469,10 @@
           "z": 12
         },
         "label": "West south window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -487,10 +487,10 @@
           "z": -12
         },
         "label": "West north window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -505,10 +505,10 @@
           "z": 12
         },
         "label": "West south window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -523,10 +523,10 @@
           "z": -9
         },
         "label": "West inner window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -541,10 +541,10 @@
           "z": -5
         },
         "label": "West inner window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -559,10 +559,10 @@
           "z": 5
         },
         "label": "West inner window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -577,10 +577,10 @@
           "z": 9
         },
         "label": "West inner window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -595,10 +595,10 @@
           "z": -9
         },
         "label": "West outer window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -613,10 +613,10 @@
           "z": 9
         },
         "label": "West outer window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -1113,10 +1113,10 @@
           "z": -12
         },
         "label": "East north window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -1131,10 +1131,10 @@
           "z": 12
         },
         "label": "East south window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -1149,10 +1149,10 @@
           "z": -12
         },
         "label": "East north window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -1167,10 +1167,10 @@
           "z": 12
         },
         "label": "East south window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -1185,10 +1185,10 @@
           "z": -12
         },
         "label": "East north window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -1203,10 +1203,10 @@
           "z": 12
         },
         "label": "East south window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -1221,10 +1221,10 @@
           "z": -12
         },
         "label": "East north window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -1239,10 +1239,10 @@
           "z": 12
         },
         "label": "East south window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -1257,10 +1257,10 @@
           "z": -9
         },
         "label": "East inner window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -1275,10 +1275,10 @@
           "z": -5
         },
         "label": "East inner window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -1293,10 +1293,10 @@
           "z": 5
         },
         "label": "East inner window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -1311,10 +1311,10 @@
           "z": 9
         },
         "label": "East inner window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -1329,10 +1329,10 @@
           "z": -9
         },
         "label": "East outer window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -1347,10 +1347,10 @@
           "z": 9
         },
         "label": "East outer window",
-        "width": 1.6,
-        "height": 1.5,
-        "sill": 0.9,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 1.9,
+        "sill": 0.7,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -1504,8 +1504,9 @@
           "z": -20
         },
         "label": "Terrace parapet 1",
-        "style": "cross_brace",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -1522,8 +1523,9 @@
           "z": 20
         },
         "label": "Terrace parapet 2",
-        "style": "cross_brace",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -1540,8 +1542,9 @@
           "z": 20
         },
         "label": "Terrace parapet 3",
-        "style": "cross_brace",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -1558,8 +1561,9 @@
           "z": -20
         },
         "label": "Terrace parapet 4",
-        "style": "cross_brace",
-        "height": 1.1
+        "style": "glass",
+        "height": 1.1,
+        "topRailSurface": true
       }
     },
     {
@@ -1994,12 +1998,826 @@
       }
     },
     {
+      "op": "region.add",
+      "floorId": "l3",
+      "id": "r_skylight_void",
+      "value": {
+        "label": "Skylight void",
+        "polygon": [
+          {
+            "x": 8.042439,
+            "z": 5.599741
+          },
+          {
+            "x": 6.818051,
+            "z": 8.555676
+          },
+          {
+            "x": 4.555676,
+            "z": 10.818051
+          },
+          {
+            "x": 1.599741,
+            "z": 12.042439
+          },
+          {
+            "x": -1.599741,
+            "z": 12.042439
+          },
+          {
+            "x": -4.555676,
+            "z": 10.818051
+          },
+          {
+            "x": -6.818051,
+            "z": 8.555676
+          },
+          {
+            "x": -8.042439,
+            "z": 5.599741
+          },
+          {
+            "x": -8.042439,
+            "z": 2.400259
+          },
+          {
+            "x": -6.818051,
+            "z": -0.555676
+          },
+          {
+            "x": -4.555676,
+            "z": -2.818051
+          },
+          {
+            "x": -1.599741,
+            "z": -4.042439
+          },
+          {
+            "x": 1.599741,
+            "z": -4.042439
+          },
+          {
+            "x": 4.555676,
+            "z": -2.818051
+          },
+          {
+            "x": 6.818051,
+            "z": -0.555676
+          },
+          {
+            "x": 8.042439,
+            "z": 2.400259
+          }
+        ],
+        "effect": "void"
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l3",
+      "id": "sky_1",
+      "value": {
+        "a": {
+          "x": 8.042439,
+          "z": 5.599741
+        },
+        "b": {
+          "x": 6.818051,
+          "z": 8.555676
+        },
+        "role": "exterior",
+        "label": "Skylight 1",
+        "wallTypeId": "skylight",
+        "inwardToward": {
+          "x": 0,
+          "z": 4
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l3",
+      "id": "sky_2",
+      "value": {
+        "a": {
+          "x": 6.818051,
+          "z": 8.555676
+        },
+        "b": {
+          "x": 4.555676,
+          "z": 10.818051
+        },
+        "role": "exterior",
+        "label": "Skylight 2",
+        "wallTypeId": "skylight",
+        "inwardToward": {
+          "x": 0,
+          "z": 4
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l3",
+      "id": "sky_3",
+      "value": {
+        "a": {
+          "x": 4.555676,
+          "z": 10.818051
+        },
+        "b": {
+          "x": 1.599741,
+          "z": 12.042439
+        },
+        "role": "exterior",
+        "label": "Skylight 3",
+        "wallTypeId": "skylight",
+        "inwardToward": {
+          "x": 0,
+          "z": 4
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l3",
+      "id": "sky_4",
+      "value": {
+        "a": {
+          "x": 1.599741,
+          "z": 12.042439
+        },
+        "b": {
+          "x": -1.599741,
+          "z": 12.042439
+        },
+        "role": "exterior",
+        "label": "Skylight 4",
+        "wallTypeId": "skylight",
+        "inwardToward": {
+          "x": 0,
+          "z": 4
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l3",
+      "id": "sky_5",
+      "value": {
+        "a": {
+          "x": -1.599741,
+          "z": 12.042439
+        },
+        "b": {
+          "x": -4.555676,
+          "z": 10.818051
+        },
+        "role": "exterior",
+        "label": "Skylight 5",
+        "wallTypeId": "skylight",
+        "inwardToward": {
+          "x": 0,
+          "z": 4
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l3",
+      "id": "sky_6",
+      "value": {
+        "a": {
+          "x": -4.555676,
+          "z": 10.818051
+        },
+        "b": {
+          "x": -6.818051,
+          "z": 8.555676
+        },
+        "role": "exterior",
+        "label": "Skylight 6",
+        "wallTypeId": "skylight",
+        "inwardToward": {
+          "x": 0,
+          "z": 4
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l3",
+      "id": "sky_7",
+      "value": {
+        "a": {
+          "x": -6.818051,
+          "z": 8.555676
+        },
+        "b": {
+          "x": -8.042439,
+          "z": 5.599741
+        },
+        "role": "exterior",
+        "label": "Skylight 7",
+        "wallTypeId": "skylight",
+        "inwardToward": {
+          "x": 0,
+          "z": 4
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l3",
+      "id": "sky_8",
+      "value": {
+        "a": {
+          "x": -8.042439,
+          "z": 5.599741
+        },
+        "b": {
+          "x": -8.042439,
+          "z": 2.400259
+        },
+        "role": "exterior",
+        "label": "Skylight 8",
+        "wallTypeId": "skylight",
+        "inwardToward": {
+          "x": 0,
+          "z": 4
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l3",
+      "id": "sky_9",
+      "value": {
+        "a": {
+          "x": -8.042439,
+          "z": 2.400259
+        },
+        "b": {
+          "x": -6.818051,
+          "z": -0.555676
+        },
+        "role": "exterior",
+        "label": "Skylight 9",
+        "wallTypeId": "skylight",
+        "inwardToward": {
+          "x": 0,
+          "z": 4
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l3",
+      "id": "sky_10",
+      "value": {
+        "a": {
+          "x": -6.818051,
+          "z": -0.555676
+        },
+        "b": {
+          "x": -4.555676,
+          "z": -2.818051
+        },
+        "role": "exterior",
+        "label": "Skylight 10",
+        "wallTypeId": "skylight",
+        "inwardToward": {
+          "x": 0,
+          "z": 4
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l3",
+      "id": "sky_11",
+      "value": {
+        "a": {
+          "x": -4.555676,
+          "z": -2.818051
+        },
+        "b": {
+          "x": -1.599741,
+          "z": -4.042439
+        },
+        "role": "exterior",
+        "label": "Skylight 11",
+        "wallTypeId": "skylight",
+        "inwardToward": {
+          "x": 0,
+          "z": 4
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l3",
+      "id": "sky_12",
+      "value": {
+        "a": {
+          "x": -1.599741,
+          "z": -4.042439
+        },
+        "b": {
+          "x": 1.599741,
+          "z": -4.042439
+        },
+        "role": "exterior",
+        "label": "Skylight 12",
+        "wallTypeId": "skylight",
+        "inwardToward": {
+          "x": 0,
+          "z": 4
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l3",
+      "id": "sky_13",
+      "value": {
+        "a": {
+          "x": 1.599741,
+          "z": -4.042439
+        },
+        "b": {
+          "x": 4.555676,
+          "z": -2.818051
+        },
+        "role": "exterior",
+        "label": "Skylight 13",
+        "wallTypeId": "skylight",
+        "inwardToward": {
+          "x": 0,
+          "z": 4
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l3",
+      "id": "sky_14",
+      "value": {
+        "a": {
+          "x": 4.555676,
+          "z": -2.818051
+        },
+        "b": {
+          "x": 6.818051,
+          "z": -0.555676
+        },
+        "role": "exterior",
+        "label": "Skylight 14",
+        "wallTypeId": "skylight",
+        "inwardToward": {
+          "x": 0,
+          "z": 4
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l3",
+      "id": "sky_15",
+      "value": {
+        "a": {
+          "x": 6.818051,
+          "z": -0.555676
+        },
+        "b": {
+          "x": 8.042439,
+          "z": 2.400259
+        },
+        "role": "exterior",
+        "label": "Skylight 15",
+        "wallTypeId": "skylight",
+        "inwardToward": {
+          "x": 0,
+          "z": 4
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l3",
+      "id": "sky_16",
+      "value": {
+        "a": {
+          "x": 8.042439,
+          "z": 2.400259
+        },
+        "b": {
+          "x": 8.042439,
+          "z": 5.599741
+        },
+        "role": "exterior",
+        "label": "Skylight 16",
+        "wallTypeId": "skylight",
+        "inwardToward": {
+          "x": 0,
+          "z": 4
+        }
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "l3",
+      "id": "w_sky_1",
+      "value": {
+        "type": "window",
+        "wallId": "sky_1",
+        "at": {
+          "x": 7.430245,
+          "z": 7.077708
+        },
+        "label": "Skylight pane 1",
+        "width": 2.751,
+        "height": 2.237,
+        "sill": 0.758,
+        "windowStyle": "plain",
+        "shapeId": "skyglass"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "l3",
+      "id": "w_sky_2",
+      "value": {
+        "type": "window",
+        "wallId": "sky_2",
+        "at": {
+          "x": 5.686863,
+          "z": 9.686863
+        },
+        "label": "Skylight pane 2",
+        "width": 2.751,
+        "height": 2.237,
+        "sill": 0.758,
+        "windowStyle": "plain",
+        "shapeId": "skyglass"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "l3",
+      "id": "w_sky_3",
+      "value": {
+        "type": "window",
+        "wallId": "sky_3",
+        "at": {
+          "x": 3.077708,
+          "z": 11.430245
+        },
+        "label": "Skylight pane 3",
+        "width": 2.751,
+        "height": 2.237,
+        "sill": 0.758,
+        "windowStyle": "plain",
+        "shapeId": "skyglass"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "l3",
+      "id": "w_sky_4",
+      "value": {
+        "type": "window",
+        "wallId": "sky_4",
+        "at": {
+          "x": 0,
+          "z": 12.042439
+        },
+        "label": "Skylight pane 4",
+        "width": 2.751,
+        "height": 2.237,
+        "sill": 0.758,
+        "windowStyle": "plain",
+        "shapeId": "skyglass"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "l3",
+      "id": "w_sky_5",
+      "value": {
+        "type": "window",
+        "wallId": "sky_5",
+        "at": {
+          "x": -3.077708,
+          "z": 11.430245
+        },
+        "label": "Skylight pane 5",
+        "width": 2.751,
+        "height": 2.237,
+        "sill": 0.758,
+        "windowStyle": "plain",
+        "shapeId": "skyglass"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "l3",
+      "id": "w_sky_6",
+      "value": {
+        "type": "window",
+        "wallId": "sky_6",
+        "at": {
+          "x": -5.686863,
+          "z": 9.686863
+        },
+        "label": "Skylight pane 6",
+        "width": 2.751,
+        "height": 2.237,
+        "sill": 0.758,
+        "windowStyle": "plain",
+        "shapeId": "skyglass"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "l3",
+      "id": "w_sky_7",
+      "value": {
+        "type": "window",
+        "wallId": "sky_7",
+        "at": {
+          "x": -7.430245,
+          "z": 7.077708
+        },
+        "label": "Skylight pane 7",
+        "width": 2.751,
+        "height": 2.237,
+        "sill": 0.758,
+        "windowStyle": "plain",
+        "shapeId": "skyglass"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "l3",
+      "id": "w_sky_8",
+      "value": {
+        "type": "window",
+        "wallId": "sky_8",
+        "at": {
+          "x": -8.042439,
+          "z": 4
+        },
+        "label": "Skylight pane 8",
+        "width": 2.751,
+        "height": 2.237,
+        "sill": 0.758,
+        "windowStyle": "plain",
+        "shapeId": "skyglass"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "l3",
+      "id": "w_sky_9",
+      "value": {
+        "type": "window",
+        "wallId": "sky_9",
+        "at": {
+          "x": -7.430245,
+          "z": 0.922292
+        },
+        "label": "Skylight pane 9",
+        "width": 2.751,
+        "height": 2.237,
+        "sill": 0.758,
+        "windowStyle": "plain",
+        "shapeId": "skyglass"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "l3",
+      "id": "w_sky_10",
+      "value": {
+        "type": "window",
+        "wallId": "sky_10",
+        "at": {
+          "x": -5.686863,
+          "z": -1.686863
+        },
+        "label": "Skylight pane 10",
+        "width": 2.751,
+        "height": 2.237,
+        "sill": 0.758,
+        "windowStyle": "plain",
+        "shapeId": "skyglass"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "l3",
+      "id": "w_sky_11",
+      "value": {
+        "type": "window",
+        "wallId": "sky_11",
+        "at": {
+          "x": -3.077708,
+          "z": -3.430245
+        },
+        "label": "Skylight pane 11",
+        "width": 2.751,
+        "height": 2.237,
+        "sill": 0.758,
+        "windowStyle": "plain",
+        "shapeId": "skyglass"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "l3",
+      "id": "w_sky_12",
+      "value": {
+        "type": "window",
+        "wallId": "sky_12",
+        "at": {
+          "x": 0,
+          "z": -4.042439
+        },
+        "label": "Skylight pane 12",
+        "width": 2.751,
+        "height": 2.237,
+        "sill": 0.758,
+        "windowStyle": "plain",
+        "shapeId": "skyglass"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "l3",
+      "id": "w_sky_13",
+      "value": {
+        "type": "window",
+        "wallId": "sky_13",
+        "at": {
+          "x": 3.077708,
+          "z": -3.430245
+        },
+        "label": "Skylight pane 13",
+        "width": 2.751,
+        "height": 2.237,
+        "sill": 0.758,
+        "windowStyle": "plain",
+        "shapeId": "skyglass"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "l3",
+      "id": "w_sky_14",
+      "value": {
+        "type": "window",
+        "wallId": "sky_14",
+        "at": {
+          "x": 5.686863,
+          "z": -1.686863
+        },
+        "label": "Skylight pane 14",
+        "width": 2.751,
+        "height": 2.237,
+        "sill": 0.758,
+        "windowStyle": "plain",
+        "shapeId": "skyglass"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "l3",
+      "id": "w_sky_15",
+      "value": {
+        "type": "window",
+        "wallId": "sky_15",
+        "at": {
+          "x": 7.430245,
+          "z": 0.922292
+        },
+        "label": "Skylight pane 15",
+        "width": 2.751,
+        "height": 2.237,
+        "sill": 0.758,
+        "windowStyle": "plain",
+        "shapeId": "skyglass"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "l3",
+      "id": "w_sky_16",
+      "value": {
+        "type": "window",
+        "wallId": "sky_16",
+        "at": {
+          "x": 8.042439,
+          "z": 4
+        },
+        "label": "Skylight pane 16",
+        "width": 2.751,
+        "height": 2.237,
+        "sill": 0.758,
+        "windowStyle": "plain",
+        "shapeId": "skyglass"
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l6",
+      "id": "bridge_n_stub_w",
+      "value": {
+        "a": {
+          "x": -14,
+          "z": -2
+        },
+        "b": {
+          "x": -13.5,
+          "z": -2
+        },
+        "role": "exterior",
+        "label": "Sky bridge north west stub"
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l6",
+      "id": "bridge_n_collar_w",
+      "value": {
+        "a": {
+          "x": -13.5,
+          "z": -2
+        },
+        "b": {
+          "x": -13,
+          "z": -2
+        },
+        "role": "exterior",
+        "label": "Sky bridge north west collar",
+        "wallTypeId": "tube_collar",
+        "inwardToward": {
+          "x": 0,
+          "z": 0
+        }
+      }
+    },
+    {
       "op": "wall.add",
       "floorId": "l6",
       "id": "bridge_n",
       "value": {
         "a": {
-          "x": -14,
+          "x": -13,
+          "z": -2
+        },
+        "b": {
+          "x": 13,
+          "z": -2
+        },
+        "role": "exterior",
+        "label": "Sky bridge north",
+        "wallTypeId": "tube",
+        "inwardToward": {
+          "x": 0,
+          "z": 0
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l6",
+      "id": "bridge_n_collar_e",
+      "value": {
+        "a": {
+          "x": 13,
+          "z": -2
+        },
+        "b": {
+          "x": 13.5,
+          "z": -2
+        },
+        "role": "exterior",
+        "label": "Sky bridge north east collar",
+        "wallTypeId": "tube_collar",
+        "inwardToward": {
+          "x": 0,
+          "z": 0
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l6",
+      "id": "bridge_n_stub_e",
+      "value": {
+        "a": {
+          "x": 13.5,
           "z": -2
         },
         "b": {
@@ -2007,7 +2825,46 @@
           "z": -2
         },
         "role": "exterior",
-        "label": "Sky bridge north"
+        "label": "Sky bridge north east stub"
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l6",
+      "id": "bridge_s_stub_w",
+      "value": {
+        "a": {
+          "x": -13.5,
+          "z": 2
+        },
+        "b": {
+          "x": -14,
+          "z": 2
+        },
+        "role": "exterior",
+        "label": "Sky bridge south west stub"
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l6",
+      "id": "bridge_s_collar_w",
+      "value": {
+        "a": {
+          "x": -13,
+          "z": 2
+        },
+        "b": {
+          "x": -13.5,
+          "z": 2
+        },
+        "role": "exterior",
+        "label": "Sky bridge south west collar",
+        "wallTypeId": "tube_collar",
+        "inwardToward": {
+          "x": 0,
+          "z": 0
+        }
       }
     },
     {
@@ -2016,87 +2873,131 @@
       "id": "bridge_s",
       "value": {
         "a": {
+          "x": 13,
+          "z": 2
+        },
+        "b": {
+          "x": -13,
+          "z": 2
+        },
+        "role": "exterior",
+        "label": "Sky bridge south",
+        "wallTypeId": "tube",
+        "inwardToward": {
+          "x": 0,
+          "z": 0
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l6",
+      "id": "bridge_s_collar_e",
+      "value": {
+        "a": {
+          "x": 13.5,
+          "z": 2
+        },
+        "b": {
+          "x": 13,
+          "z": 2
+        },
+        "role": "exterior",
+        "label": "Sky bridge south east collar",
+        "wallTypeId": "tube_collar",
+        "inwardToward": {
+          "x": 0,
+          "z": 0
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "l6",
+      "id": "bridge_s_stub_e",
+      "value": {
+        "a": {
           "x": 14,
           "z": 2
         },
         "b": {
-          "x": -14,
+          "x": 13.5,
           "z": 2
         },
         "role": "exterior",
-        "label": "Sky bridge south"
+        "label": "Sky bridge south east stub"
       }
     },
     {
       "op": "opening.add",
       "floorId": "l6",
-      "id": "w_bridge_n-10",
+      "id": "w_bridge_n-10.2",
       "value": {
         "type": "window",
         "wallId": "bridge_n",
         "at": {
-          "x": -10,
+          "x": -10.2,
           "z": -2
         },
         "label": "Bridge glazing north",
-        "width": 3.6,
-        "height": 2.4,
-        "sill": 0.3,
-        "windowStyle": "plain"
+        "width": 4.7,
+        "height": 2.5,
+        "sill": 0.35,
+        "windowStyle": "four_pane"
       }
     },
     {
       "op": "opening.add",
       "floorId": "l6",
-      "id": "w_bridge_s-10",
+      "id": "w_bridge_s-10.2",
       "value": {
         "type": "window",
         "wallId": "bridge_s",
         "at": {
-          "x": -10,
+          "x": -10.2,
           "z": 2
         },
         "label": "Bridge glazing south",
-        "width": 3.6,
-        "height": 2.4,
-        "sill": 0.3,
-        "windowStyle": "plain"
+        "width": 4.7,
+        "height": 2.5,
+        "sill": 0.35,
+        "windowStyle": "four_pane"
       }
     },
     {
       "op": "opening.add",
       "floorId": "l6",
-      "id": "w_bridge_n-5",
+      "id": "w_bridge_n-5.1",
       "value": {
         "type": "window",
         "wallId": "bridge_n",
         "at": {
-          "x": -5,
+          "x": -5.1,
           "z": -2
         },
         "label": "Bridge glazing north",
-        "width": 3.6,
-        "height": 2.4,
-        "sill": 0.3,
-        "windowStyle": "plain"
+        "width": 4.7,
+        "height": 2.5,
+        "sill": 0.35,
+        "windowStyle": "four_pane"
       }
     },
     {
       "op": "opening.add",
       "floorId": "l6",
-      "id": "w_bridge_s-5",
+      "id": "w_bridge_s-5.1",
       "value": {
         "type": "window",
         "wallId": "bridge_s",
         "at": {
-          "x": -5,
+          "x": -5.1,
           "z": 2
         },
         "label": "Bridge glazing south",
-        "width": 3.6,
-        "height": 2.4,
-        "sill": 0.3,
-        "windowStyle": "plain"
+        "width": 4.7,
+        "height": 2.5,
+        "sill": 0.35,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -2111,10 +3012,10 @@
           "z": -2
         },
         "label": "Bridge glazing north",
-        "width": 3.6,
-        "height": 2.4,
-        "sill": 0.3,
-        "windowStyle": "plain"
+        "width": 4.7,
+        "height": 2.5,
+        "sill": 0.35,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -2129,82 +3030,82 @@
           "z": 2
         },
         "label": "Bridge glazing south",
-        "width": 3.6,
-        "height": 2.4,
-        "sill": 0.3,
-        "windowStyle": "plain"
+        "width": 4.7,
+        "height": 2.5,
+        "sill": 0.35,
+        "windowStyle": "four_pane"
       }
     },
     {
       "op": "opening.add",
       "floorId": "l6",
-      "id": "w_bridge_n5",
+      "id": "w_bridge_n5.1",
       "value": {
         "type": "window",
         "wallId": "bridge_n",
         "at": {
-          "x": 5,
+          "x": 5.1,
           "z": -2
         },
         "label": "Bridge glazing north",
-        "width": 3.6,
-        "height": 2.4,
-        "sill": 0.3,
-        "windowStyle": "plain"
+        "width": 4.7,
+        "height": 2.5,
+        "sill": 0.35,
+        "windowStyle": "four_pane"
       }
     },
     {
       "op": "opening.add",
       "floorId": "l6",
-      "id": "w_bridge_s5",
+      "id": "w_bridge_s5.1",
       "value": {
         "type": "window",
         "wallId": "bridge_s",
         "at": {
-          "x": 5,
+          "x": 5.1,
           "z": 2
         },
         "label": "Bridge glazing south",
-        "width": 3.6,
-        "height": 2.4,
-        "sill": 0.3,
-        "windowStyle": "plain"
+        "width": 4.7,
+        "height": 2.5,
+        "sill": 0.35,
+        "windowStyle": "four_pane"
       }
     },
     {
       "op": "opening.add",
       "floorId": "l6",
-      "id": "w_bridge_n10",
+      "id": "w_bridge_n10.2",
       "value": {
         "type": "window",
         "wallId": "bridge_n",
         "at": {
-          "x": 10,
+          "x": 10.2,
           "z": -2
         },
         "label": "Bridge glazing north",
-        "width": 3.6,
-        "height": 2.4,
-        "sill": 0.3,
-        "windowStyle": "plain"
+        "width": 4.7,
+        "height": 2.5,
+        "sill": 0.35,
+        "windowStyle": "four_pane"
       }
     },
     {
       "op": "opening.add",
       "floorId": "l6",
-      "id": "w_bridge_s10",
+      "id": "w_bridge_s10.2",
       "value": {
         "type": "window",
         "wallId": "bridge_s",
         "at": {
-          "x": 10,
+          "x": 10.2,
           "z": 2
         },
         "label": "Bridge glazing south",
-        "width": 3.6,
-        "height": 2.4,
-        "sill": 0.3,
-        "windowStyle": "plain"
+        "width": 4.7,
+        "height": 2.5,
+        "sill": 0.35,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -2773,7 +3674,7 @@
           "z": -12
         },
         "label": "East roof parapet 1",
-        "style": "picket",
+        "style": "cable",
         "height": 1.1
       }
     },
@@ -2791,7 +3692,7 @@
           "z": 12
         },
         "label": "East roof parapet 2",
-        "style": "picket",
+        "style": "cable",
         "height": 1.1
       }
     },
@@ -2809,7 +3710,7 @@
           "z": 12
         },
         "label": "East roof parapet 3",
-        "style": "picket",
+        "style": "cable",
         "height": 1.1
       }
     },
@@ -2827,7 +3728,7 @@
           "z": -12
         },
         "label": "East roof parapet 4",
-        "style": "picket",
+        "style": "cable",
         "height": 1.1
       }
     },

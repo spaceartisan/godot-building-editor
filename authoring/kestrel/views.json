@@ -1,0 +1,12 @@
+{"views": [
+ {"name": "01-bow-quarter", "eye": [33, 7, 15], "look": [6, 3, 0], "fov": 45},
+ {"name": "02-stern-quarter", "eye": [-32, 12, 17], "look": [-6, 3, 0], "fov": 45},
+ {"name": "03-bridge", "eye": [9.6, 5.25, -1.2], "look": [15.5, 4.6, 0.6], "fov": 78},
+ {"name": "04-lounge", "eye": [-6.5, 5.3, -3.8], "look": [-13.5, 4.5, 2.5], "fov": 78},
+ {"name": "05-blister", "eye": [-11.6, 8.1, 0.9], "look": [-8.5, 7.7, 2.4], "fov": 85},
+ {"name": "06-cargo-stair", "eye": [-7, 1.7, 3.5], "look": [-13, 1.7, -4.5], "fov": 75},
+ {"name": "07-deck1-corridor", "eye": [9.4, 1.6, 0], "look": [-6, 1.4, 0], "fov": 72},
+ {"name": "08-sensor-ladder", "eye": [16.5, 1.7, -1.5], "look": [10.5, 1.8, 2.2], "fov": 72},
+ {"name": "09-mess", "eye": [1.2, 5.0, 2], "look": [-4, 4.6, 5.2], "fov": 78},
+ {"name": "10-airlock", "eye": [1.8, 1.7, 1.9], "look": [3.6, 1.4, 7], "fov": 78}
+]}

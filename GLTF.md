@@ -21,7 +21,7 @@ Godot render layers (`layers` rules) have no Unreal counterpart: Unreal has no r
 ## Export
 
 - CLI: `node cli.mjs export FILE --format glb --out NEW_DIR` writes `NEW_DIR/<name>.glb`, where `<name>` is the building's `sceneName` (`building.update`), else its name with every run of characters other than letters and digits turned into `_` and lower-cased (as for `.tscn` files). `package --format glb` zips one per input. `--no-collision`, `--no-markers`, `--placeholders`, `--profile`, `--replace`, `--include-json` and batches work as for `.tscn`. `--game-layer` is refused: apply the game layer in Unreal (below).
-- Web editor: **Export .glb** beside **Export .tscn ZIP**, with the Godot Export panel's **Include collision**, **Include placeholder colors** and **Opening Marker3D helpers** settings.
+- Web editor: **Export .glb** beside **Export .tscn ZIP**, with the Export tab's **Include collision**, **Include placeholder colors** and **Opening Marker3D helpers** settings.
 
 Both call the same code (`src/gltf-export.js`). It reads the exporter's own building, door and elevator scenes, so the `.glb` holds exactly the geometry the `.tscn` holds, and `.tscn` output is unaffected.
 
@@ -29,8 +29,8 @@ Both call the same code (`src/gltf-export.js`). It reads the exporter's own buil
 | --- | --- |
 | Node tree (`Floor_NN/Geometry/Walls/ExteriorWalls/OutsideFaces`, …) | The same tree and transforms, in metres, Y-up. Door and elevator scenes are inlined at their instances; hinge pivots (`Hinge`, `Hinge2`), sliding leaves (`Slide`, `Slide2`), `Panel`, `Curtain`, elevator `Car`, landing doors and a detailed elevator's buttons and displays stay separate nodes, so they can be animated. |
 | Node names | Unique within the file (a repeat gets `_2`, `_3`, … in traversal order; the original is in `extras.godot_name`), because Unreal matches collision to meshes by node name. See **Re-exporting**: these suffixes are not stable. |
-| ArrayMesh surfaces (`OutsideFaces`, `TopFaces`, `Door`, …) | One primitive each, with normals, tangents and UV0 in metres. Each gets a material **named after the surface**, so slots can be bound by name. `Glass` is translucent; the rest are plain grey, or the Godot placeholder colours with `--placeholders`. Untrimmed box parts (roof slabs, ridge caps, posts, beams, steps) get a material named after their `building_part` (`roof`, `post`, …). |
-| `metadata/*` (`building_part`, `building_opening_id`, `building_floor_id`, `building_regions`, `outward_normal`, `door_width`, `leaf_travel`, …) | glTF `extras` on the same node, **with their Godot values unchanged** (metres, Godot axes; see **Units and axes**). Groups are `extras.godot_groups`; non-plain node types are `extras.godot_type` (for example `AnimatableBody3D` on an elevator car). |
+| ArrayMesh surfaces (`OutsideFaces`, `TopFaces`, `Door`, …) | One primitive each, with normals, tangents and UV0 in metres. Each gets a material **named after the surface**, so slots can be bound by name. `Glass` (window panes and the panes of `glazed` doors) is translucent; the rest are plain grey, or the Godot placeholder colours with `--placeholders`. Untrimmed box parts (roof slabs, ridge caps, posts, beams, steps) get a material named after their `building_part` (`roof`, `post`, …). |
+| `metadata/*` (`building_part`, `building_opening_id`, `building_floor_id`, `building_regions`, `outward_normal`, `door_width`, `door_glazed`, `leaf_travel`, …) | glTF `extras` on the same node, **with their Godot values unchanged** (metres, Godot axes; see **Units and axes**). Groups are `extras.godot_groups`; non-plain node types are `extras.godot_type` (for example `AnimatableBody3D` on an elevator car). |
 | Collision bodies and shapes | Unreal collision meshes (below); collision nodes themselves are not written. A mesh carrying collision has `extras.collision_pieces`, `collision_layer` and `collision_mask` (the body's Godot layers) and `collision_groups` (groups of the shapes it carries, such as a window's `sight_transparent`). |
 | GET PROBED door `InteractionArea` (`Area3D`) | An empty node with `extras.trigger_center` and `trigger_size` (its box, metres) and its collision layers; the setup script makes it a `TriggerBox`. |
 | `OmniLight3D` | A `KHR_lights_punctual` point light with the colour, range and energy, and `extras.shadow_enabled`. |
@@ -49,7 +49,8 @@ Unreal does not read glTF physics extensions, but it does read its own collision
 | --- | --- |
 | `BoxShape3D` | `UBX_` box, rotated as authored |
 | `ConvexPolygonShape3D` | `UCX_` hull of its points |
-| `ConcavePolygonShape3D` (trimmed roofs, gables, shaped walls, custom door frames) | `UCX_` hulls: coplanar neighbouring triangles are joined into convex polygons and each becomes a 2 cm thick prism on the surface |
+| `ConcavePolygonShape3D` (trimmed roofs, gables, custom door frames) | `UCX_` hulls: coplanar neighbouring triangles are joined into convex polygons and each becomes a 2 cm thick prism on the surface |
+| `ShapedWallCollision` (shaped walls, and walls on a floor with shaped openings) | `UCX_` hulls of the convex solids those walls are built from, without pieces thinner than 2 mm |
 
 Every carrier has `collision_pieces` in its extras, which Unreal keeps as asset metadata (`INTERCHANGE.<node>.collision_pieces`). Replacing or deleting a carrier actor or static mesh in Unreal removes that collision with it; keep it, or move the collision to your replacement.
 
@@ -71,6 +72,7 @@ So, in Unreal terms:
 - `outward_normal` `[x, y, z]` is the Unreal direction `(x, z, y)`: a door in a south wall has `[0, 0, 1]` and faces out along Unreal +Y.
 - The `Threshold` marker faces outward along its own local **−Y** (Godot's local −Z).
 - Sliding door leaves (`Slide`, `Slide2`, by `slide_direction`) and elevator door leaves slide along their own local **X** by `leaf_travel` (metres × 100 in Unreal).
+- If an import of a building with `slabsByRoom` never finishes, export it again with the current version: exports from earlier versions could hold a hundred thousand zero-area triangles in one flat wall, on which Unreal's mesh build hangs.
 - The elevator `Car` moves along Unreal **Z** between the `Stop_NN` actors.
 - `building_regions` bounds `minX/maxX` are Unreal X and `minZ/maxZ` are Unreal Y, in metres; `shaft_size` `[width, height, depth]` is local X, Z, Y in metres; `trigger_center` and `trigger_size` follow the same swap.
 - `door_width`, `door_height` and other lengths in `extras` are metres.
@@ -159,8 +161,8 @@ Re-exporting replaces the whole file, and the `_2`, `_3` suffixes follow travers
 
 ## Checks of this route
 
-- `gltf-tests.mjs` (core and cli suites): every catalog example and an elevator building against its own `.tscn`: each mesh node and `building_part`, a material per surface name, every box shape's world centre reproduced by its `UBX_` piece, every concave triangle inside a `UCX_` hull, `collision_pieces` on carriers, placeholder colours, collision layers and trigger boxes, unique names, counter-clockwise winding matching the normals, lights, deterministic bytes, and CLI/web parity.
-- `unreal-cli-tests.mjs` (core and cli suites, no Unreal needed): `unreal-check` and `unreal-import` usage and dependency errors, its default views, the game layer's `unreal` block and `groups` rules, the server's Unreal endpoints and the web **Render in Unreal** request.
-- `gltf-engine-tests.mjs` (engine-assets suite): Godot's own glTF importer reads nine exports back and compares them with the `.tscn`.
-- `unreal-engine-tests.mjs` (engine-unreal suite, `UNREAL_BIN`): `unreal-check` passes six buildings (including the elevator probes, and the `stairwell` demo with L, U and spiral stairs, their handrails and a ladder) and fails a collision-less one; the setup script applies a full `unreal` block and adds nothing on a second run; `unreal-import` places a building in a saved level at a location and yaw, and `--replace` leaves one copy and the level's own actors; `unreal-check --walk` walks a `Character` through five buildings and stops at a low door and a steep stair, from the CLI and the web; `unreal-check --render` writes every view. `release-check` runs it as the `engine-unreal` gate (`--unreal-engine auto|required|skip`, `--unreal PATH`).
+- `tests/gltf-tests.mjs` (core and cli suites): every catalog example and an elevator building against its own `.tscn`: each mesh node and `building_part`, a material per surface name, every box shape's world centre reproduced by its `UBX_` piece, every concave triangle inside a `UCX_` hull, `collision_pieces` on carriers, placeholder colours, collision layers and trigger boxes, unique names, counter-clockwise winding matching the normals, lights, deterministic bytes, and CLI/web parity.
+- `tests/unreal-cli-tests.mjs` (core and cli suites, no Unreal needed): `unreal-check` and `unreal-import` usage and dependency errors, its default views, the game layer's `unreal` block and `groups` rules, the server's Unreal endpoints and the web **Render in Unreal** request.
+- `tests/gltf-engine-tests.mjs` (engine-assets suite): Godot's own glTF importer reads nine exports back and compares them with the `.tscn`.
+- `tests/unreal-engine-tests.mjs` (engine-unreal suite, `UNREAL_BIN`): `unreal-check` passes six buildings (including the elevator probes, and the `stairwell` demo with L, U and spiral stairs, their handrails and a ladder) and fails a collision-less one; the setup script applies a full `unreal` block and adds nothing on a second run; `unreal-import` places a building in a saved level at a location and yaw, and `--replace` leaves one copy and the level's own actors; `unreal-check --walk` walks a `Character` through five buildings and stops at a low door and a steep stair, from the CLI and the web; `unreal-check --render` writes every view. `release-check` runs it as the `engine-unreal` gate (`--unreal-engine auto|required|skip`, `--unreal PATH`).
 - Checked on Unreal Engine 5.8.4 on Windows; other engines and Unreal versions are unverified.

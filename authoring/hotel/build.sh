@@ -12,8 +12,9 @@ node cli.mjs edit "$work/0-new.building.json" --ops $h/tx-1-ground.edit.json --o
 node cli.mjs edit "$work/1-ground.building.json" --ops $h/tx-2-guest-low.edit.json --out "$work/2-guest-low.building.json" --warnings-as-errors --quiet
 node cli.mjs edit "$work/2-guest-low.building.json" --ops $h/tx-3-guest-high.edit.json --out "$work/3-guest-high.building.json" --warnings-as-errors --quiet
 node cli.mjs edit "$work/3-guest-high.building.json" --ops $h/tx-4-circulation.edit.json --out "$work/meridian_hotel.building.json" --warnings-as-errors --quiet
-node cli.mjs validate "$work/meridian_hotel.building.json" --warnings-as-errors --reachability --from "0,9" --out "$work/checks.json"
+node cli.mjs validate "$work/meridian_hotel.building.json" --warnings-as-errors --reachability --from "0,13" --out "$work/checks.json"
 node cli.mjs export "$work/meridian_hotel.building.json" --out "$work/assets" --warnings-as-errors --quiet
 if [ -n "$godot" ]; then
   node cli.mjs godot-check --assets "$work/assets" --godot "$godot" --require-collision
+  node cli.mjs godot-check "$work/meridian_hotel.building.json" --godot "$godot" --walk
 fi

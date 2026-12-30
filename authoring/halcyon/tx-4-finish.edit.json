@@ -1639,7 +1639,7 @@
       "value": {
         "label": "West lobby light",
         "position": {
-          "x": -26.5,
+          "x": -25.3,
           "y": 2.8000000000000003,
           "z": 0
         },
@@ -1660,7 +1660,7 @@
       "value": {
         "label": "West lobby light",
         "position": {
-          "x": -26.5,
+          "x": -25.3,
           "y": 2.8000000000000003,
           "z": 0
         },
@@ -1681,7 +1681,7 @@
       "value": {
         "label": "West lobby light",
         "position": {
-          "x": -26.5,
+          "x": -25.3,
           "y": 2.8000000000000003,
           "z": 0
         },
@@ -1702,7 +1702,7 @@
       "value": {
         "label": "West lobby light",
         "position": {
-          "x": -26.5,
+          "x": -25.3,
           "y": 2.8000000000000003,
           "z": 0
         },
@@ -1723,7 +1723,7 @@
       "value": {
         "label": "West lobby light",
         "position": {
-          "x": -26.5,
+          "x": -25.3,
           "y": 2.8000000000000003,
           "z": 0
         },
@@ -1744,7 +1744,7 @@
       "value": {
         "label": "West lobby light",
         "position": {
-          "x": -26.5,
+          "x": -25.3,
           "y": 2.8000000000000003,
           "z": 0
         },
@@ -1765,7 +1765,7 @@
       "value": {
         "label": "West lobby light",
         "position": {
-          "x": -26.5,
+          "x": -25.3,
           "y": 2.8000000000000003,
           "z": 0
         },
@@ -2710,7 +2710,7 @@
       "value": {
         "label": "East lobby light",
         "position": {
-          "x": 26.5,
+          "x": 25.3,
           "y": 2.8000000000000003,
           "z": 0
         },
@@ -2731,7 +2731,7 @@
       "value": {
         "label": "East lobby light",
         "position": {
-          "x": 26.5,
+          "x": 25.3,
           "y": 2.8000000000000003,
           "z": 0
         },
@@ -2752,7 +2752,7 @@
       "value": {
         "label": "East lobby light",
         "position": {
-          "x": 26.5,
+          "x": 25.3,
           "y": 2.8000000000000003,
           "z": 0
         },
@@ -2773,7 +2773,7 @@
       "value": {
         "label": "East lobby light",
         "position": {
-          "x": 26.5,
+          "x": 25.3,
           "y": 2.8000000000000003,
           "z": 0
         },
@@ -2794,7 +2794,7 @@
       "value": {
         "label": "East lobby light",
         "position": {
-          "x": 26.5,
+          "x": 25.3,
           "y": 2.8000000000000003,
           "z": 0
         },
@@ -4316,6 +4316,510 @@
           "b": 0.85
         },
         "energy": 1.2,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "light_floor_1_mall_-22_-7",
+      "value": {
+        "label": "Concourse light",
+        "position": {
+          "x": -22,
+          "y": 4.1,
+          "z": -7
+        },
+        "color": {
+          "r": 1,
+          "g": 0.94,
+          "b": 0.85
+        },
+        "energy": 1.2,
+        "range": 11,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "light_floor_1_mall_-22_10",
+      "value": {
+        "label": "Concourse light",
+        "position": {
+          "x": -22,
+          "y": 4.1,
+          "z": 10
+        },
+        "color": {
+          "r": 1,
+          "g": 0.94,
+          "b": 0.85
+        },
+        "energy": 1.2,
+        "range": 11,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "light_floor_1_mall_-12_-7",
+      "value": {
+        "label": "Concourse light",
+        "position": {
+          "x": -12,
+          "y": 4.1,
+          "z": -7
+        },
+        "color": {
+          "r": 1,
+          "g": 0.94,
+          "b": 0.85
+        },
+        "energy": 1.2,
+        "range": 11,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "light_floor_1_mall_-12_10",
+      "value": {
+        "label": "Concourse light",
+        "position": {
+          "x": -12,
+          "y": 4.1,
+          "z": 10
+        },
+        "color": {
+          "r": 1,
+          "g": 0.94,
+          "b": 0.85
+        },
+        "energy": 1.2,
+        "range": 11,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "light_floor_1_mall_12_-7",
+      "value": {
+        "label": "Concourse light",
+        "position": {
+          "x": 12,
+          "y": 4.1,
+          "z": -7
+        },
+        "color": {
+          "r": 1,
+          "g": 0.94,
+          "b": 0.85
+        },
+        "energy": 1.2,
+        "range": 11,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "light_floor_1_mall_12_10",
+      "value": {
+        "label": "Concourse light",
+        "position": {
+          "x": 12,
+          "y": 4.1,
+          "z": 10
+        },
+        "color": {
+          "r": 1,
+          "g": 0.94,
+          "b": 0.85
+        },
+        "energy": 1.2,
+        "range": 11,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "light_floor_1_mall_22_-7",
+      "value": {
+        "label": "Concourse light",
+        "position": {
+          "x": 22,
+          "y": 4.1,
+          "z": -7
+        },
+        "color": {
+          "r": 1,
+          "g": 0.94,
+          "b": 0.85
+        },
+        "energy": 1.2,
+        "range": 11,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "light_floor_1_mall_22_10",
+      "value": {
+        "label": "Concourse light",
+        "position": {
+          "x": 22,
+          "y": 4.1,
+          "z": 10
+        },
+        "color": {
+          "r": 1,
+          "g": 0.94,
+          "b": 0.85
+        },
+        "energy": 1.2,
+        "range": 11,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "l2",
+      "id": "light_l2_mall_-22_-7",
+      "value": {
+        "label": "Concourse light",
+        "position": {
+          "x": -22,
+          "y": 3.6,
+          "z": -7
+        },
+        "color": {
+          "r": 1,
+          "g": 0.94,
+          "b": 0.85
+        },
+        "energy": 1.2,
+        "range": 11,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "l2",
+      "id": "light_l2_mall_-22_10",
+      "value": {
+        "label": "Concourse light",
+        "position": {
+          "x": -22,
+          "y": 3.6,
+          "z": 10
+        },
+        "color": {
+          "r": 1,
+          "g": 0.94,
+          "b": 0.85
+        },
+        "energy": 1.2,
+        "range": 11,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "l2",
+      "id": "light_l2_mall_-12_-7",
+      "value": {
+        "label": "Concourse light",
+        "position": {
+          "x": -12,
+          "y": 3.6,
+          "z": -7
+        },
+        "color": {
+          "r": 1,
+          "g": 0.94,
+          "b": 0.85
+        },
+        "energy": 1.2,
+        "range": 11,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "l2",
+      "id": "light_l2_mall_-12_10",
+      "value": {
+        "label": "Concourse light",
+        "position": {
+          "x": -12,
+          "y": 3.6,
+          "z": 10
+        },
+        "color": {
+          "r": 1,
+          "g": 0.94,
+          "b": 0.85
+        },
+        "energy": 1.2,
+        "range": 11,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "l2",
+      "id": "light_l2_mall_12_-7",
+      "value": {
+        "label": "Concourse light",
+        "position": {
+          "x": 12,
+          "y": 3.6,
+          "z": -7
+        },
+        "color": {
+          "r": 1,
+          "g": 0.94,
+          "b": 0.85
+        },
+        "energy": 1.2,
+        "range": 11,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "l2",
+      "id": "light_l2_mall_12_10",
+      "value": {
+        "label": "Concourse light",
+        "position": {
+          "x": 12,
+          "y": 3.6,
+          "z": 10
+        },
+        "color": {
+          "r": 1,
+          "g": 0.94,
+          "b": 0.85
+        },
+        "energy": 1.2,
+        "range": 11,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "l2",
+      "id": "light_l2_mall_22_-7",
+      "value": {
+        "label": "Concourse light",
+        "position": {
+          "x": 22,
+          "y": 3.6,
+          "z": -7
+        },
+        "color": {
+          "r": 1,
+          "g": 0.94,
+          "b": 0.85
+        },
+        "energy": 1.2,
+        "range": 11,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "l2",
+      "id": "light_l2_mall_22_10",
+      "value": {
+        "label": "Concourse light",
+        "position": {
+          "x": 22,
+          "y": 3.6,
+          "z": 10
+        },
+        "color": {
+          "r": 1,
+          "g": 0.94,
+          "b": 0.85
+        },
+        "energy": 1.2,
+        "range": 11,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "l2",
+      "id": "light_l2_atrium_1",
+      "value": {
+        "label": "Atrium glow",
+        "position": {
+          "x": -8.8,
+          "y": 2.2,
+          "z": 4
+        },
+        "color": {
+          "r": 1,
+          "g": 0.8,
+          "b": 0.5
+        },
+        "energy": 1.6,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "l2",
+      "id": "light_l2_atrium_2",
+      "value": {
+        "label": "Atrium glow",
+        "position": {
+          "x": 8.8,
+          "y": 2.2,
+          "z": 4
+        },
+        "color": {
+          "r": 1,
+          "g": 0.8,
+          "b": 0.5
+        },
+        "energy": 1.6,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "l2",
+      "id": "light_l2_atrium_3",
+      "value": {
+        "label": "Atrium glow",
+        "position": {
+          "x": 0,
+          "y": 2.2,
+          "z": -4.8
+        },
+        "color": {
+          "r": 1,
+          "g": 0.8,
+          "b": 0.5
+        },
+        "energy": 1.6,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "l2",
+      "id": "light_l2_atrium_4",
+      "value": {
+        "label": "Atrium glow",
+        "position": {
+          "x": 0,
+          "y": 2.2,
+          "z": 12.8
+        },
+        "color": {
+          "r": 1,
+          "g": 0.8,
+          "b": 0.5
+        },
+        "energy": 1.6,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "l3",
+      "id": "light_l3_atrium_1",
+      "value": {
+        "label": "Atrium glow",
+        "position": {
+          "x": -8.8,
+          "y": 0.5,
+          "z": 4
+        },
+        "color": {
+          "r": 0.5,
+          "g": 0.75,
+          "b": 1
+        },
+        "energy": 1.6,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "l3",
+      "id": "light_l3_atrium_2",
+      "value": {
+        "label": "Atrium glow",
+        "position": {
+          "x": 8.8,
+          "y": 0.5,
+          "z": 4
+        },
+        "color": {
+          "r": 0.5,
+          "g": 0.75,
+          "b": 1
+        },
+        "energy": 1.6,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "l3",
+      "id": "light_l3_atrium_3",
+      "value": {
+        "label": "Atrium glow",
+        "position": {
+          "x": 0,
+          "y": 0.5,
+          "z": -4.8
+        },
+        "color": {
+          "r": 0.5,
+          "g": 0.75,
+          "b": 1
+        },
+        "energy": 1.6,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "l3",
+      "id": "light_l3_atrium_4",
+      "value": {
+        "label": "Atrium glow",
+        "position": {
+          "x": 0,
+          "y": 0.5,
+          "z": 12.8
+        },
+        "color": {
+          "r": 0.5,
+          "g": 0.75,
+          "b": 1
+        },
+        "energy": 1.6,
         "range": 8,
         "shadows": false
       }

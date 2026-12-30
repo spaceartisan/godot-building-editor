@@ -24,3 +24,11 @@ The hotel (see [README](README.md)) was the first building to use elevators, and
 ## What worked first time
 
 The full hotel (771 operations, 242 walls, 151 doors, 16 rooms per guest floor with bathrooms) passed `--warnings-as-errors` and the route check on its first complete build. No T-junction, opening-clearance or ceiling problem appeared. Partitions ending on the corridor and facade walls, bathroom corners and doors placed with `at: {x, z}` all validated as written.
+
+## The 1.5.0 rebuild
+
+- **No glass doors.** A lobby behind solid doors looked wrong, and no door could be glazed. `glazed: true` was added for exterior, room and sliding doors.
+- **A false eaves warning.** The lobby void on floor 2 was reported as lying under roof eaves, with three stories above it. Only a story with a roof of its own is checked now.
+- **Runaway wall meshes.** With `slabsByRoom`, a room boundary that only touched a wall face left a zero-width sliver, and every later boundary on the same line doubled it. Four lobby and corridor walls grew to between 32,000 and 131,000 triangles, nearly all with no area. Godot loaded them; Unreal's import never finished. Faces are now cut only when they lie on both sides of a boundary, and a test compares areas and triangle counts.
+- **`godot-check` stopped with "Maximum call stack size exceeded"**: those meshes made lines too long for the scene checker's text pattern. It now reads lines of any length.
+- **A false lift failure in Unreal.** `unreal-check` never closed the car doors it had slid open. After five stops, Lift A's door stood in front of Lift B. The check now closes them, and confirms it.

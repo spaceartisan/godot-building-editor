@@ -16,5 +16,6 @@ node cli.mjs validate "$work/kestrel.building.json" --warnings-as-errors --reach
 node cli.mjs export "$work/kestrel.building.json" --out "$work/assets" --warnings-as-errors --quiet
 if [ -n "$godot" ]; then
   node cli.mjs godot-check --assets "$work/assets" --godot "$godot" --require-collision
+  node cli.mjs godot-check "$work/kestrel.building.json" --godot "$godot" --walk
   node authoring/ravenhold/probe/run-reachability.mjs "$work/assets" "$godot" "$work/navmesh-reachability.json" $k/probe-targets.json
 fi

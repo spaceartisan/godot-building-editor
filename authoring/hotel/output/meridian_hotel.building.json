@@ -64,7 +64,7 @@
           "id": "floor_1-ext-e"
         },
         {
-          "label": "South facade",
+          "label": "South facade, lounge",
           "role": "exterior",
           "height": null,
           "a": {
@@ -72,10 +72,102 @@
             "z": 8
           },
           "b": {
-            "x": -20,
+            "x": 7,
             "z": 8
           },
           "id": "floor_1-ext-s"
+        },
+        {
+          "label": "Lobby bow",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": 7,
+            "z": 8
+          },
+          "b": {
+            "x": 5.4,
+            "z": 10
+          },
+          "wallTypeId": "bow",
+          "inwardSide": "right",
+          "id": "floor_1-bow-1"
+        },
+        {
+          "label": "Lobby bow",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": 5.4,
+            "z": 10
+          },
+          "b": {
+            "x": 2.4,
+            "z": 11
+          },
+          "wallTypeId": "bow",
+          "inwardSide": "right",
+          "id": "floor_1-bow-2"
+        },
+        {
+          "label": "Lobby entrance wall",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": 2.4,
+            "z": 11
+          },
+          "b": {
+            "x": -2.4,
+            "z": 11
+          },
+          "id": "floor_1-bow-3"
+        },
+        {
+          "label": "Lobby bow",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -2.4,
+            "z": 11
+          },
+          "b": {
+            "x": -5.4,
+            "z": 10
+          },
+          "wallTypeId": "bow",
+          "inwardSide": "right",
+          "id": "floor_1-bow-4"
+        },
+        {
+          "label": "Lobby bow",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -5.4,
+            "z": 10
+          },
+          "b": {
+            "x": -7,
+            "z": 8
+          },
+          "wallTypeId": "bow",
+          "inwardSide": "right",
+          "id": "floor_1-bow-5"
+        },
+        {
+          "label": "South facade, restaurant",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -7,
+            "z": 8
+          },
+          "b": {
+            "x": -20,
+            "z": 8
+          },
+          "id": "floor_1-ext-sw"
         },
         {
           "label": "West facade",
@@ -369,101 +461,147 @@
         },
         {
           "label": "Main entrance",
-          "doorStyle": "exterior",
+          "doorStyle": "sliding",
           "type": "door",
-          "wallId": "floor_1-ext-s",
-          "width": 2,
+          "wallId": "floor_1-bow-3",
+          "width": 2.4,
           "height": 2.5,
           "leaves": 2,
+          "glazed": true,
+          "mainEntrance": true,
           "t": 0.5,
           "id": "floor_1-d-entrance"
         },
         {
-          "label": "Restaurant window",
-          "sill": 0.5,
+          "label": "Entrance side light",
+          "sill": 0.1,
           "windowStyle": "plain",
           "type": "window",
-          "wallId": "floor_1-ext-s",
+          "wallId": "floor_1-bow-3",
+          "width": 0.7,
+          "height": 2.5,
+          "t": 0.8750000000000001,
+          "id": "floor_1-w-entrance-w"
+        },
+        {
+          "label": "Entrance side light",
+          "sill": 0.1,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "floor_1-bow-3",
+          "width": 0.7,
+          "height": 2.5,
+          "t": 0.125,
+          "id": "floor_1-w-entrance-e"
+        },
+        {
+          "label": "Lobby bow window",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "floor_1-bow-1",
           "width": 1.8,
-          "height": 2,
-          "t": 0.925,
+          "height": 2.9,
+          "t": 0.5,
+          "id": "floor_1-w-bow-1"
+        },
+        {
+          "label": "Lobby bow window",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "floor_1-bow-2",
+          "width": 2.4,
+          "height": 2.9,
+          "t": 0.5,
+          "id": "floor_1-w-bow-2"
+        },
+        {
+          "label": "Lobby bow window",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "floor_1-bow-4",
+          "width": 2.4,
+          "height": 2.9,
+          "t": 0.5,
+          "id": "floor_1-w-bow-4"
+        },
+        {
+          "label": "Lobby bow window",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "floor_1-bow-5",
+          "width": 1.8,
+          "height": 2.9,
+          "t": 0.5,
+          "id": "floor_1-w-bow-5"
+        },
+        {
+          "label": "Restaurant window",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "floor_1-ext-sw",
+          "width": 2.4,
+          "height": 2.6,
+          "t": 0.769230769,
           "id": "floor_1-w-s-17"
         },
         {
           "label": "Restaurant window",
-          "sill": 0.5,
-          "windowStyle": "plain",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
           "type": "window",
-          "wallId": "floor_1-ext-s",
-          "width": 1.8,
-          "height": 2,
-          "t": 0.8375,
+          "wallId": "floor_1-ext-sw",
+          "width": 2.4,
+          "height": 2.6,
+          "t": 0.5,
           "id": "floor_1-w-s-13.5"
         },
         {
           "label": "Restaurant window",
-          "sill": 0.5,
-          "windowStyle": "plain",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
           "type": "window",
-          "wallId": "floor_1-ext-s",
-          "width": 1.8,
-          "height": 2,
-          "t": 0.7625,
+          "wallId": "floor_1-ext-sw",
+          "width": 2.4,
+          "height": 2.6,
+          "t": 0.269230769,
           "id": "floor_1-w-s-10.5"
         },
         {
-          "label": "Lobby window",
-          "sill": 0.5,
-          "windowStyle": "plain",
-          "type": "window",
-          "wallId": "floor_1-ext-s",
-          "width": 1.8,
-          "height": 2,
-          "t": 0.6125,
-          "id": "floor_1-w-s-4.5"
-        },
-        {
-          "label": "Lobby window",
-          "sill": 0.5,
-          "windowStyle": "plain",
-          "type": "window",
-          "wallId": "floor_1-ext-s",
-          "width": 1.8,
-          "height": 2,
-          "t": 0.3875,
-          "id": "floor_1-w-s4.5"
-        },
-        {
           "label": "Lounge window",
-          "sill": 0.5,
-          "windowStyle": "plain",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "floor_1-ext-s",
-          "width": 1.8,
-          "height": 2,
-          "t": 0.2375,
+          "width": 2.4,
+          "height": 2.6,
+          "t": 0.730769231,
           "id": "floor_1-w-s10.5"
         },
         {
           "label": "Lounge window",
-          "sill": 0.5,
-          "windowStyle": "plain",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "floor_1-ext-s",
-          "width": 1.8,
-          "height": 2,
-          "t": 0.1625,
+          "width": 2.4,
+          "height": 2.6,
+          "t": 0.5,
           "id": "floor_1-w-s13.5"
         },
         {
           "label": "Lounge window",
-          "sill": 0.5,
-          "windowStyle": "plain",
+          "sill": 0.3,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "floor_1-ext-s",
-          "width": 1.8,
-          "height": 2,
-          "t": 0.075,
+          "width": 2.4,
+          "height": 2.6,
+          "t": 0.230769231,
           "id": "floor_1-w-s17"
         }
       ],
@@ -481,7 +619,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -500,7 +638,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -519,7 +657,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -538,7 +676,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -557,7 +695,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -576,7 +714,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -595,7 +733,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -614,7 +752,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -633,7 +771,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -652,7 +790,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -671,11 +809,68 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
           "id": "floor_1-lt-back-office"
+        },
+        {
+          "label": "Lobby glow",
+          "position": {
+            "x": -4,
+            "y": 3,
+            "z": 9
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.78,
+            "b": 0.5
+          },
+          "energy": 0.7,
+          "range": 8,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "floor_1-lt-bow-4"
+        },
+        {
+          "label": "Lobby glow",
+          "position": {
+            "x": 4,
+            "y": 3,
+            "z": 9
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.78,
+            "b": 0.5
+          },
+          "energy": 0.7,
+          "range": 8,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "floor_1-lt-bow4"
+        },
+        {
+          "label": "Canopy light",
+          "position": {
+            "x": 0,
+            "y": 2.5,
+            "z": 12.6
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.78,
+            "b": 0.5
+          },
+          "energy": 0.7,
+          "range": 8,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "floor_1-lt-canopy"
         }
       ],
       "stairs": [
@@ -689,7 +884,13 @@
           "direction": "north",
           "style": "steps",
           "steps": 22,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         },
         {
           "id": "st-e-floor_1",
@@ -701,7 +902,31 @@
           "direction": "north",
           "style": "steps",
           "steps": 22,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
+        },
+        {
+          "id": "st-grand",
+          "label": "Grand stair",
+          "x": 0,
+          "z": 5.3,
+          "width": 2.4,
+          "run": 5,
+          "direction": "north",
+          "style": "steps",
+          "steps": 24,
+          "blockBelow": true,
+          "handrail": {
+            "sides": "both",
+            "height": 1,
+            "style": "glass",
+            "topRailSurface": true
+          }
         }
       ],
       "slabs": [],
@@ -792,9 +1017,51 @@
           "minX": -8,
           "maxX": 8,
           "minZ": 1,
-          "maxZ": 8,
+          "maxZ": 11,
           "kind": "room",
-          "effect": "label"
+          "effect": "label",
+          "polygon": [
+            {
+              "x": -8,
+              "z": 1
+            },
+            {
+              "x": 8,
+              "z": 1
+            },
+            {
+              "x": 8,
+              "z": 8
+            },
+            {
+              "x": 7,
+              "z": 8
+            },
+            {
+              "x": 5.4,
+              "z": 10
+            },
+            {
+              "x": 2.4,
+              "z": 11
+            },
+            {
+              "x": -2.4,
+              "z": 11
+            },
+            {
+              "x": -5.4,
+              "z": 10
+            },
+            {
+              "x": -7,
+              "z": 8
+            },
+            {
+              "x": -8,
+              "z": 8
+            }
+          ]
         },
         {
           "id": "floor_1-r-lounge",
@@ -807,7 +1074,21 @@
           "effect": "label"
         }
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "id": "floor_1-canopy",
+          "label": "Entrance canopy",
+          "minX": -3.4,
+          "maxX": 3.4,
+          "minZ": 11.1,
+          "maxZ": 14,
+          "kind": "porch",
+          "height": 0,
+          "covered": true,
+          "roofStyle": "lean-to",
+          "roofPitch": 5
+        }
+      ],
       "railings": [],
       "roofSections": [],
       "autoFloor": true,
@@ -818,9 +1099,9 @@
           "label": "Reception",
           "details": "Front desk position (furniture is the game's)",
           "position": {
-            "x": 0,
+            "x": -5,
             "y": 0,
-            "z": 5
+            "z": 4.5
           },
           "id": "floor_1-mk-reception"
         },
@@ -830,7 +1111,7 @@
           "position": {
             "x": 0,
             "y": 0,
-            "z": 10
+            "z": 15
           },
           "id": "floor_1-mk-arrival"
         }
@@ -995,7 +1276,7 @@
           "id": "l2-linen"
         },
         {
-          "label": "Corridor south",
+          "label": "Corridor south west",
           "role": "interior",
           "height": null,
           "a": {
@@ -1003,10 +1284,38 @@
             "z": 1
           },
           "b": {
-            "x": 20,
+            "x": -8,
             "z": 1
           },
           "id": "l2-cor-s"
+        },
+        {
+          "label": "Corridor south east",
+          "role": "interior",
+          "height": null,
+          "a": {
+            "x": 8,
+            "z": 1
+          },
+          "b": {
+            "x": 20,
+            "z": 1
+          },
+          "id": "l2-cor-se"
+        },
+        {
+          "label": "Gallery east",
+          "role": "interior",
+          "height": null,
+          "a": {
+            "x": 8,
+            "z": 1
+          },
+          "b": {
+            "x": 8,
+            "z": 8
+          },
+          "id": "l2-gallery-e"
         },
         {
           "label": "Room 201 partition",
@@ -1247,48 +1556,6 @@
           "id": "l2-rm206-bath-b"
         },
         {
-          "label": "Room 207 partition",
-          "role": "interior",
-          "height": null,
-          "a": {
-            "x": -4,
-            "z": 1
-          },
-          "b": {
-            "x": -4,
-            "z": 8
-          },
-          "id": "l2-rm207-part"
-        },
-        {
-          "label": "Bath 207",
-          "role": "interior",
-          "height": null,
-          "a": {
-            "x": -8,
-            "z": 3.2
-          },
-          "b": {
-            "x": -6,
-            "z": 3.2
-          },
-          "id": "l2-rm207-bath-a"
-        },
-        {
-          "label": "Bath 207 side",
-          "role": "interior",
-          "height": null,
-          "a": {
-            "x": -6,
-            "z": 1
-          },
-          "b": {
-            "x": -6,
-            "z": 3.2
-          },
-          "id": "l2-rm207-bath-b"
-        },
-        {
           "label": "Room 208 partition",
           "role": "interior",
           "height": null,
@@ -1329,48 +1596,6 @@
             "z": -3.2
           },
           "id": "l2-rm208-bath-b"
-        },
-        {
-          "label": "Room 209 partition",
-          "role": "interior",
-          "height": null,
-          "a": {
-            "x": 0,
-            "z": 1
-          },
-          "b": {
-            "x": 0,
-            "z": 8
-          },
-          "id": "l2-rm209-part"
-        },
-        {
-          "label": "Bath 209",
-          "role": "interior",
-          "height": null,
-          "a": {
-            "x": -4,
-            "z": 3.2
-          },
-          "b": {
-            "x": -2,
-            "z": 3.2
-          },
-          "id": "l2-rm209-bath-a"
-        },
-        {
-          "label": "Bath 209 side",
-          "role": "interior",
-          "height": null,
-          "a": {
-            "x": -2,
-            "z": 1
-          },
-          "b": {
-            "x": -2,
-            "z": 3.2
-          },
-          "id": "l2-rm209-bath-b"
         },
         {
           "label": "Room 210 partition",
@@ -1415,48 +1640,6 @@
           "id": "l2-rm210-bath-b"
         },
         {
-          "label": "Room 211 partition",
-          "role": "interior",
-          "height": null,
-          "a": {
-            "x": 4,
-            "z": 1
-          },
-          "b": {
-            "x": 4,
-            "z": 8
-          },
-          "id": "l2-rm211-part"
-        },
-        {
-          "label": "Bath 211",
-          "role": "interior",
-          "height": null,
-          "a": {
-            "x": 0,
-            "z": 3.2
-          },
-          "b": {
-            "x": 2,
-            "z": 3.2
-          },
-          "id": "l2-rm211-bath-a"
-        },
-        {
-          "label": "Bath 211 side",
-          "role": "interior",
-          "height": null,
-          "a": {
-            "x": 2,
-            "z": 1
-          },
-          "b": {
-            "x": 2,
-            "z": 3.2
-          },
-          "id": "l2-rm211-bath-b"
-        },
-        {
           "label": "Bath 212",
           "role": "interior",
           "height": null,
@@ -1483,48 +1666,6 @@
             "z": -3.2
           },
           "id": "l2-rm212-bath-b"
-        },
-        {
-          "label": "Room 213 partition",
-          "role": "interior",
-          "height": null,
-          "a": {
-            "x": 8,
-            "z": 1
-          },
-          "b": {
-            "x": 8,
-            "z": 8
-          },
-          "id": "l2-rm213-part"
-        },
-        {
-          "label": "Bath 213",
-          "role": "interior",
-          "height": null,
-          "a": {
-            "x": 4,
-            "z": 3.2
-          },
-          "b": {
-            "x": 6,
-            "z": 3.2
-          },
-          "id": "l2-rm213-bath-a"
-        },
-        {
-          "label": "Bath 213 side",
-          "role": "interior",
-          "height": null,
-          "a": {
-            "x": 6,
-            "z": 1
-          },
-          "b": {
-            "x": 6,
-            "z": 3.2
-          },
-          "id": "l2-rm213-bath-b"
         },
         {
           "label": "Room 215 partition",
@@ -1671,13 +1812,57 @@
           "id": "l2-d-passage"
         },
         {
+          "label": "Lobby high window",
+          "sill": 0.4,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "l2-ext-s",
+          "width": 3.2,
+          "height": 2.2,
+          "t": 0.65,
+          "id": "l2-w-gallery-6"
+        },
+        {
+          "label": "Lobby high window",
+          "sill": 0.4,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "l2-ext-s",
+          "width": 3.2,
+          "height": 2.2,
+          "t": 0.55,
+          "id": "l2-w-gallery-2"
+        },
+        {
+          "label": "Lobby high window",
+          "sill": 0.4,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "l2-ext-s",
+          "width": 3.2,
+          "height": 2.2,
+          "t": 0.45,
+          "id": "l2-w-gallery2"
+        },
+        {
+          "label": "Lobby high window",
+          "sill": 0.4,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "l2-ext-s",
+          "width": 3.2,
+          "height": 2.2,
+          "t": 0.35,
+          "id": "l2-w-gallery6"
+        },
+        {
           "label": "Room 201 door",
           "doorStyle": "room",
           "type": "door",
           "wallId": "l2-cor-s",
           "width": 0.9,
           "height": 2.1,
-          "t": 0.075,
+          "t": 0.25,
           "id": "l2-rm201-d"
         },
         {
@@ -1739,7 +1924,7 @@
           "wallId": "l2-cor-s",
           "width": 0.9,
           "height": 2.1,
-          "t": 0.175,
+          "t": 0.583333333,
           "id": "l2-rm203-d"
         },
         {
@@ -1801,7 +1986,7 @@
           "wallId": "l2-cor-s",
           "width": 0.9,
           "height": 2.1,
-          "t": 0.275,
+          "t": 0.916666667,
           "id": "l2-rm205-d"
         },
         {
@@ -1857,37 +2042,6 @@
           "id": "l2-rm206-w"
         },
         {
-          "label": "Room 207 door",
-          "doorStyle": "room",
-          "type": "door",
-          "wallId": "l2-cor-s",
-          "width": 0.9,
-          "height": 2.1,
-          "t": 0.375,
-          "id": "l2-rm207-d"
-        },
-        {
-          "label": "Bath 207 door",
-          "doorStyle": "room",
-          "type": "door",
-          "wallId": "l2-rm207-bath-b",
-          "width": 0.8,
-          "height": 2,
-          "t": 0.568181818,
-          "id": "l2-rm207-d-bath"
-        },
-        {
-          "label": "Room 207 window",
-          "sill": 0.9,
-          "windowStyle": "plain",
-          "type": "window",
-          "wallId": "l2-ext-s",
-          "width": 1.6,
-          "height": 1.5,
-          "t": 0.65,
-          "id": "l2-rm207-w"
-        },
-        {
           "label": "Room 208 door",
           "doorStyle": "room",
           "type": "door",
@@ -1917,37 +2071,6 @@
           "height": 1.5,
           "t": 0.640625,
           "id": "l2-rm208-w"
-        },
-        {
-          "label": "Room 209 door",
-          "doorStyle": "room",
-          "type": "door",
-          "wallId": "l2-cor-s",
-          "width": 0.9,
-          "height": 2.1,
-          "t": 0.475,
-          "id": "l2-rm209-d"
-        },
-        {
-          "label": "Bath 209 door",
-          "doorStyle": "room",
-          "type": "door",
-          "wallId": "l2-rm209-bath-b",
-          "width": 0.8,
-          "height": 2,
-          "t": 0.568181818,
-          "id": "l2-rm209-d-bath"
-        },
-        {
-          "label": "Room 209 window",
-          "sill": 0.9,
-          "windowStyle": "plain",
-          "type": "window",
-          "wallId": "l2-ext-s",
-          "width": 1.6,
-          "height": 1.5,
-          "t": 0.55,
-          "id": "l2-rm209-w"
         },
         {
           "label": "Room 210 door",
@@ -1981,37 +2104,6 @@
           "id": "l2-rm210-w"
         },
         {
-          "label": "Room 211 door",
-          "doorStyle": "room",
-          "type": "door",
-          "wallId": "l2-cor-s",
-          "width": 0.9,
-          "height": 2.1,
-          "t": 0.575,
-          "id": "l2-rm211-d"
-        },
-        {
-          "label": "Bath 211 door",
-          "doorStyle": "room",
-          "type": "door",
-          "wallId": "l2-rm211-bath-b",
-          "width": 0.8,
-          "height": 2,
-          "t": 0.568181818,
-          "id": "l2-rm211-d-bath"
-        },
-        {
-          "label": "Room 211 window",
-          "sill": 0.9,
-          "windowStyle": "plain",
-          "type": "window",
-          "wallId": "l2-ext-s",
-          "width": 1.6,
-          "height": 1.5,
-          "t": 0.45,
-          "id": "l2-rm211-w"
-        },
-        {
           "label": "Room 212 door",
           "doorStyle": "room",
           "type": "door",
@@ -2043,44 +2135,13 @@
           "id": "l2-rm212-w"
         },
         {
-          "label": "Room 213 door",
-          "doorStyle": "room",
-          "type": "door",
-          "wallId": "l2-cor-s",
-          "width": 0.9,
-          "height": 2.1,
-          "t": 0.675,
-          "id": "l2-rm213-d"
-        },
-        {
-          "label": "Bath 213 door",
-          "doorStyle": "room",
-          "type": "door",
-          "wallId": "l2-rm213-bath-b",
-          "width": 0.8,
-          "height": 2,
-          "t": 0.568181818,
-          "id": "l2-rm213-d-bath"
-        },
-        {
-          "label": "Room 213 window",
-          "sill": 0.9,
-          "windowStyle": "plain",
-          "type": "window",
-          "wallId": "l2-ext-s",
-          "width": 1.6,
-          "height": 1.5,
-          "t": 0.35,
-          "id": "l2-rm213-w"
-        },
-        {
           "label": "Room 215 door",
           "doorStyle": "room",
           "type": "door",
-          "wallId": "l2-cor-s",
+          "wallId": "l2-cor-se",
           "width": 0.9,
           "height": 2.1,
-          "t": 0.775,
+          "t": 0.25,
           "id": "l2-rm215-d"
         },
         {
@@ -2108,10 +2169,10 @@
           "label": "Room 217 door",
           "doorStyle": "room",
           "type": "door",
-          "wallId": "l2-cor-s",
+          "wallId": "l2-cor-se",
           "width": 0.9,
           "height": 2.1,
-          "t": 0.875,
+          "t": 0.583333333,
           "id": "l2-rm217-d"
         },
         {
@@ -2139,10 +2200,10 @@
           "label": "Room 219 door",
           "doorStyle": "room",
           "type": "door",
-          "wallId": "l2-cor-s",
+          "wallId": "l2-cor-se",
           "width": 0.9,
           "height": 2.1,
-          "t": 0.975,
+          "t": 0.916666667,
           "id": "l2-rm219-d"
         },
         {
@@ -2203,7 +2264,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -2222,7 +2283,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -2241,7 +2302,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -2260,11 +2321,68 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
           "id": "l2-lt-core-e"
+        },
+        {
+          "label": "Lobby pendant",
+          "position": {
+            "x": -5,
+            "y": 1.6,
+            "z": 4.6
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.78,
+            "b": 0.5
+          },
+          "energy": 0.7,
+          "range": 8,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "l2-lt-gallery-5"
+        },
+        {
+          "label": "Lobby pendant",
+          "position": {
+            "x": 0,
+            "y": 1.6,
+            "z": 4.6
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.78,
+            "b": 0.5
+          },
+          "energy": 0.7,
+          "range": 8,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "l2-lt-gallery0"
+        },
+        {
+          "label": "Lobby pendant",
+          "position": {
+            "x": 5,
+            "y": 1.6,
+            "z": 4.6
+          },
+          "color": {
+            "a": 1,
+            "r": 1,
+            "g": 0.78,
+            "b": 0.5
+          },
+          "energy": 0.7,
+          "range": 8,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "l2-lt-gallery5"
         },
         {
           "label": "Room 201",
@@ -2279,7 +2397,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -2298,7 +2416,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -2317,7 +2435,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -2336,7 +2454,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -2355,7 +2473,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -2374,30 +2492,11 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
           "id": "l2-rm206-lt"
-        },
-        {
-          "label": "Room 207",
-          "position": {
-            "x": -5.5,
-            "y": 2.4,
-            "z": 5.6
-          },
-          "color": {
-            "r": 1,
-            "g": 0.65,
-            "b": 0.34,
-            "a": 1
-          },
-          "energy": 2.35,
-          "range": 8,
-          "shadows": true,
-          "group": "building_lights",
-          "id": "l2-rm207-lt"
         },
         {
           "label": "Room 208",
@@ -2412,30 +2511,11 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
           "id": "l2-rm208-lt"
-        },
-        {
-          "label": "Room 209",
-          "position": {
-            "x": -1.5,
-            "y": 2.4,
-            "z": 5.6
-          },
-          "color": {
-            "r": 1,
-            "g": 0.65,
-            "b": 0.34,
-            "a": 1
-          },
-          "energy": 2.35,
-          "range": 8,
-          "shadows": true,
-          "group": "building_lights",
-          "id": "l2-rm209-lt"
         },
         {
           "label": "Room 210",
@@ -2450,30 +2530,11 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
           "id": "l2-rm210-lt"
-        },
-        {
-          "label": "Room 211",
-          "position": {
-            "x": 2.5,
-            "y": 2.4,
-            "z": 5.6
-          },
-          "color": {
-            "r": 1,
-            "g": 0.65,
-            "b": 0.34,
-            "a": 1
-          },
-          "energy": 2.35,
-          "range": 8,
-          "shadows": true,
-          "group": "building_lights",
-          "id": "l2-rm211-lt"
         },
         {
           "label": "Room 212",
@@ -2488,30 +2549,11 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
           "id": "l2-rm212-lt"
-        },
-        {
-          "label": "Room 213",
-          "position": {
-            "x": 6.5,
-            "y": 2.4,
-            "z": 5.6
-          },
-          "color": {
-            "r": 1,
-            "g": 0.65,
-            "b": 0.34,
-            "a": 1
-          },
-          "energy": 2.35,
-          "range": 8,
-          "shadows": true,
-          "group": "building_lights",
-          "id": "l2-rm213-lt"
         },
         {
           "label": "Room 215",
@@ -2526,7 +2568,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -2545,7 +2587,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -2564,7 +2606,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -2583,7 +2625,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -2602,7 +2644,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -2621,7 +2663,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -2640,7 +2682,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -2658,7 +2700,13 @@
           "direction": "south",
           "style": "steps",
           "steps": 19,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         },
         {
           "id": "st-e-l2",
@@ -2670,7 +2718,13 @@
           "direction": "south",
           "style": "steps",
           "steps": 19,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         }
       ],
       "slabs": [],
@@ -2714,6 +2768,26 @@
           "maxZ": 1,
           "kind": "bay",
           "effect": "label"
+        },
+        {
+          "id": "l2-r-gallery",
+          "label": "Mezzanine gallery",
+          "minX": -8,
+          "maxX": 8,
+          "minZ": 1,
+          "maxZ": 2.8,
+          "kind": "room",
+          "effect": "label"
+        },
+        {
+          "id": "l2-r-lobby-void",
+          "label": "Lobby void",
+          "minX": -7.9,
+          "maxX": 7.9,
+          "minZ": 2.8,
+          "maxZ": 7.9,
+          "kind": "room",
+          "effect": "void"
         },
         {
           "id": "l2-rm201-r",
@@ -2836,26 +2910,6 @@
           "effect": "label"
         },
         {
-          "id": "l2-rm207-r",
-          "label": "Room 207",
-          "minX": -8,
-          "maxX": -4,
-          "minZ": 1,
-          "maxZ": 8,
-          "kind": "room",
-          "effect": "label"
-        },
-        {
-          "id": "l2-rm207-r-bath",
-          "label": "Bath 207",
-          "minX": -8,
-          "maxX": -6,
-          "minZ": 1,
-          "maxZ": 3.2,
-          "kind": "room",
-          "effect": "label"
-        },
-        {
           "id": "l2-rm208-r",
           "label": "Room 208",
           "minX": 3.75,
@@ -2872,26 +2926,6 @@
           "maxX": 5.75,
           "minZ": -3.2,
           "maxZ": -1,
-          "kind": "room",
-          "effect": "label"
-        },
-        {
-          "id": "l2-rm209-r",
-          "label": "Room 209",
-          "minX": -4,
-          "maxX": 0,
-          "minZ": 1,
-          "maxZ": 8,
-          "kind": "room",
-          "effect": "label"
-        },
-        {
-          "id": "l2-rm209-r-bath",
-          "label": "Bath 209",
-          "minX": -4,
-          "maxX": -2,
-          "minZ": 1,
-          "maxZ": 3.2,
           "kind": "room",
           "effect": "label"
         },
@@ -2916,26 +2950,6 @@
           "effect": "label"
         },
         {
-          "id": "l2-rm211-r",
-          "label": "Room 211",
-          "minX": 0,
-          "maxX": 4,
-          "minZ": 1,
-          "maxZ": 8,
-          "kind": "room",
-          "effect": "label"
-        },
-        {
-          "id": "l2-rm211-r-bath",
-          "label": "Bath 211",
-          "minX": 0,
-          "maxX": 2,
-          "minZ": 1,
-          "maxZ": 3.2,
-          "kind": "room",
-          "effect": "label"
-        },
-        {
           "id": "l2-rm212-r",
           "label": "Room 212",
           "minX": 11.25,
@@ -2952,26 +2966,6 @@
           "maxX": 13.25,
           "minZ": -3.2,
           "maxZ": -1,
-          "kind": "room",
-          "effect": "label"
-        },
-        {
-          "id": "l2-rm213-r",
-          "label": "Room 213",
-          "minX": 4,
-          "maxX": 8,
-          "minZ": 1,
-          "maxZ": 8,
-          "kind": "room",
-          "effect": "label"
-        },
-        {
-          "id": "l2-rm213-r-bath",
-          "label": "Bath 213",
-          "minX": 4,
-          "maxX": 6,
-          "minZ": 1,
-          "maxZ": 3.2,
           "kind": "room",
           "effect": "label"
         },
@@ -3058,6 +3052,36 @@
       ],
       "platforms": [],
       "railings": [
+        {
+          "label": "Gallery rail",
+          "a": {
+            "x": -7.85,
+            "z": 2.74
+          },
+          "b": {
+            "x": -1.25,
+            "z": 2.74
+          },
+          "height": 1.1,
+          "style": "glass",
+          "topRailSurface": true,
+          "id": "l2-rl-gallery-w"
+        },
+        {
+          "label": "Gallery rail",
+          "a": {
+            "x": 7.85,
+            "z": 2.74
+          },
+          "b": {
+            "x": 1.25,
+            "z": 2.74
+          },
+          "height": 1.1,
+          "style": "glass",
+          "topRailSurface": true,
+          "id": "l2-rl-gallery-e"
+        },
         {
           "id": "st-w-floor_1-guard-west",
           "label": "West stair 1-2 guard west",
@@ -4514,7 +4538,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4533,7 +4557,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4552,7 +4576,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4571,7 +4595,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4590,7 +4614,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4609,7 +4633,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4628,7 +4652,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4647,7 +4671,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4666,7 +4690,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4685,7 +4709,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4704,7 +4728,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4723,7 +4747,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4742,7 +4766,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4761,7 +4785,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4780,7 +4804,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4799,7 +4823,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4818,7 +4842,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4837,7 +4861,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4856,7 +4880,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4875,7 +4899,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4894,7 +4918,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4913,7 +4937,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4932,7 +4956,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4951,7 +4975,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -4969,7 +4993,13 @@
           "direction": "north",
           "style": "steps",
           "steps": 19,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         },
         {
           "id": "st-e-l3",
@@ -4981,7 +5011,13 @@
           "direction": "north",
           "style": "steps",
           "steps": 19,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         }
       ],
       "slabs": [],
@@ -6825,7 +6861,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -6844,7 +6880,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -6863,7 +6899,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -6882,7 +6918,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -6901,7 +6937,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -6920,7 +6956,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -6939,7 +6975,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -6958,7 +6994,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -6977,7 +7013,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -6996,7 +7032,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -7015,7 +7051,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -7034,7 +7070,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -7053,7 +7089,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -7072,7 +7108,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -7091,7 +7127,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -7110,7 +7146,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -7129,7 +7165,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -7148,7 +7184,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -7167,7 +7203,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -7186,7 +7222,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -7205,7 +7241,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -7224,7 +7260,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -7243,7 +7279,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -7262,7 +7298,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -7280,7 +7316,13 @@
           "direction": "south",
           "style": "steps",
           "steps": 19,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         },
         {
           "id": "st-e-l4",
@@ -7292,7 +7334,13 @@
           "direction": "south",
           "style": "steps",
           "steps": 19,
-          "blockBelow": true
+          "blockBelow": true,
+          "handrail": {
+            "sides": "auto",
+            "height": 1,
+            "style": "two_rail",
+            "wallRail": true
+          }
         }
       ],
       "slabs": [],
@@ -9136,7 +9184,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9155,7 +9203,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9174,7 +9222,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9193,7 +9241,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9212,7 +9260,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9231,7 +9279,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9250,7 +9298,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9269,7 +9317,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9288,7 +9336,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9307,7 +9355,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9326,7 +9374,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9345,7 +9393,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9364,7 +9412,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9383,7 +9431,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9402,7 +9450,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9421,7 +9469,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9440,7 +9488,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9459,7 +9507,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9478,7 +9526,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9497,7 +9545,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9516,7 +9564,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9535,7 +9583,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9554,7 +9602,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -9573,7 +9621,7 @@
             "b": 0.34,
             "a": 1
           },
-          "energy": 2.35,
+          "energy": 0.8,
           "range": 8,
           "shadows": true,
           "group": "building_lights",
@@ -10057,6 +10105,49 @@
     }
   ],
   "slabsByRoom": true,
+  "wallTypes": [
+    {
+      "label": "Curved lobby glass",
+      "stations": [
+        {
+          "height": 0,
+          "offset": 0,
+          "thickness": 0.2
+        },
+        {
+          "height": 0.12,
+          "offset": -0.24,
+          "thickness": 0.2
+        },
+        {
+          "height": 0.3,
+          "offset": -0.45,
+          "thickness": 0.2
+        },
+        {
+          "height": 0.5,
+          "offset": -0.52,
+          "thickness": 0.2
+        },
+        {
+          "height": 0.7,
+          "offset": -0.45,
+          "thickness": 0.2
+        },
+        {
+          "height": 0.88,
+          "offset": -0.24,
+          "thickness": 0.2
+        },
+        {
+          "height": 1,
+          "offset": 0,
+          "thickness": 0.2
+        }
+      ],
+      "id": "bow"
+    }
+  ],
   "elevators": [
     {
       "id": "lift_a",
@@ -10066,6 +10157,7 @@
       "doorWidth": 0.9,
       "doorHeight": 2.2,
       "doorSide": "maxZ",
+      "detail": "detailed",
       "x": -1.3,
       "z": -2.2,
       "bottomFloorId": "floor_1",
@@ -10079,6 +10171,7 @@
       "doorWidth": 0.9,
       "doorHeight": 2.2,
       "doorSide": "maxZ",
+      "detail": "detailed",
       "x": 1.3,
       "z": -2.2,
       "bottomFloorId": "floor_1",

@@ -1,9 +1,12 @@
 {"views":[
-{"name": "southeast-aerial", "eye": [34, 26, 34], "look": [0, 7, 0], "fov": 55},
-{"name": "south-facade", "eye": [8, 3, 30], "look": [0, 7, 0], "fov": 60},
-{"name": "lobby-lifts", "eye": [0, 1.6, 6.5], "look": [0, 1.4, -2], "fov": 70},
-{"name": "inside-lift-a", "eye": [-1.3, 1.6, -2.9], "look": [-1.3, 1.3, -1.0], "fov": 80},
-{"name": "floor3-corridor", "eye": [-17, 8.7, 0], "look": [16, 8.5, 0], "fov": 65},
-{"name": "room-305", "eye": [-9.0, 8.7, 1.8], "look": [-10.5, 8.2, 8], "fov": 80},
-{"name": "west-stair", "eye": [-17.5, 1.7, -1.6], "look": [-17.5, 3.5, -7], "fov": 75}
+{"name": "01-southeast-aerial", "eye": [34, 24, 40], "look": [0, 6, 0], "fov": 50},
+{"name": "02-entrance", "eye": [9, 2, 24], "look": [-0.5, 3.6, 9], "fov": 62},
+{"name": "03-lobby-from-door", "eye": [3.6, 1.7, 9.6], "look": [-1.2, 2.7, 0], "fov": 82},
+{"name": "04-lobby-from-gallery", "eye": [-6.8, 5.5, 1.6], "look": [2, 2.2, 9], "fov": 82},
+{"name": "05-grand-stair", "eye": [-6.6, 1.7, 7], "look": [0.6, 2.6, 4], "fov": 80},
+{"name": "06-lift-lobby", "eye": [2.4, 5.5, 2.4], "look": [-0.8, 5, -1], "fov": 78},
+{"name": "07-inside-lift-a", "eye": [-1.9, 1.6, -2.9], "look": [-1.0, 1.3, -1.0], "fov": 85},
+{"name": "08-floor3-corridor", "eye": [-17, 8.7, 0], "look": [16, 8.5, 0], "fov": 65},
+{"name": "09-room-305", "eye": [-9.0, 8.7, 1.8], "look": [-10.5, 8.2, 8], "fov": 80},
+{"name": "10-west-stair", "eye": [-17.5, 1.7, -1.6], "look": [-17.5, 3.5, -7], "fov": 75}
 ]}

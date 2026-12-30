@@ -152,7 +152,7 @@ The entrance bay's roof could only be a rectangle, so its corners overhung the a
 - **Routes:** the CLI takes `polygon` and type `hip` on `roof.add`/`roof.update`, and `polygon: null` returns the roof to its rectangle. In the web editor, the roof panel's **Footprint** select copies the outline of a polygon region on any floor, and **Hip** is a type. A concave region turns a hip roof flat, with a status message. The plan draws the polygon outline.
 - **Overhang:** validation checks the overhang the geometry uses (`manualRoofOverhang`: the roof's own, else the building roof's), and the web **Overhang** field is validated like `roof.update`, so a too-wide overhang on a concave roof is refused on both routes instead of the roof disappearing from the export.
 - **Also polygon-aware:** the open-sky ceiling cover (H3) and the automatic-roof override at a manual roof's level now use the polygon, not its bounds.
-- **Halcyon:** the bay roof follows the bay walls (`godot-renders/surface-colors/` and `entrance-bay.png`).
+- **Halcyon:** the bay roof follows the bay walls (`godot-renders/02-entrance-bay.png`).
 - **Tests:** `parity-transaction-tests.mjs` (bounds from corners, roof geometry inside the outline plus overhang, one hip face per polygon edge, an L-shaped flat roof whose pieces cover the grown outline exactly, every rejection including a concave hip and a self-crossing overhang, back to a rectangle), `web-parity-tests.mjs` (Footprint equals `roof.update` for convex and concave regions, Hip, shared rejection, undo) and `asset-engine-tests.mjs` (polygon and hip roofs load in Godot with collision).
 
 ### H18: Slow splits of many-cornered concave outlines
@@ -185,3 +185,12 @@ Profiling a wall rename on Halcyon in the editor harness (handlers only, no canv
 | Coordinate 1,000,000 + 5 | Rejected (limit ±1,000,000) |
 | 512 steps over a 1 m run | Accepted with the "incline exceeds 45°" warning |
 | Halcyon in Godot | 142 scenes, navmesh 2,922 polygons, 22 of 22 targets |
+
+## The 1.5.0 rebuild
+
+Rebuilding Halcyon with curved glass and lifts turned up four more problems, all fixed for both engines:
+
+- **Open tops below the top story warned.** The skylight's walls lean in at the top under open sky, but only the top story was allowed that. The check now looks at what is really above each wall.
+- **Roofs near shaped walls warned without touching them.** The bridge roof lies on the tube, and the bay roof stands metres from the skylight; both were reported as cutting a profile. A roof wholly above a wall, or out of its reach, is now left alone.
+- **No glass doors.** Every shop had solid doors. `glazed: true` was added.
+- **A sliver of collision.** The skylight's glass starts within a rounding error of a bend, which left a zero-height collision piece that Unreal dropped (`unreal-check` counted 4 pieces of 5). Such slivers are no longer exported.

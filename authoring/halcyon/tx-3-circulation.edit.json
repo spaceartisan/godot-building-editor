@@ -13,7 +13,10 @@
         "run": 7,
         "direction": "north",
         "style": "steps",
-        "steps": 20
+        "steps": 20,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -33,7 +36,10 @@
         "run": 7,
         "direction": "south",
         "style": "steps",
-        "steps": 20
+        "steps": 20,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -53,7 +59,10 @@
         "run": 7,
         "direction": "north",
         "style": "steps",
-        "steps": 27
+        "steps": 27,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -73,7 +82,10 @@
         "run": 7,
         "direction": "south",
         "style": "steps",
-        "steps": 25
+        "steps": 25,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -93,7 +105,10 @@
         "run": 7,
         "direction": "north",
         "style": "steps",
-        "steps": 20
+        "steps": 20,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -113,7 +128,10 @@
         "run": 7,
         "direction": "south",
         "style": "steps",
-        "steps": 20
+        "steps": 20,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -133,7 +151,10 @@
         "run": 7,
         "direction": "north",
         "style": "steps",
-        "steps": 20
+        "steps": 20,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -153,7 +174,10 @@
         "run": 7,
         "direction": "south",
         "style": "steps",
-        "steps": 20
+        "steps": 20,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -173,7 +197,10 @@
         "run": 7,
         "direction": "north",
         "style": "steps",
-        "steps": 20
+        "steps": 20,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -193,7 +220,10 @@
         "run": 7,
         "direction": "south",
         "style": "steps",
-        "steps": 20
+        "steps": 20,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -213,7 +243,10 @@
         "run": 7,
         "direction": "north",
         "style": "steps",
-        "steps": 20
+        "steps": 20,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -233,7 +266,10 @@
         "run": 7,
         "direction": "south",
         "style": "steps",
-        "steps": 20
+        "steps": 20,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -253,7 +289,10 @@
         "run": 7,
         "direction": "north",
         "style": "steps",
-        "steps": 27
+        "steps": 27,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -273,7 +312,10 @@
         "run": 7,
         "direction": "south",
         "style": "steps",
-        "steps": 25
+        "steps": 25,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -293,7 +335,10 @@
         "run": 7,
         "direction": "north",
         "style": "steps",
-        "steps": 20
+        "steps": 20,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -313,7 +358,10 @@
         "run": 7,
         "direction": "south",
         "style": "steps",
-        "steps": 20
+        "steps": 20,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -333,7 +381,10 @@
         "run": 7,
         "direction": "north",
         "style": "steps",
-        "steps": 20
+        "steps": 20,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -353,7 +404,10 @@
         "run": 7,
         "direction": "south",
         "style": "steps",
-        "steps": 20
+        "steps": 20,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -373,7 +427,10 @@
         "run": 7,
         "direction": "north",
         "style": "steps",
-        "steps": 20
+        "steps": 20,
+        "handrail": {
+          "wallRail": true
+        }
       }
     },
     {
@@ -387,7 +444,7 @@
       "id": "ramp_cars",
       "value": {
         "label": "Car ramp",
-        "x": 20,
+        "x": 6,
         "z": 0,
         "width": 3.5,
         "run": 12,
@@ -401,6 +458,62 @@
       "id": "ramp_cars",
       "value": {
         "label": "Ramp rail"
+      }
+    },
+    {
+      "op": "elevator.add",
+      "id": "lift_w1",
+      "value": {
+        "label": "West lift 1",
+        "x": -27.75,
+        "z": -1.4,
+        "width": 2.6,
+        "depth": 2.2,
+        "doorSide": "maxX",
+        "bottomFloorId": "b2",
+        "topFloorId": "l9"
+      }
+    },
+    {
+      "op": "elevator.add",
+      "id": "lift_w2",
+      "value": {
+        "label": "West lift 2",
+        "x": -27.75,
+        "z": 1.4,
+        "width": 2.6,
+        "depth": 2.2,
+        "doorSide": "maxX",
+        "bottomFloorId": "b2",
+        "topFloorId": "l9"
+      }
+    },
+    {
+      "op": "elevator.add",
+      "id": "lift_e1",
+      "value": {
+        "label": "East lift 1",
+        "x": 27.75,
+        "z": -1.4,
+        "width": 2.6,
+        "depth": 2.2,
+        "doorSide": "minX",
+        "bottomFloorId": "b2",
+        "topFloorId": "l8"
+      }
+    },
+    {
+      "op": "elevator.add",
+      "id": "lift_e2",
+      "value": {
+        "label": "East lift 2",
+        "x": 27.75,
+        "z": 1.4,
+        "width": 2.6,
+        "depth": 2.2,
+        "doorSide": "minX",
+        "bottomFloorId": "b2",
+        "topFloorId": "l8"
       }
     }
   ]

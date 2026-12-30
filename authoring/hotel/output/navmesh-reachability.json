@@ -1,12 +1,12 @@
 {
-  "engine": "4.5.1.stable.official.f62fdbde1",
+  "engine": "4.7.stable.official.5b4e0cb0f",
   "agent": {
     "height": 1.8,
     "max_climb": 0.3,
     "max_slope": 46,
     "radius": 0.3
   },
-  "doorPanelsRemoved": 149,
+  "doorPanelsRemoved": 141,
   "iteration": 2,
   "mapRegions": 1,
   "navBounds": [
@@ -15,15 +15,15 @@
     -8.05000019073486,
     20.0500011444092,
     16.7999992370605,
-    8.04999828338623
+    13.9499998092651
   ],
-  "navPolygons": 1988,
+  "navPolygons": 2038,
   "results": [
     {
       "end": [
-        -1.30000030994415,
+        -1.29999983310699,
         0.100000008940697,
-        0.299998760223389
+        0.300000071525574
       ],
       "floorCovered": true,
       "maxLength": null,
@@ -32,7 +32,7 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 6.82495558261871,
+      "pathLength": 9.85529087018222,
       "snap": [
         -1.29999995231628,
         0.100000008940697,
@@ -54,7 +54,7 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 14.3748715631664,
+      "pathLength": 15.3909893222153,
       "snap": [
         -14,
         0.100000008940697,
@@ -76,7 +76,7 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 17.2233516257256,
+      "pathLength": 18.6797354053706,
       "snap": [
         -9,
         0.100000008940697,
@@ -98,7 +98,7 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 14.374871998094,
+      "pathLength": 15.3909894675016,
       "snap": [
         14,
         0.100000008940697,
@@ -120,7 +120,7 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 15.0038338042796,
+      "pathLength": 17.6956631205976,
       "snap": [
         0,
         0.100000008940697,
@@ -131,9 +131,9 @@
     },
     {
       "end": [
-        -1.29999995231628,
+        -1.30000042915344,
         3.95000004768372,
-        0.299999952316284
+        0.299999535083771
       ],
       "floorCovered": true,
       "maxLength": null,
@@ -142,11 +142,33 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 50.2509529003873,
+      "pathLength": 10.6934114508331,
       "snap": [
         -1.29999995231628,
         3.95000004768372,
         0.300000011920929
+      ],
+      "targetSnapDistance": 0,
+      "withinMaxLength": true
+    },
+    {
+      "end": [
+        -5,
+        3.95000004768372,
+        1.89999985694885
+      ],
+      "floorCovered": true,
+      "maxLength": null,
+      "name": "Mezzanine gallery",
+      "ok": true,
+      "originCovered": true,
+      "originSnapDistance": 0,
+      "pathArrives": true,
+      "pathLength": 12.6915718929376,
+      "snap": [
+        -5,
+        3.95000004768372,
+        1.89999997615814
       ],
       "targetSnapDistance": 0,
       "withinMaxLength": true
@@ -164,7 +186,7 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 40.9257093004417,
+      "pathLength": 30.0530412280932,
       "snap": [
         -17,
         3.95000004768372,
@@ -186,7 +208,7 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 42.0719401910901,
+      "pathLength": 22.9853536272421,
       "snap": [
         -14,
         3.95000004768372,
@@ -208,7 +230,7 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 56.7081819900777,
+      "pathLength": 60.875125059858,
       "snap": [
         0,
         7.20000028610229,
@@ -230,7 +252,7 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 43.4549601653125,
+      "pathLength": 47.6219032350928,
       "snap": [
         13,
         7.20000028610229,
@@ -243,7 +265,7 @@
       "end": [
         17,
         10.4500007629395,
-        2.98023223876953e-8
+        5.96046447753906e-8
       ],
       "floorCovered": true,
       "maxLength": null,
@@ -252,7 +274,7 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 49.4575965011027,
+      "pathLength": 54.3025891184807,
       "snap": [
         17,
         10.4500007629395,
@@ -274,7 +296,7 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 57.7268837108277,
+      "pathLength": 63.1704130899161,
       "snap": [
         18,
         13.7000007629395,
@@ -296,7 +318,7 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 61.5757776666433,
+      "pathLength": 65.1999599877745,
       "snap": [
         -11,
         13.7000007629395,
@@ -318,11 +340,33 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 53.8723473227583,
+      "pathLength": 59.3975138757378,
       "snap": [
         18.75,
         13.7000007629395,
         -6
+      ],
+      "targetSnapDistance": 0,
+      "withinMaxLength": true
+    },
+    {
+      "end": [
+        1.19209289550781e-7,
+        3.95000004768372,
+        1.89999997615814
+      ],
+      "floorCovered": true,
+      "maxLength": 12,
+      "name": "Grand stair: lobby -> gallery",
+      "ok": true,
+      "originCovered": true,
+      "originSnapDistance": 0,
+      "pathArrives": true,
+      "pathLength": 8.88765330985188,
+      "snap": [
+        0,
+        3.95000004768372,
+        1.89999997615814
       ],
       "targetSnapDistance": 0,
       "withinMaxLength": true
@@ -331,13 +375,13 @@
   "start": [
     0,
     0,
-    7
+    9.5
   ],
   "startCovered": true,
   "startSnap": [
     0,
     0.100000008940697,
-    7
+    9.5
   ],
   "startSnapDistance": 0,
   "unreachable": 0

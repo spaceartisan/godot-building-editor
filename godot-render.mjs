@@ -8,6 +8,9 @@ import { fileURLToPath } from 'node:url';
 // Needs a display (see displayRoute). Returns in-memory
 // PNG entries so the caller can publish them atomically to a new directory.
 const source=path.dirname(fileURLToPath(import.meta.url));
+// Compatibility draws 32 lights in all and 8 on one mesh by default, which leaves
+// storeys of a well-lit building black; a picture has no frame rate to protect.
+const LIGHT_LIMITS='limits/opengl/max_renderable_lights=256\nlimits/opengl/max_lights_per_object=32\n';
 export class RenderError extends Error{constructor(message,code=3){super(message);this.code=code;}}
 
 export function parseViews(text){
@@ -56,7 +59,7 @@ export function renderPreparedScenes({executable,prepared,views=null,extraViews=
     fs.mkdirSync(path.join(temp,'out'));
     fs.copyFileSync(path.join(source,'qa/render-views.gd'),path.join(temp,'render.gd'));
     fs.writeFileSync(path.join(temp,'render.json'),JSON.stringify({scenes:roots.map(n=>`assets/${n}`),views,extraViews,colorMode,width:1280,height:800,maxRegionViews:64}));
-    fs.writeFileSync(path.join(temp,'project.godot'),'config_version=5\n[application]\nconfig/name="Building render"\n[display]\nwindow/size/viewport_width=1280\nwindow/size/viewport_height=800\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n');
+    fs.writeFileSync(path.join(temp,'project.godot'),'config_version=5\n[application]\nconfig/name="Building render"\n[display]\nwindow/size/viewport_width=1280\nwindow/size/viewport_height=800\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n'+LIGHT_LIMITS);
     const [command,args]=displayCommand(executable,['--rendering-driver','opengl3','--audio-driver','Dummy','--path',temp,'--script','render.gd']);
     const result=spawnSync(command,args,{encoding:'utf8',timeout:timeoutSeconds*1000,maxBuffer:64*1024*1024});
     const line=(result.stdout||'').split('\n').find(l=>l.startsWith('RENDER_MANIFEST '));

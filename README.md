@@ -20,7 +20,7 @@ A recipe is plain JSON: `{"version": 1, "operations": [...]}`. For example, `roo
 
 - **Shipped game:** the buildings of GET PROBED (about 15 across five maps: one to three storeys, gable, hip and flat roofs, double doors) were authored with the CLI on **Windows 10 with Node 20+** and used in **Godot 4.7** (Compatibility renderer): exported scenes, doors, collision and lighting shells.
 - **Release gates** run on Linux with Godot 4.5.1 ([RELEASE_CHECKS.md](RELEASE_CHECKS.md)). That is where every check is automated, not the only place the tool works.
-- **Stress tests:** a castle, a starship interior, an 11-level mixed-use complex and a five-storey hotel with two lifts were built through the CLI alone ([authoring/](authoring/)), with findings fixed and recorded.
+- **Stress tests:** a [castle](authoring/ravenhold/README.md) with battered towers and pointed arches, a [starship](authoring/kestrel/README.md) with a wraparound glass bridge, an [11-level complex](authoring/halcyon/README.md) with a glass skylight dome and sky bridge, a [hotel](authoring/hotel/README.md) with two lifts and a double-height lobby, and [Analemma](authoring/analemma/README.md), a turning solar observatory under a curved glass dome, were built through the CLI alone ([authoring/](authoring/)), with findings fixed and recorded.
 
 ## Scope: what the tool makes, and what stays in Godot
 
@@ -31,7 +31,7 @@ Building Studio makes the **building shell** and stops there on purpose. Everyth
 | Walls (exterior and interior, half walls, shaped profiles), with separate inside, outside and edge meshes per story for lighting | **Materials and textures.** Slots are empty by default. A [game layer](GAME_LAYER.md) file can assign them by surface name at export; authoring the materials themselves stays in Godot. |
 | Floors, ceilings, ramps, stairs (straight, L, U and spiral), handrails on flights and landings (on posts, or on brackets on the wall), ladders with climb markers (no climbing script), elevators (shaft, car, sliding landing doors and stop markers, with door frames, car panels, handrails, buttons, blank displays and guide rails unless `detail` is `plain`), platforms (porches and decks with posts and steps, with handrails if wanted, which can go down to the ground beside a raised floor; a porch is covered by the extended main roof or its own lean-to), railings | **Navigation.** No `NavigationRegion3D` or navmesh is exported. Bake it in Godot from the exported collision; `validate --reachability` is an authoring check, not a navmesh. |
 | Roofs (automatic and manual: gable, shed, flat, hip, mansard), gable fills | **Door behaviour.** Doors export hinge pivots (`Hinge`, `Hinge2`), sliding leaves (`Slide`, `Slide2`, with `leaf_travel`), a roll-up `Curtain` and collision, but no script or animation. Attach the game's door script (a game layer can do it on every export). |
-| Openings: doors (single, double, closet, sliding, roll-up, custom outline) and windows (frame and glass) as separate door scenes and meshes. Openings can be stacked on one wall, such as windows over a shopfront, and one door can be marked as the **Main entrance** for the game to find | **Elevator behaviour.** Elevators export a movable `Car` with its own doors, sliding landing doors, `Stop_NN` markers and `CallButton`/`Indicator`/`CarPanel` anchors, and button and display meshes to light or draw on, with collision, but no script, working buttons or timing. The game's elevator script moves them (a game layer can attach it on every export). |
+| Openings: doors (single, double, closet, sliding, roll-up, custom outline; glass or solid leaves) and windows (frame and glass) as separate door scenes and meshes. Openings can be stacked on one wall, such as windows over a shopfront, and one door can be marked as the **Main entrance** for the game to find | **Elevator behaviour.** Elevators export a movable `Car` with its own doors, sliding landing doors, `Stop_NN` markers and `CallButton`/`Indicator`/`CarPanel` anchors, and button and display meshes to light or draw on, with collision, but no script, working buttons or timing. The game's elevator script moves them (a game layer can attach it on every export). |
 | | **Gameplay nodes:** room `Area3D`s and triggers, spawn points, interaction logic, shelter or hiding zones, AI hints, audio emitters and reverb areas. Markers (`Marker3D`) and labelled regions in the export can serve as anchors. |
 | Static collision for everything above, with the export profile's layers and groups | **Lighting.** Exported `OmniLight3D` nodes are **placeholders**: they mark where lights go, with basic range, colour and energy, so the building can be previewed. Replace or retune them in Godot (light types, fixtures, shadows, energy, flicker or other behaviour); `WorldEnvironment`, sky, global illumination, lightmap baking, shadow and light-energy tuning stay in Godot. Render layers can come from a game layer. |
 | Labelled regions, markers and lights as authoring data in the scene | **Furniture, props and decoration:** fixtures, signs, decals, trims beyond the generated frames, interior dressing. |
@@ -69,7 +69,7 @@ Open `http://localhost:5173`. To render exports in Godot from the web editor (**
 
 ## Godot export
 
-Choose an **Export profile** in the Godot Export panel. **New** buildings use Generic Godot. The farmhouse preset and the supplied GET PROBED examples set GET PROBED compatibility in their JSON. JSON without a profile exports as Generic (since 1.5.0; before, it fell back to GET PROBED). Profiles are saved in JSON and changes support undo/redo.
+Choose an **Export profile** in the **Export** tab. **New** buildings use Generic Godot. The farmhouse preset and the supplied GET PROBED examples set GET PROBED compatibility in their JSON. JSON without a profile exports as Generic (since 1.5.0; before, it fell back to GET PROBED). Profiles are saved in JSON and changes support undo/redo.
 
 | Convention | Generic Godot | GET PROBED compatibility |
 | --- | --- | --- |
@@ -91,7 +91,7 @@ The building scene instances those door scenes with relative `PackedScene` refer
 
 ### Lights
 
-Use the **Light** tool and click the plan to place a light. New lights default to warm `Color(1, 0.65, 0.34, 1)`, energy `2.35`, range `8.0`, and shadows enabled. The export profile selects the default group. Position, color, energy, range, and shadows can be edited per light in the Selection panel.
+Use the **Light** tool and click the plan to place a light. New lights default to warm `Color(1, 0.65, 0.34, 1)`, energy `2.35`, range `8.0`, and shadows enabled. The export profile selects the default group. Position, color, energy, range, and shadows can be edited per light in the **Properties** tab.
 
 ### Door scene structure
 
@@ -110,6 +110,8 @@ Door (Node3D)
 
 Sliding doors (`doorStyle: "sliding"`) have `Slide` (and `Slide2` for a pair) in place of `Hinge`, each holding its `DoorMesh` and `AnimatableBody3D`; move it along local X by its `slide_direction × leaf_travel` metadata to open.
 
+A glazed door (`glazed: true`) has the same tree. Its `DoorMesh` gains a `Glass` surface, and the root has `metadata/door_glazed = true`.
+
 `DoorMesh` is one baked mesh (with Door and Hardware surfaces), while `Frame` stays outside the hinge so the frame does not rotate. Each leaf's `AnimatableBody3D` has `sync_to_physics` off, so rotating `Hinge` carries its collision (a game may keep the leaf solid while it swings, or disable it while moving, as GET PROBED's door script does). The `Door` root carries `door_width`, `door_height`, `door_leaves` and `door_style` metadata, and each door instance in the building scene carries the recipe's `building_opening_id` and `building_opening_label`. The moving leaf collision path is exactly `Hinge/AnimatableBody3D/CollisionShape3D`. In the GET PROBED profile, each non-empty door also includes a stationary root-level `InteractionArea` (`collision_layer = 4`, `collision_mask = 0`) with its own `CollisionShape3D`. This doorway target does not rotate with the hinge, so it remains interactable when gameplay disables the open door leaf collider. Attach your own door script manually to the `Door` root after import.
 
 - Generated door leaf detailing and hardware are present on both sides of every door.
@@ -127,7 +129,7 @@ Both automatic and manual gable fills have matching triangular collision when co
 
 Each automatic floor slab exports as one baked `ArrayMesh` / `MeshInstance3D` (with **Split floors, ceilings and walls by room** / `slabsByRoom`, one per labelled room region instead, and the room-facing wall faces are split the same way). The mesh contains three material surfaces named `TopFaces`, `BottomFaces`, and `EdgeFaces`, so Godot materials remain independently assignable without creating three visual nodes. Exposed story regions can generate an automatic ceiling with `RoomFaces`, `RoofSideFaces`, and `EdgeFaces`; regions covered by a higher structural floor continue to use the upper slab underside rather than duplicating a ceiling. Manual floor and ceiling objects use the same hard-surface material separation.
 
-New walls can be created as **Full story** or **Half wall** from the Build panel. A selected non-full-height wall exposes its exact height for editing. Per-wall height is honored by baked visual meshes, opening constraints, and primitive wall collision.
+New walls can be created as **Full story** or **Half wall** in the Wall tool's options. A selected non-full-height wall exposes its exact height for editing. Per-wall height is honored by baked visual meshes, opening constraints, and primitive wall collision.
 
 ## Automatic and manual floors / ceilings
 
@@ -153,7 +155,7 @@ Legacy JSON containing per-floor explicit roof sections is migrated on load to i
 
 ## Multi-floor buildings, stairs and ladders
 
-The building data model now supports multiple stacked floors. Use the **Floors** panel to add a blank upper floor, duplicate the current floor, rename levels, or delete the current top floor. The plan editor edits one active floor at a time while the 3D preview shows the full stacked building.
+The building data model now supports multiple stacked floors. Use the **Floor** tab to add a blank upper floor, duplicate the current floor, rename levels, or delete the current top floor. The plan editor edits one active floor at a time while the 3D preview shows the full stacked building.
 
 Floor elevations are spaced by the story wall height plus the inter-story floor slab thickness, preventing upper slabs from intersecting the walls below. Door scenes, windows, lights, wall meshes, collision, floor slabs, and automatic ceilings are generated under their corresponding `Floor_XX` node. Automatic roofs are evaluated spatially, so any exposed story region can receive a roof even when a higher floor exists elsewhere.
 
@@ -232,6 +234,8 @@ The editor keeps a bounded 100-step building-state history. Use the top-bar Undo
 
 ## Validation and tests
 
+The tests are in `tests/` and run from the repository root.
+
 For scripts, `inspect FILE --json` lists the building's floors, exterior doors (threshold point and outward direction) and lights; see [CLI.md](CLI.md).
 
 **Check building** lists errors and warnings without changing your design. Invalid numeric values, duplicate IDs within a floor, invalid opening references and overlapping openings (openings that meet both along the wall and in height) block import/export. Unmarked open boundaries, duplicate overlapping walls, unsupported stair entrances/landings, steep inclines, vertical spacing gaps/overlaps and same-height manual-surface overlaps are warnings. Export trims hidden faces at wall crossings and T-junctions while preserving authored wall IDs and opening references. Mark intentional exterior gaps in the Floors panel; explicit Floor Footprint rectangles remove bounds-fallback ambiguity.
@@ -257,13 +261,21 @@ For optional engine-side checks, set `GODOT_BIN` to your Godot 4 executable and 
 
 ## Editor verification
 
-The layout wraps the toolbar and retains both side panels on narrow windows; below 720px the canvas and panels stack with scrolling. Status text wraps, validation errors/warnings remain visible, and numeric inputs reject blank/invalid required values. Optional per-floor override fields accept blank values intentionally.
+The editor window has three parts:
+
+- **Left: tools.** Pick one; how to use it and its options appear underneath. **Tools** above the plan hides this sidebar.
+- **Middle: PLAN, 3D PREVIEW or SIDE BY SIDE**, with the **Active floor** always in view. **Plan View** holds snapping, grid and the ghosted floor below; **Help** lists mouse and keyboard controls.
+- **Right: tabs.** **Properties** (the selected object), **Floor** (the active floor; add, copy, reorder), **Building** (structure, automatic roof, door and window defaults, shared designs), **Objects** (regions, markers, elevators, summary), **Checks** and **Export** (options, game layer, engine renders and walks). Selecting an object opens Properties. Click the open tab again to fold the sidebar away.
+
+**Pop out** turns any tab into a floating window: drag its title bar, resize it at the corner, or use the arrow keys (Shift resizes) on the title bar. **Dock** puts it back. A floating **Checks** beside Properties is handy for working through warnings. The layout is remembered in the browser; **Plan View → Reset panel layout** restores it.
+
+Below 720px the canvas, tools and tabs stack with scrolling, without floating windows. Status text wraps, validation errors/warnings remain visible, and numeric inputs reject blank/invalid required values. Optional per-floor override fields accept blank values intentionally.
 
 Optional browser checks: install Playwright and Chromium locally, then run `npm run test:browser`. Set `SCREENSHOT_DIR` for browser captures. The test covers examples, dimensions, rollback, wall-loop closure, region creation/deletion, undo, download and three viewport sizes. `npm run test:browser-parity` checks web/CLI parity in a real browser. For 1.5.0 both passed in Chromium 141 ([RELEASE_CHECKS.md](RELEASE_CHECKS.md)).
 
 `qa/previews/` contains actual editor-canvas renders. Regenerate them with `CANVAS_MODULE=/path/to/@napi-rs/canvas node qa/render-preview.mjs qa/previews`. This optional rendering dependency is not needed to run the editor.
 
-The dependency-free `node editor-tests.mjs` executes the actual editor handlers with a small DOM adapter. It verifies interaction state and forms, not browser layout. `CANVAS_MODULE=/path/to/@napi-rs/canvas PLAN_SCREENSHOT=output.png node editor-tests.mjs` optionally captures the actual plan canvas. `qa/previews/courtyard_plan.png` is such a capture.
+The dependency-free `node tests/editor-tests.mjs` executes the actual editor handlers with a small DOM adapter. It verifies interaction state and forms, not browser layout. `CANVAS_MODULE=/path/to/@napi-rs/canvas PLAN_SCREENSHOT=output.png node tests/editor-tests.mjs` optionally captures the actual plan canvas. `qa/previews/courtyard_plan.png` is such a capture.
 
 ## License
 

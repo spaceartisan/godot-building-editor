@@ -429,7 +429,7 @@ async function godotCheck(command,options,exported,loaded=[]){
     const probe=spawnSync(executable,['--version'],{encoding:'utf8',timeout:10000});
     if(probe.error||probe.status!==0)throw new CliError(`Cannot run Godot: ${probe.error?.message||probe.stderr||probe.signal||probe.status}`,3);
     const engineVersion=probe.stdout.trim();if(!/^4\./.test(engineVersion))throw new CliError(`Godot 4 required, found ${engineVersion}`,3);
-    const result=runScript('godot-tests.mjs',{GODOT_BIN:executable.includes('/')||executable.includes('\\')?path.resolve(executable):executable,BUILDING_ASSET_DIR:prepared?.root||'',BUILDING_PROJECT_DIR:prepared?.project||'',BUILDING_ALLOW_MATERIALS:options['allow-materials']?'1':'0',BUILDING_REQUIRE_COLLISION:options['require-collision']?'1':'0',...(timeoutSeconds?{BUILDING_GODOT_TIMEOUT:String(timeoutSeconds)}:{})},timeoutSeconds);
+    const result=runScript('tests/godot-tests.mjs',{GODOT_BIN:executable.includes('/')||executable.includes('\\')?path.resolve(executable):executable,BUILDING_ASSET_DIR:prepared?.root||'',BUILDING_PROJECT_DIR:prepared?.project||'',BUILDING_ALLOW_MATERIALS:options['allow-materials']?'1':'0',BUILDING_REQUIRE_COLLISION:options['require-collision']?'1':'0',...(timeoutSeconds?{BUILDING_GODOT_TIMEOUT:String(timeoutSeconds)}:{})},timeoutSeconds);
     if(prepared){
       const line=/^ASSET_RESULT: (.+)$/m.exec(result.stdout);
       const checks=line?JSON.parse(line[1]):null;

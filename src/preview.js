@@ -7,8 +7,8 @@ import { stairOpenings, platformStepBoxes } from './model.js';
 import { handrailSolids, platformStepRails, railingInfill } from './stair-handrails.js';
 import { PICKET_SPACING, RAILING_STYLES, isStraightFlight, outward, stairSolids } from './stair-layouts.js';
 import { elevatorLayout, elevatorYaw, elevatorFloorRange, elevatorProblem } from './elevators.js';
-import { buildExteriorMeshData, buildProfileMeshData, hasProfileWalls, openingAnchor, floorRectanglesForView, buildDoorMeshData, storyCeilingRectangles } from './exporter.js';
-import {openingShapeFor,doorLeafCount} from './opening-shapes.js';
+import { buildExteriorMeshData, buildProfileMeshData, hasProfileWalls, openingAnchor, floorRectanglesForView, buildDoorMeshData, buildWindowMeshData, storyCeilingRectangles } from './exporter.js';
+import {openingShapeFor,doorLeafCount,isGlazedDoor} from './opening-shapes.js';
 // Every edit rebuilds the whole preview; shaped-wall meshes are the slowest
 // part, so reuse them while a floor's content (ignoring labels) is unchanged.
 const profileMeshCache=new Map();
@@ -102,6 +102,14 @@ function pushWindowPreview(objs,view,o,wall,elevation){
   if(o.windowStyle==='empty') return;
   const L=wallLength(wall);if(L<1e-6)return;
   const dx=(wall.b.x-wall.a.x)/L,dz=(wall.b.z-wall.a.z)/L,ry=-Math.atan2(dz,dx),p=openingAnchor(view,o);
+  if(o.shapeId||wall.wallTypeId){
+    // As for doors, the validation panel explains an outline its frame does not fit.
+    let data;try{data=buildWindowMeshData(view,o);}catch{return;}
+    if(data?.custom){
+      for(const [key,look] of [['frame',{color:'#504233',strokeAlpha:0,uniformFog:true}],['glass',{...GLASS_LOOK,strokeAlpha:0}]]){const vertices=data[key].vertices.map(q=>({x:p.x+dx*q.x-dz*q.z,y:elevation+o.sill+o.height/2+q.y,z:p.z+dz*q.x+dx*q.z})),faces=[];for(let i=0;i<vertices.length;i+=3)faces.push([i,i+2,i+1]);objs.push({mesh:{vertices,faces},...look});}
+      return;
+    }
+  }
   const fw=Math.min(Math.max(.02,view.windowMesh?.frameWidth||.08),o.width*.45,o.height*.45),fd=Math.max(.02,view.windowMesh?.frameDepth||.12),cy=elevation+o.sill+o.height/2,innerW=Math.max(.02,o.width-fw*2),innerH=Math.max(.02,o.height-fw*2);
   const style=['plain','double_hung','four_pane'].includes(o.windowStyle)?o.windowStyle:'plain';
   const at=(x,y)=>({x:p.x+dx*x,y:cy+y,z:p.z+dz*x});
@@ -241,6 +249,12 @@ export class Preview3D{
           for(const sx of [-1,1])put({x:.08,y:r.height,z:.12},sx*(r.width-.08)/2,r.height/2,0,'#5c5f63');
           if(r.closed>.01)put({x:r.innerWidth,y:r.closed,z:r.curtainThickness},0,r.height-r.closed/2,0,'#9aa1a8');
           put(r.housing,r.housingPos.x,r.housingPos.y,r.housingPos.z,'#5c5f63');
+          continue;
+        }
+        if(isGlazedDoor(o)){
+          // The exported leaf itself: its frame, pulls and pane of glass.
+          const data=buildDoorMeshData(view,o);
+          for(const [key,look] of [['frame',{color:o.doorStyle==='exterior'?'#574033':'#6f6250',strokeAlpha:0,uniformFog:true}],['panel',{color:o.doorStyle==='exterior'?'#74442b':'#937a58',strokeAlpha:0,uniformFog:true}],['hardware',{color:'#8a8f94',strokeAlpha:0,uniformFog:true,castShadow:false}],['glass',{...GLASS_LOOK,strokeAlpha:0}]]){const vertices=data[key].vertices.map(q=>({x:p.x+dx*q.x+nx*q.z,y:elevation+o.height/2+q.y,z:p.z+dz*q.x+nz*q.z})),faces=[];for(let i=0;i<vertices.length;i+=3)faces.push([i,i+2,i+1]);objs.push({mesh:{vertices,faces},...look});}
           continue;
         }
         const t=Math.max(.025,view.doorMesh?.panelThickness||.045), fw=Math.max(.05,view.doorMesh?.frameWidth||.09), inner=Math.max(.05,o.width-fw*2);

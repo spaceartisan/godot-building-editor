@@ -1,6 +1,6 @@
 # Demos: features that game builds keep missing
 
-Small, working recipes to copy from. Each one uses features that the game projects' reports said were missing. Most were already there; turning stairs and ladders are new. Each recipe builds with no warnings, passes the route check (`validate --reachability`), and is tested in the CLI, the web editor and Godot (`demos-tests.mjs`, `demos-engine-tests.mjs`).
+Small, working recipes to copy from. Each one uses features that the game projects' reports said were missing. Most were already there; turning stairs and ladders are new. Each recipe builds with no warnings, passes the route check (`validate --reachability`), and is tested in the CLI, the web editor and Godot (`tests/demos-tests.mjs`, `tests/demos-engine-tests.mjs`).
 
 ```powershell
 node cli.mjs new --ops demos/storefront.edit.json --out storefront.json --warnings-as-errors
@@ -25,7 +25,7 @@ A shop raised 0.54 m off the ground, with an office behind it and railed steps u
 | --- | --- | --- |
 | Place openings by world point | `"at": {"x": 0, "z": 5}`, or a named point `"at": "frontDoor"` from the recipe's `points` | Computing `t` fractions in a generator script |
 | A rectangle of walls in one operation | `room.add` gives walls `<id>-north`, `-south`, `-east`, `-west` | Four `wall.add` operations |
-| **Sliding doors** | `doorStyle: "sliding"`: one pocket leaf, or `leaves: 2` for a pair that parts in the middle | Hinged doors everywhere, because sliding was not known |
+| **Sliding doors** | `doorStyle: "sliding"`: one pocket leaf, or `leaves: 2` for a pair that parts in the middle; `glazed: true` for glass | Solid hinged doors everywhere, because sliding was not known |
 | Windows above a door in the same wall | Transom windows with `sill: 2.9` over the 2.3 m doors. Openings may share a wall span when they are apart in height | Adding a second storey to get upper windows |
 | Main entrance | `mainEntrance: true` exports `metadata/main_entrance` on that door; `inspect` lists it | Searching for the front door by name in game code |
 | Steps down to the ground from a raised floor | `platform.add` with `steps: {"edge": "maxZ", "base": -0.54}` (`base` is relative to the floor) | Stacking blocks by hand, or a dummy ground floor |

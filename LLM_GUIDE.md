@@ -280,7 +280,7 @@ Save JSON reports a download request or a synchronous failure without changing t
 | `godot-check --assets --render` | How the exported scene renders in Godot with default materials and a neutral sun/sky | Game lighting, materials or post-processing; physics |
 | DOM editor suites | Actual handler behavior, history, modeled focus intent | Real CSS, responsive sizing, browser focus behavior |
 | Playwright browser suite | The executed live interactions and viewport checks | Engine physics |
-| `export --format glb` and its tests | The `.glb` holds the `.tscn` geometry, collision, metadata and lights (`gltf-tests.mjs`), Godot's importer reads it back (`gltf-engine-tests.mjs`) | How a particular Unreal or other engine project imports it; run `qa/unreal-import-check.py` there ([GLTF.md](GLTF.md)) |
+| `export --format glb` and its tests | The `.glb` holds the `.tscn` geometry, collision, metadata and lights (`tests/gltf-tests.mjs`), Godot's importer reads it back (`tests/gltf-engine-tests.mjs`) | How a particular Unreal or other engine project imports it; run `qa/unreal-import-check.py` there ([GLTF.md](GLTF.md)) |
 | `unreal-check --assets` (`--render`) | The `.glb` imported into Unreal Engine 5 with named slots, metadata, carrier collision, lights, Movable moving parts, triggers and elevator probes (and renders) | Character traversal (use `unreal-check FILE --walk`); game-specific Unreal settings beyond the game layer's `unreal` block |
 | `godot-check --assets` | Supported scene loading/resources and configured checks; for exported elevators, physics probes of the car at every stop and the landing and car doors | Character traversal (use `godot-check FILE --walk`); its only physics rays are the elevator probes |
 | `godot-check FILE --walk`, `unreal-check FILE --walk` | A character with your player's size climbs and descends every stair, passes every door both ways, uses every platform's steps, and finds floor under every half metre it can reach | Ladders, lift rides, door scripts, furniture and props, your game's own movement code |
@@ -304,11 +304,11 @@ Release gates were run on Linux (Node 22.22.2, Godot 4.5.1) and on Windows 10 (N
 | Web controls, picking and history | `src/main.js`, `src/selection.js`, `src/history.js`, `index.html`, `src/style.css` |
 | Shapes and junctions | `src/wall-types.js`, `src/wall-profile-geometry.js`, `src/profile-junctions.js`, `src/opening-shapes.js` |
 | Roofs/footprints | `src/roof-geometry.js`, `src/roof-diagnostics.js`, `src/roof-wall-diagnostics.js`, `src/polygon-areas.js`, `src/regions.js` |
-| Walking test (one plan for both engines, CLI and web) | `src/walk-plan.js`, `godot-walk.mjs`, `qa/walk-buildings.gd`, `walkUnrealBuildings` in `unreal-check.mjs`, `qa/walk-unreal.py`, `walk-plan-tests.mjs`, `walk-engine-tests.mjs` |
-| glTF export (reads the exporter's scenes) | `src/gltf-export.js`, `gltf-tests.mjs`, `qa/validate-gltf.gd`, `unreal/building_studio_setup.py`, `unreal/building_studio_import.py`, `unreal-check.mjs`, `qa/unreal-import-level.py`, `qa/validate-unreal.py`, `qa/render-unreal.py`, `unreal-cli-tests.mjs`, `unreal-engine-tests.mjs` |
+| Walking test (one plan for both engines, CLI and web) | `src/walk-plan.js`, `godot-walk.mjs`, `qa/walk-buildings.gd`, `walkUnrealBuildings` in `unreal-check.mjs`, `qa/walk-unreal.py`, `tests/walk-plan-tests.mjs`, `tests/walk-engine-tests.mjs` |
+| glTF export (reads the exporter's scenes) | `src/gltf-export.js`, `tests/gltf-tests.mjs`, `qa/validate-gltf.gd`, `unreal/building_studio_setup.py`, `unreal/building_studio_import.py`, `unreal-check.mjs`, `qa/unreal-import-level.py`, `qa/validate-unreal.py`, `qa/render-unreal.py`, `tests/unreal-cli-tests.mjs`, `tests/unreal-engine-tests.mjs` |
 | Scene/preview generation | `src/exporter.js`, `src/preview-web.js`, `src/preview-review.js`, `src/preview-overlays.js` |
 | Elevators (rules, layout shared by export, preview, routes and web) | `src/elevators.js`, `src/elevator-detail.js` (fittings), `qa/validate-scenes.gd` (`godot-check --assets` probe), `qa/validate-elevators.gd` |
-| Tests and packaging evidence | `test-suites.mjs`, `release-check.mjs`, `qa/editor-harness.mjs`, `qa/recipe-workflows.mjs`, `browser-tests.mjs` |
+| Tests and packaging evidence | `test-suites.mjs`, `release-check.mjs`, `qa/editor-harness.mjs`, `qa/recipe-workflows.mjs`, `tests/browser-tests.mjs` |
 
 Change shared logic at its source and exercise affected web/CLI consumers. Existing user changes must be preserved. The example generator rewrites JSON, scenes and dependencies; use it only when regeneration is intended and review its diff. Generated assets should demonstrate an exporter change, not contain hand repairs that the next export loses.
 

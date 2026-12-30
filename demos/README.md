@@ -1,6 +1,6 @@
 # Demos: features that game builds keep missing
 
-Small, working recipes to copy from. Each one uses features that the game projects' reports said were missing. Most were already there; turning stairs and ladders are new. Each recipe builds with no warnings, passes the route check (`validate --reachability`), and is tested in the CLI, the web editor and Godot (`demos-tests.mjs`, `demos-engine-tests.mjs`).
+Small, working recipes to copy from. Each one uses features that the game projects' reports said were missing. Most were already there; turning stairs and ladders are new. Each recipe builds with no warnings, passes the route check (`validate --reachability`), and is tested in the CLI, the web editor and Godot (`tests/demos-tests.mjs`, `tests/demos-engine-tests.mjs`).
 
 ```powershell
 node cli.mjs new --ops demos/storefront.edit.json --out storefront.json --warnings-as-errors

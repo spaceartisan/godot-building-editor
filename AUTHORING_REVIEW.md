@@ -44,7 +44,7 @@ For the four-level negative fixture included in this release, these read-only co
 ```bash
 node cli.mjs inspect qa/fixtures/castle-review-source.building.json --entities --json
 node cli.mjs validate qa/fixtures/castle-review-source.building.json --json
-node castle-review-tests.mjs
+node tests/castle-review-tests.mjs
 review_dir="$(mktemp -d)"
 node cli.mjs preview qa/fixtures/castle-review-source.building.json --yaw 0.6 --out "$review_dir/exterior.png" --json
 node cli.mjs preview qa/fixtures/castle-review-source.building.json --yaw 3.7 --out "$review_dir/opposite.png" --json

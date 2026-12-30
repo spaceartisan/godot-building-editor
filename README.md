@@ -232,6 +232,8 @@ The editor keeps a bounded 100-step building-state history. Use the top-bar Undo
 
 ## Validation and tests
 
+The tests are in `tests/` and run from the repository root.
+
 For scripts, `inspect FILE --json` lists the building's floors, exterior doors (threshold point and outward direction) and lights; see [CLI.md](CLI.md).
 
 **Check building** lists errors and warnings without changing your design. Invalid numeric values, duplicate IDs within a floor, invalid opening references and overlapping openings (openings that meet both along the wall and in height) block import/export. Unmarked open boundaries, duplicate overlapping walls, unsupported stair entrances/landings, steep inclines, vertical spacing gaps/overlaps and same-height manual-surface overlaps are warnings. Export trims hidden faces at wall crossings and T-junctions while preserving authored wall IDs and opening references. Mark intentional exterior gaps in the Floors panel; explicit Floor Footprint rectangles remove bounds-fallback ambiguity.
@@ -263,7 +265,7 @@ Optional browser checks: install Playwright and Chromium locally, then run `npm 
 
 `qa/previews/` contains actual editor-canvas renders. Regenerate them with `CANVAS_MODULE=/path/to/@napi-rs/canvas node qa/render-preview.mjs qa/previews`. This optional rendering dependency is not needed to run the editor.
 
-The dependency-free `node editor-tests.mjs` executes the actual editor handlers with a small DOM adapter. It verifies interaction state and forms, not browser layout. `CANVAS_MODULE=/path/to/@napi-rs/canvas PLAN_SCREENSHOT=output.png node editor-tests.mjs` optionally captures the actual plan canvas. `qa/previews/courtyard_plan.png` is such a capture.
+The dependency-free `node tests/editor-tests.mjs` executes the actual editor handlers with a small DOM adapter. It verifies interaction state and forms, not browser layout. `CANVAS_MODULE=/path/to/@napi-rs/canvas PLAN_SCREENSHOT=output.png node tests/editor-tests.mjs` optionally captures the actual plan canvas. `qa/previews/courtyard_plan.png` is such a capture.
 
 ## License
 

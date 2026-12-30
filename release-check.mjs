@@ -95,7 +95,7 @@ export async function runReleaseCheck({root,canvas='auto',engine='auto',godot,un
     }
     const manifest=path.join(temp,'syntax.json');fs.writeFileSync(manifest,JSON.stringify(Object.keys(before.files).filter(f=>/\.(js|mjs)$/.test(f))));
     await gate('syntax',['-e',syntaxWorker,manifest],{json:true});
-    await gate('infrastructure',['infrastructure-tests.mjs']);
+    await gate('infrastructure',['tests/infrastructure-tests.mjs']);
     await gate('catalog',['cli.mjs','examples','--check','--json'],{json:true});
 
     const skipped=(id,reason)=>report.gates.push({id,status:'skipped',reason,durationMs:0});

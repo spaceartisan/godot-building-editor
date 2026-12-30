@@ -11,10 +11,10 @@
     "test": "node cli.mjs test",
     "cli": "node cli.mjs",
     "examples": "node generate-examples.mjs",
-    "test:godot": "node godot-tests.mjs",
-    "test:infra": "node infrastructure-tests.mjs",
+    "test:godot": "node tests/godot-tests.mjs",
+    "test:infra": "node tests/infrastructure-tests.mjs",
     "check:release": "node cli.mjs release-check",
-    "test:browser": "node browser-tests.mjs",
-    "test:browser-parity": "node browser-parity-tests.mjs"
+    "test:browser": "node tests/browser-tests.mjs",
+    "test:browser-parity": "node tests/browser-parity-tests.mjs"
   }
 }

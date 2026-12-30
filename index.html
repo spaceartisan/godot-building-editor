@@ -15,73 +15,58 @@
         <span>v1.5.0</span>
       </div>
       <div class="top-actions" aria-label="Project actions">
-        <button id="new-btn" title="Start a new empty building">New</button>
-        <select id="example-select" aria-label="Load example"><option value="">Examples…</option></select>
-
-        <button id="undo-btn" title="Undo (Ctrl/Cmd+Z)" disabled>Undo</button>
-        <button id="redo-btn" title="Redo (Ctrl/Cmd+Y or Ctrl/Cmd+Shift+Z)" disabled>Redo</button>
-        <details class="file-menu"><summary>Project files</summary><div class="file-menu-body">
-        <button id="farmhouse-btn" title="Load the built-in farmhouse blueprint">Built-in farmhouse</button>
-        <button id="save-json-btn" title="Save the editor building data as JSON">Save JSON</button>
+        <span class="action-group"><button id="new-btn" title="Start a new empty building">New</button>
         <label class="file-button" title="Load a previously saved building JSON file">Load JSON<input id="load-json-input" type="file" accept="application/json,.json" /></label>
+        <button id="save-json-btn" title="Save the editor building data as JSON">Save JSON</button></span>
+        <select id="example-select" aria-label="Load example"><option value="">Examples…</option></select>
+        <details class="file-menu"><summary title="More project actions" aria-label="More project actions">⋯</summary><div class="file-menu-body">
+        <button id="farmhouse-btn" title="Load the built-in farmhouse blueprint">Built-in farmhouse</button>
         </div></details>
+        <span class="action-group"><button id="undo-btn" title="Undo (Ctrl/Cmd+Z)" disabled>Undo</button>
+        <button id="redo-btn" title="Redo (Ctrl/Cmd+Y or Ctrl/Cmd+Shift+Z)" disabled>Redo</button></span>
         <button id="review-checks-btn" type="button" aria-controls="validation-results" title="Review building errors and authoring warnings">Checks</button>
         <button id="export-btn" class="primary" title="Export a Godot package ZIP with the building scene and door scenes">Export .tscn ZIP</button>
         <button id="export-glb-btn" type="button" title="Export one glTF binary (.glb) for Unreal Engine and other engines: named material slots, UBX_/UCX_ collision, door hinges, lights and building metadata. Same as the CLI export --format glb. Uses Include collision and Opening Marker3D helpers; game layers and placeholder colours are Godot-only.">Export .glb</button>
       </div>
     </header>
 
-    <main class="workspace">
-      <aside class="panel tools-panel">
-        <section class="collapsible-section">
-          <details class="collapsible" data-section="tools" open>
-            <summary><h2>Tools</h2></summary>
-            <div class="section-body">
+    <main class="workspace" id="workspace">
+      <aside class="panel tools-panel" id="tools-panel" aria-label="Drawing tools">
+        <section class="tool-picker"><h2>Tools</h2>
               <div class="tool-grid" id="tool-grid">
                 <span class="tool-category">Layout</span>
-                <button data-tool="select" class="active" title="Select a wall, then drag endpoint A or B. Connected endpoints move together by default. Press Delete to remove the selection.">Select</button>
-                <button data-tool="wall" title="Draw connected wall segments. Click points; press Esc when finished.">Wall</button>
-                <button data-tool="room" title="Drag a rectangular room outline using four walls.">Room outline</button>
-                <button data-tool="region" title="Name a rectangular or polygon room, bay or wing; optionally define or cut the automatic footprint.">Region</button>
+                <button data-tool="select" class="active" title="Select a wall, then drag endpoint A or B. Connected endpoints move together by default. Press Delete to remove the selection."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3l12 6-5 2-2 5z" /></svg><span>Select</span></button>
+                <button data-tool="wall" title="Draw connected wall segments. Click points; press Esc when finished."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h16v6H2z" /><path d="M8 7v6M13 7v6" /></svg><span>Wall</span></button>
+                <button data-tool="room" title="Drag a rectangular room outline using four walls."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v12H3z" /><path d="M5.5 6.5h9v7h-9z" /></svg><span>Room outline</span></button>
+                <button data-tool="region" title="Name a rectangular or polygon room, bay or wing; optionally define or cut the automatic footprint."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v12H3z" stroke-dasharray="3 2" /></svg><span>Region</span></button>
                 <span class="tool-category">Openings &amp; light</span>
-                <button data-tool="door" title="Place a door opening on a wall.">Door</button>
-                <button data-tool="window" title="Place a window opening on a wall.">Window</button>
-                <button data-tool="light" title="Place an OmniLight3D reference point on the active floor.">Light</button>
-                <button data-tool="marker" title="Place a named Marker3D reference. Notes stay in the building JSON.">Marker</button>
+                <button data-tool="door" title="Place a door opening on a wall."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17h14M5 17V3h9v14" /><path d="M11 10v1.5" /></svg><span>Door</span></button>
+                <button data-tool="window" title="Place a window opening on a wall."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v12H3zM10 4v12M3 10h14" /></svg><span>Window</span></button>
+                <button data-tool="light" title="Place an OmniLight3D reference point on the active floor."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 14v-1.5a5 5 0 1 1 5 0V14zM8 17h4" /></svg><span>Light</span></button>
+                <button data-tool="marker" title="Place a named Marker3D reference. Notes stay in the building JSON."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18c3-4 5-7 5-10a5 5 0 0 0-10 0c0 3 2 6 5 10z" /><path d="M10 7.5v1" /></svg><span>Marker</span></button>
                 <span class="tool-category">Structure</span>
-                <button data-tool="stair" title="Ramps, stairs that turn, spirals and ladders. Drag from the lower end in the direction of climb.">Stairs / Ramp</button>
-                <button data-tool="slab" title="Override the automatic floor footprint for the active story. This remains tied to the active floor level.">Floor Footprint</button>
-                <button data-tool="manual-floor" title="Draw an independent floor slab with its own absolute height and thickness.">Manual Floor</button>
-                <button data-tool="manual-ceiling" title="Draw an independent ceiling slab with its own absolute height and thickness.">Manual Ceiling</button>
-                <button data-tool="platform" title="Drag an outdoor porch or deck platform.">Porch/Deck</button>
-                <button data-tool="railing" title="Drag a railing segment.">Railing</button>
-                <button data-tool="elevator" title="Click to place an elevator shaft centred on the point, serving the active floor and the floor above. Select it to drag it or edit its size, doors and floors.">Elevator</button>
-                <button data-tool="roof" title="Draw an independent four-corner roof footprint. Its height is independent of the active floor.">Manual Roof</button>
+                <button data-tool="stair" title="Ramps, stairs that turn, spirals and ladders. Drag from the lower end in the direction of climb."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 17h4v-4h4V9h4V5h4" /></svg><span>Stairs / Ramp</span></button>
+                <button data-tool="slab" title="Override the automatic floor footprint for the active story. This remains tied to the active floor level."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h8v6h6v8H3z" /></svg><span>Floor Footprint</span></button>
+                <button data-tool="manual-floor" title="Draw an independent floor slab with its own absolute height and thickness."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10l8-4 8 4-8 4zM2 10v3l8 4 8-4v-3" /></svg><span>Manual Floor</span></button>
+                <button data-tool="manual-ceiling" title="Draw an independent ceiling slab with its own absolute height and thickness."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4h16v3H2z" /><path d="M5 7v10M15 7v10" /></svg><span>Manual Ceiling</span></button>
+                <button data-tool="platform" title="Drag an outdoor porch or deck platform."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8h16v3H2zM4 11v6M10 11v6M16 11v6" /></svg><span>Porch/Deck</span></button>
+                <button data-tool="railing" title="Drag a railing segment."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M4 5v11M8 5v11M12 5v11M16 5v11M2 16h16" /></svg><span>Railing</span></button>
+                <button data-tool="elevator" title="Click to place an elevator shaft centred on the point, serving the active floor and the floor above. Select it to drag it or edit its size, doors and floors."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h12v16H4zM10 2v16M6 10l1-2 1 2M12 9l1 2 1-2" /></svg><span>Elevator</span></button>
+                <button data-tool="roof" title="Draw an independent four-corner roof footprint. Its height is independent of the active floor."><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 11l9-7 9 7M4 9v8h12V9" /></svg><span>Manual Roof</span></button>
               </div>
-              <p class="muted compact-help">Select an item and press <b>Delete</b> to remove it. Undo remains available with Ctrl/Cmd+Z.</p>
-            </div>
-          </details>
         </section>
-
-        <section class="collapsible-section" id="tool-defaults-section" hidden>
-          <details class="collapsible" data-section="wall-types" open><summary><h2>Wall types</h2></summary><div class="section-body">
-            <label>New wall type<select id="new-wall-type"><option value="">Standard</option></select></label>
-            <button id="wall-types-btn" type="button">Edit wall types…</button>
-            <button id="apply-wall-type-btn" type="button">Apply type to selected walls</button>
-            <p class="muted compact-help">New walls and rooms use this type. Existing walls can mix types. Positive profile offsets point inward.</p>
-            <p class="muted compact-help">Standard wall ends fit shaped hosts at angles of 30° or more, including matching split hosts. Angled joins need extra clearance from corners and openings.</p>
-          </div></details>
-          <details class="collapsible" data-section="tool-defaults" open>
-            <summary><h2>Tool Options <span id="tool-defaults-tool"></span></h2></summary>
-            <div class="section-body">
-              <div class="tool-default-group" data-tools="region">
+        <section class="tool-context" id="tool-context">
+          <p id="tool-hint" class="tool-hint" aria-live="polite"></p>
+          <div id="tool-defaults-section" hidden>
+            <h2>Options <span id="tool-defaults-tool"></span></h2>
+<div class="tool-default-group" data-tools="region">
                 <label>Shape<select id="new-region-shape"><option value="rectangle">Rectangle</option><option value="polygon">Polygon</option></select></label>
                 <button id="region-from-walls-btn" type="button" title="Copy a single closed exterior wall loop into an independent region.">From wall outline</button>
                 <div class="button-row"><button id="finish-region-btn" type="button" disabled>Finish polygon</button><button id="undo-region-corner-btn" type="button" disabled>Undo corner</button></div>
                 <p id="region-draft-status" class="muted compact-help" aria-live="polite"></p>
                 <label>Purpose<select id="new-region-kind"><option value="room">Room</option><option value="bay">Bay</option><option value="wing">Wing</option><option value="garage">Garage</option><option value="porch">Porch</option><option value="courtyard">Courtyard</option></select></label>
                 <label>Footprint effect<select id="new-region-effect"><option value="label">Label only</option><option value="solid">Define footprint</option><option value="void">Cut automatic surfaces</option></select></label>
-                <p class="muted compact-help">Drag a rectangle or click polygon corners, then name it in Selection. Polygon corners can be edited numerically. Labels never change geometry. Cuts affect this story's automatic floor, ceiling and roof footprint, not walls or independent pieces.</p>
+                <p class="muted compact-help">Drag a rectangle or click polygon corners, then name it in Properties. Polygon corners can be edited numerically. Labels never change geometry. Cuts affect this story's automatic floor, ceiling and roof footprint, not walls or independent pieces.</p>
               </div>
               <div class="tool-default-group" data-tools="wall room">
                 <label>Wall role
@@ -97,7 +82,15 @@
                   </select>
                 </label>
               </div>
-              <div class="tool-default-group" data-tools="door">
+              <div class="tool-default-group" data-tools="wall room">
+<h3>Wall type</h3>
+<label>New wall type<select id="new-wall-type"><option value="">Standard</option></select></label>
+            <button id="wall-types-btn" type="button">Edit wall types…</button>
+            <button id="apply-wall-type-btn" type="button">Apply type to selected walls</button>
+            <p class="muted compact-help">New walls and rooms use this type. Existing walls can mix types. Positive profile offsets point inward.</p>
+            <p class="muted compact-help">Standard wall ends fit shaped hosts at angles of 30° or more, including matching split hosts. Angled joins need extra clearance from corners and openings.</p>
+</div>
+<div class="tool-default-group" data-tools="door">
                 <label>Door type
                   <select id="new-door-style" title="Door style assigned to newly placed doors. Empty creates only the wall opening with no frame, leaf, or collision.">
                     <option value="exterior">Exterior door</option>
@@ -111,8 +104,7 @@
               </div>
               <div class="tool-default-group" data-tools="door">
                 <label>Doorway shape<select id="new-opening-shape"><option value="">Rectangle</option></select></label>
-                <button id="opening-shapes-btn" type="button">Edit doorway and window shapes…</button>
-              </div>
+                              </div>
               <div class="tool-default-group" data-tools="window">
                 <label>Window style
                   <select id="new-window-style" title="Style assigned to newly placed windows. Empty creates only the wall opening with no frame, glass, or collision.">
@@ -128,7 +120,7 @@
               </div>
               <div class="tool-default-group" data-tools="marker">
                 <label>Height above floor (m) <input id="new-marker-height" type="number" step="0.1" value="0" /></label>
-                <p class="muted compact-help">Click to place, then edit the name and notes in Selection. Exports as Marker3D; notes remain in JSON.</p>
+                <p class="muted compact-help">Click to place, then edit the name and notes in Properties. Exports as Marker3D; notes remain in JSON.</p>
               </div>
               <div class="tool-default-group" data-tools="stair">
                 <label>Stair style
@@ -218,151 +210,29 @@
                 </label>
                 <p class="muted compact-help">Drag the diagonal of the roof footprint. The four roof corners and its absolute height are independent of every floor.</p>
               </div>
-            </div>
-          </details>
-        </section>
-
-        <section class="collapsible-section">
-          <details class="collapsible" data-section="floors" open>
-            <summary><h2>Floors</h2></summary>
-            <div class="section-body">
-              <label>Active floor <select id="floor-select"></select></label>
-              <label>Floor name <input id="floor-label" value="Floor 1" /></label>
-              <details class="advanced-options"><summary>Level dimensions</summary>
-              <label>Floor elevation Y <input id="floor-elevation" type="number" step="0.1" placeholder="Automatic" /></label>
-              <label>Wall height override <input id="floor-wall-height" type="number" min="0.2" step="0.1" placeholder="Building default" /></label>
-              <label>Slab thickness override <input id="floor-slab-thickness" type="number" min="0.01" step="0.01" placeholder="Building default" /></label>
-              </details>
-              <p id="floor-level-summary" class="muted compact-help"></p>
-              <label class="checkbox"><input id="intentional-open-toggle" type="checkbox" /> Intentional exterior openings</label>
-              <label class="checkbox" title="The route check still measures this floor but lists its unreachable areas as expected, without warnings: a parapet roof slab or a sealed tower. Same as the CLI floor.update unreachableOk."><input id="unreachable-ok-toggle" type="checkbox" /> Unreachable areas expected</label>
-              <p class="muted compact-help">For wall gaps such as a large barn entrance. Use Floor Footprint to define the slab outline. No wall or collision is added across the gap.</p>
-              <label class="checkbox"><input id="show-floor-below" type="checkbox" checked /> Ghost floor below</label>
-              <label class="checkbox" title="Generate the active story floor from its wall-derived or Floor Footprint area. Manual Floors at the same height replace overlapping portions."><input id="auto-floor-toggle" type="checkbox" checked /> Generate floor automatically</label>
-              <label class="checkbox" title="Generate ceilings over exposed active-story regions. Manual Ceilings at the same height replace overlapping portions."><input id="auto-ceiling-toggle" type="checkbox" checked /> Generate ceiling automatically</label>
-              <div class="button-row">
-                <button id="add-floor-btn" title="Insert a blank floor immediately above the active floor, shifting higher levels upward.">Add above</button>
-                <button id="add-floor-below-btn" title="Insert below the active floor. A new lowest floor becomes a basement without moving the existing building.">Add below</button>
-              </div>
-              <div class="button-row">
-                <button id="move-floor-up-btn" title="Swap this floor with the one above; contents and dimensions move together.">Move up</button>
-                <button id="move-floor-down-btn" title="Swap this floor with the one below; contents and dimensions move together.">Move down</button>
-              </div>
-              <button id="duplicate-floor-btn" title="Insert a copy immediately above this floor, with fresh object IDs. Stairs and independent roofs/slabs are omitted.">Duplicate above</button>
-              <button id="delete-floor-btn" class="danger" title="Delete the active floor and its contents. Deleting the top also removes its incoming stairs.">Delete active floor</button>
-              <label class="checkbox"><input id="floor-remove-stairs" type="checkbox" /> Remove affected stairs</label>
-              <p class="muted compact-help">An edit is blocked if stairs would connect different floors. Enable the option above to remove those flights. Undo restores the complete edit. Reordering recalculates level heights; independent roofs and manual slabs keep their absolute heights.</p>
-              <p class="muted compact-help">Each story generates its floor and exposed ceiling by default. Turn either off on this floor when you want to construct that surface entirely with Manual Floor / Manual Ceiling objects. Manual roofs and manual surfaces are building-level objects with absolute heights.</p>
-            </div>
-          </details>
-        </section>
-
-        <section class="collapsible-section">
-          <details class="collapsible" data-section="structure">
-            <summary><h2>Structure</h2></summary>
-            <div class="section-body">
-              <label>Building name <input id="building-name" value="Miller Farmhouse" /></label>
-              <label title="Fixes the exported scene file name and root node name, so renaming the building does not move the file. Letters, digits, _ and -. Empty: from the building name. Same as building.update sceneName.">Scene name <input id="scene-name" placeholder="from the building name" /></label>
-              <label>Default wall height <input id="wall-height" type="number" min="1" step="0.1" value="2.8" title="Full wall height. Automatic upper elevations add the upper slab thickness." /></label>
-              <label>Wall thickness <input id="wall-thickness" type="number" min="0.05" step="0.05" value="0.18" /></label>
-              <label>Floor / platform thickness <input id="floor-thickness" type="number" min="0.05" step="0.05" value="0.18" title="Used by building floor slabs and porch/deck slabs." /></label>
-              <label class="checkbox" title="Export each labelled room region's automatic floor, ceiling and room-facing wall faces as their own meshes (FloorSlab_Kitchen, Ceiling_Kitchen, InsideFaces_Kitchen, SideAFaces_Kitchen, …) so rooms can take different materials and fewer lights affect each mesh. Collision is unchanged. Same as building.update slabsByRoom."><input id="slabs-by-room-toggle" type="checkbox" /> Split floors, ceilings and walls by room</label>
-              <div class="option-group">
-                <h3>Automatic surface defaults</h3>
-                <label>Ceiling thickness <input id="ceiling-thickness" type="number" min="0.02" step="0.01" value="0.12" title="Default thickness for automatically generated ceilings and newly drawn manual ceilings." /></label>
-                <p class="muted compact-help">Automatic floor thickness uses the Floor / platform thickness above. Automatic floor and ceiling generation can be enabled/disabled per story in the Floors section.</p>
-              </div>
-            </div>
-          </details>
-        </section>
-
-        <section class="collapsible-section">
-          <details class="collapsible" data-section="roof">
-            <summary><h2>Automatic Roof</h2></summary>
-            <div class="section-body">
-              <label>Default roof type
-                <select id="roof-type" title="Used only for automatically generated roof regions. Manual Roof objects have their own type, height, pitch and overhang.">
-                  <option value="gable">Gable</option>
-                  <option value="hip">Hip / polygon</option>
-                  <option value="flat">Flat</option>
-                  <option value="none">None</option>
-                </select>
-              </label>
-              <label>Pitch ° <input id="roof-pitch" type="number" min="5" max="70" step="1" value="35" title="Default pitch for gable, hip and shed roof sections." /></label>
-              <label>Overhang <input id="roof-overhang" type="number" min="0" step="0.1" value="0.35" title="Horizontal roof extension beyond exposed roof-region edges." /></label>
-              <label>Ridge axis
-                <select id="roof-ridge-axis" title="Gable ridge (shed slope) direction of the automatic roof. Automatic: along the longer side of each roof section, X when square.">
-                  <option value="">Automatic (longer side)</option>
-                  <option value="x">X axis</option>
-                  <option value="z">Z axis</option>
-                </select>
-              </label>
-              <label>Flat top height <input id="roof-flat-top" type="number" min="0" step="0.1" value="0" title="Hip roofs only: slopes stop this far above the eaves and a flat top covers the rest (mansard). 0 = full hip." /></label>
-              <p class="muted compact-help">Hip / polygon follows convex outlines, including round buildings made from angled walls. Concave outlines use separate convex roof sections. Automatic roofs remain tied to exposed floors. Manual Roof objects are independent and replace the automatic roof only where they overlap at the same height.</p>
-            </div>
-          </details>
-        </section>
-
-        <section class="collapsible-section">
-          <details class="collapsible" data-section="openings">
-            <summary><h2>Doors & Windows</h2></summary>
-            <div class="section-body">
-              <div class="option-group">
-                <h3>Windows</h3>
-                <label class="checkbox"><input id="window-mesh-toggle" type="checkbox" checked /> Generate window meshes</label>
-                <label>Frame width <input id="window-frame-width" type="number" min="0.02" step="0.01" value="0.08" /></label>
-                <label>Frame depth <input id="window-frame-depth" type="number" min="0.02" step="0.01" value="0.12" /></label>
-                <label>Glass thickness <input id="window-glass-thickness" type="number" min="0.005" step="0.005" value="0.018" /></label>
-              </div>
-              <div class="option-group">
-                <h3>Doors</h3>
-                <label class="checkbox"><input id="door-mesh-toggle" type="checkbox" checked /> Generate door scenes</label>
-                <label>Frame width <input id="door-frame-width" type="number" min="0.03" step="0.01" value="0.09" /></label>
-                <label>Frame depth <input id="door-frame-depth" type="number" min="0.03" step="0.01" value="0.14" /></label>
-                <label>Door thickness <input id="door-panel-thickness" type="number" min="0.02" step="0.005" value="0.045" /></label>
-                <label>Detail depth <input id="door-detail-depth" type="number" min="0.005" step="0.005" value="0.018" title="Depth of the baked decorative door-panel and hardware details." /></label>
-                <p class="muted compact-help">Door scenes export without scripts so your gameplay script can be attached in Godot.</p>
-              </div>
-            </div>
-          </details>
-        </section>
-
-        <section class="collapsible-section">
-          <details class="collapsible" data-section="plan" open>
-            <summary><h2>Plan View</h2></summary>
-            <div class="section-body">
-              <label class="checkbox"><input id="snap-toggle" type="checkbox" checked /> Snap: endpoints, walls &amp; grid</label>
-              <label class="checkbox"><input id="junctions-toggle" type="checkbox" checked /> Show wall connections</label>
-              <p class="muted compact-help">Hold Alt to bypass snapping. Amber dots are open ends; mint dots are connections, not a validation guarantee.</p>
-              <label>Grid spacing <input id="grid-size" type="number" min="0.1" step="0.1" value="0.5" /></label>
-            </div>
-          </details>
-        </section>
-
-        <section class="collapsible-section hint-box">
-          <details class="collapsible" data-section="controls">
-            <summary><h2>Controls</h2></summary>
-            <div class="section-body">
-              <p><b>Wall:</b> click points; snap to the first point to close a loop. Esc finishes the run.</p>
-              <p><b>Room / Floor Footprint / Manual Floor / Manual Ceiling / Porch / Roof:</b> drag a rectangle.</p>
-              <p><b>Door / Window:</b> click a wall.</p>
-              <p><b>Ramp:</b> drag from bottom toward the upper landing. The ramp rises smoothly to the next story.</p>
-              <p><b>Railing:</b> drag a line.</p>
-              <p><b>Select:</b> click a wall, then drag its A / B handles. Move connected endpoints is on by default; turn it off in Selection to detach just one endpoint. Green previews are valid, red previews are blocked. Release to apply; Esc cancels. Press <b>Delete</b> to remove the selection.</p>
-              <p><b>Move a group:</b> Shift-click objects or drag a box from empty space. Drag a selected object, or arm Move selection and drag anywhere. Yellow dashed outlines preview the move; red means blocked. Keep wall joints moves neighboring endpoints too. Doors/windows follow their walls. Alt bypasses grid snapping.</p>
-              <p><b>2D:</b> wheel zoom · middle-drag pan.</p>
-              <p><b>3D:</b> left-drag orbit · wheel zoom.</p>
-              <p><b>Escape:</b> finish/cancel the current drawing operation and return to Select.</p>
-              <p><b>Undo/Redo:</b> Ctrl/Cmd+Z · Ctrl/Cmd+Y or Shift+Ctrl/Cmd+Z.</p>
-            </div>
-          </details>
+<div class="tool-default-group" data-tools="door window">
+<button id="opening-shapes-btn" type="button">Edit doorway and window shapes…</button>
+</div>
+          </div>
         </section>
       </aside>
 
       <section class="viewport-shell">
         <div class="viewport-tabs">
-          <button data-view="plan" class="active">PLAN</button>
+          <button id="toggle-tools-btn" type="button" aria-pressed="true" aria-controls="tools-panel" title="Show or hide the drawing tools">Tools</button>
+          <span class="view-switch" role="group" aria-label="View"><button data-view="plan" class="active">PLAN</button>
           <button data-view="preview" title="LMB orbit · MMB/RMB or Shift+LMB pan · wheel zoom · double-click to frame">3D PREVIEW</button>
+          <button data-view="split" title="Draw in the plan and watch the 3D preview beside it">SIDE BY SIDE</button></span>
+          <label class="floor-picker" title="The floor you draw on. Its settings are in the Floor tab."><span>Active floor</span> <select id="floor-select"></select></label>
+          <details class="view-menu" data-section="plan"><summary><h2>Plan View</h2></summary><div class="view-menu-body">
+<label class="checkbox"><input id="snap-toggle" type="checkbox" checked /> Snap: endpoints, walls &amp; grid</label>
+              <label class="checkbox"><input id="junctions-toggle" type="checkbox" checked /> Show wall connections</label>
+              <p class="muted compact-help">Hold Alt to bypass snapping. Amber dots are open ends; mint dots are connections, not a validation guarantee.</p>
+              <label>Grid spacing <input id="grid-size" type="number" min="0.1" step="0.1" value="0.5" /></label>
+              <label class="checkbox"><input id="show-floor-below" type="checkbox" checked /> Ghost floor below</label>
+              <button id="reset-layout-btn" type="button" title="Dock every window and show both sidebars">Reset panel layout</button>
+          </div></details>
+          <button id="help-btn" type="button" title="Mouse and keyboard controls" aria-controls="panel-help">Help</button>
           <span id="status-text" role="status" aria-live="polite">Farmhouse preset loaded</span>
         </div>
         <div id="plan-view" class="viewport active"><canvas id="plan-canvas" aria-label="Building floor plan"></canvas><div class="canvas-key">Wheel zoom · Middle-drag pan · Alt unsnaps</div></div>
@@ -384,17 +254,21 @@
         </div>
       </section>
 
-      <aside class="panel properties-panel">
-        <section>
-          <h2>Selection</h2>
-          <label>Pick objects<select id="selection-filter"><option value="all">All objects</option><option value="areas">All areas</option><option value="roofSection">Manual roofs</option><option value="platform">Porches / decks</option><option value="slab">Floor footprints</option><option value="manualFloor">Manual floors</option><option value="manualCeiling">Manual ceilings</option><option value="region">Regions</option><option value="wall">Walls</option><option value="opening">Doors / windows</option><option value="stair">Stairs / ramps</option><option value="elevator">Elevators</option><option value="light">Lights</option><option value="marker">Markers</option><option value="railing">Railings</option></select></label>
-          <p class="muted compact-help">Closed exterior outlines, including angled walls, define automatic floors and ceilings. Floor Footprints override that outline with rectangles.</p>
-          <p id="footprint-status" class="muted compact-help" aria-live="polite"></p>
-          <div id="selection-candidates" class="selection-candidates" aria-label="Overlapping areas at the picked point" hidden></div>
+      <aside class="properties-panel" id="properties-panel" aria-label="Panels">
+        <div class="panel-tabs" role="tablist" aria-label="Panels" aria-orientation="vertical">
+          <button type="button" role="tab" id="tab-properties" data-panel-tab="properties" aria-controls="panel-properties" aria-selected="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14M7 3v4M13 8v4M6 13v4" /></svg><span>Properties</span></button>
+          <button type="button" role="tab" id="tab-floor" data-panel-tab="floor" aria-controls="panel-floor" aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7l8-4 8 4-8 4zM2 11l8 4 8-4M2 15l8 4 8-4" /></svg><span>Floor</span></button>
+          <button type="button" role="tab" id="tab-building" data-panel-tab="building" aria-controls="panel-building" aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 18V6l7-4 7 4v12zM8 18v-5h4v5M7 8h1M12 8h1" /></svg><span>Building</span></button>
+          <button type="button" role="tab" id="tab-objects" data-panel-tab="objects" aria-controls="panel-objects" aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h2M8 4h9M3 10h2M8 10h9M3 16h2M8 16h9" /></svg><span>Objects</span></button>
+          <button type="button" role="tab" id="tab-checks" data-panel-tab="checks" aria-controls="panel-checks" aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14H3zM6 10l3 3 5-6" /></svg><span>Checks</span></button>
+          <button type="button" role="tab" id="tab-export" data-panel-tab="export" aria-controls="panel-export" aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10M6 8l4 4 4-4M3 13v4h14v-4" /></svg><span>Export</span></button>
+        </div>
+        <div class="panel-dock">
+          <section class="dock-panel" id="panel-properties" data-panel="properties" role="tabpanel" aria-label="Properties">
+            <header class="dock-title" data-panel-title><h2>Properties</h2><button type="button" data-panel-toggle title="Open Properties in its own window">Pop out</button></header>
+            <div class="dock-body padded">
+<div id="selection-candidates" class="selection-candidates" aria-label="Overlapping areas at the picked point" hidden></div>
           <div id="selection-empty" class="muted selection-empty">Select a wall, opening or region to edit its properties.</div>
-          <div class="selection-actions"><button id="select-all-btn" type="button">Select all</button><button id="clear-selection-btn" type="button">Clear</button></div>
-          <p class="muted compact-help">Shift-click to add/remove. Drag empty space to box-select. Drag selected objects to move.</p>
-          <p class="muted compact-help">Uses the pick filter above: active-floor objects and independent roofs/floors/ceilings at any height.</p>
           <div id="group-controls" hidden>
             <div class="selection-actions"><strong id="group-count"></strong><button id="move-selection-btn" type="button" aria-pressed="false">Move selection</button></div>
               <label class="checkbox" title="Move connected wall endpoints too. Adjacent walls can stretch."><input id="group-keep-joints" type="checkbox" checked /> Keep wall joints</label>
@@ -406,32 +280,135 @@
             </details>
           </div>
           <div id="selection-form" tabindex="-1" aria-label="Selected object properties" hidden></div>
-        </section>
-        <section class="collapsible-section">
-          <details class="collapsible" data-section="regions" open><summary><h2>Regions · active floor</h2></summary><div class="section-body">
-            <p id="region-empty" class="muted compact-help">Use Region to name rooms and building areas.</p>
+          <div class="option-group pick-options">
+            <h3>Choosing objects</h3>
+            <label>Pick objects<select id="selection-filter"><option value="all">All objects</option><option value="areas">All areas</option><option value="roofSection">Manual roofs</option><option value="platform">Porches / decks</option><option value="slab">Floor footprints</option><option value="manualFloor">Manual floors</option><option value="manualCeiling">Manual ceilings</option><option value="region">Regions</option><option value="wall">Walls</option><option value="opening">Doors / windows</option><option value="stair">Stairs / ramps</option><option value="elevator">Elevators</option><option value="light">Lights</option><option value="marker">Markers</option><option value="railing">Railings</option></select></label>
+          <div class="selection-actions"><button id="select-all-btn" type="button">Select all</button><button id="clear-selection-btn" type="button">Clear</button></div>
+          <p class="muted compact-help">Shift-click to add/remove. Drag empty space to box-select. Drag selected objects to move.</p>
+          <p class="muted compact-help">Uses the pick filter above: active-floor objects and independent roofs/floors/ceilings at any height.</p>
+          </div>
+          <div class="option-group">
+            <h3>Floor outline</h3>
+          <p id="footprint-status" class="muted compact-help" aria-live="polite"></p>
+          <p class="muted compact-help">Closed exterior outlines, including angled walls, define automatic floors and ceilings. Floor Footprints override that outline with rectangles.</p>
+          </div>
+            </div>
+          </section>
+          <section class="dock-panel" id="panel-floor" data-panel="floor" role="tabpanel" aria-label="Floor" hidden>
+            <header class="dock-title" data-panel-title><h2>Floor</h2><button type="button" data-panel-toggle title="Open Floor in its own window">Pop out</button></header>
+            <div class="dock-body">
+<section class="collapsible-section"><details class="collapsible" data-section="floors" open><summary><h2>Floors</h2></summary><div class="section-body">
+              <label>Floor name <input id="floor-label" value="Floor 1" /></label>
+              <details class="advanced-options"><summary>Level dimensions</summary>
+              <label>Floor elevation Y <input id="floor-elevation" type="number" step="0.1" placeholder="Automatic" /></label>
+              <label>Wall height override <input id="floor-wall-height" type="number" min="0.2" step="0.1" placeholder="Building default" /></label>
+              <label>Slab thickness override <input id="floor-slab-thickness" type="number" min="0.01" step="0.01" placeholder="Building default" /></label>
+              </details>
+              <p id="floor-level-summary" class="muted compact-help"></p>
+</div></details></section><section class="collapsible-section"><details class="collapsible" data-section="floor-surfaces" open><summary><h2>Floor and ceiling</h2></summary><div class="section-body">
+              <label class="checkbox" title="Generate the active story floor from its wall-derived or Floor Footprint area. Manual Floors at the same height replace overlapping portions."><input id="auto-floor-toggle" type="checkbox" checked /> Generate floor automatically</label>
+              <label class="checkbox" title="Generate ceilings over exposed active-story regions. Manual Ceilings at the same height replace overlapping portions."><input id="auto-ceiling-toggle" type="checkbox" checked /> Generate ceiling automatically</label>
+              <p class="muted compact-help">Each story generates its floor and exposed ceiling by default. Turn either off on this floor when you want to construct that surface entirely with Manual Floor / Manual Ceiling objects. Manual roofs and manual surfaces are building-level objects with absolute heights.</p>
+</div></details></section><section class="collapsible-section"><details class="collapsible" data-section="floor-openings" open><summary><h2>Open edges and access</h2></summary><div class="section-body">
+              <label class="checkbox"><input id="intentional-open-toggle" type="checkbox" /> Intentional exterior openings</label>
+              <label class="checkbox" title="The route check still measures this floor but lists its unreachable areas as expected, without warnings: a parapet roof slab or a sealed tower. Same as the CLI floor.update unreachableOk."><input id="unreachable-ok-toggle" type="checkbox" /> Unreachable areas expected</label>
+              <p class="muted compact-help">For wall gaps such as a large barn entrance. Use Floor Footprint to define the slab outline. No wall or collision is added across the gap.</p>
+              
+</div></details></section><section class="collapsible-section"><details class="collapsible" data-section="floor-arrange" open><summary><h2>Add, copy and reorder</h2></summary><div class="section-body">
+              <div class="button-row">
+                <button id="add-floor-btn" title="Insert a blank floor immediately above the active floor, shifting higher levels upward.">Add above</button>
+                <button id="add-floor-below-btn" title="Insert below the active floor. A new lowest floor becomes a basement without moving the existing building.">Add below</button>
+              </div>
+              <div class="button-row">
+                <button id="move-floor-up-btn" title="Swap this floor with the one above; contents and dimensions move together.">Move up</button>
+                <button id="move-floor-down-btn" title="Swap this floor with the one below; contents and dimensions move together.">Move down</button>
+              </div>
+              <button id="duplicate-floor-btn" title="Insert a copy immediately above this floor, with fresh object IDs. Stairs and independent roofs/slabs are omitted.">Duplicate above</button>
+              <button id="delete-floor-btn" class="danger" title="Delete the active floor and its contents. Deleting the top also removes its incoming stairs.">Delete active floor</button>
+              <label class="checkbox"><input id="floor-remove-stairs" type="checkbox" /> Remove affected stairs</label>
+              <p class="muted compact-help">An edit is blocked if stairs would connect different floors. Enable the option above to remove those flights. Undo restores the complete edit. Reordering recalculates level heights; independent roofs and manual slabs keep their absolute heights.</p>
+</div></details></section>
+            </div>
+          </section>
+          <section class="dock-panel" id="panel-building" data-panel="building" role="tabpanel" aria-label="Building" hidden>
+            <header class="dock-title" data-panel-title><h2>Building</h2><button type="button" data-panel-toggle title="Open Building in its own window">Pop out</button></header>
+            <div class="dock-body">
+<section class="collapsible-section"><details class="collapsible" data-section="structure" open><summary><h2>Structure</h2></summary><div class="section-body">
+<label>Building name <input id="building-name" value="Miller Farmhouse" /></label>
+              <label title="Fixes the exported scene file name and root node name, so renaming the building does not move the file. Letters, digits, _ and -. Empty: from the building name. Same as building.update sceneName.">Scene name <input id="scene-name" placeholder="from the building name" /></label>
+              <label>Default wall height <input id="wall-height" type="number" min="1" step="0.1" value="2.8" title="Full wall height. Automatic upper elevations add the upper slab thickness." /></label>
+              <label>Wall thickness <input id="wall-thickness" type="number" min="0.05" step="0.05" value="0.18" /></label>
+              <label>Floor / platform thickness <input id="floor-thickness" type="number" min="0.05" step="0.05" value="0.18" title="Used by building floor slabs and porch/deck slabs." /></label>
+              <label class="checkbox" title="Export each labelled room region's automatic floor, ceiling and room-facing wall faces as their own meshes (FloorSlab_Kitchen, Ceiling_Kitchen, InsideFaces_Kitchen, SideAFaces_Kitchen, …) so rooms can take different materials and fewer lights affect each mesh. Collision is unchanged. Same as building.update slabsByRoom."><input id="slabs-by-room-toggle" type="checkbox" /> Split floors, ceilings and walls by room</label>
+              <div class="option-group">
+                <h3>Automatic surface defaults</h3>
+                <label>Ceiling thickness <input id="ceiling-thickness" type="number" min="0.02" step="0.01" value="0.12" title="Default thickness for automatically generated ceilings and newly drawn manual ceilings." /></label>
+                <p class="muted compact-help">Automatic floor thickness uses the Floor / platform thickness above. Automatic floor and ceiling generation can be enabled/disabled per story in the Floor tab.</p>
+              </div>
+</div></details></section><section class="collapsible-section"><details class="collapsible" data-section="roof"><summary><h2>Automatic Roof</h2></summary><div class="section-body">
+<label>Default roof type
+                <select id="roof-type" title="Used only for automatically generated roof regions. Manual Roof objects have their own type, height, pitch and overhang.">
+                  <option value="gable">Gable</option>
+                  <option value="hip">Hip / polygon</option>
+                  <option value="flat">Flat</option>
+                  <option value="none">None</option>
+                </select>
+              </label>
+              <label>Pitch ° <input id="roof-pitch" type="number" min="5" max="70" step="1" value="35" title="Default pitch for gable, hip and shed roof sections." /></label>
+              <label>Overhang <input id="roof-overhang" type="number" min="0" step="0.1" value="0.35" title="Horizontal roof extension beyond exposed roof-region edges." /></label>
+              <label>Ridge axis
+                <select id="roof-ridge-axis" title="Gable ridge (shed slope) direction of the automatic roof. Automatic: along the longer side of each roof section, X when square.">
+                  <option value="">Automatic (longer side)</option>
+                  <option value="x">X axis</option>
+                  <option value="z">Z axis</option>
+                </select>
+              </label>
+              <label>Flat top height <input id="roof-flat-top" type="number" min="0" step="0.1" value="0" title="Hip roofs only: slopes stop this far above the eaves and a flat top covers the rest (mansard). 0 = full hip." /></label>
+              <p class="muted compact-help">Hip / polygon follows convex outlines, including round buildings made from angled walls. Concave outlines use separate convex roof sections. Automatic roofs remain tied to exposed floors. Manual Roof objects are independent and replace the automatic roof only where they overlap at the same height.</p>
+</div></details></section><section class="collapsible-section"><details class="collapsible" data-section="openings"><summary><h2>Doors & Windows</h2></summary><div class="section-body">
+<div class="option-group">
+                <h3>Windows</h3>
+                <label class="checkbox"><input id="window-mesh-toggle" type="checkbox" checked /> Generate window meshes</label>
+                <label>Frame width <input id="window-frame-width" type="number" min="0.02" step="0.01" value="0.08" /></label>
+                <label>Frame depth <input id="window-frame-depth" type="number" min="0.02" step="0.01" value="0.12" /></label>
+                <label>Glass thickness <input id="window-glass-thickness" type="number" min="0.005" step="0.005" value="0.018" /></label>
+              </div>
+              <div class="option-group">
+                <h3>Doors</h3>
+                <label class="checkbox"><input id="door-mesh-toggle" type="checkbox" checked /> Generate door scenes</label>
+                <label>Frame width <input id="door-frame-width" type="number" min="0.03" step="0.01" value="0.09" /></label>
+                <label>Frame depth <input id="door-frame-depth" type="number" min="0.03" step="0.01" value="0.14" /></label>
+                <label>Door thickness <input id="door-panel-thickness" type="number" min="0.02" step="0.005" value="0.045" /></label>
+                <label>Detail depth <input id="door-detail-depth" type="number" min="0.005" step="0.005" value="0.018" title="Depth of the baked decorative door-panel and hardware details." /></label>
+                <p class="muted compact-help">Door scenes export without scripts so your gameplay script can be attached in Godot.</p>
+              </div>
+</div></details></section><section class="collapsible-section"><details class="collapsible" data-section="shared-designs"><summary><h2>Shared designs</h2></summary><div class="section-body">
+<p class="muted compact-help">Wall profiles and opening outlines used across the whole building.</p>
+<div class="button-row"><button type="button" data-clicks="#wall-types-btn">Wall types…</button><button type="button" data-clicks="#opening-shapes-btn">Opening shapes…</button></div>
+</div></details></section>
+            </div>
+          </section>
+          <section class="dock-panel" id="panel-objects" data-panel="objects" role="tabpanel" aria-label="Objects" hidden>
+            <header class="dock-title" data-panel-title><h2>Objects</h2><button type="button" data-panel-toggle title="Open Objects in its own window">Pop out</button></header>
+            <div class="dock-body">
+<section class="collapsible-section"><details class="collapsible" data-section="regions" open><summary><h2>Regions · active floor</h2></summary><div class="section-body">
+<p id="region-empty" class="muted compact-help">Use Region to name rooms and building areas.</p>
             <div id="region-list" class="region-list" aria-label="Regions on active floor"></div>
-          </div></details>
-        </section>
-        <section class="collapsible-section">
-          <details class="collapsible" data-section="markers" open><summary><h2>Markers · active floor</h2></summary><div class="section-body">
-            <p id="marker-empty" class="muted compact-help">Place named reference points with the Marker tool. Notes stay in JSON.</p>
+</div></details></section><section class="collapsible-section"><details class="collapsible" data-section="markers" open><summary><h2>Markers · active floor</h2></summary><div class="section-body">
+<p id="marker-empty" class="muted compact-help">Place named reference points with the Marker tool. Notes stay in JSON.</p>
             <div id="marker-list" class="region-list" aria-label="Markers on active floor"></div>
-          </div></details>
-        </section>
-        <section class="collapsible-section">
-          <details class="collapsible" data-section="elevators"><summary><h2>Elevators</h2></summary><div class="section-body">
-            <p id="elevator-empty" class="muted compact-help">Use the <b>Elevator</b> tool to click a shaft into place; select it on the plan to drag it. An elevator is a shaft serving a range of floors. It exports as its own scene with a movable car, sliding landing doors and a stop marker per floor; the game moves them. <b>Detail</b> adds door frames, car panels, handrails, buttons, displays and guide rails, or leaves the bare shaft and car.</p>
+</div></details></section><section class="collapsible-section"><details class="collapsible" data-section="elevators" open><summary><h2>Elevators</h2></summary><div class="section-body">
+<p id="elevator-empty" class="muted compact-help">Use the <b>Elevator</b> tool to click a shaft into place; select it on the plan to drag it. An elevator is a shaft serving a range of floors. It exports as its own scene with a movable car, sliding landing doors and a stop marker per floor; the game moves them. <b>Detail</b> adds door frames, car panels, handrails, buttons, displays and guide rails, or leaves the bare shaft and car.</p>
             <div id="elevator-list" aria-label="Elevators"></div>
             <button id="add-elevator-btn" type="button">Place elevator on plan…</button>
-          </div></details>
-        </section>
-        <section class="collapsible-section">
-          <details class="collapsible" data-section="scene-summary"><summary><h2>Scene summary</h2></summary><div class="section-body"><dl class="summary" id="scene-summary"></dl></div></details>
-        </section>
-        <section>
-          <h2>Godot Export</h2>
-          <label>Export profile<select id="export-profile"><option value="generic">Generic Godot</option><option value="get_probed">GET PROBED compatibility</option></select></label>
+</div></details></section><section class="collapsible-section"><details class="collapsible" data-section="scene-summary" open><summary><h2>Scene summary</h2></summary><div class="section-body">
+<dl class="summary" id="scene-summary"></dl>
+</div></details></section>
+            </div>
+          </section>
+          <section class="dock-panel" id="panel-checks" data-panel="checks" role="tabpanel" aria-label="Checks" hidden>
+            <header class="dock-title" data-panel-title><h2>Checks</h2><button type="button" data-panel-toggle title="Open Checks in its own window">Pop out</button></header>
+            <div class="dock-body padded">
           <button id="validate-btn">Check building</button>
           <button id="download-check-report-btn" type="button" title="Download current errors, warnings and object references as JSON">Download check report</button>
           <label class="checkbox" title="Also check that every floor area and stair can be reached from open ground through doors, empty passages, stairs, raised platforms with their steps, and elevators (0.25 m walker clearance unless Walker radius says otherwise). Same check as the CLI validate --reachability."><input id="route-check-toggle" type="checkbox" /> Include route check</label>
@@ -440,15 +417,24 @@
           <p class="muted compact-help">Reports describe the current checks. Save the building JSON separately for editing.</p>
           <p id="validation-summary" class="muted compact-help" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
           <ul id="validation-results" class="muted"></ul>
+            </div>
+          </section>
+          <section class="dock-panel" id="panel-export" data-panel="export" role="tabpanel" aria-label="Export" hidden>
+            <header class="dock-title" data-panel-title><h2>Export</h2><button type="button" data-panel-toggle title="Open Export in its own window">Pop out</button></header>
+            <div class="dock-body">
+<section class="collapsible-section"><details class="collapsible" data-section="export-options" open><summary><h2>Export options</h2></summary><div class="section-body">
+<label>Export profile<select id="export-profile"><option value="generic">Generic Godot</option><option value="get_probed">GET PROBED compatibility</option></select></label>
           <label class="checkbox" title="Export collision bodies and shapes for walls, floors, roofs, stairs, windows, platforms, railings, and supports."><input id="collision-toggle" type="checkbox" checked /> Include collision</label>
           <label class="checkbox"><input id="placeholder-materials-toggle" type="checkbox" /> Include placeholder colors</label>
           <p class="muted compact-help">Off by default: named material slots remain empty for authoring in Godot. Preview colors are only an editor aid.</p>
           <label class="checkbox" title="Add Marker3D helper nodes at door and window openings for gameplay/reference use."><input id="markers-toggle" type="checkbox" /> Opening Marker3D helpers</label>
           <label class="checkbox" title="Doors with identical scenes (same size, style, shape and frame) instance one shared door scene instead of one file per door. Same as the CLI --share-door-scenes."><input id="share-doors-toggle" type="checkbox" /> Share identical door scenes</label>
+          <p class="muted">Exports a building <code>.tscn</code> plus separate door scenes. Floors, ceilings and roofs can be generated automatically or supplemented/replaced with independent absolute-height manual surfaces. Walls, stairs, platforms and supports are baked for Godot while material-facing surfaces remain independently assignable where appropriate.</p>
+</div></details></section><section class="collapsible-section"><details class="collapsible" data-section="game-layer"><summary><h2>Game layer</h2></summary><div class="section-body">
           <label class="file-button" title="Optional JSON file that assigns materials by surface name, render layers, scripts and extra door child scenes on export. Same as the CLI --game-layer FILE.">Game layer…<input id="game-layer-input" type="file" accept="application/json,.json" /></label>
           <button id="game-layer-clear-btn" type="button" hidden>Clear game layer</button>
           <p id="game-layer-status" class="muted compact-help" role="status" aria-live="polite">No game layer: material slots stay empty. See GAME_LAYER.md.</p>
-          <p class="muted">Exports a building <code>.tscn</code> plus separate door scenes. Floors, ceilings and roofs can be generated automatically or supplemented/replaced with independent absolute-height manual surfaces. Walls, stairs, platforms and supports are baked for Godot while material-facing surfaces remain independently assignable where appropriate.</p>
+</div></details></section><section class="collapsible-section"><details class="collapsible" data-section="engine-renders" open><summary><h2>Render in an engine</h2></summary><div class="section-body">
           <button id="godot-render-btn" type="button" title="Render the current export in Godot with default materials. Needs the local server started with GODOT_BIN.">Render in Godot</button>
           <button id="unreal-render-btn" type="button" title="Render the current .glb export in Unreal Engine 5, imported and set up as unreal-check --render does. Needs the local server started with UNREAL_BIN.">Render in Unreal</button>
           <p class="muted compact-help">Renders the unmodified export with Godot through the local server (<code>GODOT_BIN=/path/to/godot node server.mjs</code>), using the same views as <code>godot-check --render</code>: exterior diagonals, aerial and eye-level views of labelled regions. <strong>Render in Unreal</strong> renders the <code>.glb</code> export the same way (<code>UNREAL_BIN=/path/to/UnrealEditor-Cmd node server.mjs</code>; <code>unreal-check --render</code>).</p>
@@ -457,6 +443,7 @@
           <p id="godot-render-status" class="muted compact-help" role="status" aria-live="polite"></p>
           <div id="godot-render-results" class="godot-render-results"></div>
           <button id="download-renders-btn" type="button" hidden>Download renders (ZIP)</button>
+</div></details></section><section class="collapsible-section"><details class="collapsible" data-section="engine-walks" open><summary><h2>Walk test</h2></summary><div class="section-body">
           <button id="godot-walk-btn" type="button" title="A character walks up and down every stair and platform step and through every door in Godot. Same as godot-check --walk. Needs the local server started with GODOT_BIN.">Walk in Godot</button>
           <button id="unreal-walk-btn" type="button" title="The same walks with an Unreal Engine Character in Play In Editor. Same as unreal-check --walk. Needs the local server started with UNREAL_BIN.">Walk in Unreal</button>
           <details>
@@ -468,7 +455,26 @@
           </details>
           <p id="walk-status" class="muted compact-help" role="status" aria-live="polite"></p>
           <ul id="walk-results" class="muted"></ul>
-        </section>
+</div></details></section>
+            </div>
+          </section>
+          <section class="dock-panel" id="panel-help" data-panel="help" role="region" aria-label="Help" hidden>
+            <header class="dock-title" data-panel-title><h2>Help</h2><button type="button" data-panel-toggle title="Open Help in its own window">Pop out</button></header>
+            <div class="dock-body padded">
+<p><b>Wall:</b> click points; snap to the first point to close a loop. Esc finishes the run.</p>
+              <p><b>Room / Floor Footprint / Manual Floor / Manual Ceiling / Porch / Roof:</b> drag a rectangle.</p>
+              <p><b>Door / Window:</b> click a wall.</p>
+              <p><b>Ramp:</b> drag from bottom toward the upper landing. The ramp rises smoothly to the next story.</p>
+              <p><b>Railing:</b> drag a line.</p>
+              <p><b>Select:</b> click a wall, then drag its A / B handles. Move connected endpoints is on by default; turn it off in Properties to detach just one endpoint. Green previews are valid, red previews are blocked. Release to apply; Esc cancels. Press <b>Delete</b> to remove the selection.</p>
+              <p><b>Move a group:</b> Shift-click objects or drag a box from empty space. Drag a selected object, or arm Move selection and drag anywhere. Yellow dashed outlines preview the move; red means blocked. Keep wall joints moves neighboring endpoints too. Doors/windows follow their walls. Alt bypasses grid snapping.</p>
+              <p><b>2D:</b> wheel zoom · middle-drag pan.</p>
+              <p><b>3D:</b> left-drag orbit · wheel zoom.</p>
+              <p><b>Escape:</b> finish/cancel the current drawing operation and return to Select.</p>
+              <p><b>Undo/Redo:</b> Ctrl/Cmd+Z · Ctrl/Cmd+Y or Shift+Ctrl/Cmd+Z.</p>
+            </div>
+          </section>
+        </div>
       </aside>
     </main>
   </div>

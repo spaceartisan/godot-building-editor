@@ -24,6 +24,7 @@ An AI rebuilt a fast-food restaurant, a log cabin and a diner with a service gar
 
 ### Also in 1.5.0
 
+- **New web editor layout.** Tools with icons on the left, with a one-line how-to and the options of the active tool under them; six tabs on the right (Properties, Floor, Building, Objects, Checks, Export) instead of two long columns of sections. Any tab pops out as a floating window that can be moved, resized and docked again, by mouse or keyboard; the layout is remembered. **SIDE BY SIDE** shows plan and 3D preview together, the active floor is always in view, and both sidebars fold away. Selecting an object opens its properties. No control was removed; saved buildings and exports are unaffected.
 - **Curved and shaped windows** (from the new [Analemma](authoring/analemma/README.md) showcase). A framed window in a shaped wall now follows its bends: frame, glazing bars, glass and collision. Windows also take the shared outlines that doors had, tapered, arched or round (`shapeId`; web: **Window shape** in the window's panel, new **Tapered** and **Round** presets).
 - **Solid shaped walls in the `.glb`.** Their collision is now the convex solids they are built from, not plates on the surface: a quarter of the pieces on Analemma. Exports of buildings without shaped walls or outlines are unchanged; `.tscn` files of existing buildings are unchanged.
 - **Renders show every light.** `godot-check --render` raises Godot's Compatibility limits of 32 lights and 8 per mesh.

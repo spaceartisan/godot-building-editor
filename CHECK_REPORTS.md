@@ -1,6 +1,6 @@
 # Check reports — format 1
 
-Use **Godot Export → Download check report** in the web builder, or:
+Use **Checks → Download check report** in the web builder, or:
 
 ```bash
 node cli.mjs validate examples/farmhouse.building.json --out ../farmhouse.checks.json

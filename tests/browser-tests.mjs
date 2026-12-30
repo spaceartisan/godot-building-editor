@@ -21,7 +21,9 @@ try{
     server.on('error',reject);
   });
   const page=await browser.newPage({viewport:{width:1440,height:900},acceptDownloads:true});
-  const errors=[];page.on('pageerror',error=>errors.push(error.message));
+  page.setDefaultTimeout(10000);const errors=[];page.on('pageerror',error=>errors.push(error.message));
+  // The right sidebar shows one tab at a time; open one without folding it when it is already open.
+  const tab=async id=>{const t=page.locator(`#tab-${id}`);if(!await page.locator(`#panel-${id}`).isVisible())await t.click();};
   await page.goto(`http://localhost:${port}`);
   await page.locator('#example-select').selectOption('examples/barn_v2');
   await page.waitForFunction(()=>document.querySelector('#building-name').value==='Barn_v2');
@@ -31,11 +33,11 @@ try{
   await page.locator('#review-checks-btn').click();
   assert.equal(await page.evaluate(()=>document.activeElement.id),'validation-summary');
   await page.locator('#grid-size').evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
-  const priorGrid=await page.locator('#grid-size').inputValue();
+  await page.locator('.view-menu').evaluate(el=>el.open=true);const priorGrid=await page.locator('#grid-size').inputValue();
   await page.locator('#grid-size').fill('1001');await page.locator('#grid-size').press('Tab');
   assert.equal(await page.locator('#grid-size').inputValue(),priorGrid);
   assert.match(await page.locator('#status-text').textContent(),/Setting unchanged/);
-  await page.locator('details.advanced-options:has(#floor-wall-height)').evaluate(el=>el.open=true);
+  await tab('floor');await page.locator('details.advanced-options:has(#floor-wall-height)').evaluate(el=>el.open=true);
   await page.locator('#floor-wall-height').fill('3.6');
   await page.locator('#floor-wall-height').press('Tab');
   await page.locator('#floor-select').selectOption('1');
@@ -49,11 +51,11 @@ try{
   await page.locator('#example-select').selectOption('examples/variable_levels');
   await page.waitForFunction(()=>document.querySelector('#building-name').value==='Variable story heights');
   await page.locator('#floor-select').selectOption('2');
-  await page.locator('#delete-floor-btn').click();
+  await tab('floor');await page.locator('#delete-floor-btn').click();
   assert.equal(await page.locator('#floor-select option').count(),2);
   await page.locator('#undo-btn').click();
   assert.equal(await page.locator('#floor-select option').count(),3);
-  await page.locator('#export-profile').selectOption('generic');
+  await tab('export');await page.locator('#export-profile').selectOption('generic');
   const downloading=page.waitForEvent('download');await page.locator('#export-btn').click();
   const download=await downloading;assert.equal(await download.failure(),null);
   // Export .glb: a real browser download of a valid glTF binary with named materials and Unreal collision.
@@ -75,7 +77,7 @@ try{
   await page.getByLabel('Region name',{exact:true}).press('Tab');
   assert.equal(await page.locator('#region-list button').count(),1);
   assert.match(await page.locator('#region-list').textContent(),/Workshop A/);
-  await page.locator('#region-list button').click();
+  await tab('objects');await page.locator('#region-list button').click();
   await page.getByRole('button',{name:'Delete selection',exact:true}).click();
   assert.equal(await page.locator('#region-list button').count(),0);
   await page.locator('#undo-btn').click();
@@ -105,36 +107,35 @@ try{
   await page.locator('#load-json-input').setInputFiles({name:'group.building.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(group))});
   await page.waitForFunction(()=>document.querySelector('#building-name').value==='Group move browser');
   await page.locator('[data-view="plan"]').click();
-  await page.locator('#selection-filter').selectOption('wall');
+  await tab('properties');await page.locator('#selection-filter').selectOption('wall');
   const gb=await page.locator('#plan-canvas').boundingBox(),gs=Math.max(18,Math.min(90,Math.min(gb.width/10,gb.height/8)));
   const gp=(x,z)=>({x:gb.x+gb.width/2+x*gs,y:gb.y+gb.height/2+z*gs});
   const mouseClick=async(x,z)=>{const p=gp(x,z);await page.mouse.click(p.x,p.y);};
   await mouseClick(0,-3);await page.keyboard.down('Shift');await mouseClick(4,0);await page.keyboard.up('Shift');
   assert.equal(await page.locator('#group-count').textContent(),'2 selected');
-  await page.locator('#clear-selection-btn').click();
+  await tab('properties');await page.locator('#clear-selection-btn').click();
   let p=gp(-4.5,-3.5);await page.mouse.move(p.x,p.y);await page.mouse.down();p=gp(4.5,3.5);await page.mouse.move(p.x,p.y,{steps:6});await page.mouse.up();
   assert.equal(await page.locator('#group-count').textContent(),'4 selected');
   p=gp(0,-3);await page.mouse.move(p.x,p.y);await page.mouse.down();p=gp(1,-2);await page.mouse.move(p.x,p.y,{steps:6});
   await page.screenshot({path:path.join(screenshots,'group_drag.png'),fullPage:true});
   await page.mouse.up();
   const savedBlueprint=async()=>{
-    await page.locator('.file-menu').evaluate(el=>el.open=true);
     const pending=page.waitForEvent('download');await page.locator('#save-json-btn').click();const file=await pending;
     assert.equal(await file.failure(),null);return JSON.parse(fs.readFileSync(await file.path(),'utf8'));
   };
   const shifted=await savedBlueprint();assert.deepEqual(shifted.floors[0].walls[0].a,{x:-3,z:-2});assert.equal(shifted.floors[0].openings[0].t,.5);
   await page.locator('#undo-btn').click();assert.deepEqual((await savedBlueprint()).floors[0].walls[0].a,{x:-4,z:-3});
-  await page.locator('#select-all-btn').click();await page.locator('#move-selection-btn').click();
+  await tab('properties');await page.locator('#select-all-btn').click();await page.locator('#move-selection-btn').click();
   p=gp(0,0);await page.mouse.move(p.x,p.y);await page.mouse.down();p=gp(1,1);await page.mouse.move(p.x,p.y,{steps:4});await page.keyboard.press('Escape');await page.mouse.up();
   assert.deepEqual((await savedBlueprint()).floors[0].walls[0].a,{x:-4,z:-3});
-  await page.locator('#selection-filter').selectOption('all');
+  await tab('properties');await page.locator('#selection-filter').selectOption('all');
   await page.locator('#example-select').selectOption('examples/basement_markers');
   await page.waitForFunction(()=>document.querySelector('#building-name').value==='Basement and named markers');
-  await page.locator('#add-floor-below-btn').click();assert.equal(await page.locator('#floor-select option').count(),3);
+  await tab('floor');await page.locator('#add-floor-below-btn').click();assert.equal(await page.locator('#floor-select option').count(),3);
   await page.locator('#floor-select').selectOption('2');assert.match(await page.locator('#floor-level-summary').textContent(),/Base 0.00 m/);
   await page.locator('#undo-btn').click();await page.locator('#floor-select').selectOption('0');await page.locator('#move-floor-up-btn').click();assert.match(await page.locator('#status-text').textContent(),/stair connection/);
   await page.locator('#floor-remove-stairs').check();await page.locator('#move-floor-up-btn').click();assert.equal(await page.locator('#floor-label').inputValue(),'Basement');
-  await page.locator('#marker-list button').click();await page.getByLabel('Marker name',{exact:true}).fill('Utility reference');await page.getByLabel('Marker name',{exact:true}).press('Tab');
+  await tab('objects');await page.locator('#marker-list button').click();await page.getByLabel('Marker name',{exact:true}).fill('Utility reference');await page.getByLabel('Marker name',{exact:true}).press('Tab');
   await page.getByLabel('Notes (JSON only)',{exact:true}).fill('Browser marker note');await page.getByLabel('Notes (JSON only)',{exact:true}).press('Tab');
   const withNotes=await savedBlueprint();assert.equal(withNotes.floors[1].markers[0].details,'Browser marker note');assert.equal(withNotes.floors[1].stairs.length,0);
   await page.screenshot({path:path.join(screenshots,'floor_marker_controls.png'),fullPage:true});
@@ -146,14 +147,14 @@ try{
     await page.setViewportSize({width,height});
     await page.locator('[data-view="plan"]').click();
     // Element click scrolls the canvas into view first (at 390 px it sits below the fold).
-    await page.locator('#plan-canvas').click();
+    await page.locator('#plan-canvas').click();await tab('properties');
     assert.equal(await page.locator('#selection-candidates button').count(),2);
     await page.getByRole('button',{name:'Roof section · Canopy B @ 2.80 m',exact:true}).click();
     assert.equal(await page.locator('#selection-candidates button[aria-pressed="true"]').textContent(),'Roof section · Canopy B @ 2.80 m');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'selection chooser must fit width');
     await page.screenshot({path:path.join(screenshots,`selection_${width}.png`),fullPage:true});
     await page.locator('[data-view="preview"]').click();
-    assert.equal(await page.locator('#export-profile').isVisible(),true,'export controls must remain accessible');
+    await tab('export');assert.equal(await page.locator('#export-profile').isVisible(),true,'export controls must remain accessible');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'page must fit width');
     await page.screenshot({path:path.join(screenshots,`editor_${width}.png`),fullPage:true});
   }
@@ -184,13 +185,13 @@ try{
   assert.equal(await page.locator('#preview-guide-scope').isVisible(),false);
   assert.deepEqual(errors,[]);
   const checkDownloading=page.waitForEvent('download');
-  await page.locator('#download-check-report-btn').click();
+  await tab('checks');await page.locator('#download-check-report-btn').click();
   const checkDownload=await checkDownloading;assert.equal(await checkDownload.failure(),null);
   assert.match(checkDownload.suggestedFilename(),/\.checks\.json$/);
   const checkReport=JSON.parse(fs.readFileSync(await checkDownload.path(),'utf8'));
   assert.equal(checkReport.kind,'building-check-report');assert.equal(checkReport.verification.godot,'not-run');
   await page.locator('#example-select').selectOption('farmhouse_example');
-  await page.locator('.validation-actions button').filter({hasText:'Show stair'}).click();
+  await tab('checks');await page.locator('.validation-actions button').filter({hasText:'Show stair'}).click();
   assert.equal(await page.locator('#floor-select').inputValue(),'0');
   assert.equal(await page.evaluate(()=>document.activeElement.id),'selection-form');
   assert.equal(await page.locator('#plan-view').evaluate(el=>el.classList.contains('active')),true);
@@ -199,7 +200,34 @@ try{
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'diagnostic actions must fit width');
     await page.screenshot({path:path.join(screenshots,`diagnostic_actions_${width}.png`),fullPage:true});
   }
+  // Panels: pop out with the mouse, drag, resize, survive a reload, dock again; sidebars fold away.
+  await page.setViewportSize({width:1440,height:900});await tab('checks');
+  const win=page.locator('#panel-checks'),rect=()=>win.boundingBox();
+  await win.locator('[data-panel-toggle]').click();assert.ok(await win.evaluate(e=>e.classList.contains('floating')));
+  assert.ok(await page.locator('#panel-properties, #panel-floor').first().isVisible(),'the sidebar shows another tab');
+  const from=await rect();await page.mouse.move(from.x+60,from.y+14);await page.mouse.down();await page.mouse.move(from.x-240,from.y+64,{steps:5});await page.mouse.up();
+  const moved=await rect();assert.ok(Math.abs(moved.x-(from.x-300))<2&&Math.abs(moved.y-(from.y+50))<2,JSON.stringify({from,moved}));
+  await page.mouse.move(moved.x+moved.width-5,moved.y+moved.height-5);await page.mouse.down();await page.mouse.move(moved.x+moved.width+75,moved.y+moved.height+35,{steps:5});await page.mouse.up();
+  const sized=await rect();assert.ok(sized.width>moved.width+60&&sized.height>moved.height+20,JSON.stringify({moved,sized}));
+  await page.locator('#panel-checks [data-panel-title]').focus();await page.keyboard.press('ArrowRight');assert.ok(Math.abs((await rect()).x-sized.x-20)<2,'arrow keys move a window');
+  await page.locator('.validation-actions button').filter({hasText:'Show stair'}).click();
+  assert.ok(await win.isVisible()&&await page.locator('#selection-form').isVisible(),'a floating Checks window stays while Properties shows the object');
+  await page.locator('[data-view="split"]').click();
+  assert.ok(await page.locator('#plan-canvas').isVisible()&&await page.locator('#preview-canvas').isVisible(),'side by side');
+  await page.screenshot({path:path.join(screenshots,'workspace_windows.png')});
+  await page.reload();assert.ok(Math.abs((await rect()).width-sized.width)<2,'windows are remembered');
+  await page.setViewportSize({width:800,height:600});const small=await rect();assert.ok(small.x>=0&&small.x+small.width<=800&&small.y+small.height<=600,'windows stay on screen');
+  await page.setViewportSize({width:390,height:844});assert.equal(await win.evaluate(e=>e.classList.contains('floating')),false,'no floating windows on a phone');
+  await page.setViewportSize({width:1440,height:900});await win.locator('[data-panel-toggle]').click();assert.equal(await win.evaluate(e=>e.classList.contains('floating')),false);
+  const wide=await page.locator('#plan-canvas').boundingBox();await page.locator('#tab-checks').click();await page.locator('#toggle-tools-btn').click();
+  assert.ok((await page.locator('#plan-canvas').boundingBox()).width>wide.width+400,'folding both sidebars gives the plan their room');
+  await page.locator('#help-btn').click();assert.ok(await page.locator('#panel-help').isVisible());
+  await page.locator('.view-menu > summary').click();await page.locator('#reset-layout-btn').click();
+  assert.ok(await page.locator('[data-tool="wall"]').isVisible()&&await page.locator('#panel-properties').isVisible()&&!await page.locator('#panel-help').isVisible(),'layout reset');
+  for(const id of ['properties','floor','building','objects','checks','export']){await tab(id);await page.screenshot({path:path.join(screenshots,`tab_${id}.png`)});}
+  await page.locator('[data-tool="wall"]').click();await page.locator('#wall-types-btn').click();assert.ok(await page.locator('#wall-type-dialog').isVisible());
   assert.deepEqual(errors,[]);
+  console.log('PASS browser workspace: tabs, floating windows (drag, resize, keys, remembered, kept on screen), side by side, folding, reset');
   console.log('PASS browser load, examples, level edits, invalid rollback, diagnostic navigation, undo, deletion, ZIP and glb export and responsive layout');
   console.log('Screenshots: '+screenshots);
 }finally{server.kill();await browser.close();}

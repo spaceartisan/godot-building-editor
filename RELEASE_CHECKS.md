@@ -31,7 +31,7 @@ node cli.mjs release-check --canvas skip --engine skip --json
 | Gate | Execution |
 | --- | --- |
 | `syntax` | Node syntax checks for every included `.js` and `.mjs` module |
-| `infrastructure` | All core scripts (69; `test-suites.mjs` is the list), including turning stairs and ladders, angled/fitted Standard junctions, concave roof envelopes, wall profiles, polygon geometry and web group/floor/marker handlers, deterministic fixture regeneration, source preservation and HTTP checks |
+| `infrastructure` | All core scripts (70; `test-suites.mjs` is the list), including turning stairs and ladders, angled/fitted Standard junctions, concave roof envelopes, wall profiles, polygon geometry and web group/floor/marker handlers, deterministic fixture regeneration, source preservation and HTTP checks |
 | `catalog` | All 33 examples against their expected warnings, attachments, doors and configured coverage areas |
 | `preview-render` | Both optional CLI and interactive-canvas rendering suites |
 | `godot-fixtures` | The bundled scene loader and authored physics/roof checks |

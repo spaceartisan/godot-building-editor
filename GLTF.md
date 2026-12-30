@@ -21,7 +21,7 @@ Godot render layers (`layers` rules) have no Unreal counterpart: Unreal has no r
 ## Export
 
 - CLI: `node cli.mjs export FILE --format glb --out NEW_DIR` writes `NEW_DIR/<name>.glb`, where `<name>` is the building's `sceneName` (`building.update`), else its name with every run of characters other than letters and digits turned into `_` and lower-cased (as for `.tscn` files). `package --format glb` zips one per input. `--no-collision`, `--no-markers`, `--placeholders`, `--profile`, `--replace`, `--include-json` and batches work as for `.tscn`. `--game-layer` is refused: apply the game layer in Unreal (below).
-- Web editor: **Export .glb** beside **Export .tscn ZIP**, with the Godot Export panel's **Include collision**, **Include placeholder colors** and **Opening Marker3D helpers** settings.
+- Web editor: **Export .glb** beside **Export .tscn ZIP**, with the Export tab's **Include collision**, **Include placeholder colors** and **Opening Marker3D helpers** settings.
 
 Both call the same code (`src/gltf-export.js`). It reads the exporter's own building, door and elevator scenes, so the `.glb` holds exactly the geometry the `.tscn` holds, and `.tscn` output is unaffected.
 

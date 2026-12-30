@@ -3,7 +3,7 @@
 // render layers, nodes to groups, and attaches scripts and extra child scenes
 // to the building root and every door. Without a game layer, exports are
 // unchanged and material slots stay empty. Shared by the CLI (--game-layer)
-// and the web Godot Export panel. Its optional "unreal" block is the same
+// and the web Export tab. Its optional "unreal" block is the same
 // setup for Unreal Engine, validated here and applied after import by
 // unreal/building_studio_setup.py (render layers have no Unreal counterpart).
 import { collisionParts, SHARED_COLLISION_BODY } from './exporter.js';

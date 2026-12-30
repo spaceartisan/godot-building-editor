@@ -21,7 +21,7 @@ try{
     await page.locator('#load-json-input').setInputFiles(castle);
     await page.waitForFunction(()=>document.querySelector('#building-name').value==='Ravenhold Castle');
     // Route check.
-    await page.locator('#route-check-toggle').scrollIntoViewIfNeeded();
+    await page.locator('#tab-checks').click();await page.locator('#route-check-toggle').scrollIntoViewIfNeeded();
     await page.locator('#route-check-toggle').check();
     await page.waitForFunction(()=>[...document.querySelectorAll('#validation-results li')].some(li=>/cannot be reached/.test(li.textContent)));
     assert.match(await page.locator('#status-text').textContent(),/Route check on: 4 unreachable areas/);
@@ -31,7 +31,7 @@ try{
     // Godot render (if the server can render).
     const cap=await page.evaluate(()=>fetch('/api/capabilities',{headers:{'X-Building-Editor':'1'}}).then(r=>r.json()));
     if(cap.godotRender.available&&width===1440){
-      await page.locator('#godot-render-btn').scrollIntoViewIfNeeded();
+      if(!await page.locator('#panel-export').isVisible())await page.locator('#tab-export').click();await page.locator('#godot-render-btn').scrollIntoViewIfNeeded();
       await page.locator('#godot-render-btn').click();
       await page.waitForFunction(()=>document.querySelectorAll('#godot-render-results img').length>0,null,{timeout:300000});
       const count=await page.locator('#godot-render-results img').count();
@@ -44,7 +44,7 @@ try{
     // Unreal render (if the server has UNREAL_BIN): the same views from the .glb export.
     if(cap.unrealRender?.available&&width===1440){
       const before=await page.locator('#godot-render-results img').count();
-      await page.locator('#unreal-render-btn').scrollIntoViewIfNeeded();
+      if(!await page.locator('#panel-export').isVisible())await page.locator('#tab-export').click();await page.locator('#unreal-render-btn').scrollIntoViewIfNeeded();
       await page.locator('#unreal-render-btn').click();
       await page.waitForFunction(()=>/rendered by Unreal Engine|Unreal render failed/.test(document.querySelector('#godot-render-status').textContent),null,{timeout:1500000});
       assert.match(await page.locator('#godot-render-status').textContent(),/views rendered by Unreal Engine/);

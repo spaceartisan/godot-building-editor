@@ -5,7 +5,7 @@
 Exports keep material slots empty and attach no scripts. That is the default and does not change. A game usually needs the same setup after every re-export, though: materials on named surfaces, render layers, physics layers by part, a script on the building and on each door, and extra child scenes in each door. A **game layer** file describes that setup once, and the exporter applies it to every export, so no post-processing script is needed.
 
 - CLI: `node cli.mjs export FILE --out NEW_DIR --game-layer my-game.layer.json` (also `package`).
-- Web editor: **Godot Export → Game layer…** loads the same file. The editor remembers it in this browser, shows what it contains, and applies it to **Export Godot package**. **Clear game layer** removes it.
+- Web editor: **Export tab → Game layer…** loads the same file. The editor remembers it in this browser, shows what it contains, and applies it to **Export Godot package**. **Clear game layer** removes it.
 
 Without a game layer, exports are byte-for-byte unchanged. Exported surfaces carry normals, tangents and UV1, so normal-mapped and triplanar materials need no post-processing.
 

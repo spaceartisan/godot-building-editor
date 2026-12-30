@@ -69,7 +69,7 @@ Open `http://localhost:5173`. To render exports in Godot from the web editor (**
 
 ## Godot export
 
-Choose an **Export profile** in the Godot Export panel. **New** buildings use Generic Godot. The farmhouse preset and the supplied GET PROBED examples set GET PROBED compatibility in their JSON. JSON without a profile exports as Generic (since 1.5.0; before, it fell back to GET PROBED). Profiles are saved in JSON and changes support undo/redo.
+Choose an **Export profile** in the **Export** tab. **New** buildings use Generic Godot. The farmhouse preset and the supplied GET PROBED examples set GET PROBED compatibility in their JSON. JSON without a profile exports as Generic (since 1.5.0; before, it fell back to GET PROBED). Profiles are saved in JSON and changes support undo/redo.
 
 | Convention | Generic Godot | GET PROBED compatibility |
 | --- | --- | --- |
@@ -91,7 +91,7 @@ The building scene instances those door scenes with relative `PackedScene` refer
 
 ### Lights
 
-Use the **Light** tool and click the plan to place a light. New lights default to warm `Color(1, 0.65, 0.34, 1)`, energy `2.35`, range `8.0`, and shadows enabled. The export profile selects the default group. Position, color, energy, range, and shadows can be edited per light in the Selection panel.
+Use the **Light** tool and click the plan to place a light. New lights default to warm `Color(1, 0.65, 0.34, 1)`, energy `2.35`, range `8.0`, and shadows enabled. The export profile selects the default group. Position, color, energy, range, and shadows can be edited per light in the **Properties** tab.
 
 ### Door scene structure
 
@@ -127,7 +127,7 @@ Both automatic and manual gable fills have matching triangular collision when co
 
 Each automatic floor slab exports as one baked `ArrayMesh` / `MeshInstance3D` (with **Split floors, ceilings and walls by room** / `slabsByRoom`, one per labelled room region instead, and the room-facing wall faces are split the same way). The mesh contains three material surfaces named `TopFaces`, `BottomFaces`, and `EdgeFaces`, so Godot materials remain independently assignable without creating three visual nodes. Exposed story regions can generate an automatic ceiling with `RoomFaces`, `RoofSideFaces`, and `EdgeFaces`; regions covered by a higher structural floor continue to use the upper slab underside rather than duplicating a ceiling. Manual floor and ceiling objects use the same hard-surface material separation.
 
-New walls can be created as **Full story** or **Half wall** from the Build panel. A selected non-full-height wall exposes its exact height for editing. Per-wall height is honored by baked visual meshes, opening constraints, and primitive wall collision.
+New walls can be created as **Full story** or **Half wall** in the Wall tool's options. A selected non-full-height wall exposes its exact height for editing. Per-wall height is honored by baked visual meshes, opening constraints, and primitive wall collision.
 
 ## Automatic and manual floors / ceilings
 
@@ -153,7 +153,7 @@ Legacy JSON containing per-floor explicit roof sections is migrated on load to i
 
 ## Multi-floor buildings, stairs and ladders
 
-The building data model now supports multiple stacked floors. Use the **Floors** panel to add a blank upper floor, duplicate the current floor, rename levels, or delete the current top floor. The plan editor edits one active floor at a time while the 3D preview shows the full stacked building.
+The building data model now supports multiple stacked floors. Use the **Floor** tab to add a blank upper floor, duplicate the current floor, rename levels, or delete the current top floor. The plan editor edits one active floor at a time while the 3D preview shows the full stacked building.
 
 Floor elevations are spaced by the story wall height plus the inter-story floor slab thickness, preventing upper slabs from intersecting the walls below. Door scenes, windows, lights, wall meshes, collision, floor slabs, and automatic ceilings are generated under their corresponding `Floor_XX` node. Automatic roofs are evaluated spatially, so any exposed story region can receive a roof even when a higher floor exists elsewhere.
 
@@ -259,7 +259,15 @@ For optional engine-side checks, set `GODOT_BIN` to your Godot 4 executable and 
 
 ## Editor verification
 
-The layout wraps the toolbar and retains both side panels on narrow windows; below 720px the canvas and panels stack with scrolling. Status text wraps, validation errors/warnings remain visible, and numeric inputs reject blank/invalid required values. Optional per-floor override fields accept blank values intentionally.
+The editor window has three parts:
+
+- **Left: tools.** Pick one; how to use it and its options appear underneath. **Tools** above the plan hides this sidebar.
+- **Middle: PLAN, 3D PREVIEW or SIDE BY SIDE**, with the **Active floor** always in view. **Plan View** holds snapping, grid and the ghosted floor below; **Help** lists mouse and keyboard controls.
+- **Right: tabs.** **Properties** (the selected object), **Floor** (the active floor; add, copy, reorder), **Building** (structure, automatic roof, door and window defaults, shared designs), **Objects** (regions, markers, elevators, summary), **Checks** and **Export** (options, game layer, engine renders and walks). Selecting an object opens Properties. Click the open tab again to fold the sidebar away.
+
+**Pop out** turns any tab into a floating window: drag its title bar, resize it at the corner, or use the arrow keys (Shift resizes) on the title bar. **Dock** puts it back. A floating **Checks** beside Properties is handy for working through warnings. The layout is remembered in the browser; **Plan View → Reset panel layout** restores it.
+
+Below 720px the canvas, tools and tabs stack with scrolling, without floating windows. Status text wraps, validation errors/warnings remain visible, and numeric inputs reject blank/invalid required values. Optional per-floor override fields accept blank values intentionally.
 
 Optional browser checks: install Playwright and Chromium locally, then run `npm run test:browser`. Set `SCREENSHOT_DIR` for browser captures. The test covers examples, dimensions, rollback, wall-loop closure, region creation/deletion, undo, download and three viewport sizes. `npm run test:browser-parity` checks web/CLI parity in a real browser. For 1.5.0 both passed in Chromium 141 ([RELEASE_CHECKS.md](RELEASE_CHECKS.md)).
 

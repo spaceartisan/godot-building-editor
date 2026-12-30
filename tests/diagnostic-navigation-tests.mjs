@@ -46,7 +46,7 @@ assert.deepEqual(editor.snapshot(),original);assert.deepEqual(exportGodotFiles(e
 const snapshotButton=button(/no upper floor/);
 await button(/manualFloors:.*overlap/,1).click();assert.deepEqual(editor.selection(),{type:'manualFloor',id:'manual-b'});assert.equal($('#floor-select').value,'1','Independent surface navigation retains the active story');
 const remote=editor.coordinates({x:34,z:2});assert.ok(Math.abs(remote.x-550)<1e-8&&Math.abs(remote.y-380)<1e-8);
-await button(/vertical wall gap/).click();assert.equal(editor.selection(),null);assert.equal(editor.document.activeElement,$('#floor-label'));assert.equal($('details[data-section="floors"]').open,true);
+await button(/vertical wall gap/).click();assert.equal(editor.selection(),null);assert.equal(editor.document.activeElement,$('#floor-label'));assert.equal($('details[data-section="floors"]').open,true);assert.equal($('#panel-floor').hidden,false,'Show floor opens the Floor tab');assert.equal($('#panel-properties').hidden,true);
 await $('[data-tool="wall"]').click();const point=editor.coordinates({x:0,z:0});await $('#plan-canvas').dispatch('pointerdown',{clientX:point.x,clientY:point.y});await $('#plan-canvas').dispatch('pointerup',{clientX:point.x,clientY:point.y});assert.ok(editor.pending().wallStart);
 await button(/no upper floor/).click();assert.equal(editor.pending().wallStart,null);assert.deepEqual(editor.snapshot(),original);
 // Renaming followed by navigation still undoes the rename, not the inspection.

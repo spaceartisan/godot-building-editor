@@ -13,7 +13,7 @@ import {spawnSync} from 'node:child_process';
 import {applyTransaction} from '../src/transactions.js';
 import {prepareDocument} from '../src/diagnostics.js';
 import {makeEmptyBuilding} from '../src/model.js';
-import {buildDoorMeshData,buildInteriorSplitMeshData,exportGodotFiles,wallMeshPiecesByRoom} from '../src/exporter.js';
+import {buildDoorMeshData,buildDoubleDoorLeafMeshData,buildInteriorSplitMeshData,slidingLeaves,exportGodotFiles,wallMeshPiecesByRoom} from '../src/exporter.js';
 import {floorView} from '../src/model.js';
 import {exportGltfFiles} from '../src/gltf-export.js';
 import {validateBuilding} from '../src/validation.js';
@@ -67,6 +67,29 @@ const box=w=>['x','y','z'].map(k=>{const v=w.vertices.map(p=>p[k]);return [Math.
   assert.equal(json.meshes.filter(m=>m.primitives.some(p=>p.material===glass)).length>0,true,'Unreal gets the pane too');
   assert.ok(json.nodes.some(n=>n.extras?.door_glazed===true));
   console.log('PASS glazed doors export: glass surface and metadata per leaf in Godot scenes and glTF, collision unchanged');
+}
+{
+  // Closed pairs leave no slit: looking straight through anywhere between the
+  // jambs meets a leaf, a groove shows where they meet, and so does collision.
+  const pairs=build([door('swing',-4,-4,{width:1.8,doorStyle:'exterior',leaves:2}),door('room',-1,-4,{width:1.5,doorStyle:'room',leaves:2}),door('closet',2,-4,{width:1.4,doorStyle:'closet'}),
+    door('slide',-4,4,{width:1.8,doorStyle:'sliding',leaves:2}),door('narrow',0,4,{width:.5,doorStyle:'room',leaves:2}),door('glass',3,4,{width:1.8,doorStyle:'exterior',leaves:2,glazed:true})],build(base.slice(0,1)));
+  const files=exportGodotFiles(pairs,{collision:true});
+  // Widths of the panel's front faces along a line at knee height, moved by dx.
+  const spans=(mesh,dx=0)=>{const out=[];for(let i=0;i<mesh.vertices.length;i+=3){const t=mesh.vertices.slice(i,i+3);if(mesh.normals[i].z<.99)continue;const xs=[];for(let k=0;k<3;k++){const a=t[k],b=t[(k+1)%3],y=-.8137;if((a.y-y)*(b.y-y)<0)xs.push(a.x+(b.x-a.x)*(y-a.y)/(b.y-a.y));}if(xs.length===2)out.push({a:Math.min(...xs)+dx,b:Math.max(...xs)+dx,z:t[0].z});}return out.sort((p,q)=>p.a-q.a);};
+  const seen=({panel,glass,strip},dx)=>[panel,glass,strip].filter(Boolean).flatMap(m=>spans(m,dx)).sort((p,q)=>p.a-q.a);
+  const closed=(list,half,name)=>{let end=-half;for(const {a,b} of list){assert.ok(a<=end+1e-6,`${name}: a slit from ${end} to ${a}`);end=Math.max(end,b);}assert.ok(Math.abs(end-half)<1e-5,`${name}: closed to the jamb`);};
+  pairs.floors[0].openings.forEach((o,i)=>{
+    const data=buildDoorMeshData(pairs,o),half=data.innerWidth/2,text=files.doors[i].tscn;
+    closed(seen(data),half,`${o.id} drawn whole`);
+    const front=Math.max(...seen(data).filter(s=>s.a<.0001&&s.b>-.0001).map(s=>s.z));assert.ok(front>0&&front<data.panelThickness/2-.005,`${o.id}: a groove shows where the leaves meet`);assert.equal((text.match(/"name": "Frame"/g)||[]).length,2,`${o.id}: the frame and the strip share a surface name`);
+    if(o.doorStyle!=='sliding'){const two=buildDoubleDoorLeafMeshData(pairs,o),at=half-two.leafWidth/2;closed([...seen(two.left,-at),...seen(two.right,at)].sort((p,q)=>p.a-q.a),half,`${o.id} exported leaves`);}
+    else for(const leaf of slidingLeaves(data,2)){const edge=Math.abs(leaf.x)-leaf.width/2-(leaf.strip||0);assert.ok(edge+leaf.travel>=half-1e-9,`${o.id}: an open leaf clears the doorway`);}
+    // Collision boxes of the exported scene, side by side.
+    const parts=text.split(/\n(?=\[)/),find=(...bits)=>parts.find(p=>bits.every(q=>p.includes(q))),x=(p,key)=>Number(new RegExp(`${key} = Vector3\\(([^,]+)`).exec(p)[1]);
+    const boxes=(o.doorStyle==='sliding'?['Slide','Slide2']:['Hinge','Hinge2']).map(name=>{const shape=find(`parent="${name}/AnimatableBody3D"`),c=x(find(`[node name="${name}"`),'position')+x(shape,'position'),w=x(find('type="BoxShape3D"',`id="${/SubResource\("([^"]+)"/.exec(shape)[1]}"`),'size');return {a:c-w/2,b:c+w/2};});
+    assert.ok(boxes[0].b>boxes[1].a+.0015&&boxes[0].b<boxes[1].a+.0025,`${o.id}: the leaves' collision laps ${JSON.stringify(boxes)}`);assert.ok(Math.abs(boxes[0].a+half)<1e-4&&Math.abs(boxes[1].b-half)<1e-4);assert.ok(Math.abs(boxes[0].b)>.004,'off the middle, where a ray is most likely');
+  });
+  console.log('PASS double, closet and sliding pairs close without a slit, in what is seen and in collision, and open clear');
 }
 {
   // CLI and web reach the same building.

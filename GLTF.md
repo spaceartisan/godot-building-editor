@@ -43,6 +43,7 @@ Unreal does not read glTF physics extensions, but it does read its own collision
 - A shape named after a mesh (`Window_001_Window_Collision`, `Porch_001_…_Post_002_Collision`, `Roof_001_North_Collision`, …) rides on that mesh, so a window, post or roof slab carries its own collision and groups.
 - A storey's wall, floor, ceiling and gable shapes ride on that storey's first mesh of the same part: exterior walls on `OutsideFaces`, partitions on `SideAFaces`, the floor on `FloorSlab`, the ceiling on `Ceiling` (with `slabsByRoom`, one of the room meshes). So each carrier holds one part's collision, and a collision profile or hiding by part reaches only that part (before, they all rode on one mesh of the storey, often its floor slab).
 - A handrail's collision rides on `Handrail` and the fill beneath a stair on `UnderStairBlockerMesh`, so replacing a stair's `Steps` keeps both.
+- The left leaf of a double, closet or sliding pair has a `Frame` material slot beside `Door` and `Hardware`: the strip that closes the line where the leaves meet. Give it the frame's material; its collision is part of that leaf's box.
 - Other shapes ride on the nearest mesh to their body: a door leaf's collision swings with its `Hinge`, and an elevator car's rides on `CarMesh`.
 
 | Godot shape | Unreal collision |

@@ -33,6 +33,16 @@ _surfaces = [{
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
 "vertex_data": PackedByteArray("ueH3PTcaAL7G3LU8dooVPtPeYD3G3LU8ueH3PdPeYD3G3LU8ueH3PTcaAL7G3LU8dooVPjcaAL7G3LU8dooVPtPeYD3G3LU8ueH3PTcaAL6Enk09dooVPtPeYD2Enk09dooVPjcaAL6Enk09ueH3PTcaAL6Enk09ueH3PdPeYD2Enk09dooVPtPeYD2Enk09ueH3PTcaAL7G3LU8ueH3PdPeYD2Enk09ueH3PTcaAL6Enk09ueH3PTcaAL7G3LU8ueH3PdPeYD3G3LU8ueH3PdPeYD2Enk09dooVPjcaAL7G3LU8dooVPtPeYD2Enk09dooVPtPeYD3G3LU8dooVPjcaAL7G3LU8dooVPjcaAL6Enk09dooVPtPeYD2Enk09ueH3PdPeYD3G3LU8dooVPtPeYD2Enk09ueH3PdPeYD2Enk09ueH3PdPeYD3G3LU8dooVPtPeYD3G3LU8dooVPtPeYD2Enk09ueH3PTcaAL7G3LU8dooVPjcaAL6Enk09dooVPjcaAL7G3LU8ueH3PTcaAL7G3LU8ueH3PTcaAL6Enk09dooVPjcaAL6Enk09ueH3PTcaAL6Enk29dooVPtPeYD2Enk29ueH3PdPeYD2Enk29ueH3PTcaAL6Enk29dooVPjcaAL6Enk29dooVPtPeYD2Enk29ueH3PTcaAL7G3LW8dooVPtPeYD3G3LW8dooVPjcaAL7G3LW8ueH3PTcaAL7G3LW8ueH3PdPeYD3G3LW8dooVPtPeYD3G3LW8ueH3PTcaAL6Enk29ueH3PdPeYD3G3LW8ueH3PTcaAL7G3LW8ueH3PTcaAL6Enk29ueH3PdPeYD2Enk29ueH3PdPeYD3G3LW8dooVPjcaAL6Enk29dooVPtPeYD3G3LW8dooVPtPeYD2Enk29dooVPjcaAL6Enk29dooVPjcaAL7G3LW8dooVPtPeYD3G3LW8ueH3PdPeYD2Enk29dooVPtPeYD3G3LW8ueH3PdPeYD3G3LW8ueH3PdPeYD2Enk29dooVPtPeYD2Enk29dooVPtPeYD3G3LW8ueH3PTcaAL6Enk29dooVPjcaAL7G3LW8dooVPjcaAL6Enk29ueH3PTcaAL6Enk29ueH3PTcaAL7G3LW8dooVPjcaAL7G3LW8/////////7//////////v/////////+//////////7//////////v/////////+//3//f///AED/f/9///8AQP9//3///wBA/3//f///AED/f/9///8AQP9//3///wBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBA////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//38AAP//AED/fwAA//8AQP9/AAD//wBA/38AAP//AED/fwAA//8AQP9/AAD//wBA/////////7//////////v/////////+//////////7//////////v/////////+//3//f///AED/f/9///8AQP9//3///wBA/3//f///AED/f/9///8AQP9//3///wBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBA////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//38AAP//AED/fwAA//8AQP9/AAD//wBA/38AAP//AED/fwAA//8AQP9/AAD//wBA")
+},
+{
+"aabb": AABB(0.20865, -1.05, -0.0081, 0.027, 2.0298, 0.0162),
+"attribute_data": PackedByteArray("WKhVPmZmhr88TnE+LNR6P1ioVT4s1Ho/WKhVPmZmhr88TnE+ZmaGvzxOcT4s1Ho/WKhVPmZmhr88TnE+LNR6PzxOcT5mZoa/WKhVPmZmhr9YqFU+LNR6PzxOcT4s1Ho/3bUEvGZmhr/dtQQ8LNR6P921BDxmZoa/3bUEvGZmhr/dtQS8LNR6P921BDws1Ho/3bUEvGZmhr/dtQQ8LNR6P921BLws1Ho/3bUEvGZmhr/dtQQ8ZmaGv921BDws1Ho/WKhVPt21BLw8TnE+3bUEPFioVT7dtQQ8WKhVPt21BLw8TnE+3bUEvDxOcT7dtQQ8WKhVPt21BLw8TnE+3bUEPDxOcT7dtQS8WKhVPt21BLxYqFU+3bUEPDxOcT7dtQQ8"),
+"format": 34359738391,
+"name": "Frame",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("WKhVPmZmhr/dtQS8PE5xPizUej/dtQS8WKhVPizUej/dtQS8WKhVPmZmhr/dtQS8PE5xPmZmhr/dtQS8PE5xPizUej/dtQS8WKhVPmZmhr/dtQQ8PE5xPizUej/dtQQ8PE5xPmZmhr/dtQQ8WKhVPmZmhr/dtQQ8WKhVPizUej/dtQQ8PE5xPizUej/dtQQ8WKhVPmZmhr/dtQS8WKhVPizUej/dtQQ8WKhVPmZmhr/dtQQ8WKhVPmZmhr/dtQS8WKhVPizUej/dtQS8WKhVPizUej/dtQQ8PE5xPmZmhr/dtQS8PE5xPizUej/dtQQ8PE5xPizUej/dtQS8PE5xPmZmhr/dtQS8PE5xPmZmhr/dtQQ8PE5xPizUej/dtQQ8WKhVPizUej/dtQS8PE5xPizUej/dtQQ8WKhVPizUej/dtQQ8WKhVPizUej/dtQS8PE5xPizUej/dtQS8PE5xPizUej/dtQQ8WKhVPmZmhr/dtQS8PE5xPmZmhr/dtQQ8PE5xPmZmhr/dtQS8WKhVPmZmhr/dtQS8WKhVPmZmhr/dtQQ8PE5xPmZmhr/dtQQ8/////////7//////////v/////////+//////////7//////////v/////////+//3//f///AED/f/9///8AQP9//3///wBA/3//f///AED/f/9///8AQP9//3///wBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBA////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//38AAP//AED/fwAA//8AQP9/AAD//wBA/38AAP//AED/fwAA//8AQP9/AAD//wBA")
 } ]
 blend_shape_mode = 0
 
@@ -60,7 +70,7 @@ _surfaces = [{
 blend_shape_mode = 0
 
 [sub_resource type="BoxShape3D" id="DoorShapeLeft"]
-size = Vector3(0.4173, 2.0298, 0.0324)
+size = Vector3(0.4443, 2.0298, 0.0324)
 
 [sub_resource type="BoxShape3D" id="DoorShapeRight"]
 size = Vector3(0.4173, 2.0298, 0.0324)
@@ -94,7 +104,7 @@ collision_layer = 4
 collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge/AnimatableBody3D"]
-position = Vector3(0.20865, 1.0149, 0)
+position = Vector3(0.22215, 1.0149, 0)
 shape = SubResource("DoorShapeLeft")
 
 [node name="Hinge2" type="Node3D" parent="."]

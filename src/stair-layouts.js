@@ -336,12 +336,15 @@ function spiralPostTop(s,rise,above=[]){
   const next=above.find(o=>o!==s&&stairShape(o)==='spiral'&&Math.hypot(o.x-s.x,o.z-s.z)<.01);
   return !next?rise+NEWEL_HEIGHT:spiralPost(next)>=spiralPost(s)?rise:rise-.01;
 }
-// Solids of a turning stair or ladder in its node's frame (turned by its
-// direction's yaw): `visual`, `collision` (smooth ramps and flat landings, as
-// for straight steps; ramps are hulls of points, without faces) and `blocker` (the fill beneath, when blockBelow is on).
+// Solids of a stair or ladder in its node's frame (turned by its direction's
+// yaw): `visual`, `collision` (smooth ramps and flat landings; ramps are hulls
+// of points, without faces) and, when blockBelow is on, the closed space
+// beneath: `fill` is what is seen, up to the underside of every tread, riser or
+// slab, touching them but never overlapping (an overlap flickers, a distance
+// shows as a gap), and `blocker` is its smooth collision.
 export function stairSolids(s,rise,thickness,above=[]){
   const {width:w,run:R,cross:C,gap:g}=sizes(s),shape=stairShape(s),steps=s.style==='steps',fill=s.blockBelow!==false&&!isLadder(s);
-  const visual=[],collision=[],blocker=[],n=stepCount(s),h=rise/n,clearance=Math.max(.035,thickness*.65);
+  const visual=[],collision=[],blocker=[],filled=[],n=stepCount(s),h=rise/n,clearance=Math.max(.035,thickness*.65);
   const board=Math.max(.035,Math.min(.08,h*.28)),riser=depth=>Math.max(.025,Math.min(.055,depth*.18));
   if(isLadder(s)){
     const x=ladderWidth(w)/2,z=-R/2+LADDER_INSET,rungs=Math.max(2,Math.round(rise/RUNG_SPACING));
@@ -350,11 +353,12 @@ export function stairSolids(s,rise,thickness,above=[]){
     collision.push(box(-x,x,z,z+LADDER_DEPTH,0,rise));
   }else if(shape==='spiral'){
     const post=spiralPost(s),outer=w/2,step=SPIRAL_SWEEP/n,at=(r,a)=>({x:-r*Math.cos(a),z:-r*Math.sin(a)});
+    const back=riser(step*outer)/outer,behind=a=>at(outer*Math.cos(step/4)/Math.cos(back-step/4),a+back); // On the tread's straight outer edge.
     for(let i=0;i<n;i++){
       const a=i*step,b=a+step,mid=(a+b)/2,plan=[at(post,a),at(outer,a),at(outer,mid),at(outer,b),at(post,b)],top=h*(i+1),slope=drop=>[h*i,h*i,h*(i+.5),top,top].map(y=>Math.max(0,y-drop));
       visual.push(column(plan,top-board,top));
-      const back=riser(step*outer)/outer;
-      visual.push(column([at(post,a),at(outer,a),at(outer,a+back),at(post,a+back)],top-h,top-board));
+      visual.push(column([at(post,a),at(outer,a),behind(a),at(post,a+back)],Math.max(0,top-h-board),top-board));
+      if(fill)filled.push(column([at(post,a+back),behind(a),at(outer,mid),at(outer,b),...(i<n-1?[behind(b),at(post,b+back)]:[at(post,b)])],0,top-board));
       if(fill)for(const k of [[0,1,3],[0,3,4]])blocker.push(column(k.map(j=>plan[j]),0,k.map(j=>slope(clearance)[j])));
     }
     const sides=post>.15?20:8,pole=column(Array.from({length:sides},(_,i)=>at(post/Math.cos(Math.PI/sides),(i+.5)*2*Math.PI/sides)),0,spiralPostTop(s,rise,above));
@@ -368,13 +372,18 @@ export function stairSolids(s,rise,thickness,above=[]){
       if(!steps)visual.push(slab);
       else for(let i=0;i<f.steps;i++){
         const depth=L/f.steps,top=f.y0+lift*(i+1)/f.steps;
-        visual.push(column(plan(i*depth,(i+1)*depth),top-board,top),column(plan(i*depth,i*depth+riser(depth)),top-lift/f.steps,top-board));
+        // The riser stands at the front of its tread and reaches down behind the one before.
+        visual.push(column(plan(i*depth,(i+1)*depth),top-board,top),column(plan(i*depth,i*depth+riser(depth)),Math.max(0,top-lift/f.steps-board),top-board));
+        if(fill)filled.push(column(plan(i*depth+riser(depth),Math.min(L,(i+1)*depth+riser(depth))),0,top-board));
       }
+      if(fill&&steps&&f.y0-board>.001)filled.push(column(plan(0,riser(L/f.steps)),0,f.y0-board));
+      if(fill&&!steps&&f.y1-t>.001){const from=Math.max(0,(t-f.y0)*L/lift),low=Math.max(0,f.y0-t);filled.push(column(plan(from,L),0,[low,low,f.y1-t,f.y1-t]));}
       if(fill){const lo=Math.max(0,f.y0-clearance),hi=Math.max(.05,f.y1-clearance);blocker.push(column(plan(0,L),0,[lo,lo,hi,hi]));}
     };
-    const landing=(x0,x1,z0,z1,y)=>{const slab=box(x0,x1,z0,z1,y-thickness,y);visual.push(slab);collision.push(slab);if(fill&&y-thickness>.01)blocker.push(box(x0,x1,z0,z1,0,y-thickness));};
+    const landing=(x0,x1,z0,z1,y)=>{const slab=box(x0,x1,z0,z1,y-thickness,y);visual.push(slab);collision.push(slab);if(fill&&y-thickness>.01){const under=box(x0,x1,z0,z1,0,y-thickness);blocker.push(under);filled.push(under);}};
     const z0=-R/2;
-    if(shape==='l'){
+    if(shape==='straight')flight({x:0,z:R/2},{x:0,z:-1},one);
+    else if(shape==='l'){
       const x0=-C/2;
       flight({x:x0+w/2,z:R/2},{x:0,z:-1},one);landing(x0,x0+w,z0,z0+w,one.y1);flight({x:x0+w,z:z0+w/2},{x:1,z:0},two);
     }else{
@@ -383,7 +392,7 @@ export function stairSolids(s,rise,thickness,above=[]){
     }
   }
   const q=stairSide(s),finish=list=>list.map(solid=>outward({points:solid.points.map(p=>({x:q*p.x,y:p.y,z:p.z})),faces:solid.faces}));
-  return {visual:finish(visual),collision:finish(collision),blocker:finish(blocker)};
+  return {visual:finish(visual),collision:finish(collision),blocker:finish(blocker),fill:finish(filled)};
 }
 // Where a climber stands at the foot of a ladder and after stepping off, in
 // the ladder node's frame (it faces -Z).

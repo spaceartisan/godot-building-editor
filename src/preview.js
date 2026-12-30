@@ -5,9 +5,9 @@ import { boundsOfBuilding, boundsOfStructuralFloor, constrainedOpening, floorEle
 
 import { stairOpenings, platformStepBoxes } from './model.js';
 import { handrailSolids, platformStepRails, railingInfill } from './stair-handrails.js';
-import { PICKET_SPACING, RAILING_STYLES, isStraightFlight, outward, stairSolids } from './stair-layouts.js';
+import { PICKET_SPACING, RAILING_STYLES, outward, stairSolids } from './stair-layouts.js';
 import { elevatorLayout, elevatorYaw, elevatorFloorRange, elevatorProblem } from './elevators.js';
-import { buildExteriorMeshData, buildProfileMeshData, hasProfileWalls, openingAnchor, floorRectanglesForView, buildDoorMeshData, buildWindowMeshData, storyCeilingRectangles } from './exporter.js';
+import { buildExteriorMeshData, buildProfileMeshData, hasProfileWalls, openingAnchor, floorRectanglesForView, buildDoorMeshData, buildWindowMeshData, storyCeilingRectangles, hingedPair } from './exporter.js';
 import {openingShapeFor,doorLeafCount,isGlazedDoor} from './opening-shapes.js';
 // Every edit rebuilds the whole preview; shaped-wall meshes are the slowest
 // part, so reuse them while a floor's content (ignoring labels) is unchanged.
@@ -254,14 +254,15 @@ export class Preview3D{
         if(isGlazedDoor(o)){
           // The exported leaf itself: its frame, pulls and pane of glass.
           const data=buildDoorMeshData(view,o);
-          for(const [key,look] of [['frame',{color:o.doorStyle==='exterior'?'#574033':'#6f6250',strokeAlpha:0,uniformFog:true}],['panel',{color:o.doorStyle==='exterior'?'#74442b':'#937a58',strokeAlpha:0,uniformFog:true}],['hardware',{color:'#8a8f94',strokeAlpha:0,uniformFog:true,castShadow:false}],['glass',{...GLASS_LOOK,strokeAlpha:0}]]){const vertices=data[key].vertices.map(q=>({x:p.x+dx*q.x+nx*q.z,y:elevation+o.height/2+q.y,z:p.z+dz*q.x+nz*q.z})),faces=[];for(let i=0;i<vertices.length;i+=3)faces.push([i,i+2,i+1]);objs.push({mesh:{vertices,faces},...look});}
+          for(const [key,look] of [['frame',{color:o.doorStyle==='exterior'?'#574033':'#6f6250',strokeAlpha:0,uniformFog:true}],['panel',{color:o.doorStyle==='exterior'?'#74442b':'#937a58',strokeAlpha:0,uniformFog:true}],['hardware',{color:'#8a8f94',strokeAlpha:0,uniformFog:true,castShadow:false}],['strip',{color:o.doorStyle==='exterior'?'#574033':'#6f6250',strokeAlpha:0,uniformFog:true}],['glass',{...GLASS_LOOK,strokeAlpha:0}]]){if(!data[key])continue;const vertices=data[key].vertices.map(q=>({x:p.x+dx*q.x+nx*q.z,y:elevation+o.height/2+q.y,z:p.z+dz*q.x+nz*q.z})),faces=[];for(let i=0;i<vertices.length;i+=3)faces.push([i,i+2,i+1]);objs.push({mesh:{vertices,faces},...look});}
           continue;
         }
         const t=Math.max(.025,view.doorMesh?.panelThickness||.045), fw=Math.max(.05,view.doorMesh?.frameWidth||.09), inner=Math.max(.05,o.width-fw*2);
         const frameColor=o.doorStyle==='exterior'?'#574033':'#6f6250';
         const panelColor=o.doorStyle==='closet'?'#b0a690':o.doorStyle==='exterior'?'#74442b':'#937a58';
         const at=(lx,ly,oz=0)=>({x:p.x+dx*lx+nx*oz, y:elevation+ly, z:p.z+dz*lx+nz*oz});
-        const pair=o.doorStyle!=='closet'&&doorLeafCount(o)===2,gap=Math.min(.025,inner*.04),leaf=(inner-gap)/2;
+        const pair=o.doorStyle!=='closet'&&doorLeafCount(o)===2,{centerGap:gap,leafWidth:leaf}=hingedPair(inner);
+        if(pair)addObj(objs,{x:gap,y:o.height-fw,z:t*.5},at(0,(o.height-fw)/2),{x:0,y:ry,z:0},frameColor,{strokeAlpha:0}); // The meeting strip.
         if(pair)for(const sx of [-1,1])addObj(objs,{x:leaf,y:o.height-fw,z:t},at(sx*(leaf+gap)/2,(o.height-fw)/2),{x:0,y:ry,z:0},panelColor,{strokeAlpha:.4});
         else addObj(objs,{x:inner,y:o.height-fw,z:t},at(0,(o.height-fw)/2),{x:0,y:ry,z:0},panelColor,{strokeAlpha:.4});
         addObj(objs,{x:fw,y:o.height,z:t*.95},at(-(o.width-fw)/2,o.height/2),{x:0,y:ry,z:0},frameColor,{strokeAlpha:.35});
@@ -329,35 +330,8 @@ export class Preview3D{
       for(const {points,faces} of rails?.visual||[])addObj(objs,{x:.1,y:.1,z:.1},{x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},{x:0,y:stairYaw(stair.direction),z:0},'#d8c7a1',{vertices:points,faces:faces.map(f=>f.indices),strokeAlpha:.2});
       for(const {points,faces} of rails?.top||[])addObj(objs,{x:.1,y:.1,z:.1},{x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},{x:0,y:stairYaw(stair.direction),z:0},TOP_RAIL_COLOUR,{vertices:points,faces:faces.map(f=>f.indices),strokeAlpha:.2});
       for(const {points,faces} of rails?.glass||[])addObj(objs,{x:.1,y:.1,z:.1},{x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},{x:0,y:stairYaw(stair.direction),z:0},GLASS_LOOK.color,{vertices:points,faces:faces.map(f=>f.indices),...GLASS_LOOK});
-      if(!isStraightFlight(stair)){
-        const yaw=stairYaw(stair.direction),pos={x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},solids=stairSolids(stair,storyHeight(view),Math.max(.06,Math.min(.18,Number(view.floorThickness)||.18)),this.building?.floors[floorIndex+1]?.stairs);
-        for(const [list,color,strokeAlpha] of [[solids.blocker,'#554432',.3],[solids.visual,'#765e43',.42]])list.forEach(({points,faces},i)=>addObj(objs,{x:.1,y:.1,z:.1},pos,{x:0,y:yaw,z:0},color,{vertices:points,faces:faces.map(f=>f.indices),strokeAlpha,variation:.97+(i%2)*.035}));
-        continue;
-      }
-      const width=Math.max(.5,Number(stair.width)||2.4),run=Math.max(1,Number(stair.run)||6.5),rise=storyHeight(view),yaw=stairYaw(stair.direction),style=stair.style==='steps'?'steps':'ramp',blockBelow=stair.blockBelow!==false;
-      const rampThickness=Math.max(.06,Math.min(.18,Number(view.floorThickness)||.18)),slope=Math.hypot(run,rise),angle=Math.atan2(rise,run),c=Math.cos(angle),sn=Math.sin(angle);
-      const rampCenter={x:0,y:rise/2-rampThickness*c/2,z:-rampThickness*sn/2};
-      if(style==='steps'){
-        const steps=Math.max(2,Math.round(Number(stair.steps)||12)),tread=run/steps,stepRise=rise/steps,treadThickness=Math.max(.035,Math.min(.08,stepRise*.28)),riserDepth=Math.max(.025,Math.min(.055,tread*.18));
-        for(let i=0;i<steps;i++){
-          const top=rise*(i+1)/steps,zLocal=run/2-tread*(i+.5),q=applyYaw(0,zLocal,yaw);
-          addObj(objs,{x:width,y:treadThickness,z:tread+.006},{x:(Number(stair.x)||0)+q.x,y:elevation+top-treadThickness/2,z:(Number(stair.z)||0)+q.z},{x:0,y:yaw,z:0},'#765e43',{strokeAlpha:.44,variation:.96+((i%2)*.035)});
-          const boundary=run/2-tread*(i+1),rq=applyYaw(0,boundary+riserDepth/2,yaw);
-          addObj(objs,{x:width,y:stepRise,z:riserDepth},{x:(Number(stair.x)||0)+rq.x,y:elevation+top-stepRise/2,z:(Number(stair.z)||0)+rq.z},{x:0,y:yaw,z:0},'#6e573e',{strokeAlpha:.38});
-        }
-      }else{
-        const q=applyYaw(rampCenter.x,rampCenter.z,yaw);
-        addObj(objs,{x:width,y:rampThickness,z:slope},{x:(Number(stair.x)||0)+q.x,y:elevation+rampCenter.y,z:(Number(stair.z)||0)+q.z},{x:angle,y:yaw,z:0},'#715a40',{strokeAlpha:.48});
-      }
-      if(blockBelow){
-        const clearance=Math.max(.035,rampThickness*.65),blockerRise=Math.max(.05,rise-clearance),hw=width/2,hr=run/2;
-        addObj(objs,{x:width,y:blockerRise,z:run},{x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},{x:0,y:yaw,z:0},'#554432',{
-          vertices:[
-            {x:-hw,y:0,z:hr},{x:hw,y:0,z:hr},{x:-hw,y:0,z:-hr},{x:hw,y:0,z:-hr},{x:-hw,y:blockerRise,z:-hr},{x:hw,y:blockerRise,z:-hr}
-          ],
-          faces:[[0,1,5,4],[0,2,3,1],[0,4,2],[1,3,5],[2,4,5,3]],strokeAlpha:.42
-        });
-      }
+      const yaw=stairYaw(stair.direction),pos={x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},solids=stairSolids(stair,storyHeight(view),Math.max(.06,Math.min(.18,Number(view.floorThickness)||.18)),this.building?.floors[floorIndex+1]?.stairs);
+      for(const [list,color,strokeAlpha] of [[solids.fill,'#554432',.3],[solids.visual,'#765e43',.42]])list.forEach(({points,faces},i)=>addObj(objs,{x:.1,y:.1,z:.1},pos,{x:0,y:yaw,z:0},color,{vertices:points,faces:faces.map(f=>f.indices),strokeAlpha,variation:.97+(i%2)*.035}));
     }
 
     for(const r of view.railings||[]) pushRailingPreview(objs,r,elevation+(Number(r.elevation)||0));

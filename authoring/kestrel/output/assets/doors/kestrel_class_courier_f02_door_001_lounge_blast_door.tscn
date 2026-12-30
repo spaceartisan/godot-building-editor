@@ -33,11 +33,21 @@ _surfaces = [{
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
 "vertex_data": PackedByteArray("QmDFPt9PTb7sUbg816PQPmq89D3sUbg8QmDFPmq89D3sUbg8QmDFPt9PTb7sUbg816PQPt9PTb7sUbg816PQPmq89D3sUbg8QmDFPt9PTb4tsh0916PQPmq89D0tsh0916PQPt9PTb4tsh09QmDFPt9PTb4tsh09QmDFPmq89D0tsh0916PQPmq89D0tsh09QmDFPt9PTb7sUbg8QmDFPmq89D0tsh09QmDFPt9PTb4tsh09QmDFPt9PTb7sUbg8QmDFPmq89D3sUbg8QmDFPmq89D0tsh0916PQPt9PTb7sUbg816PQPmq89D0tsh0916PQPmq89D3sUbg816PQPt9PTb7sUbg816PQPt9PTb4tsh0916PQPmq89D0tsh09QmDFPmq89D3sUbg816PQPmq89D0tsh09QmDFPmq89D0tsh09QmDFPmq89D3sUbg816PQPmq89D3sUbg816PQPmq89D0tsh09QmDFPt9PTb7sUbg816PQPt9PTb4tsh0916PQPt9PTb7sUbg8QmDFPt9PTb7sUbg8QmDFPt9PTb4tsh0916PQPt9PTb4tsh09QmDFPt9PTb4tsh2916PQPmq89D0tsh29QmDFPmq89D0tsh29QmDFPt9PTb4tsh2916PQPt9PTb4tsh2916PQPmq89D0tsh29QmDFPt9PTb7sUbi816PQPmq89D3sUbi816PQPt9PTb7sUbi8QmDFPt9PTb7sUbi8QmDFPmq89D3sUbi816PQPmq89D3sUbi8QmDFPt9PTb4tsh29QmDFPmq89D3sUbi8QmDFPt9PTb7sUbi8QmDFPt9PTb4tsh29QmDFPmq89D0tsh29QmDFPmq89D3sUbi816PQPt9PTb4tsh2916PQPmq89D3sUbi816PQPmq89D0tsh2916PQPt9PTb4tsh2916PQPt9PTb7sUbi816PQPmq89D3sUbi8QmDFPmq89D0tsh2916PQPmq89D3sUbi8QmDFPmq89D3sUbi8QmDFPmq89D0tsh2916PQPmq89D0tsh2916PQPmq89D3sUbi8QmDFPt9PTb4tsh2916PQPt9PTb7sUbi816PQPt9PTb4tsh29QmDFPt9PTb4tsh29QmDFPt9PTb7sUbi816PQPt9PTb7sUbi8/////////7//////////v/////////+//////////7//////////v/////////+//3//f///AED/f/9///8AQP9//3///wBA/3//f///AED/f/9///8AQP9//3///wBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBA////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//38AAP//AED/fwAA//8AQP9/AAD//wBA/38AAP//AED/fwAA//8AQP9/AAD//wBA/////////7//////////v/////////+//////////7//////////v/////////+//3//f///AED/f/9///8AQP9//3///wBA/3//f///AED/f/9///8AQP9//3///wBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBA////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//38AAP//AED/fwAA//8AQP9/AAD//wBA/38AAP//AED/fwAA//8AQP9/AAD//wBA")
+},
+{
+"aabb": AABB(0.4565, -1.25, -0.01125, 0.014, 2.419, 0.0225),
+"attribute_data": PackedByteArray("XrrpPgAAoL9g5fA+y6GVP1666T7LoZU/XrrpPgAAoL9g5fA+AACgv2Dl8D7LoZU/XrrpPgAAoL9g5fA+y6GVP2Dl8D4AAKC/XrrpPgAAoL9euuk+y6GVP2Dl8D7LoZU/7FE4vAAAoL/sUTg8y6GVP+xRODwAAKC/7FE4vAAAoL/sUTi8y6GVP+xRODzLoZU/7FE4vAAAoL/sUTg8y6GVP+xROLzLoZU/7FE4vAAAoL/sUTg8AACgv+xRODzLoZU/XrrpPuxROLxg5fA+7FE4PF666T7sUTg8XrrpPuxROLxg5fA+7FE4vGDl8D7sUTg8XrrpPuxROLxg5fA+7FE4PGDl8D7sUTi8XrrpPuxROLxeuuk+7FE4PGDl8D7sUTg8"),
+"format": 34359738391,
+"name": "Frame",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("XrrpPgAAoL/sUTi8YOXwPsuhlT/sUTi8XrrpPsuhlT/sUTi8XrrpPgAAoL/sUTi8YOXwPgAAoL/sUTi8YOXwPsuhlT/sUTi8XrrpPgAAoL/sUTg8YOXwPsuhlT/sUTg8YOXwPgAAoL/sUTg8XrrpPgAAoL/sUTg8XrrpPsuhlT/sUTg8YOXwPsuhlT/sUTg8XrrpPgAAoL/sUTi8XrrpPsuhlT/sUTg8XrrpPgAAoL/sUTg8XrrpPgAAoL/sUTi8XrrpPsuhlT/sUTi8XrrpPsuhlT/sUTg8YOXwPgAAoL/sUTi8YOXwPsuhlT/sUTg8YOXwPsuhlT/sUTi8YOXwPgAAoL/sUTi8YOXwPgAAoL/sUTg8YOXwPsuhlT/sUTg8XrrpPsuhlT/sUTi8YOXwPsuhlT/sUTg8XrrpPsuhlT/sUTg8XrrpPsuhlT/sUTi8YOXwPsuhlT/sUTi8YOXwPsuhlT/sUTg8XrrpPgAAoL/sUTi8YOXwPgAAoL/sUTg8YOXwPgAAoL/sUTi8XrrpPgAAoL/sUTi8XrrpPgAAoL/sUTg8YOXwPgAAoL/sUTg8/////////7//////////v/////////+//////////7//////////v/////////+//3//f///AED/f/9///8AQP9//3///wBA/3//f///AED/f/9///8AQP9//3///wBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBAAAD/f/9/AEAAAP9//38AQAAA/3//fwBA////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//38AAP//AED/fwAA//8AQP9/AAD//wBA/38AAP//AED/fwAA//8AQP9/AAD//wBA")
 } ]
 blend_shape_mode = 0
 
 [sub_resource type="BoxShape3D" id="DoorShape"]
-size = Vector3(0.913, 2.419, 0.045)
+size = Vector3(0.927, 2.419, 0.045)
 
 [sub_resource type="ArrayMesh" id="DoorLeafRightMesh"]
 _surfaces = [{
@@ -80,7 +90,7 @@ metadata/building_part = "door_frame"
 [node name="Slide" type="Node3D" parent="."]
 position = Vector3(-0.4625, 0, 0)
 editor_description = "Slides along local -X by leaf_travel to open."
-metadata/leaf_travel = 0.919
+metadata/leaf_travel = 0.927
 metadata/slide_direction = -1
 
 [node name="DoorMesh" type="MeshInstance3D" parent="Slide"]
@@ -94,13 +104,13 @@ collision_layer = 1
 collision_mask = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Slide/AnimatableBody3D"]
-position = Vector3(0, 1.2095, 0)
+position = Vector3(0.007, 1.2095, 0)
 shape = SubResource("DoorShape")
 
 [node name="Slide2" type="Node3D" parent="."]
 position = Vector3(0.4625, 0, 0)
 editor_description = "Slides along local +X by leaf_travel to open."
-metadata/leaf_travel = 0.919
+metadata/leaf_travel = 0.927
 metadata/slide_direction = 1
 
 [node name="DoorMesh" type="MeshInstance3D" parent="Slide2"]

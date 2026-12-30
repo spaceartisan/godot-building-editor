@@ -10,8 +10,8 @@ import {spawnSync} from 'node:child_process';
 import {applyTransaction} from '../src/transactions.js';
 import {prepareDocument,inspectStair} from '../src/diagnostics.js';
 import {validateBuilding} from '../src/validation.js';
-import {makeEmptyBuilding} from '../src/model.js';
-import {exportGodotFiles} from '../src/exporter.js';
+import {floorView,makeEmptyBuilding} from '../src/model.js';
+import {buildStairMeshData,exportGodotFiles} from '../src/exporter.js';
 import {exportGltfFiles} from '../src/gltf-export.js';
 import {reachabilityWarnings} from '../src/reachability.js';
 import {stairPickDistance} from '../src/selection.js';
@@ -42,11 +42,11 @@ const DIRECTIONS={north:[0,-1],south:[0,1],east:[1,0],west:[-1,0]};
     const name=`${kind} ${direction} ${turn||''}`,r=edit([add({...value,direction,...(turn?{turn}:{}),x:0,z:0}),{op:'stair.guard',floorId:'floor_1',id:'s'}]);
     assert.equal(r.ok,true,name+JSON.stringify(r.errors));assert.deepEqual(r.warnings,[],name);
     assert.deepEqual(reachabilityWarnings(r.building,{radius:.3}).warnings,[],`${name}: the floor above is reached past the guards`);
-    const s=r.building.floors[0].stairs[0],rise=inspectStair(r.building,0,s).rise,{visual,collision,blocker}=stairSolids(s,rise,.18),{bottom}=stairEnds(s);
+    const s=r.building.floors[0].stairs[0],rise=inspectStair(r.building,0,s).rise,{visual,collision,blocker,fill}=stairSolids(s,rise,.18),{bottom}=stairEnds(s);
     nearPoint(bottom.dir,...DIRECTIONS[direction],name);
     // Every solid stands on the stair's own rectangles and between its floors; every face points outward.
     const across=Math.max(...stairRects({...s,x:0,z:0,direction:'north'}).flatMap(q=>[-q.minX,q.maxX])),along=Math.max(...stairRects({...s,x:0,z:0,direction:'north'}).flatMap(q=>[-q.minZ,q.maxZ]));
-    for(const solid of [...visual,...collision,...blocker]){
+    for(const solid of [...visual,...collision,...blocker,...fill]){
       for(const p of solid.points){assert.ok(Math.abs(p.x)<=across+1e-6&&Math.abs(p.z)<=along+1e-6,`${name}: inside its footprint`);assert.ok(p.y<=rise+(s.postRadius&&Math.hypot(p.x,p.z)<s.postRadius*1.02?1.05:0)+1e-6&&p.y>=-.35,`${name}: height ${p.y}`);}
       if(!collision.includes(solid)||kind!=='spiral')for(const {indices,normal:q} of solid.faces){const p=solid.points[indices[0]],d=q.x*p.x+q.y*p.y+q.z*p.z;for(const v of solid.points)assert.ok(q.x*v.x+q.y*v.y+q.z*v.z<=d+1e-6,`${name}: convex, faces outward`);}
     }
@@ -56,6 +56,32 @@ const DIRECTIONS={north:[0,-1],south:[0,1],east:[1,0],west:[-1,0]};
     assert.deepEqual(prepareDocument(r.building).building,r.building);n++;
   }
   console.log(`PASS ${n} turning stairs and ladders: entrances, arrivals, convex solids inside the footprint, no warnings, reachable past their guards`);
+}
+{
+  // The closed space beneath a stair: everything under the walking surface is
+  // either stair or fill (else a gap shows) and never both (else it flickers).
+  const shapes={straight:{width:1.2,run:4},l:{shape:'l',width:1.2,run:3.8,crossRun:3.6},u:{shape:'u',width:1.2,run:3.6,gap:.2},spiral:{shape:'spiral',width:2.4}};
+  const inside=({points,faces},p)=>faces.every(({indices,normal:n})=>{const q=points[indices[0]];return n.x*(p.x-q.x)+n.y*(p.y-q.y)+n.z*(p.z-q.z)<0;});
+  let n=0,cases=0;
+  for(const [kind,value] of Object.entries(shapes))for(const style of kind==='spiral'?['steps']:['steps','ramp'])for(const steps of [9,16,23])for(const turn of kind==='straight'?[undefined]:['left','right']){
+    const name=`${kind} ${style} ${steps} ${turn||''}`,s={direction:'north',x:0,z:0,style,steps,blockBelow:true,...value,...(turn?{turn}:{})},{visual,fill}=stairSolids(s,3,.18);
+    assert.ok(fill.length,name);assert.deepEqual(stairSolids({...s,blockBelow:false},3,.18).fill,[],`${name}: open beneath`);
+    // Whole fill pieces only: nothing leaves out the top a replaced stair mesh would show.
+    const box=[...visual,...fill].flatMap(q=>q.points),span=k=>[Math.min(...box.map(p=>p[k])),Math.max(...box.map(p=>p[k]))],[x0,x1]=span('x'),[z0,z1]=span('z');
+    for(let i=0;i<13;i++)for(let j=0;j<61;j++){
+      // The first and last samples lie 1 mm inside the sides, where the faults showed.
+      const x=x0+.001+(x1-x0-.002)*i/12,z=z0+.001+(z1-z0-.002)*j/60;let top=-1;
+      const hits=[];for(let k=0;k<100;k++){const p={x,y:.0137+k*.03,z},seen=visual.some(q=>inside(q,p)),under=fill.filter(q=>inside(q,p)).length;if(seen||under)top=k;hits.push([seen,under]);}
+      hits.slice(0,top+1).forEach(([seen,under],k)=>{const at=`${name} at ${x.toFixed(3)}, ${(.0137+k*.03).toFixed(3)}, ${z.toFixed(3)}`;assert.ok(seen||under,`${at}: a gap`);assert.ok(under+(seen?1:0)<2,`${at}: stair and fill overlap`);n++;});
+    }
+    cases++;
+  }
+  // The straight stair's exported meshes: the first riser stands at the foot, and a ramp's fill ends at its slab.
+  const b=edit([add({width:1.2,run:4,style:'steps',steps:16,x:0,z:0})]).building,view=floorView(b,0),s=b.floors[0].stairs[0],data=buildStairMeshData(view,s);
+  assert.ok(data.mesh.vertices.some(p=>Math.abs(p.z-2)<1e-6&&Math.abs(p.y)<1e-6),'a riser at the entrance, down to the floor');
+  const ramp=buildStairMeshData(view,{...s,style:'ramp'}),drop=ramp.rampThickness/Math.cos(ramp.angle);
+  near(Math.max(...ramp.blockerMesh.vertices.map(p=>p.y)),ramp.rise-drop,'the fill meets the underside of the ramp');
+  console.log(`PASS the fill beneath ${cases} stairs meets their steps, slabs and landings: no gap and no overlap at ${n} points`);
 }
 {
   // The inner corner of an L and the landing quarter of a spiral stay floor.

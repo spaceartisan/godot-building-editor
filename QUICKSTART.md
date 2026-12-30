@@ -88,7 +88,7 @@ The v1 audit exercises every recipe through CLI authoring, web reload and exact 
 
 Tested environments: release gates on Linux (Node 22.22.2, Godot 4.5.1) and Windows 10 (Node 22.19.0, Godot 4.7 stable), and both browser suites in Chromium 141; macOS is unverified. The included software previews are not browser or Godot screenshots. Test the exported building with your game's character and lights.
 
-The v1 scope is complete for the available checks. Remaining expansion includes continuous concave hip-roof valleys, additional shaped-wall junctions and shaped paired doors/windows. See [ROADMAP.md](ROADMAP.md); these are not implied by the v1 label.
+The v1 scope is complete for the available checks. Remaining expansion includes continuous concave hip-roof valleys, additional shaped-wall junctions and shaped paired doors. See [ROADMAP.md](ROADMAP.md); these are not implied by the v1 label.
 
 ### Sharing a check result
 

@@ -11,6 +11,7 @@ import { coveredPlatformSupports, leanToRoof } from './platform-roof.js';
 import { roofBoxParts, roofWithSupport, roofInteriorBlockers, roofAttachmentBlockers, trimRoofBox, trimmedGableEnds } from './roof-geometry.js';
 import { higherFloorBlockerRectangles, exteriorFootprintRectangles, unionRectAreas, automaticRoofRectangles, automaticRoofSections, boundsOfAutomaticRoof, boundsOfBuilding, boundsOfStructuralFloor, constrainedOpening, floorElevation, floorView, findWall, manualCeilingRectanglesAtLevel, manualFloorRectanglesAtLevel, pointOnWall, rectValid, roofSectionsForFloor, stairFootprint, storyHeight, structuralFloorRectangles, subtractRectAreas, splitWallIntoSolidSegments, validateOpeningLayout, wallLength } from './model.js';
 import { splitRevealFaces } from './reveal-faces.js';
+import { extrudeFront, windowBend, windowLayout, windowSolids } from './window-frames.js';
 import { wallSolidPlanes, unionFaceWriter, junctionMiters } from './wall-union.js';
 import { stairOpenings, platformStepBoxes } from './model.js';
 import { handrailSolids, platformStepRails, railingInfill, TOP_RAIL_EXTRA } from './stair-handrails.js';
@@ -393,6 +394,12 @@ function addUnderStairWedgeToMesh(writer,width,run,rise){
   writer.face([lb,lt,rt,rb],[uv(-hw,0),uv(-hw,rise),uv(hw,rise),uv(hw,0)],{x:0,y:0,z:-1});
 }
 
+// How the wall's profile carries a window in and out over its height, or null.
+function openingBend(building,opening){
+  const wall=building.walls?findWall(building,opening.wallId):null,type=wall&&wallTypeFor(building,wall);if(!type)return null;
+  const state=profileWallState(building,wall,exteriorWallOutsideSign,isExteriorWall);
+  return windowBend(type,state.height,opening,building.wallThickness,Math.sign(state.n.z*state.d.x-state.n.x*state.d.z));
+}
 export function buildWindowMeshData(building, opening) {
   if(!opening || opening.type!=='window') return null;
   const safe=constrainedOpening(building,opening);
@@ -406,6 +413,13 @@ export function buildWindowMeshData(building, opening) {
   const glassThickness=Math.min(frameDepth*.75,Math.max(.005,Number(cfg.glassThickness)||.018));
   const innerWidth=Math.max(.02,width-frameWidth*2);
   const innerHeight=Math.max(.02,height-frameWidth*2);
+  const bend=openingBend(building,safe);
+  if(bend||openingShapeFor(building,safe)){
+    // Shaped or following a shaped wall: the same parts, cut at the wall's bends.
+    const layout=windowLayout(building,{...safe,width,height,windowStyle:style}),mesh=parts=>{const writer=meshWriter();for(const [cells,depth] of parts)for(const f of extrudeFront(cells,height,depth,bend))writer.face(f.points,f.uvs,f.normal);return writer;};
+    const collisionDepth=Math.max(.02,Math.min(frameDepth,building.wallThickness||frameDepth));
+    return { frame:mesh([[layout.frame,frameDepth],...layout.bars.map(cells=>[cells,frameDepth*.9])]), glass:mesh([[layout.glass,glassThickness]]), style, width, height, frameWidth, frameDepth, glassThickness, innerWidth, innerHeight, custom:true, solids:windowSolids(layout,height,collisionDepth,bend) };
+  }
 
   const frame=meshWriter();
   addLocalBoxToMesh(frame,{x:width,y:frameWidth,z:frameDepth},{x:0,y:(height-frameWidth)/2,z:0});
@@ -916,6 +930,16 @@ export function openingAnchor(building,opening){
   const state=profileWallState(building,wall,exteriorWallOutsideSign,isExteriorWall),y=(opening.type==='window'?(opening.sill||0):0)+opening.height/2;
   const shape=sampleWallType(state.type,y/state.height,building.wallThickness);
   return {x:p.x+state.n.x*shape.offset,z:p.z+state.n.z*shape.offset};
+}
+// The shaped walls of a story as convex solids (corner points), for engines
+// whose collision is made of convex pieces. Slivers under 2 mm are left out:
+// their neighbours cover them, and Unreal drops a mesh's hulls over one flat piece.
+export function profileWallPieces(building){
+  const thin=solid=>{const points=solid.faces.flatMap(f=>f.points);return solid.faces.some(({normal:n,points:[o]})=>points.every(p=>Math.abs((p.x-o.x)*n.x+(p.y-o.y)*n.y+(p.z-o.z)*n.z)<.002));};
+  return hasProfileWalls(building)?profileWallSolids(building,exteriorWallOutsideSign,isExteriorWall).filter(solid=>!thin(solid)).map(solid=>{
+    const points=[];for(const f of solid.faces)for(const p of f.points)if(!points.some(q=>Math.hypot(p.x-q.x,p.y-q.y,p.z-q.z)<1e-5))points.push(p);
+    return points;
+  }):[];
 }
 export function buildProfileMeshData(building){
   const meshes=Object.fromEntries(['outside','inside','exteriorEdges','sideA','sideB','interiorEdges'].map(k=>[k,meshWriter()]));
@@ -2103,7 +2127,11 @@ editor_description = "Surfaces: EdgeFaces (wall tops, bottoms and exposed ends),
       const y=safe.sill+safe.height/2;
       const name=`Window_${String(wi+1).padStart(3,'0')}${safe.label?'_'+nodeClean(safe.label):''}`;
       nodes.push(`[node name="${name}" type="MeshInstance3D" parent="${floorName}/Geometry/Windows"]\nposition = ${v3(p.x,y,p.z)}\nrotation = ${v3(0,rotY,0)}\nmesh = SubResource("${resourceId}")${openingMeta(safe)}${partMeta('window')}`);
-      if(options.collision){
+      if(options.collision&&resource.data.custom)resource.data.solids.forEach((points,i)=>{
+        const shapeId=resId('WindowShape');addRes('ConvexPolygonShape3D',shapeId,[`points = ${packedV3(points)}`]);
+        nodes.push(`[node name="${name}_Collision${i?'_'+(i+1):''}" type="CollisionShape3D" parent="${floorName}/Collision" groups=["${profile.windowGroup}"]]\nposition = ${v3(p.x,y,p.z)}\nrotation = ${v3(0,rotY,0)}\nshape = SubResource("${shapeId}")`);
+      });
+      else if(options.collision){
         const shapeId=resId('WindowShape'),depth=Math.max(.02,Math.min(resource.data.frameDepth,building.wallThickness||resource.data.frameDepth));
         addRes('BoxShape3D',shapeId,[`size = ${v3(resource.data.width,resource.data.height,depth)}`]);
         nodes.push(`[node name="${name}_Collision" type="CollisionShape3D" parent="${floorName}/Collision" groups=["${profile.windowGroup}"]]\nposition = ${v3(p.x,y,p.z)}\nrotation = ${v3(0,rotY,0)}\nshape = SubResource("${shapeId}")`);
@@ -2547,7 +2575,7 @@ export function collisionParts(text){
     if(SHARED_COLLISION_BODY.test(body.path)){
       const scope=body.path.startsWith('Floor_')?body.path.split('/')[0]+'/':null;
       for(const shape of nodes.filter(n=>n.type==='CollisionShape3D'&&n.parent===body.path)){
-        const named=/^(.+)_Collision$/.exec(shape.name)?.[1];
+        const named=/^(.+)_Collision(?:_\d+)?$/.exec(shape.name)?.[1];
         const mesh=named&&meshes.find(m=>m.name===named&&(scope?m.path.startsWith(scope):!m.path.startsWith('Floor_')));
         parts[shape.path]=mesh?.part||sharedShapePart(shape.name);
       }

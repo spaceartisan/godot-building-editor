@@ -12,7 +12,7 @@ import { manualRoofOutlineProblem, roofPolygonBounds } from './roof-outline.js';
 import { REGION_KINDS, REGION_EFFECTS, sceneNameProblem, platformStepsProblem, floorElevation, floorWallHeight, floorSlabThickness, floorView, structuralFloorRectangles, exteriorFootprintIssue, stairAreas, stairOpenings, wallLength, wallHeightFor, projectToWall, validateOpeningLayout, openingInterval, rectValid } from './model.js';
 import { roofAttachmentDiagnostics, attachmentWarnings } from './roof-diagnostics.js';
 import {markerProblem} from './markers.js';
-import {openingShapeProblem,shapedOpeningProblem,doorLeavesProblem,rollupDoorProblem,mainEntranceProblem} from './opening-shapes.js';
+import {openingShapeFor,outlineReach,openingShapeProblem,shapedOpeningProblem,doorLeavesProblem,rollupDoorProblem,mainEntranceProblem} from './opening-shapes.js';
 
 // Non-mutating validation shared by JSON import, the editor and direct export.
 // Warnings leave incomplete/custom architecture editable; errors protect output.
@@ -123,7 +123,6 @@ export function validateBuilding(building,{roofDiagnostics=false}={}){
         if(name==='openings'){
           if(obj.shapeId!==undefined){
             if(typeof obj.shapeId!=='string'||!obj.shapeId||!Array.isArray(building.openingShapes)||!building.openingShapes.some(s=>s?.id===obj.shapeId))error(p,'Opening references a missing doorway shape.');
-            if(obj.type!=='door')error(p,'Custom doorway shapes are supported for doors and empty passages only.');
           }
           if(!['door','window'].includes(obj.type))error(p,'unknown opening type');
           number(obj.t,`${p}.t`,0,1,true);
@@ -223,7 +222,9 @@ export function validateBuilding(building,{roofDiagnostics=false}={}){
         for(const q of view.walls.filter(q=>q!==wall)){const hit=projectToWall(q,wall[end]);if(hit.distance<1e-5&&hit.t>1e-5&&hit.t<1-1e-5)error(p,'Shaped wall ends cannot terminate midway along another wall; use a Standard junction section.');}
       }
       for(const q of view.walls.filter(q=>q!==wall))for(const end of ['a','b']){const hit=projectToWall(wall,q[end]);if(hit.distance<1e-5&&hit.t>1e-5&&hit.t<1-1e-5){const link=junction(q,end);if(!link||link.reason)error(p,`${q.label||q.id}: ${link?.reason||'a shaped branch cannot terminate midway along another shaped wall; use a Standard wall meeting the host at 30 degrees or more'}.`);}}
-      if(type.stations.filter(q=>q.height===0||q.height===1).some(q=>Math.abs(q.offset)>1e-5||Math.abs(q.thickness-view.wallThickness)>1e-5))warn(p,`${wall.label||wall.id}: profile changes the floor/top edge; review floor, ceiling, gable and story joins, which still use the plan footprint.`);
+      // Under open sky (top story, no ceiling, no roof) nothing joins the top edge.
+      const openTop=i===floors.length-1&&f.autoCeiling===false&&(building.roof?.type||'none')==='none'&&!(building.roofSections||[]).length&&!(building.manualCeilings||[]).length;
+      if(type.stations.filter(q=>q.height===0||q.height===1&&!openTop).some(q=>Math.abs(q.offset)>1e-5||Math.abs(q.thickness-view.wallThickness)>1e-5))warn(p,`${wall.label||wall.id}: profile changes the floor/top edge; review floor, ceiling, gable and story joins, which still use the plan footprint.`);
     }
     // Fitting both ends must not reverse or collapse a short partition.
     for(const wall of view.walls.filter(w=>!wallTypeFor(view,w))){
@@ -242,8 +243,21 @@ export function validateBuilding(building,{roofDiagnostics=false}={}){
         if(['a','b'].some(e=>{if(Math.hypot(q[e].x-origin.x,q[e].z-origin.z)>=1e-5)return false;const link=junction(q,e);return link?.split&&!link.reason&&link.hosts.includes(wall);}))continue;
         const other=[q.a,q.b].find(v=>Math.hypot(v.x-origin.x,v.z-origin.z)>1e-5);if(!other)continue;
         const cosine=Math.max(-1,Math.min(1,((own.x-origin.x)*(other.x-origin.x)+(own.z-origin.z)*(other.z-origin.z))/(wallLength(wall)*wallLength(q)))),angle=Math.acos(cosine);
-        const extent=Math.max(...[type,otherType].flatMap(t=>(t?.stations||[{offset:0,thickness:view.wallThickness}]).map(s=>Math.abs(s.offset)+s.thickness/2))),clearance=extent/Math.tan(angle/2);
-        for(const o of view.openings.filter(o=>o.wallId===wall.id)){const distance=wallLength(wall)*(end==='a'?o.t:1-o.t)-o.width/2;if(distance<clearance-1e-5)error(p,`${o.label||o.id}: opening is too close to a shaped wall corner; leave at least ${clearance.toFixed(2)} m from endpoint ${end.toUpperCase()}.`);}
+        const extent=Math.max(...[type,otherType].flatMap(t=>(t?.stations||[{offset:0,thickness:view.wallThickness}]).map(s=>Math.abs(s.offset)+s.thickness/2))),clearanceAt=reach=>reach/Math.tan(angle/2),near=(u,v)=>Math.hypot(u.x-v.x,u.z-v.z)<1e-5;
+        // Where just two walls meet, only the heights of the opening count: a dome
+        // facet that narrows above a window is cut back by the wall geometry itself.
+        const plain=!link&&!junction(q,near(q.a,origin)?'a':'b')&&view.walls.filter(w=>near(w.a,origin)||near(w.b,origin)).length===2;
+        for(const o of view.openings.filter(o=>o.wallId===wall.id)){
+          const along=wallLength(wall)*(end==='a'?o.t:1-o.t),bottom=o.type==='window'?Number(o.sill)||0:0,shape=plain?openingShapeFor(building,o):null;
+          const reachAt=y=>Math.max(...[[type,wall],[otherType,q]].map(([t,w])=>{const s=sampleWallType(t,Math.min(1,y/wallHeightFor(view,w)),view.wallThickness);return Math.abs(s.offset)+s.thickness/2;}));
+          const levels=plain?[0,1,...(shape?.points||[]).map(p=>p.y),...[[type,wall],[otherType,q]].flatMap(([t,w])=>(t?.stations||[]).map(s=>(s.height*wallHeightFor(view,w)-bottom)/o.height))].filter(v=>v>=0&&v<=1):[0];
+          let worst=null;
+          for(const v of levels){
+            const need=clearanceAt(plain?reachAt(bottom+v*o.height):extent),half=shape?outlineReach(shape.points,v,end)*o.width:o.width/2,spare=along-half-need;
+            if(!worst||spare<worst.spare)worst={spare,need};
+          }
+          const clearance=worst.need;if(worst.spare<-1e-5)error(p,`${o.label||o.id}: opening is too close to a shaped wall corner; leave at least ${clearance.toFixed(2)} m from endpoint ${end.toUpperCase()}.`);
+        }
       }
     }
     const platforms=Array.isArray(f.platforms)?f.platforms:[];

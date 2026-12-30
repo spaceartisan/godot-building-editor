@@ -1,0 +1,147 @@
+{
+  "engineVersion": "4.7.stable.official.5b4e0cb0f",
+  "colorMode": "materials",
+  "renderer": "3.3.0 NVIDIA 582.66 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1080",
+  "virtualDisplay": false,
+  "scenes": [
+    "analemma.tscn"
+  ],
+  "views": [
+    {
+      "eye": [
+        30,
+        9,
+        34
+      ],
+      "file": "01-tower.png",
+      "fov": 62,
+      "look": [
+        0,
+        17,
+        0
+      ],
+      "scene": "assets/analemma.tscn"
+    },
+    {
+      "eye": [
+        21,
+        54,
+        27
+      ],
+      "file": "02-above.png",
+      "fov": 52,
+      "look": [
+        0,
+        28,
+        0
+      ],
+      "scene": "assets/analemma.tscn"
+    },
+    {
+      "eye": [
+        -6.4,
+        35.2,
+        5.6
+      ],
+      "file": "03-dome.png",
+      "fov": 92,
+      "look": [
+        3,
+        37.2,
+        -2.5
+      ],
+      "scene": "assets/analemma.tscn"
+    },
+    {
+      "eye": [
+        -1,
+        31.5,
+        -6.5
+      ],
+      "file": "04-moons.png",
+      "fov": 95,
+      "look": [
+        1,
+        31.6,
+        8
+      ],
+      "scene": "assets/analemma.tscn"
+    },
+    {
+      "eye": [
+        4.1,
+        20.9,
+        -2.6
+      ],
+      "file": "05-analemma-window.png",
+      "fov": 80,
+      "look": [
+        8.6,
+        21,
+        0
+      ],
+      "scene": "assets/analemma.tscn"
+    },
+    {
+      "eye": [
+        -5.5,
+        22.6,
+        5.2
+      ],
+      "file": "06-moon-gates.png",
+      "fov": 90,
+      "look": [
+        4,
+        22,
+        -7
+      ],
+      "scene": "assets/analemma.tscn"
+    },
+    {
+      "eye": [
+        9.6,
+        25.3,
+        8.6
+      ],
+      "file": "07-sky-garden.png",
+      "fov": 85,
+      "look": [
+        -6,
+        25,
+        -4
+      ],
+      "scene": "assets/analemma.tscn"
+    },
+    {
+      "eye": [
+        9.5,
+        1.7,
+        8.5
+      ],
+      "file": "08-hall.png",
+      "fov": 88,
+      "look": [
+        -2,
+        2.6,
+        -3
+      ],
+      "scene": "assets/analemma.tscn"
+    },
+    {
+      "eye": [
+        -6.3,
+        -3,
+        4.8
+      ],
+      "file": "09-cistern.png",
+      "fov": 88,
+      "look": [
+        4,
+        -2.9,
+        -3
+      ],
+      "scene": "assets/analemma.tscn"
+    }
+  ],
+  "note": "Scenes loaded unmodified (empty materials render as default grey); only camera, sky, sun, ambient light and a camera headlamp were added; exported Glass surfaces render with a clear material. Lighting in a game scene will differ."
+}

@@ -15,6 +15,7 @@ import {spawn,spawnSync} from 'node:child_process';
 import {createEditorHarness} from '../qa/editor-harness.mjs';
 import {badBuilding,besideRecipe,build,goodRecipe} from '../qa/walk-fixture.mjs';
 import {elevatorRecipe} from '../qa/elevator-fixture.mjs';
+import {curvedWindowFixture} from '../qa/curved-window-fixture.mjs';
 import {resolveUnreal,autoViews} from '../unreal-check.mjs';
 import {shopRecipe} from '../qa/compiled-feedback-fixture.mjs';
 import {readGlb} from '../qa/glb-reader.mjs';
@@ -30,6 +31,8 @@ try{
   cli(['export',path.join(root,'examples/stair_ramp_north.building.json'),'--format','glb','--out','good/ramp']);
   cli(['export',path.join(root,'examples/shaped_walls.building.json'),'--format','glb','--out','good/shaped']);
   cli(['export','lift.json','--format','glb','--out','good/lift']);
+  // Windows that lean in with a dome: one convex piece of collision per bend.
+  fs.writeFileSync(path.join(temp,'dome.json'),JSON.stringify(curvedWindowFixture()));cli(['export','dome.json','--format','glb','--out','good/dome']);
   // L, U and spiral stairs and a ladder: each convex piece must arrive as one in Unreal.
   cli(['new','--ops',path.join(root,'demos/stairwell.edit.json'),'--out','stairwell.json']);cli(['export','stairwell.json','--format','glb','--out','good/stairwell']);
   // 2.2 m landing doors: a probe along the seam between the leaves missed them (MegaCorp).
@@ -37,7 +40,7 @@ try{
   cli(['new','--ops','lift22.edit.json','--out','lift22.json']);cli(['export','lift22.json','--format','glb','--out','good/lift22']);
   const ok=cli(['unreal-check','--assets','good','--require-collision']);
   const c=ok.unrealChecks;
-  assert.equal(ok.ok,true,JSON.stringify(ok.failures));assert.equal(c.files,6);assert.equal(c.elevators,2);assert.ok(c.elevatorStops>=2&&c.physicsRays===c.elevatorStops*4,'four probes per stop: car floor, each closed landing leaf, the open doorway');
+  assert.equal(ok.ok,true,JSON.stringify(ok.failures));assert.equal(c.files,7);assert.equal(c.elevators,2);assert.ok(c.elevatorStops>=2&&c.physicsRays===c.elevatorStops*4,'four probes per stop: car floor, each closed landing leaf, the open doorway');
   assert.ok(c.collisionPieces>100&&c.lights>0&&c.meshes>50);
   assert.ok(c.naniteOff>0,'window glass meshes have Nanite off (Nanite cannot draw translucent materials)');
   console.log(`PASS unreal-check (Unreal Engine ${ok.unrealVersion}): ${c.files} buildings, ${c.meshes} meshes, ${c.collisionPieces} collision pieces, ${c.lights} lights, ${c.naniteOff} glass meshes without Nanite, ${c.elevatorStops} elevator stops / ${c.physicsRays} probes, 0 failures`);

@@ -49,7 +49,8 @@ Unreal does not read glTF physics extensions, but it does read its own collision
 | --- | --- |
 | `BoxShape3D` | `UBX_` box, rotated as authored |
 | `ConvexPolygonShape3D` | `UCX_` hull of its points |
-| `ConcavePolygonShape3D` (trimmed roofs, gables, shaped walls, custom door frames) | `UCX_` hulls: coplanar neighbouring triangles are joined into convex polygons and each becomes a 2 cm thick prism on the surface |
+| `ConcavePolygonShape3D` (trimmed roofs, gables, custom door frames) | `UCX_` hulls: coplanar neighbouring triangles are joined into convex polygons and each becomes a 2 cm thick prism on the surface |
+| `ShapedWallCollision` (shaped walls, and walls on a floor with shaped openings) | `UCX_` hulls of the convex solids those walls are built from, without pieces thinner than 2 mm |
 
 Every carrier has `collision_pieces` in its extras, which Unreal keeps as asset metadata (`INTERCHANGE.<node>.collision_pieces`). Replacing or deleting a carrier actor or static mesh in Unreal removes that collision with it; keep it, or move the collision to your replacement.
 

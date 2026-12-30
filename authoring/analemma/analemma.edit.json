@@ -1,0 +1,12205 @@
+{
+ "version": 1,
+ "operations": [
+  {
+   "op": "building.update",
+   "value": {
+    "name": "Analemma",
+    "sceneName": "analemma",
+    "wallHeight": 4.2,
+    "wallThickness": 0.2,
+    "floorThickness": 0.3,
+    "roof": {
+     "type": "none"
+    },
+    "doorMesh": {
+     "frameWidth": 0.07
+    },
+    "windowMesh": {
+     "frameWidth": 0.05,
+     "frameDepth": 0.1
+    }
+   }
+  },
+  {
+   "op": "wallType.add",
+   "id": "lantern",
+   "value": {
+    "label": "Lantern belly",
+    "stations": [
+     {
+      "height": 0,
+      "offset": 0,
+      "thickness": 0.2
+     },
+     {
+      "height": 0.12,
+      "offset": -0.34,
+      "thickness": 0.2
+     },
+     {
+      "height": 0.3,
+      "offset": -0.72,
+      "thickness": 0.2
+     },
+     {
+      "height": 0.5,
+      "offset": -0.86,
+      "thickness": 0.2
+     },
+     {
+      "height": 0.7,
+      "offset": -0.72,
+      "thickness": 0.2
+     },
+     {
+      "height": 0.88,
+      "offset": -0.34,
+      "thickness": 0.2
+     },
+     {
+      "height": 1,
+      "offset": 0,
+      "thickness": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "op": "wallType.add",
+   "id": "buttress",
+   "value": {
+    "label": "Battered cistern wall",
+    "stations": [
+     {
+      "height": 0,
+      "offset": 0,
+      "thickness": 0.2
+     },
+     {
+      "height": 0.12,
+      "offset": 0.2,
+      "thickness": 0.6
+     },
+     {
+      "height": 0.3,
+      "offset": 0.28,
+      "thickness": 0.76
+     },
+     {
+      "height": 0.8,
+      "offset": 0.05,
+      "thickness": 0.3
+     },
+     {
+      "height": 1,
+      "offset": 0,
+      "thickness": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "op": "wallType.add",
+   "id": "dome",
+   "value": {
+    "label": "Observatory dome",
+    "stations": [
+     {
+      "height": 0,
+      "offset": 0,
+      "thickness": 0.2
+     },
+     {
+      "height": 0.302,
+      "offset": 0,
+      "thickness": 0.2
+     },
+     {
+      "height": 0.425,
+      "offset": 0.131,
+      "thickness": 0.2
+     },
+     {
+      "height": 0.544,
+      "offset": 0.518,
+      "thickness": 0.2
+     },
+     {
+      "height": 0.656,
+      "offset": 1.151,
+      "thickness": 0.2
+     },
+     {
+      "height": 0.757,
+      "offset": 2.01,
+      "thickness": 0.2
+     },
+     {
+      "height": 0.845,
+      "offset": 3.069,
+      "thickness": 0.2
+     },
+     {
+      "height": 0.916,
+      "offset": 4.296,
+      "thickness": 0.2
+     },
+     {
+      "height": 0.968,
+      "offset": 5.653,
+      "thickness": 0.2
+     },
+     {
+      "height": 1,
+      "offset": 7.1,
+      "thickness": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "op": "openingShape.add",
+   "id": "ogee",
+   "value": {
+    "label": "Dawn arch",
+    "points": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 1,
+      "y": 0
+     },
+     {
+      "x": 1,
+      "y": 0.56
+     },
+     {
+      "x": 0.95,
+      "y": 0.7
+     },
+     {
+      "x": 0.84,
+      "y": 0.81
+     },
+     {
+      "x": 0.68,
+      "y": 0.88
+     },
+     {
+      "x": 0.56,
+      "y": 0.94
+     },
+     {
+      "x": 0.5,
+      "y": 1
+     },
+     {
+      "x": 0.44,
+      "y": 0.94
+     },
+     {
+      "x": 0.32,
+      "y": 0.88
+     },
+     {
+      "x": 0.16,
+      "y": 0.81
+     },
+     {
+      "x": 0.05,
+      "y": 0.7
+     },
+     {
+      "x": 0,
+      "y": 0.56
+     }
+    ]
+   }
+  },
+  {
+   "op": "openingShape.add",
+   "id": "moon",
+   "value": {
+    "label": "Moon gate",
+    "points": [
+     {
+      "x": 0.28,
+      "y": 0
+     },
+     {
+      "x": 0.72,
+      "y": 0
+     },
+     {
+      "x": 0.854,
+      "y": 0.146
+     },
+     {
+      "x": 0.962,
+      "y": 0.309
+     },
+     {
+      "x": 1,
+      "y": 0.5
+     },
+     {
+      "x": 0.962,
+      "y": 0.691
+     },
+     {
+      "x": 0.854,
+      "y": 0.854
+     },
+     {
+      "x": 0.691,
+      "y": 0.962
+     },
+     {
+      "x": 0.5,
+      "y": 1
+     },
+     {
+      "x": 0.309,
+      "y": 0.962
+     },
+     {
+      "x": 0.146,
+      "y": 0.854
+     },
+     {
+      "x": 0.038,
+      "y": 0.691
+     },
+     {
+      "x": 0,
+      "y": 0.5
+     },
+     {
+      "x": 0.038,
+      "y": 0.309
+     },
+     {
+      "x": 0.146,
+      "y": 0.146
+     }
+    ]
+   }
+  },
+  {
+   "op": "openingShape.add",
+   "id": "gore",
+   "value": {
+    "label": "Dome gore",
+    "points": [
+     {
+      "x": 1,
+      "y": 0
+     },
+     {
+      "x": 1,
+      "y": 0.30713253
+     },
+     {
+      "x": 0.991,
+      "y": 0.44939759
+     },
+     {
+      "x": 0.965,
+      "y": 0.587036145
+     },
+     {
+      "x": 0.922,
+      "y": 0.716578313
+     },
+     {
+      "x": 0.864,
+      "y": 0.83339759
+     },
+     {
+      "x": 0.792,
+      "y": 0.935180723
+     },
+     {
+      "x": 0.729,
+      "y": 1
+     },
+     {
+      "x": 0.271,
+      "y": 1
+     },
+     {
+      "x": 0.208,
+      "y": 0.935180723
+     },
+     {
+      "x": 0.136,
+      "y": 0.83339759
+     },
+     {
+      "x": 0.078,
+      "y": 0.716578313
+     },
+     {
+      "x": 0.035,
+      "y": 0.587036145
+     },
+     {
+      "x": 0.009,
+      "y": 0.44939759
+     },
+     {
+      "x": 0,
+      "y": 0.30713253
+     },
+     {
+      "x": 0,
+      "y": 0
+     }
+    ]
+   }
+  },
+  {
+   "op": "openingShape.add",
+   "id": "gore-high",
+   "value": {
+    "label": "Dome gore over a door",
+    "points": [
+     {
+      "x": 1,
+      "y": 0
+     },
+     {
+      "x": 0.991,
+      "y": 0.176576577
+     },
+     {
+      "x": 0.965,
+      "y": 0.382414414
+     },
+     {
+      "x": 0.923,
+      "y": 0.576144144
+     },
+     {
+      "x": 0.865,
+      "y": 0.750846847
+     },
+     {
+      "x": 0.792,
+      "y": 0.903063063
+     },
+     {
+      "x": 0.729,
+      "y": 1
+     },
+     {
+      "x": 0.271,
+      "y": 1
+     },
+     {
+      "x": 0.208,
+      "y": 0.903063063
+     },
+     {
+      "x": 0.135,
+      "y": 0.750846847
+     },
+     {
+      "x": 0.077,
+      "y": 0.576144144
+     },
+     {
+      "x": 0.035,
+      "y": 0.382414414
+     },
+     {
+      "x": 0.009,
+      "y": 0.176576577
+     },
+     {
+      "x": 0,
+      "y": 0
+     }
+    ]
+   }
+  },
+  {
+   "op": "openingShape.add",
+   "id": "crescent",
+   "value": {
+    "label": "Moon, waxing crescent",
+    "points": [
+     {
+      "x": 0.222,
+      "y": 0
+     },
+     {
+      "x": 0.479,
+      "y": 0.059
+     },
+     {
+      "x": 0.696,
+      "y": 0.144
+     },
+     {
+      "x": 0.862,
+      "y": 0.25
+     },
+     {
+      "x": 0.965,
+      "y": 0.371
+     },
+     {
+      "x": 1,
+      "y": 0.5
+     },
+     {
+      "x": 0.965,
+      "y": 0.629
+     },
+     {
+      "x": 0.862,
+      "y": 0.75
+     },
+     {
+      "x": 0.696,
+      "y": 0.856
+     },
+     {
+      "x": 0.479,
+      "y": 0.941
+     },
+     {
+      "x": 0.222,
+      "y": 1
+     },
+     {
+      "x": 0,
+      "y": 1
+     },
+     {
+      "x": 0.116,
+      "y": 0.941
+     },
+     {
+      "x": 0.213,
+      "y": 0.856
+     },
+     {
+      "x": 0.288,
+      "y": 0.75
+     },
+     {
+      "x": 0.334,
+      "y": 0.629
+     },
+     {
+      "x": 0.35,
+      "y": 0.5
+     },
+     {
+      "x": 0.334,
+      "y": 0.371
+     },
+     {
+      "x": 0.288,
+      "y": 0.25
+     },
+     {
+      "x": 0.213,
+      "y": 0.144
+     },
+     {
+      "x": 0.116,
+      "y": 0.059
+     },
+     {
+      "x": 0,
+      "y": 0
+     }
+    ]
+   }
+  },
+  {
+   "op": "openingShape.add",
+   "id": "crescent-waning",
+   "value": {
+    "label": "Moon, waning crescent",
+    "points": [
+     {
+      "x": 0.778,
+      "y": 0
+     },
+     {
+      "x": 0.521,
+      "y": 0.059
+     },
+     {
+      "x": 0.304,
+      "y": 0.144
+     },
+     {
+      "x": 0.138,
+      "y": 0.25
+     },
+     {
+      "x": 0.035,
+      "y": 0.371
+     },
+     {
+      "x": 0,
+      "y": 0.5
+     },
+     {
+      "x": 0.035,
+      "y": 0.629
+     },
+     {
+      "x": 0.138,
+      "y": 0.75
+     },
+     {
+      "x": 0.304,
+      "y": 0.856
+     },
+     {
+      "x": 0.521,
+      "y": 0.941
+     },
+     {
+      "x": 0.778,
+      "y": 1
+     },
+     {
+      "x": 1,
+      "y": 1
+     },
+     {
+      "x": 0.884,
+      "y": 0.941
+     },
+     {
+      "x": 0.787,
+      "y": 0.856
+     },
+     {
+      "x": 0.712,
+      "y": 0.75
+     },
+     {
+      "x": 0.666,
+      "y": 0.629
+     },
+     {
+      "x": 0.65,
+      "y": 0.5
+     },
+     {
+      "x": 0.666,
+      "y": 0.371
+     },
+     {
+      "x": 0.712,
+      "y": 0.25
+     },
+     {
+      "x": 0.787,
+      "y": 0.144
+     },
+     {
+      "x": 0.884,
+      "y": 0.059
+     },
+     {
+      "x": 1,
+      "y": 0
+     }
+    ]
+   }
+  },
+  {
+   "op": "openingShape.add",
+   "id": "half",
+   "value": {
+    "label": "Moon, waxing half",
+    "points": [
+     {
+      "x": 0,
+      "y": 0
+     },
+     {
+      "x": 0.309,
+      "y": 0.024
+     },
+     {
+      "x": 0.588,
+      "y": 0.095
+     },
+     {
+      "x": 0.809,
+      "y": 0.206
+     },
+     {
+      "x": 0.951,
+      "y": 0.345
+     },
+     {
+      "x": 1,
+      "y": 0.5
+     },
+     {
+      "x": 0.951,
+      "y": 0.655
+     },
+     {
+      "x": 0.809,
+      "y": 0.794
+     },
+     {
+      "x": 0.588,
+      "y": 0.905
+     },
+     {
+      "x": 0.309,
+      "y": 0.976
+     },
+     {
+      "x": 0,
+      "y": 1
+     },
+     {
+      "x": 0,
+      "y": 0.976
+     },
+     {
+      "x": 0,
+      "y": 0.905
+     },
+     {
+      "x": 0,
+      "y": 0.794
+     },
+     {
+      "x": 0,
+      "y": 0.655
+     },
+     {
+      "x": 0,
+      "y": 0.5
+     },
+     {
+      "x": 0,
+      "y": 0.345
+     },
+     {
+      "x": 0,
+      "y": 0.206
+     },
+     {
+      "x": 0,
+      "y": 0.095
+     },
+     {
+      "x": 0,
+      "y": 0.024
+     }
+    ]
+   }
+  },
+  {
+   "op": "openingShape.add",
+   "id": "half-waning",
+   "value": {
+    "label": "Moon, waning half",
+    "points": [
+     {
+      "x": 1,
+      "y": 0
+     },
+     {
+      "x": 0.691,
+      "y": 0.024
+     },
+     {
+      "x": 0.412,
+      "y": 0.095
+     },
+     {
+      "x": 0.191,
+      "y": 0.206
+     },
+     {
+      "x": 0.049,
+      "y": 0.345
+     },
+     {
+      "x": 0,
+      "y": 0.5
+     },
+     {
+      "x": 0.049,
+      "y": 0.655
+     },
+     {
+      "x": 0.191,
+      "y": 0.794
+     },
+     {
+      "x": 0.412,
+      "y": 0.905
+     },
+     {
+      "x": 0.691,
+      "y": 0.976
+     },
+     {
+      "x": 1,
+      "y": 1
+     },
+     {
+      "x": 1,
+      "y": 0.976
+     },
+     {
+      "x": 1,
+      "y": 0.905
+     },
+     {
+      "x": 1,
+      "y": 0.794
+     },
+     {
+      "x": 1,
+      "y": 0.655
+     },
+     {
+      "x": 1,
+      "y": 0.5
+     },
+     {
+      "x": 1,
+      "y": 0.345
+     },
+     {
+      "x": 1,
+      "y": 0.206
+     },
+     {
+      "x": 1,
+      "y": 0.095
+     },
+     {
+      "x": 1,
+      "y": 0.024
+     }
+    ]
+   }
+  },
+  {
+   "op": "openingShape.add",
+   "id": "gibbous",
+   "value": {
+    "label": "Moon, waxing gibbous",
+    "points": [
+     {
+      "x": 0.333,
+      "y": 0
+     },
+     {
+      "x": 0.539,
+      "y": 0.024
+     },
+     {
+      "x": 0.725,
+      "y": 0.095
+     },
+     {
+      "x": 0.873,
+      "y": 0.206
+     },
+     {
+      "x": 0.967,
+      "y": 0.345
+     },
+     {
+      "x": 1,
+      "y": 0.5
+     },
+     {
+      "x": 0.967,
+      "y": 0.655
+     },
+     {
+      "x": 0.873,
+      "y": 0.794
+     },
+     {
+      "x": 0.725,
+      "y": 0.905
+     },
+     {
+      "x": 0.539,
+      "y": 0.976
+     },
+     {
+      "x": 0.333,
+      "y": 1
+     },
+     {
+      "x": 0.23,
+      "y": 0.976
+     },
+     {
+      "x": 0.137,
+      "y": 0.905
+     },
+     {
+      "x": 0.064,
+      "y": 0.794
+     },
+     {
+      "x": 0.016,
+      "y": 0.655
+     },
+     {
+      "x": 0,
+      "y": 0.5
+     },
+     {
+      "x": 0.016,
+      "y": 0.345
+     },
+     {
+      "x": 0.064,
+      "y": 0.206
+     },
+     {
+      "x": 0.137,
+      "y": 0.095
+     },
+     {
+      "x": 0.23,
+      "y": 0.024
+     }
+    ]
+   }
+  },
+  {
+   "op": "openingShape.add",
+   "id": "gibbous-waning",
+   "value": {
+    "label": "Moon, waning gibbous",
+    "points": [
+     {
+      "x": 0.667,
+      "y": 0
+     },
+     {
+      "x": 0.461,
+      "y": 0.024
+     },
+     {
+      "x": 0.275,
+      "y": 0.095
+     },
+     {
+      "x": 0.127,
+      "y": 0.206
+     },
+     {
+      "x": 0.033,
+      "y": 0.345
+     },
+     {
+      "x": 0,
+      "y": 0.5
+     },
+     {
+      "x": 0.033,
+      "y": 0.655
+     },
+     {
+      "x": 0.127,
+      "y": 0.794
+     },
+     {
+      "x": 0.275,
+      "y": 0.905
+     },
+     {
+      "x": 0.461,
+      "y": 0.976
+     },
+     {
+      "x": 0.667,
+      "y": 1
+     },
+     {
+      "x": 0.77,
+      "y": 0.976
+     },
+     {
+      "x": 0.863,
+      "y": 0.905
+     },
+     {
+      "x": 0.936,
+      "y": 0.794
+     },
+     {
+      "x": 0.984,
+      "y": 0.655
+     },
+     {
+      "x": 1,
+      "y": 0.5
+     },
+     {
+      "x": 0.984,
+      "y": 0.345
+     },
+     {
+      "x": 0.936,
+      "y": 0.206
+     },
+     {
+      "x": 0.863,
+      "y": 0.095
+     },
+     {
+      "x": 0.77,
+      "y": 0.024
+     }
+    ]
+   }
+  },
+  {
+   "op": "openingShape.add",
+   "id": "full",
+   "value": {
+    "label": "Moon, full",
+    "points": [
+     {
+      "x": 0.5,
+      "y": 0
+     },
+     {
+      "x": 0.655,
+      "y": 0.024
+     },
+     {
+      "x": 0.794,
+      "y": 0.095
+     },
+     {
+      "x": 0.905,
+      "y": 0.206
+     },
+     {
+      "x": 0.976,
+      "y": 0.345
+     },
+     {
+      "x": 1,
+      "y": 0.5
+     },
+     {
+      "x": 0.976,
+      "y": 0.655
+     },
+     {
+      "x": 0.905,
+      "y": 0.794
+     },
+     {
+      "x": 0.794,
+      "y": 0.905
+     },
+     {
+      "x": 0.655,
+      "y": 0.976
+     },
+     {
+      "x": 0.5,
+      "y": 1
+     },
+     {
+      "x": 0.345,
+      "y": 0.976
+     },
+     {
+      "x": 0.206,
+      "y": 0.905
+     },
+     {
+      "x": 0.095,
+      "y": 0.794
+     },
+     {
+      "x": 0.024,
+      "y": 0.655
+     },
+     {
+      "x": 0,
+      "y": 0.5
+     },
+     {
+      "x": 0.024,
+      "y": 0.345
+     },
+     {
+      "x": 0.095,
+      "y": 0.206
+     },
+     {
+      "x": 0.206,
+      "y": 0.095
+     },
+     {
+      "x": 0.345,
+      "y": 0.024
+     }
+    ]
+   }
+  },
+  {
+   "op": "openingShape.add",
+   "id": "analemma",
+   "value": {
+    "label": "Analemma",
+    "points": [
+     {
+      "x": 0.59,
+      "y": 0
+     },
+     {
+      "x": 0.753,
+      "y": 0.071
+     },
+     {
+      "x": 0.878,
+      "y": 0.143
+     },
+     {
+      "x": 0.961,
+      "y": 0.214
+     },
+     {
+      "x": 1,
+      "y": 0.286
+     },
+     {
+      "x": 0.993,
+      "y": 0.357
+     },
+     {
+      "x": 0.94,
+      "y": 0.429
+     },
+     {
+      "x": 0.843,
+      "y": 0.5
+     },
+     {
+      "x": 0.703,
+      "y": 0.571
+     },
+     {
+      "x": 0.632,
+      "y": 0.643
+     },
+     {
+      "x": 0.767,
+      "y": 0.714
+     },
+     {
+      "x": 0.83,
+      "y": 0.786
+     },
+     {
+      "x": 0.818,
+      "y": 0.857
+     },
+     {
+      "x": 0.732,
+      "y": 0.929
+     },
+     {
+      "x": 0.59,
+      "y": 1
+     },
+     {
+      "x": 0.41,
+      "y": 1
+     },
+     {
+      "x": 0.268,
+      "y": 0.929
+     },
+     {
+      "x": 0.182,
+      "y": 0.857
+     },
+     {
+      "x": 0.17,
+      "y": 0.786
+     },
+     {
+      "x": 0.233,
+      "y": 0.714
+     },
+     {
+      "x": 0.368,
+      "y": 0.643
+     },
+     {
+      "x": 0.297,
+      "y": 0.571
+     },
+     {
+      "x": 0.157,
+      "y": 0.5
+     },
+     {
+      "x": 0.06,
+      "y": 0.429
+     },
+     {
+      "x": 0.007,
+      "y": 0.357
+     },
+     {
+      "x": 0,
+      "y": 0.286
+     },
+     {
+      "x": 0.039,
+      "y": 0.214
+     },
+     {
+      "x": 0.122,
+      "y": 0.143
+     },
+     {
+      "x": 0.247,
+      "y": 0.071
+     },
+     {
+      "x": 0.41,
+      "y": 0
+     }
+    ]
+   }
+  },
+  {
+   "op": "floor.update",
+   "id": "floor_1",
+   "value": {
+    "label": "Lantern hall",
+    "wallHeight": 5.2,
+    "autoCeiling": false
+   }
+  },
+  {
+   "op": "floor.add-top",
+   "id": "h06",
+   "aboveFloorId": "floor_1",
+   "value": {
+    "label": "06:00 Garden terrace",
+    "autoCeiling": false
+   }
+  },
+  {
+   "op": "floor.add-top",
+   "id": "h07",
+   "aboveFloorId": "h06",
+   "value": {
+    "label": "07:00 Library",
+    "autoCeiling": false
+   }
+  },
+  {
+   "op": "floor.add-top",
+   "id": "h08",
+   "aboveFloorId": "h07",
+   "value": {
+    "label": "08:00 Workshops",
+    "autoCeiling": false
+   }
+  },
+  {
+   "op": "floor.add-top",
+   "id": "h09",
+   "aboveFloorId": "h08",
+   "value": {
+    "label": "09:00 Gallery",
+    "autoCeiling": false
+   }
+  },
+  {
+   "op": "floor.add-top",
+   "id": "h10",
+   "aboveFloorId": "h09",
+   "value": {
+    "label": "10:00 Sky garden",
+    "autoCeiling": false,
+    "boundaryMode": "intentional_open"
+   }
+  },
+  {
+   "op": "floor.add-top",
+   "id": "h11",
+   "aboveFloorId": "h10",
+   "value": {
+    "label": "11:00 Astronomer",
+    "autoCeiling": false
+   }
+  },
+  {
+   "op": "floor.add-top",
+   "id": "h12",
+   "aboveFloorId": "h11",
+   "value": {
+    "label": "12:00 Observatory",
+    "autoCeiling": false,
+    "wallHeight": 9.6
+   }
+  },
+  {
+   "op": "floor.insert",
+   "id": "night",
+   "belowFloorId": "floor_1",
+   "value": {
+    "label": "Night cistern",
+    "wallHeight": 4.4,
+    "autoCeiling": false
+   }
+  },
+  {
+   "op": "elevator.add",
+   "id": "lift",
+   "value": {
+    "label": "Sun lift",
+    "x": 0,
+    "z": 0,
+    "width": 2.6,
+    "depth": 2.2,
+    "doorSide": "minZ",
+    "bottomFloorId": "night",
+    "topFloorId": "h11"
+   }
+  },
+  {
+   "op": "stair.add",
+   "floorId": "floor_1",
+   "id": "flight-0",
+   "value": {
+    "label": "Crossing 1",
+    "x": -2.6,
+    "z": 0,
+    "width": 1.4,
+    "run": 7.2,
+    "direction": "north",
+    "style": "steps",
+    "steps": 30,
+    "blockBelow": false,
+    "handrail": {
+     "sides": "both",
+     "style": "glass",
+     "height": 1.1,
+     "topRailSurface": true
+    }
+   }
+  },
+  {
+   "op": "stair.add",
+   "floorId": "h06",
+   "id": "flight-1",
+   "value": {
+    "label": "Crossing 2",
+    "x": 2.6,
+    "z": 0,
+    "width": 1.4,
+    "run": 7.2,
+    "direction": "south",
+    "style": "steps",
+    "steps": 26,
+    "blockBelow": false,
+    "handrail": {
+     "sides": "both",
+     "style": "glass",
+     "height": 1.1,
+     "topRailSurface": true
+    }
+   }
+  },
+  {
+   "op": "region.add",
+   "floorId": "h06",
+   "id": "h06-well",
+   "value": {
+    "label": "Atrium well",
+    "kind": "courtyard",
+    "effect": "void",
+    "polygon": [
+     {
+      "x": 1.45,
+      "z": -3.6
+     },
+     {
+      "x": 3.6,
+      "z": -3.6
+     },
+     {
+      "x": 3.6,
+      "z": 3.6
+     },
+     {
+      "x": -3.6,
+      "z": 3.6
+     },
+     {
+      "x": -3.6,
+      "z": -3.6
+     },
+     {
+      "x": -1.45,
+      "z": -3.6
+     },
+     {
+      "x": -1.45,
+      "z": -1.1
+     },
+     {
+      "x": -1.3,
+      "z": -1.1
+     },
+     {
+      "x": -1.3,
+      "z": 1.1
+     },
+     {
+      "x": 1.3,
+      "z": 1.1
+     },
+     {
+      "x": 1.3,
+      "z": -1.1
+     },
+     {
+      "x": 1.45,
+      "z": -1.1
+     }
+    ]
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-well-n1",
+   "value": {
+    "a": {
+     "x": -3.66,
+     "z": -3.66
+    },
+    "b": {
+     "x": -3.3,
+     "z": -3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-well-n2",
+   "value": {
+    "a": {
+     "x": -1.9,
+     "z": -3.66
+    },
+    "b": {
+     "x": -1.45,
+     "z": -3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-well-n3",
+   "value": {
+    "a": {
+     "x": 1.45,
+     "z": -3.66
+    },
+    "b": {
+     "x": 1.9,
+     "z": -3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-well-n4",
+   "value": {
+    "a": {
+     "x": 3.3,
+     "z": -3.66
+    },
+    "b": {
+     "x": 3.66,
+     "z": -3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-well-s1",
+   "value": {
+    "a": {
+     "x": -3.66,
+     "z": 3.66
+    },
+    "b": {
+     "x": 3.66,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-well-w",
+   "value": {
+    "a": {
+     "x": -3.66,
+     "z": -3.66
+    },
+    "b": {
+     "x": -3.66,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-well-e",
+   "value": {
+    "a": {
+     "x": 3.66,
+     "z": -3.66
+    },
+    "b": {
+     "x": 3.66,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-bridge-w",
+   "value": {
+    "a": {
+     "x": -1.39,
+     "z": -3.66
+    },
+    "b": {
+     "x": -1.39,
+     "z": -1.1300000000000001
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-bridge-e",
+   "value": {
+    "a": {
+     "x": 1.39,
+     "z": -3.66
+    },
+    "b": {
+     "x": 1.39,
+     "z": -1.1300000000000001
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "stair.add",
+   "floorId": "h07",
+   "id": "flight-2",
+   "value": {
+    "label": "Crossing 3",
+    "x": -2.6,
+    "z": 0,
+    "width": 1.4,
+    "run": 7.2,
+    "direction": "north",
+    "style": "steps",
+    "steps": 26,
+    "blockBelow": false,
+    "handrail": {
+     "sides": "both",
+     "style": "glass",
+     "height": 1.1,
+     "topRailSurface": true
+    }
+   }
+  },
+  {
+   "op": "region.add",
+   "floorId": "h07",
+   "id": "h07-well",
+   "value": {
+    "label": "Atrium well",
+    "kind": "courtyard",
+    "effect": "void",
+    "polygon": [
+     {
+      "x": 1.45,
+      "z": -3.6
+     },
+     {
+      "x": 3.6,
+      "z": -3.6
+     },
+     {
+      "x": 3.6,
+      "z": 3.6
+     },
+     {
+      "x": -3.6,
+      "z": 3.6
+     },
+     {
+      "x": -3.6,
+      "z": -3.6
+     },
+     {
+      "x": -1.45,
+      "z": -3.6
+     },
+     {
+      "x": -1.45,
+      "z": -1.1
+     },
+     {
+      "x": -1.3,
+      "z": -1.1
+     },
+     {
+      "x": -1.3,
+      "z": 1.1
+     },
+     {
+      "x": 1.3,
+      "z": 1.1
+     },
+     {
+      "x": 1.3,
+      "z": -1.1
+     },
+     {
+      "x": 1.45,
+      "z": -1.1
+     }
+    ]
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h07",
+   "id": "h07-well-n1",
+   "value": {
+    "a": {
+     "x": -3.66,
+     "z": -3.66
+    },
+    "b": {
+     "x": -1.45,
+     "z": -3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h07",
+   "id": "h07-well-n2",
+   "value": {
+    "a": {
+     "x": 1.45,
+     "z": -3.66
+    },
+    "b": {
+     "x": 3.66,
+     "z": -3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h07",
+   "id": "h07-well-s1",
+   "value": {
+    "a": {
+     "x": -3.66,
+     "z": 3.66
+    },
+    "b": {
+     "x": -3.3,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h07",
+   "id": "h07-well-s2",
+   "value": {
+    "a": {
+     "x": -1.9,
+     "z": 3.66
+    },
+    "b": {
+     "x": 1.9,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h07",
+   "id": "h07-well-s3",
+   "value": {
+    "a": {
+     "x": 3.3,
+     "z": 3.66
+    },
+    "b": {
+     "x": 3.66,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h07",
+   "id": "h07-well-w",
+   "value": {
+    "a": {
+     "x": -3.66,
+     "z": -3.66
+    },
+    "b": {
+     "x": -3.66,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h07",
+   "id": "h07-well-e",
+   "value": {
+    "a": {
+     "x": 3.66,
+     "z": -3.66
+    },
+    "b": {
+     "x": 3.66,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h07",
+   "id": "h07-bridge-w",
+   "value": {
+    "a": {
+     "x": -1.39,
+     "z": -3.66
+    },
+    "b": {
+     "x": -1.39,
+     "z": -1.1300000000000001
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h07",
+   "id": "h07-bridge-e",
+   "value": {
+    "a": {
+     "x": 1.39,
+     "z": -3.66
+    },
+    "b": {
+     "x": 1.39,
+     "z": -1.1300000000000001
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "stair.add",
+   "floorId": "h08",
+   "id": "flight-3",
+   "value": {
+    "label": "Crossing 4",
+    "x": 2.6,
+    "z": 0,
+    "width": 1.4,
+    "run": 7.2,
+    "direction": "south",
+    "style": "steps",
+    "steps": 26,
+    "blockBelow": false,
+    "handrail": {
+     "sides": "both",
+     "style": "glass",
+     "height": 1.1,
+     "topRailSurface": true
+    }
+   }
+  },
+  {
+   "op": "region.add",
+   "floorId": "h08",
+   "id": "h08-well",
+   "value": {
+    "label": "Atrium well",
+    "kind": "courtyard",
+    "effect": "void",
+    "polygon": [
+     {
+      "x": 1.45,
+      "z": -3.6
+     },
+     {
+      "x": 3.6,
+      "z": -3.6
+     },
+     {
+      "x": 3.6,
+      "z": 3.6
+     },
+     {
+      "x": -3.6,
+      "z": 3.6
+     },
+     {
+      "x": -3.6,
+      "z": -3.6
+     },
+     {
+      "x": -1.45,
+      "z": -3.6
+     },
+     {
+      "x": -1.45,
+      "z": -1.1
+     },
+     {
+      "x": -1.3,
+      "z": -1.1
+     },
+     {
+      "x": -1.3,
+      "z": 1.1
+     },
+     {
+      "x": 1.3,
+      "z": 1.1
+     },
+     {
+      "x": 1.3,
+      "z": -1.1
+     },
+     {
+      "x": 1.45,
+      "z": -1.1
+     }
+    ]
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h08",
+   "id": "h08-well-n1",
+   "value": {
+    "a": {
+     "x": -3.66,
+     "z": -3.66
+    },
+    "b": {
+     "x": -3.3,
+     "z": -3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h08",
+   "id": "h08-well-n2",
+   "value": {
+    "a": {
+     "x": -1.9,
+     "z": -3.66
+    },
+    "b": {
+     "x": -1.45,
+     "z": -3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h08",
+   "id": "h08-well-n3",
+   "value": {
+    "a": {
+     "x": 1.45,
+     "z": -3.66
+    },
+    "b": {
+     "x": 1.9,
+     "z": -3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h08",
+   "id": "h08-well-n4",
+   "value": {
+    "a": {
+     "x": 3.3,
+     "z": -3.66
+    },
+    "b": {
+     "x": 3.66,
+     "z": -3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h08",
+   "id": "h08-well-s1",
+   "value": {
+    "a": {
+     "x": -3.66,
+     "z": 3.66
+    },
+    "b": {
+     "x": 3.66,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h08",
+   "id": "h08-well-w",
+   "value": {
+    "a": {
+     "x": -3.66,
+     "z": -3.66
+    },
+    "b": {
+     "x": -3.66,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h08",
+   "id": "h08-well-e",
+   "value": {
+    "a": {
+     "x": 3.66,
+     "z": -3.66
+    },
+    "b": {
+     "x": 3.66,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h08",
+   "id": "h08-bridge-w",
+   "value": {
+    "a": {
+     "x": -1.39,
+     "z": -3.66
+    },
+    "b": {
+     "x": -1.39,
+     "z": -1.1300000000000001
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h08",
+   "id": "h08-bridge-e",
+   "value": {
+    "a": {
+     "x": 1.39,
+     "z": -3.66
+    },
+    "b": {
+     "x": 1.39,
+     "z": -1.1300000000000001
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "stair.add",
+   "floorId": "h09",
+   "id": "flight-4",
+   "value": {
+    "label": "Crossing 5",
+    "x": -2.6,
+    "z": 0,
+    "width": 1.4,
+    "run": 7.2,
+    "direction": "north",
+    "style": "steps",
+    "steps": 26,
+    "blockBelow": false,
+    "handrail": {
+     "sides": "both",
+     "style": "glass",
+     "height": 1.1,
+     "topRailSurface": true
+    }
+   }
+  },
+  {
+   "op": "region.add",
+   "floorId": "h09",
+   "id": "h09-well",
+   "value": {
+    "label": "Atrium well",
+    "kind": "courtyard",
+    "effect": "void",
+    "polygon": [
+     {
+      "x": 1.45,
+      "z": -3.6
+     },
+     {
+      "x": 3.6,
+      "z": -3.6
+     },
+     {
+      "x": 3.6,
+      "z": 3.6
+     },
+     {
+      "x": -3.6,
+      "z": 3.6
+     },
+     {
+      "x": -3.6,
+      "z": -3.6
+     },
+     {
+      "x": -1.45,
+      "z": -3.6
+     },
+     {
+      "x": -1.45,
+      "z": -1.1
+     },
+     {
+      "x": -1.3,
+      "z": -1.1
+     },
+     {
+      "x": -1.3,
+      "z": 1.1
+     },
+     {
+      "x": 1.3,
+      "z": 1.1
+     },
+     {
+      "x": 1.3,
+      "z": -1.1
+     },
+     {
+      "x": 1.45,
+      "z": -1.1
+     }
+    ]
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h09",
+   "id": "h09-well-n1",
+   "value": {
+    "a": {
+     "x": -3.66,
+     "z": -3.66
+    },
+    "b": {
+     "x": -1.45,
+     "z": -3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h09",
+   "id": "h09-well-n2",
+   "value": {
+    "a": {
+     "x": 1.45,
+     "z": -3.66
+    },
+    "b": {
+     "x": 3.66,
+     "z": -3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h09",
+   "id": "h09-well-s1",
+   "value": {
+    "a": {
+     "x": -3.66,
+     "z": 3.66
+    },
+    "b": {
+     "x": -3.3,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h09",
+   "id": "h09-well-s2",
+   "value": {
+    "a": {
+     "x": -1.9,
+     "z": 3.66
+    },
+    "b": {
+     "x": 1.9,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h09",
+   "id": "h09-well-s3",
+   "value": {
+    "a": {
+     "x": 3.3,
+     "z": 3.66
+    },
+    "b": {
+     "x": 3.66,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h09",
+   "id": "h09-well-w",
+   "value": {
+    "a": {
+     "x": -3.66,
+     "z": -3.66
+    },
+    "b": {
+     "x": -3.66,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h09",
+   "id": "h09-well-e",
+   "value": {
+    "a": {
+     "x": 3.66,
+     "z": -3.66
+    },
+    "b": {
+     "x": 3.66,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h09",
+   "id": "h09-bridge-w",
+   "value": {
+    "a": {
+     "x": -1.39,
+     "z": -3.66
+    },
+    "b": {
+     "x": -1.39,
+     "z": -1.1300000000000001
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h09",
+   "id": "h09-bridge-e",
+   "value": {
+    "a": {
+     "x": 1.39,
+     "z": -3.66
+    },
+    "b": {
+     "x": 1.39,
+     "z": -1.1300000000000001
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "stair.add",
+   "floorId": "h10",
+   "id": "flight-5",
+   "value": {
+    "label": "Crossing 6",
+    "x": 2.6,
+    "z": 0,
+    "width": 1.4,
+    "run": 7.2,
+    "direction": "south",
+    "style": "steps",
+    "steps": 26,
+    "blockBelow": false,
+    "handrail": {
+     "sides": "both",
+     "style": "glass",
+     "height": 1.1,
+     "topRailSurface": true
+    }
+   }
+  },
+  {
+   "op": "region.add",
+   "floorId": "h10",
+   "id": "h10-well",
+   "value": {
+    "label": "Atrium well",
+    "kind": "courtyard",
+    "effect": "void",
+    "polygon": [
+     {
+      "x": 1.45,
+      "z": -3.6
+     },
+     {
+      "x": 3.6,
+      "z": -3.6
+     },
+     {
+      "x": 3.6,
+      "z": 3.6
+     },
+     {
+      "x": -3.6,
+      "z": 3.6
+     },
+     {
+      "x": -3.6,
+      "z": -3.6
+     },
+     {
+      "x": -1.45,
+      "z": -3.6
+     },
+     {
+      "x": -1.45,
+      "z": -1.1
+     },
+     {
+      "x": -1.3,
+      "z": -1.1
+     },
+     {
+      "x": -1.3,
+      "z": 1.1
+     },
+     {
+      "x": 1.3,
+      "z": 1.1
+     },
+     {
+      "x": 1.3,
+      "z": -1.1
+     },
+     {
+      "x": 1.45,
+      "z": -1.1
+     }
+    ]
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h10",
+   "id": "h10-well-n1",
+   "value": {
+    "a": {
+     "x": -3.66,
+     "z": -3.66
+    },
+    "b": {
+     "x": -3.3,
+     "z": -3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h10",
+   "id": "h10-well-n2",
+   "value": {
+    "a": {
+     "x": -1.9,
+     "z": -3.66
+    },
+    "b": {
+     "x": -1.45,
+     "z": -3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h10",
+   "id": "h10-well-n3",
+   "value": {
+    "a": {
+     "x": 1.45,
+     "z": -3.66
+    },
+    "b": {
+     "x": 1.9,
+     "z": -3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h10",
+   "id": "h10-well-n4",
+   "value": {
+    "a": {
+     "x": 3.3,
+     "z": -3.66
+    },
+    "b": {
+     "x": 3.66,
+     "z": -3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h10",
+   "id": "h10-well-s1",
+   "value": {
+    "a": {
+     "x": -3.66,
+     "z": 3.66
+    },
+    "b": {
+     "x": 3.66,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h10",
+   "id": "h10-well-w",
+   "value": {
+    "a": {
+     "x": -3.66,
+     "z": -3.66
+    },
+    "b": {
+     "x": -3.66,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h10",
+   "id": "h10-well-e",
+   "value": {
+    "a": {
+     "x": 3.66,
+     "z": -3.66
+    },
+    "b": {
+     "x": 3.66,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h10",
+   "id": "h10-bridge-w",
+   "value": {
+    "a": {
+     "x": -1.39,
+     "z": -3.66
+    },
+    "b": {
+     "x": -1.39,
+     "z": -1.1300000000000001
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h10",
+   "id": "h10-bridge-e",
+   "value": {
+    "a": {
+     "x": 1.39,
+     "z": -3.66
+    },
+    "b": {
+     "x": 1.39,
+     "z": -1.1300000000000001
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "stair.add",
+   "floorId": "h11",
+   "id": "flight-6",
+   "value": {
+    "label": "Crossing 7",
+    "x": -2.6,
+    "z": 0,
+    "width": 1.4,
+    "run": 7.2,
+    "direction": "north",
+    "style": "steps",
+    "steps": 26,
+    "blockBelow": false,
+    "handrail": {
+     "sides": "both",
+     "style": "glass",
+     "height": 1.1,
+     "topRailSurface": true
+    }
+   }
+  },
+  {
+   "op": "region.add",
+   "floorId": "h11",
+   "id": "h11-well",
+   "value": {
+    "label": "Atrium well",
+    "kind": "courtyard",
+    "effect": "void",
+    "polygon": [
+     {
+      "x": 1.45,
+      "z": -3.6
+     },
+     {
+      "x": 3.6,
+      "z": -3.6
+     },
+     {
+      "x": 3.6,
+      "z": 3.6
+     },
+     {
+      "x": -3.6,
+      "z": 3.6
+     },
+     {
+      "x": -3.6,
+      "z": -3.6
+     },
+     {
+      "x": -1.45,
+      "z": -3.6
+     },
+     {
+      "x": -1.45,
+      "z": -1.1
+     },
+     {
+      "x": -1.3,
+      "z": -1.1
+     },
+     {
+      "x": -1.3,
+      "z": 1.1
+     },
+     {
+      "x": 1.3,
+      "z": 1.1
+     },
+     {
+      "x": 1.3,
+      "z": -1.1
+     },
+     {
+      "x": 1.45,
+      "z": -1.1
+     }
+    ]
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h11",
+   "id": "h11-well-n1",
+   "value": {
+    "a": {
+     "x": -3.66,
+     "z": -3.66
+    },
+    "b": {
+     "x": -1.45,
+     "z": -3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h11",
+   "id": "h11-well-n2",
+   "value": {
+    "a": {
+     "x": 1.45,
+     "z": -3.66
+    },
+    "b": {
+     "x": 3.66,
+     "z": -3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h11",
+   "id": "h11-well-s1",
+   "value": {
+    "a": {
+     "x": -3.66,
+     "z": 3.66
+    },
+    "b": {
+     "x": -3.3,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h11",
+   "id": "h11-well-s2",
+   "value": {
+    "a": {
+     "x": -1.9,
+     "z": 3.66
+    },
+    "b": {
+     "x": 1.9,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h11",
+   "id": "h11-well-s3",
+   "value": {
+    "a": {
+     "x": 3.3,
+     "z": 3.66
+    },
+    "b": {
+     "x": 3.66,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h11",
+   "id": "h11-well-w",
+   "value": {
+    "a": {
+     "x": -3.66,
+     "z": -3.66
+    },
+    "b": {
+     "x": -3.66,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h11",
+   "id": "h11-well-e",
+   "value": {
+    "a": {
+     "x": 3.66,
+     "z": -3.66
+    },
+    "b": {
+     "x": 3.66,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h11",
+   "id": "h11-bridge-w",
+   "value": {
+    "a": {
+     "x": -1.39,
+     "z": -3.66
+    },
+    "b": {
+     "x": -1.39,
+     "z": -1.1300000000000001
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h11",
+   "id": "h11-bridge-e",
+   "value": {
+    "a": {
+     "x": 1.39,
+     "z": -3.66
+    },
+    "b": {
+     "x": 1.39,
+     "z": -1.1300000000000001
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "region.add",
+   "floorId": "h12",
+   "id": "h12-well",
+   "value": {
+    "label": "Last flight",
+    "kind": "courtyard",
+    "effect": "void",
+    "polygon": [
+     {
+      "x": -3.6,
+      "z": -3.6
+     },
+     {
+      "x": -1.6,
+      "z": -3.6
+     },
+     {
+      "x": -1.6,
+      "z": 3.6
+     },
+     {
+      "x": -3.6,
+      "z": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h12",
+   "id": "h12-well-w",
+   "value": {
+    "a": {
+     "x": -3.66,
+     "z": -3.66
+    },
+    "b": {
+     "x": -3.66,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h12",
+   "id": "h12-well-s",
+   "value": {
+    "a": {
+     "x": -3.66,
+     "z": 3.66
+    },
+    "b": {
+     "x": -1.54,
+     "z": 3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h12",
+   "id": "h12-well-e",
+   "value": {
+    "a": {
+     "x": -1.54,
+     "z": 3.66
+    },
+    "b": {
+     "x": -1.54,
+     "z": -3.66
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-0",
+   "value": {
+    "a": {
+     "x": 1.922,
+     "z": -14.6
+    },
+    "b": {
+     "x": 5.635,
+     "z": -13.605
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-1",
+   "value": {
+    "a": {
+     "x": 5.635,
+     "z": -13.605
+    },
+    "b": {
+     "x": 8.965,
+     "z": -11.683
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-2",
+   "value": {
+    "a": {
+     "x": 8.965,
+     "z": -11.683
+    },
+    "b": {
+     "x": 11.683,
+     "z": -8.965
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-3",
+   "value": {
+    "a": {
+     "x": 11.683,
+     "z": -8.965
+    },
+    "b": {
+     "x": 13.605,
+     "z": -5.635
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-4",
+   "value": {
+    "a": {
+     "x": 13.605,
+     "z": -5.635
+    },
+    "b": {
+     "x": 14.6,
+     "z": -1.922
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-5",
+   "value": {
+    "a": {
+     "x": 14.6,
+     "z": -1.922
+    },
+    "b": {
+     "x": 14.6,
+     "z": 1.922
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-6",
+   "value": {
+    "a": {
+     "x": 14.6,
+     "z": 1.922
+    },
+    "b": {
+     "x": 13.605,
+     "z": 5.635
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-7",
+   "value": {
+    "a": {
+     "x": 13.605,
+     "z": 5.635
+    },
+    "b": {
+     "x": 11.683,
+     "z": 8.965
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-8",
+   "value": {
+    "a": {
+     "x": 11.683,
+     "z": 8.965
+    },
+    "b": {
+     "x": 8.965,
+     "z": 11.683
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-9",
+   "value": {
+    "a": {
+     "x": 8.965,
+     "z": 11.683
+    },
+    "b": {
+     "x": 5.635,
+     "z": 13.605
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-10",
+   "value": {
+    "a": {
+     "x": 5.635,
+     "z": 13.605
+    },
+    "b": {
+     "x": 1.922,
+     "z": 14.6
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-11",
+   "value": {
+    "a": {
+     "x": 1.922,
+     "z": 14.6
+    },
+    "b": {
+     "x": -1.922,
+     "z": 14.6
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-12",
+   "value": {
+    "a": {
+     "x": -1.922,
+     "z": 14.6
+    },
+    "b": {
+     "x": -5.635,
+     "z": 13.605
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-13",
+   "value": {
+    "a": {
+     "x": -5.635,
+     "z": 13.605
+    },
+    "b": {
+     "x": -8.965,
+     "z": 11.683
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-14",
+   "value": {
+    "a": {
+     "x": -8.965,
+     "z": 11.683
+    },
+    "b": {
+     "x": -11.683,
+     "z": 8.965
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-15",
+   "value": {
+    "a": {
+     "x": -11.683,
+     "z": 8.965
+    },
+    "b": {
+     "x": -13.605,
+     "z": 5.635
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-16",
+   "value": {
+    "a": {
+     "x": -13.605,
+     "z": 5.635
+    },
+    "b": {
+     "x": -14.6,
+     "z": 1.922
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-17",
+   "value": {
+    "a": {
+     "x": -14.6,
+     "z": 1.922
+    },
+    "b": {
+     "x": -14.6,
+     "z": -1.922
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-18",
+   "value": {
+    "a": {
+     "x": -14.6,
+     "z": -1.922
+    },
+    "b": {
+     "x": -13.605,
+     "z": -5.635
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-19",
+   "value": {
+    "a": {
+     "x": -13.605,
+     "z": -5.635
+    },
+    "b": {
+     "x": -11.683,
+     "z": -8.965
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-20",
+   "value": {
+    "a": {
+     "x": -11.683,
+     "z": -8.965
+    },
+    "b": {
+     "x": -8.965,
+     "z": -11.683
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-21",
+   "value": {
+    "a": {
+     "x": -8.965,
+     "z": -11.683
+    },
+    "b": {
+     "x": -5.635,
+     "z": -13.605
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-22",
+   "value": {
+    "a": {
+     "x": -5.635,
+     "z": -13.605
+    },
+    "b": {
+     "x": -1.922,
+     "z": -14.6
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "bay-23",
+   "value": {
+    "a": {
+     "x": -1.922,
+     "z": -14.6
+    },
+    "b": {
+     "x": 1.922,
+     "z": -14.6
+    },
+    "role": "exterior",
+    "wallTypeId": "lantern",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "lantern-15",
+   "value": {
+    "type": "window",
+    "label": "Lantern 15",
+    "wallId": "bay-0",
+    "at": {
+     "x": 3.778,
+     "z": -14.102
+    },
+    "width": 1.5,
+    "height": 3.2,
+    "sill": 1,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "lantern-30",
+   "value": {
+    "type": "window",
+    "label": "Lantern 30",
+    "wallId": "bay-1",
+    "at": {
+     "x": 7.3,
+     "z": -12.644
+    },
+    "width": 1.5,
+    "height": 3.2,
+    "sill": 1,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "lantern-45",
+   "value": {
+    "type": "window",
+    "label": "Lantern 45",
+    "wallId": "bay-2",
+    "at": {
+     "x": 10.324,
+     "z": -10.324
+    },
+    "width": 1.5,
+    "height": 3.2,
+    "sill": 1,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "lantern-60",
+   "value": {
+    "type": "window",
+    "label": "Lantern 60",
+    "wallId": "bay-3",
+    "at": {
+     "x": 12.644,
+     "z": -7.3
+    },
+    "width": 1.5,
+    "height": 3.2,
+    "sill": 1,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "lantern-75",
+   "value": {
+    "type": "window",
+    "label": "Lantern 75",
+    "wallId": "bay-4",
+    "at": {
+     "x": 14.103,
+     "z": -3.778
+    },
+    "width": 1.5,
+    "height": 3.2,
+    "sill": 1,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "gate-90",
+   "value": {
+    "type": "door",
+    "label": "East gate",
+    "wallId": "bay-5",
+    "at": {
+     "x": 14.6,
+     "z": 0
+    },
+    "width": 2.4,
+    "height": 3.6,
+    "doorStyle": "empty",
+    "shapeId": "ogee"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "lantern-105",
+   "value": {
+    "type": "window",
+    "label": "Lantern 105",
+    "wallId": "bay-6",
+    "at": {
+     "x": 14.103,
+     "z": 3.778
+    },
+    "width": 1.5,
+    "height": 3.2,
+    "sill": 1,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "lantern-120",
+   "value": {
+    "type": "window",
+    "label": "Lantern 120",
+    "wallId": "bay-7",
+    "at": {
+     "x": 12.644,
+     "z": 7.3
+    },
+    "width": 1.5,
+    "height": 3.2,
+    "sill": 1,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "lantern-135",
+   "value": {
+    "type": "window",
+    "label": "Lantern 135",
+    "wallId": "bay-8",
+    "at": {
+     "x": 10.324,
+     "z": 10.324
+    },
+    "width": 1.5,
+    "height": 3.2,
+    "sill": 1,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "lantern-150",
+   "value": {
+    "type": "window",
+    "label": "Lantern 150",
+    "wallId": "bay-9",
+    "at": {
+     "x": 7.3,
+     "z": 12.644
+    },
+    "width": 1.5,
+    "height": 3.2,
+    "sill": 1,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "lantern-165",
+   "value": {
+    "type": "window",
+    "label": "Lantern 165",
+    "wallId": "bay-10",
+    "at": {
+     "x": 3.778,
+     "z": 14.103
+    },
+    "width": 1.5,
+    "height": 3.2,
+    "sill": 1,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "gate-180",
+   "value": {
+    "type": "door",
+    "label": "South gate",
+    "wallId": "bay-11",
+    "at": {
+     "x": 0,
+     "z": 14.6
+    },
+    "width": 2.4,
+    "height": 3.6,
+    "doorStyle": "empty",
+    "shapeId": "ogee",
+    "mainEntrance": true
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "lantern-195",
+   "value": {
+    "type": "window",
+    "label": "Lantern 195",
+    "wallId": "bay-12",
+    "at": {
+     "x": -3.778,
+     "z": 14.103
+    },
+    "width": 1.5,
+    "height": 3.2,
+    "sill": 1,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "lantern-210",
+   "value": {
+    "type": "window",
+    "label": "Lantern 210",
+    "wallId": "bay-13",
+    "at": {
+     "x": -7.3,
+     "z": 12.644
+    },
+    "width": 1.5,
+    "height": 3.2,
+    "sill": 1,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "lantern-225",
+   "value": {
+    "type": "window",
+    "label": "Lantern 225",
+    "wallId": "bay-14",
+    "at": {
+     "x": -10.324,
+     "z": 10.324
+    },
+    "width": 1.5,
+    "height": 3.2,
+    "sill": 1,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "lantern-240",
+   "value": {
+    "type": "window",
+    "label": "Lantern 240",
+    "wallId": "bay-15",
+    "at": {
+     "x": -12.644,
+     "z": 7.3
+    },
+    "width": 1.5,
+    "height": 3.2,
+    "sill": 1,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "lantern-255",
+   "value": {
+    "type": "window",
+    "label": "Lantern 255",
+    "wallId": "bay-16",
+    "at": {
+     "x": -14.102,
+     "z": 3.778
+    },
+    "width": 1.5,
+    "height": 3.2,
+    "sill": 1,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "gate-270",
+   "value": {
+    "type": "door",
+    "label": "West gate",
+    "wallId": "bay-17",
+    "at": {
+     "x": -14.6,
+     "z": 0
+    },
+    "width": 2.4,
+    "height": 3.6,
+    "doorStyle": "empty",
+    "shapeId": "ogee"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "lantern-285",
+   "value": {
+    "type": "window",
+    "label": "Lantern 285",
+    "wallId": "bay-18",
+    "at": {
+     "x": -14.102,
+     "z": -3.778
+    },
+    "width": 1.5,
+    "height": 3.2,
+    "sill": 1,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "lantern-300",
+   "value": {
+    "type": "window",
+    "label": "Lantern 300",
+    "wallId": "bay-19",
+    "at": {
+     "x": -12.644,
+     "z": -7.3
+    },
+    "width": 1.5,
+    "height": 3.2,
+    "sill": 1,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "lantern-315",
+   "value": {
+    "type": "window",
+    "label": "Lantern 315",
+    "wallId": "bay-20",
+    "at": {
+     "x": -10.324,
+     "z": -10.324
+    },
+    "width": 1.5,
+    "height": 3.2,
+    "sill": 1,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "lantern-330",
+   "value": {
+    "type": "window",
+    "label": "Lantern 330",
+    "wallId": "bay-21",
+    "at": {
+     "x": -7.3,
+     "z": -12.644
+    },
+    "width": 1.5,
+    "height": 3.2,
+    "sill": 1,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "lantern-345",
+   "value": {
+    "type": "window",
+    "label": "Lantern 345",
+    "wallId": "bay-22",
+    "at": {
+     "x": -3.778,
+     "z": -14.102
+    },
+    "width": 1.5,
+    "height": 3.2,
+    "sill": 1,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "gate-0",
+   "value": {
+    "type": "door",
+    "label": "North gate",
+    "wallId": "bay-23",
+    "at": {
+     "x": 0,
+     "z": -14.6
+    },
+    "width": 2.4,
+    "height": 3.6,
+    "doorStyle": "empty",
+    "shapeId": "ogee"
+   }
+  },
+  {
+   "op": "region.add",
+   "floorId": "h06",
+   "id": "h06-terrace",
+   "value": {
+    "label": "06:00 Garden terrace terrace",
+    "kind": "porch",
+    "effect": "solid",
+    "polygon": [
+     {
+      "x": 1.935,
+      "z": -14.7
+     },
+     {
+      "x": 5.674,
+      "z": -13.698
+     },
+     {
+      "x": 9.026,
+      "z": -11.763
+     },
+     {
+      "x": 11.763,
+      "z": -9.026
+     },
+     {
+      "x": 13.698,
+      "z": -5.674
+     },
+     {
+      "x": 14.7,
+      "z": -1.935
+     },
+     {
+      "x": 14.7,
+      "z": 1.935
+     },
+     {
+      "x": 13.698,
+      "z": 5.674
+     },
+     {
+      "x": 11.763,
+      "z": 9.026
+     },
+     {
+      "x": 9.026,
+      "z": 11.763
+     },
+     {
+      "x": 5.674,
+      "z": 13.698
+     },
+     {
+      "x": 1.935,
+      "z": 14.7
+     },
+     {
+      "x": -1.935,
+      "z": 14.7
+     },
+     {
+      "x": -5.674,
+      "z": 13.698
+     },
+     {
+      "x": -9.026,
+      "z": 11.763
+     },
+     {
+      "x": -11.763,
+      "z": 9.026
+     },
+     {
+      "x": -13.698,
+      "z": 5.674
+     },
+     {
+      "x": -14.7,
+      "z": 1.935
+     },
+     {
+      "x": -14.7,
+      "z": -1.935
+     },
+     {
+      "x": -13.698,
+      "z": -5.674
+     },
+     {
+      "x": -11.763,
+      "z": -9.026
+     },
+     {
+      "x": -9.026,
+      "z": -11.763
+     },
+     {
+      "x": -5.674,
+      "z": -13.698
+     },
+     {
+      "x": -1.935,
+      "z": -14.7
+     }
+    ]
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-0",
+   "value": {
+    "a": {
+     "x": 1.919,
+     "z": -14.58
+    },
+    "b": {
+     "x": 5.628,
+     "z": -13.586
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-1",
+   "value": {
+    "a": {
+     "x": 5.628,
+     "z": -13.586
+    },
+    "b": {
+     "x": 8.952,
+     "z": -11.667
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-2",
+   "value": {
+    "a": {
+     "x": 8.952,
+     "z": -11.667
+    },
+    "b": {
+     "x": 11.667,
+     "z": -8.952
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-3",
+   "value": {
+    "a": {
+     "x": 11.667,
+     "z": -8.952
+    },
+    "b": {
+     "x": 13.586,
+     "z": -5.628
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-4",
+   "value": {
+    "a": {
+     "x": 13.586,
+     "z": -5.628
+    },
+    "b": {
+     "x": 14.58,
+     "z": -1.919
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-5",
+   "value": {
+    "a": {
+     "x": 14.58,
+     "z": -1.919
+    },
+    "b": {
+     "x": 14.58,
+     "z": 1.919
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-6",
+   "value": {
+    "a": {
+     "x": 14.58,
+     "z": 1.919
+    },
+    "b": {
+     "x": 13.586,
+     "z": 5.628
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-7",
+   "value": {
+    "a": {
+     "x": 13.586,
+     "z": 5.628
+    },
+    "b": {
+     "x": 11.667,
+     "z": 8.952
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-8",
+   "value": {
+    "a": {
+     "x": 11.667,
+     "z": 8.952
+    },
+    "b": {
+     "x": 8.952,
+     "z": 11.667
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-9",
+   "value": {
+    "a": {
+     "x": 8.952,
+     "z": 11.667
+    },
+    "b": {
+     "x": 5.628,
+     "z": 13.586
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-10",
+   "value": {
+    "a": {
+     "x": 5.628,
+     "z": 13.586
+    },
+    "b": {
+     "x": 1.919,
+     "z": 14.58
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-11",
+   "value": {
+    "a": {
+     "x": 1.919,
+     "z": 14.58
+    },
+    "b": {
+     "x": -1.919,
+     "z": 14.58
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-12",
+   "value": {
+    "a": {
+     "x": -1.919,
+     "z": 14.58
+    },
+    "b": {
+     "x": -5.628,
+     "z": 13.586
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-13",
+   "value": {
+    "a": {
+     "x": -5.628,
+     "z": 13.586
+    },
+    "b": {
+     "x": -8.952,
+     "z": 11.667
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-14",
+   "value": {
+    "a": {
+     "x": -8.952,
+     "z": 11.667
+    },
+    "b": {
+     "x": -11.667,
+     "z": 8.952
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-15",
+   "value": {
+    "a": {
+     "x": -11.667,
+     "z": 8.952
+    },
+    "b": {
+     "x": -13.586,
+     "z": 5.628
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-16",
+   "value": {
+    "a": {
+     "x": -13.586,
+     "z": 5.628
+    },
+    "b": {
+     "x": -14.58,
+     "z": 1.919
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-17",
+   "value": {
+    "a": {
+     "x": -14.58,
+     "z": 1.919
+    },
+    "b": {
+     "x": -14.58,
+     "z": -1.919
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-18",
+   "value": {
+    "a": {
+     "x": -14.58,
+     "z": -1.919
+    },
+    "b": {
+     "x": -13.586,
+     "z": -5.628
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-19",
+   "value": {
+    "a": {
+     "x": -13.586,
+     "z": -5.628
+    },
+    "b": {
+     "x": -11.667,
+     "z": -8.952
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-20",
+   "value": {
+    "a": {
+     "x": -11.667,
+     "z": -8.952
+    },
+    "b": {
+     "x": -8.952,
+     "z": -11.667
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-21",
+   "value": {
+    "a": {
+     "x": -8.952,
+     "z": -11.667
+    },
+    "b": {
+     "x": -5.628,
+     "z": -13.586
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-22",
+   "value": {
+    "a": {
+     "x": -5.628,
+     "z": -13.586
+    },
+    "b": {
+     "x": -1.919,
+     "z": -14.58
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h06",
+   "id": "h06-edge-23",
+   "value": {
+    "a": {
+     "x": -1.919,
+     "z": -14.58
+    },
+    "b": {
+     "x": 1.919,
+     "z": -14.58
+    },
+    "height": 1.1,
+    "style": "cable",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h06",
+   "id": "h06-corner-0",
+   "value": {
+    "label": "h06-corner-0",
+    "position": {
+     "x": 8.202,
+     "y": 2.6,
+     "z": -8.202
+    },
+    "color": {
+     "r": 1,
+     "g": 0.5,
+     "b": 0.32
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h06",
+   "id": "h06-corner-1",
+   "value": {
+    "label": "h06-corner-1",
+    "position": {
+     "x": 8.202,
+     "y": 2.6,
+     "z": 8.202
+    },
+    "color": {
+     "r": 1,
+     "g": 0.5,
+     "b": 0.32
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h06",
+   "id": "h06-corner-2",
+   "value": {
+    "label": "h06-corner-2",
+    "position": {
+     "x": -8.202,
+     "y": 2.6,
+     "z": 8.202
+    },
+    "color": {
+     "r": 1,
+     "g": 0.5,
+     "b": 0.32
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h06",
+   "id": "h06-corner-3",
+   "value": {
+    "label": "h06-corner-3",
+    "position": {
+     "x": -8.202,
+     "y": 2.6,
+     "z": -8.202
+    },
+    "color": {
+     "r": 1,
+     "g": 0.5,
+     "b": 0.32
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h06",
+   "id": "h06-room-0",
+   "value": {
+    "label": "h06-room-0",
+    "position": {
+     "x": 6.2,
+     "y": 3.4,
+     "z": -3
+    },
+    "color": {
+     "r": 1,
+     "g": 0.5,
+     "b": 0.32
+    },
+    "energy": 2,
+    "range": 8,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h06",
+   "id": "h06-room-1",
+   "value": {
+    "label": "h06-room-1",
+    "position": {
+     "x": -6.2,
+     "y": 3.4,
+     "z": 3
+    },
+    "color": {
+     "r": 1,
+     "g": 0.5,
+     "b": 0.32
+    },
+    "energy": 2,
+    "range": 8,
+    "shadows": false
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h06",
+   "id": "h06-drum-0",
+   "value": {
+    "a": {
+     "x": 1.711,
+     "z": -8.6
+    },
+    "b": {
+     "x": 4.872,
+     "z": -7.291
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h06",
+   "id": "h06-drum-1",
+   "value": {
+    "a": {
+     "x": 4.872,
+     "z": -7.291
+    },
+    "b": {
+     "x": 7.291,
+     "z": -4.872
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h06",
+   "id": "h06-drum-2",
+   "value": {
+    "a": {
+     "x": 7.291,
+     "z": -4.872
+    },
+    "b": {
+     "x": 8.6,
+     "z": -1.711
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h06",
+   "id": "h06-drum-3",
+   "value": {
+    "a": {
+     "x": 8.6,
+     "z": -1.711
+    },
+    "b": {
+     "x": 8.6,
+     "z": 1.711
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h06",
+   "id": "h06-drum-4",
+   "value": {
+    "a": {
+     "x": 8.6,
+     "z": 1.711
+    },
+    "b": {
+     "x": 7.291,
+     "z": 4.872
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h06",
+   "id": "h06-drum-5",
+   "value": {
+    "a": {
+     "x": 7.291,
+     "z": 4.872
+    },
+    "b": {
+     "x": 4.872,
+     "z": 7.291
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h06",
+   "id": "h06-drum-6",
+   "value": {
+    "a": {
+     "x": 4.872,
+     "z": 7.291
+    },
+    "b": {
+     "x": 1.711,
+     "z": 8.6
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h06",
+   "id": "h06-drum-7",
+   "value": {
+    "a": {
+     "x": 1.711,
+     "z": 8.6
+    },
+    "b": {
+     "x": -1.711,
+     "z": 8.6
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h06",
+   "id": "h06-drum-8",
+   "value": {
+    "a": {
+     "x": -1.711,
+     "z": 8.6
+    },
+    "b": {
+     "x": -4.872,
+     "z": 7.291
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h06",
+   "id": "h06-drum-9",
+   "value": {
+    "a": {
+     "x": -4.872,
+     "z": 7.291
+    },
+    "b": {
+     "x": -7.291,
+     "z": 4.872
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h06",
+   "id": "h06-drum-10",
+   "value": {
+    "a": {
+     "x": -7.291,
+     "z": 4.872
+    },
+    "b": {
+     "x": -8.6,
+     "z": 1.711
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h06",
+   "id": "h06-drum-11",
+   "value": {
+    "a": {
+     "x": -8.6,
+     "z": 1.711
+    },
+    "b": {
+     "x": -8.6,
+     "z": -1.711
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h06",
+   "id": "h06-drum-12",
+   "value": {
+    "a": {
+     "x": -8.6,
+     "z": -1.711
+    },
+    "b": {
+     "x": -7.291,
+     "z": -4.872
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h06",
+   "id": "h06-drum-13",
+   "value": {
+    "a": {
+     "x": -7.291,
+     "z": -4.872
+    },
+    "b": {
+     "x": -4.872,
+     "z": -7.291
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h06",
+   "id": "h06-drum-14",
+   "value": {
+    "a": {
+     "x": -4.872,
+     "z": -7.291
+    },
+    "b": {
+     "x": -1.711,
+     "z": -8.6
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h06",
+   "id": "h06-drum-15",
+   "value": {
+    "a": {
+     "x": -1.711,
+     "z": -8.6
+    },
+    "b": {
+     "x": 1.711,
+     "z": -8.6
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h06",
+   "id": "h06-glass-0",
+   "value": {
+    "type": "window",
+    "label": "Glazing 0",
+    "wallId": "h06-drum-0",
+    "at": {
+     "x": 3.292,
+     "z": -7.945
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h06",
+   "id": "h06-door-1",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 1",
+    "wallId": "h06-drum-1",
+    "at": {
+     "x": 6.082,
+     "z": -6.081
+    },
+    "width": 2,
+    "height": 2.5,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h06",
+   "id": "h06-glass-2",
+   "value": {
+    "type": "window",
+    "label": "Glazing 2",
+    "wallId": "h06-drum-2",
+    "at": {
+     "x": 7.946,
+     "z": -3.291
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h06",
+   "id": "h06-glass-3",
+   "value": {
+    "type": "window",
+    "label": "Glazing 3",
+    "wallId": "h06-drum-3",
+    "at": {
+     "x": 8.6,
+     "z": 0
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h06",
+   "id": "h06-glass-4",
+   "value": {
+    "type": "window",
+    "label": "Glazing 4",
+    "wallId": "h06-drum-4",
+    "at": {
+     "x": 7.946,
+     "z": 3.292
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h06",
+   "id": "h06-door-5",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 5",
+    "wallId": "h06-drum-5",
+    "at": {
+     "x": 6.082,
+     "z": 6.082
+    },
+    "width": 2,
+    "height": 2.5,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h06",
+   "id": "h06-glass-6",
+   "value": {
+    "type": "window",
+    "label": "Glazing 6",
+    "wallId": "h06-drum-6",
+    "at": {
+     "x": 3.292,
+     "z": 7.946
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h06",
+   "id": "h06-glass-7",
+   "value": {
+    "type": "window",
+    "label": "Glazing 7",
+    "wallId": "h06-drum-7",
+    "at": {
+     "x": 0,
+     "z": 8.6
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h06",
+   "id": "h06-glass-8",
+   "value": {
+    "type": "window",
+    "label": "Glazing 8",
+    "wallId": "h06-drum-8",
+    "at": {
+     "x": -3.291,
+     "z": 7.946
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h06",
+   "id": "h06-door-9",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 9",
+    "wallId": "h06-drum-9",
+    "at": {
+     "x": -6.081,
+     "z": 6.082
+    },
+    "width": 2,
+    "height": 2.5,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h06",
+   "id": "h06-glass-10",
+   "value": {
+    "type": "window",
+    "label": "Glazing 10",
+    "wallId": "h06-drum-10",
+    "at": {
+     "x": -7.945,
+     "z": 3.292
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h06",
+   "id": "h06-glass-11",
+   "value": {
+    "type": "window",
+    "label": "Glazing 11",
+    "wallId": "h06-drum-11",
+    "at": {
+     "x": -8.6,
+     "z": 0
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h06",
+   "id": "h06-glass-12",
+   "value": {
+    "type": "window",
+    "label": "Glazing 12",
+    "wallId": "h06-drum-12",
+    "at": {
+     "x": -7.945,
+     "z": -3.291
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h06",
+   "id": "h06-door-13",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 13",
+    "wallId": "h06-drum-13",
+    "at": {
+     "x": -6.081,
+     "z": -6.081
+    },
+    "width": 2,
+    "height": 2.5,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h06",
+   "id": "h06-glass-14",
+   "value": {
+    "type": "window",
+    "label": "Glazing 14",
+    "wallId": "h06-drum-14",
+    "at": {
+     "x": -3.291,
+     "z": -7.945
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h06",
+   "id": "h06-glass-15",
+   "value": {
+    "type": "window",
+    "label": "Glazing 15",
+    "wallId": "h06-drum-15",
+    "at": {
+     "x": 0,
+     "z": -8.6
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "region.add",
+   "floorId": "h07",
+   "id": "h07-terrace",
+   "value": {
+    "label": "07:00 Library terrace",
+    "kind": "porch",
+    "effect": "solid",
+    "polygon": [
+     {
+      "x": 16.939,
+      "z": 4.539
+     },
+     {
+      "x": -4.539,
+      "z": 16.939
+     },
+     {
+      "x": -16.939,
+      "z": -4.539
+     },
+     {
+      "x": 4.539,
+      "z": -16.939
+     }
+    ]
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h07",
+   "id": "h07-edge-0",
+   "value": {
+    "a": {
+     "x": 16.775,
+     "z": 4.495
+    },
+    "b": {
+     "x": -4.495,
+     "z": 16.775
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h07",
+   "id": "h07-edge-1",
+   "value": {
+    "a": {
+     "x": -4.495,
+     "z": 16.775
+    },
+    "b": {
+     "x": -16.775,
+     "z": -4.495
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h07",
+   "id": "h07-edge-2",
+   "value": {
+    "a": {
+     "x": -16.775,
+     "z": -4.495
+    },
+    "b": {
+     "x": 4.495,
+     "z": -16.775
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h07",
+   "id": "h07-edge-3",
+   "value": {
+    "a": {
+     "x": 4.495,
+     "z": -16.775
+    },
+    "b": {
+     "x": 16.775,
+     "z": 4.495
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h07",
+   "id": "h07-corner-0",
+   "value": {
+    "label": "h07-corner-0",
+    "position": {
+     "x": 10.432,
+     "y": 2.6,
+     "z": 2.795
+    },
+    "color": {
+     "r": 1,
+     "g": 0.6,
+     "b": 0.36
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h07",
+   "id": "h07-corner-1",
+   "value": {
+    "label": "h07-corner-1",
+    "position": {
+     "x": -2.795,
+     "y": 2.6,
+     "z": 10.432
+    },
+    "color": {
+     "r": 1,
+     "g": 0.6,
+     "b": 0.36
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h07",
+   "id": "h07-corner-2",
+   "value": {
+    "label": "h07-corner-2",
+    "position": {
+     "x": -10.432,
+     "y": 2.6,
+     "z": -2.795
+    },
+    "color": {
+     "r": 1,
+     "g": 0.6,
+     "b": 0.36
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h07",
+   "id": "h07-corner-3",
+   "value": {
+    "label": "h07-corner-3",
+    "position": {
+     "x": 2.795,
+     "y": 2.6,
+     "z": -10.432
+    },
+    "color": {
+     "r": 1,
+     "g": 0.6,
+     "b": 0.36
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h07",
+   "id": "h07-room-0",
+   "value": {
+    "label": "h07-room-0",
+    "position": {
+     "x": 6.2,
+     "y": 3.4,
+     "z": -3
+    },
+    "color": {
+     "r": 1,
+     "g": 0.6,
+     "b": 0.36
+    },
+    "energy": 2,
+    "range": 8,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h07",
+   "id": "h07-room-1",
+   "value": {
+    "label": "h07-room-1",
+    "position": {
+     "x": -6.2,
+     "y": 3.4,
+     "z": 3
+    },
+    "color": {
+     "r": 1,
+     "g": 0.6,
+     "b": 0.36
+    },
+    "energy": 2,
+    "range": 8,
+    "shadows": false
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "h07-drum-0",
+   "value": {
+    "a": {
+     "x": 1.711,
+     "z": -8.6
+    },
+    "b": {
+     "x": 4.872,
+     "z": -7.291
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "h07-drum-1",
+   "value": {
+    "a": {
+     "x": 4.872,
+     "z": -7.291
+    },
+    "b": {
+     "x": 7.291,
+     "z": -4.872
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "h07-drum-2",
+   "value": {
+    "a": {
+     "x": 7.291,
+     "z": -4.872
+    },
+    "b": {
+     "x": 8.6,
+     "z": -1.711
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "h07-drum-3",
+   "value": {
+    "a": {
+     "x": 8.6,
+     "z": -1.711
+    },
+    "b": {
+     "x": 8.6,
+     "z": 1.711
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "h07-drum-4",
+   "value": {
+    "a": {
+     "x": 8.6,
+     "z": 1.711
+    },
+    "b": {
+     "x": 7.291,
+     "z": 4.872
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "h07-drum-5",
+   "value": {
+    "a": {
+     "x": 7.291,
+     "z": 4.872
+    },
+    "b": {
+     "x": 4.872,
+     "z": 7.291
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "h07-drum-6",
+   "value": {
+    "a": {
+     "x": 4.872,
+     "z": 7.291
+    },
+    "b": {
+     "x": 1.711,
+     "z": 8.6
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "h07-drum-7",
+   "value": {
+    "a": {
+     "x": 1.711,
+     "z": 8.6
+    },
+    "b": {
+     "x": -1.711,
+     "z": 8.6
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "h07-drum-8",
+   "value": {
+    "a": {
+     "x": -1.711,
+     "z": 8.6
+    },
+    "b": {
+     "x": -4.872,
+     "z": 7.291
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "h07-drum-9",
+   "value": {
+    "a": {
+     "x": -4.872,
+     "z": 7.291
+    },
+    "b": {
+     "x": -7.291,
+     "z": 4.872
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "h07-drum-10",
+   "value": {
+    "a": {
+     "x": -7.291,
+     "z": 4.872
+    },
+    "b": {
+     "x": -8.6,
+     "z": 1.711
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "h07-drum-11",
+   "value": {
+    "a": {
+     "x": -8.6,
+     "z": 1.711
+    },
+    "b": {
+     "x": -8.6,
+     "z": -1.711
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "h07-drum-12",
+   "value": {
+    "a": {
+     "x": -8.6,
+     "z": -1.711
+    },
+    "b": {
+     "x": -7.291,
+     "z": -4.872
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "h07-drum-13",
+   "value": {
+    "a": {
+     "x": -7.291,
+     "z": -4.872
+    },
+    "b": {
+     "x": -4.872,
+     "z": -7.291
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "h07-drum-14",
+   "value": {
+    "a": {
+     "x": -4.872,
+     "z": -7.291
+    },
+    "b": {
+     "x": -1.711,
+     "z": -8.6
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "h07-drum-15",
+   "value": {
+    "a": {
+     "x": -1.711,
+     "z": -8.6
+    },
+    "b": {
+     "x": 1.711,
+     "z": -8.6
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h07",
+   "id": "h07-door-0",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 0",
+    "wallId": "h07-drum-0",
+    "at": {
+     "x": 3.292,
+     "z": -7.945
+    },
+    "width": 2,
+    "height": 2.5,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h07",
+   "id": "h07-glass-1",
+   "value": {
+    "type": "window",
+    "label": "Glazing 1",
+    "wallId": "h07-drum-1",
+    "at": {
+     "x": 6.082,
+     "z": -6.081
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h07",
+   "id": "h07-glass-2",
+   "value": {
+    "type": "window",
+    "label": "Glazing 2",
+    "wallId": "h07-drum-2",
+    "at": {
+     "x": 7.946,
+     "z": -3.291
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h07",
+   "id": "h07-glass-3",
+   "value": {
+    "type": "window",
+    "label": "Glazing 3",
+    "wallId": "h07-drum-3",
+    "at": {
+     "x": 8.6,
+     "z": 0
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h07",
+   "id": "h07-door-4",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 4",
+    "wallId": "h07-drum-4",
+    "at": {
+     "x": 7.946,
+     "z": 3.292
+    },
+    "width": 2,
+    "height": 2.5,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h07",
+   "id": "h07-glass-5",
+   "value": {
+    "type": "window",
+    "label": "Glazing 5",
+    "wallId": "h07-drum-5",
+    "at": {
+     "x": 6.082,
+     "z": 6.082
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h07",
+   "id": "h07-glass-6",
+   "value": {
+    "type": "window",
+    "label": "Glazing 6",
+    "wallId": "h07-drum-6",
+    "at": {
+     "x": 3.292,
+     "z": 7.946
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h07",
+   "id": "h07-glass-7",
+   "value": {
+    "type": "window",
+    "label": "Glazing 7",
+    "wallId": "h07-drum-7",
+    "at": {
+     "x": 0,
+     "z": 8.6
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h07",
+   "id": "h07-door-8",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 8",
+    "wallId": "h07-drum-8",
+    "at": {
+     "x": -3.291,
+     "z": 7.946
+    },
+    "width": 2,
+    "height": 2.5,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h07",
+   "id": "h07-glass-9",
+   "value": {
+    "type": "window",
+    "label": "Glazing 9",
+    "wallId": "h07-drum-9",
+    "at": {
+     "x": -6.081,
+     "z": 6.082
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h07",
+   "id": "h07-glass-10",
+   "value": {
+    "type": "window",
+    "label": "Glazing 10",
+    "wallId": "h07-drum-10",
+    "at": {
+     "x": -7.945,
+     "z": 3.292
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h07",
+   "id": "h07-glass-11",
+   "value": {
+    "type": "window",
+    "label": "Glazing 11",
+    "wallId": "h07-drum-11",
+    "at": {
+     "x": -8.6,
+     "z": 0
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h07",
+   "id": "h07-door-12",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 12",
+    "wallId": "h07-drum-12",
+    "at": {
+     "x": -7.945,
+     "z": -3.291
+    },
+    "width": 2,
+    "height": 2.5,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h07",
+   "id": "h07-glass-13",
+   "value": {
+    "type": "window",
+    "label": "Glazing 13",
+    "wallId": "h07-drum-13",
+    "at": {
+     "x": -6.081,
+     "z": -6.081
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h07",
+   "id": "h07-glass-14",
+   "value": {
+    "type": "window",
+    "label": "Glazing 14",
+    "wallId": "h07-drum-14",
+    "at": {
+     "x": -3.291,
+     "z": -7.945
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h07",
+   "id": "h07-glass-15",
+   "value": {
+    "type": "window",
+    "label": "Glazing 15",
+    "wallId": "h07-drum-15",
+    "at": {
+     "x": 0,
+     "z": -8.6
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "four_pane"
+   }
+  },
+  {
+   "op": "region.add",
+   "floorId": "h08",
+   "id": "h08-terrace",
+   "value": {
+    "label": "08:00 Workshops terrace",
+    "kind": "porch",
+    "effect": "solid",
+    "polygon": [
+     {
+      "x": 14.697,
+      "z": 8.485
+     },
+     {
+      "x": -8.485,
+      "z": 14.697
+     },
+     {
+      "x": -14.697,
+      "z": -8.485
+     },
+     {
+      "x": 8.485,
+      "z": -14.697
+     }
+    ]
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h08",
+   "id": "h08-edge-0",
+   "value": {
+    "a": {
+     "x": 14.55,
+     "z": 8.4
+    },
+    "b": {
+     "x": -8.4,
+     "z": 14.55
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h08",
+   "id": "h08-edge-1",
+   "value": {
+    "a": {
+     "x": -8.4,
+     "z": 14.55
+    },
+    "b": {
+     "x": -14.55,
+     "z": -8.4
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h08",
+   "id": "h08-edge-2",
+   "value": {
+    "a": {
+     "x": -14.55,
+     "z": -8.4
+    },
+    "b": {
+     "x": 8.4,
+     "z": -14.55
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h08",
+   "id": "h08-edge-3",
+   "value": {
+    "a": {
+     "x": 8.4,
+     "z": -14.55
+    },
+    "b": {
+     "x": 14.55,
+     "z": 8.4
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h08",
+   "id": "h08-corner-0",
+   "value": {
+    "label": "h08-corner-0",
+    "position": {
+     "x": 9.353,
+     "y": 2.6,
+     "z": 5.4
+    },
+    "color": {
+     "r": 1,
+     "g": 0.7,
+     "b": 0.45
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h08",
+   "id": "h08-corner-1",
+   "value": {
+    "label": "h08-corner-1",
+    "position": {
+     "x": -5.4,
+     "y": 2.6,
+     "z": 9.353
+    },
+    "color": {
+     "r": 1,
+     "g": 0.7,
+     "b": 0.45
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h08",
+   "id": "h08-corner-2",
+   "value": {
+    "label": "h08-corner-2",
+    "position": {
+     "x": -9.353,
+     "y": 2.6,
+     "z": -5.4
+    },
+    "color": {
+     "r": 1,
+     "g": 0.7,
+     "b": 0.45
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h08",
+   "id": "h08-corner-3",
+   "value": {
+    "label": "h08-corner-3",
+    "position": {
+     "x": 5.4,
+     "y": 2.6,
+     "z": -9.353
+    },
+    "color": {
+     "r": 1,
+     "g": 0.7,
+     "b": 0.45
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h08",
+   "id": "h08-room-0",
+   "value": {
+    "label": "h08-room-0",
+    "position": {
+     "x": 6.2,
+     "y": 3.4,
+     "z": -3
+    },
+    "color": {
+     "r": 1,
+     "g": 0.7,
+     "b": 0.45
+    },
+    "energy": 2,
+    "range": 8,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h08",
+   "id": "h08-room-1",
+   "value": {
+    "label": "h08-room-1",
+    "position": {
+     "x": -6.2,
+     "y": 3.4,
+     "z": 3
+    },
+    "color": {
+     "r": 1,
+     "g": 0.7,
+     "b": 0.45
+    },
+    "energy": 2,
+    "range": 8,
+    "shadows": false
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "h08-drum-0",
+   "value": {
+    "a": {
+     "x": 1.711,
+     "z": -8.6
+    },
+    "b": {
+     "x": 4.872,
+     "z": -7.291
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "h08-drum-1",
+   "value": {
+    "a": {
+     "x": 4.872,
+     "z": -7.291
+    },
+    "b": {
+     "x": 7.291,
+     "z": -4.872
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "h08-drum-2",
+   "value": {
+    "a": {
+     "x": 7.291,
+     "z": -4.872
+    },
+    "b": {
+     "x": 8.6,
+     "z": -1.711
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "h08-drum-3",
+   "value": {
+    "a": {
+     "x": 8.6,
+     "z": -1.711
+    },
+    "b": {
+     "x": 8.6,
+     "z": 1.711
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "h08-drum-4",
+   "value": {
+    "a": {
+     "x": 8.6,
+     "z": 1.711
+    },
+    "b": {
+     "x": 7.291,
+     "z": 4.872
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "h08-drum-5",
+   "value": {
+    "a": {
+     "x": 7.291,
+     "z": 4.872
+    },
+    "b": {
+     "x": 4.872,
+     "z": 7.291
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "h08-drum-6",
+   "value": {
+    "a": {
+     "x": 4.872,
+     "z": 7.291
+    },
+    "b": {
+     "x": 1.711,
+     "z": 8.6
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "h08-drum-7",
+   "value": {
+    "a": {
+     "x": 1.711,
+     "z": 8.6
+    },
+    "b": {
+     "x": -1.711,
+     "z": 8.6
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "h08-drum-8",
+   "value": {
+    "a": {
+     "x": -1.711,
+     "z": 8.6
+    },
+    "b": {
+     "x": -4.872,
+     "z": 7.291
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "h08-drum-9",
+   "value": {
+    "a": {
+     "x": -4.872,
+     "z": 7.291
+    },
+    "b": {
+     "x": -7.291,
+     "z": 4.872
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "h08-drum-10",
+   "value": {
+    "a": {
+     "x": -7.291,
+     "z": 4.872
+    },
+    "b": {
+     "x": -8.6,
+     "z": 1.711
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "h08-drum-11",
+   "value": {
+    "a": {
+     "x": -8.6,
+     "z": 1.711
+    },
+    "b": {
+     "x": -8.6,
+     "z": -1.711
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "h08-drum-12",
+   "value": {
+    "a": {
+     "x": -8.6,
+     "z": -1.711
+    },
+    "b": {
+     "x": -7.291,
+     "z": -4.872
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "h08-drum-13",
+   "value": {
+    "a": {
+     "x": -7.291,
+     "z": -4.872
+    },
+    "b": {
+     "x": -4.872,
+     "z": -7.291
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "h08-drum-14",
+   "value": {
+    "a": {
+     "x": -4.872,
+     "z": -7.291
+    },
+    "b": {
+     "x": -1.711,
+     "z": -8.6
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "h08-drum-15",
+   "value": {
+    "a": {
+     "x": -1.711,
+     "z": -8.6
+    },
+    "b": {
+     "x": 1.711,
+     "z": -8.6
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h08",
+   "id": "h08-door-0",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 0",
+    "wallId": "h08-drum-0",
+    "at": {
+     "x": 3.292,
+     "z": -7.945
+    },
+    "width": 2,
+    "height": 2.5,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h08",
+   "id": "h08-glass-1",
+   "value": {
+    "type": "window",
+    "label": "Glazing 1",
+    "wallId": "h08-drum-1",
+    "at": {
+     "x": 6.082,
+     "z": -6.081
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h08",
+   "id": "h08-glass-2",
+   "value": {
+    "type": "window",
+    "label": "Glazing 2",
+    "wallId": "h08-drum-2",
+    "at": {
+     "x": 7.946,
+     "z": -3.291
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h08",
+   "id": "h08-glass-3",
+   "value": {
+    "type": "window",
+    "label": "Glazing 3",
+    "wallId": "h08-drum-3",
+    "at": {
+     "x": 8.6,
+     "z": 0
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h08",
+   "id": "h08-door-4",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 4",
+    "wallId": "h08-drum-4",
+    "at": {
+     "x": 7.946,
+     "z": 3.292
+    },
+    "width": 2,
+    "height": 2.5,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h08",
+   "id": "h08-glass-5",
+   "value": {
+    "type": "window",
+    "label": "Glazing 5",
+    "wallId": "h08-drum-5",
+    "at": {
+     "x": 6.082,
+     "z": 6.082
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h08",
+   "id": "h08-glass-6",
+   "value": {
+    "type": "window",
+    "label": "Glazing 6",
+    "wallId": "h08-drum-6",
+    "at": {
+     "x": 3.292,
+     "z": 7.946
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h08",
+   "id": "h08-glass-7",
+   "value": {
+    "type": "window",
+    "label": "Glazing 7",
+    "wallId": "h08-drum-7",
+    "at": {
+     "x": 0,
+     "z": 8.6
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h08",
+   "id": "h08-door-8",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 8",
+    "wallId": "h08-drum-8",
+    "at": {
+     "x": -3.291,
+     "z": 7.946
+    },
+    "width": 2,
+    "height": 2.5,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h08",
+   "id": "h08-glass-9",
+   "value": {
+    "type": "window",
+    "label": "Glazing 9",
+    "wallId": "h08-drum-9",
+    "at": {
+     "x": -6.081,
+     "z": 6.082
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h08",
+   "id": "h08-glass-10",
+   "value": {
+    "type": "window",
+    "label": "Glazing 10",
+    "wallId": "h08-drum-10",
+    "at": {
+     "x": -7.945,
+     "z": 3.292
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h08",
+   "id": "h08-glass-11",
+   "value": {
+    "type": "window",
+    "label": "Glazing 11",
+    "wallId": "h08-drum-11",
+    "at": {
+     "x": -8.6,
+     "z": 0
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h08",
+   "id": "h08-door-12",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 12",
+    "wallId": "h08-drum-12",
+    "at": {
+     "x": -7.945,
+     "z": -3.291
+    },
+    "width": 2,
+    "height": 2.5,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h08",
+   "id": "h08-glass-13",
+   "value": {
+    "type": "window",
+    "label": "Glazing 13",
+    "wallId": "h08-drum-13",
+    "at": {
+     "x": -6.081,
+     "z": -6.081
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h08",
+   "id": "h08-glass-14",
+   "value": {
+    "type": "window",
+    "label": "Glazing 14",
+    "wallId": "h08-drum-14",
+    "at": {
+     "x": -3.291,
+     "z": -7.945
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h08",
+   "id": "h08-glass-15",
+   "value": {
+    "type": "window",
+    "label": "Glazing 15",
+    "wallId": "h08-drum-15",
+    "at": {
+     "x": 0,
+     "z": -8.6
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "region.add",
+   "floorId": "h09",
+   "id": "h09-terrace",
+   "value": {
+    "label": "09:00 Gallery terrace",
+    "kind": "porch",
+    "effect": "solid",
+    "polygon": [
+     {
+      "x": 11.6,
+      "z": 11.6
+     },
+     {
+      "x": -11.6,
+      "z": 11.6
+     },
+     {
+      "x": -11.6,
+      "z": -11.6
+     },
+     {
+      "x": 11.6,
+      "z": -11.6
+     }
+    ]
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h09",
+   "id": "h09-edge-0",
+   "value": {
+    "a": {
+     "x": 11.48,
+     "z": 11.48
+    },
+    "b": {
+     "x": -11.48,
+     "z": 11.48
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h09",
+   "id": "h09-edge-1",
+   "value": {
+    "a": {
+     "x": -11.48,
+     "z": 11.48
+    },
+    "b": {
+     "x": -11.48,
+     "z": -11.48
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h09",
+   "id": "h09-edge-2",
+   "value": {
+    "a": {
+     "x": -11.48,
+     "z": -11.48
+    },
+    "b": {
+     "x": 11.48,
+     "z": -11.48
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h09",
+   "id": "h09-edge-3",
+   "value": {
+    "a": {
+     "x": 11.48,
+     "z": -11.48
+    },
+    "b": {
+     "x": 11.48,
+     "z": 11.48
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h09",
+   "id": "h09-corner-0",
+   "value": {
+    "label": "h09-corner-0",
+    "position": {
+     "x": 7.637,
+     "y": 2.6,
+     "z": 7.637
+    },
+    "color": {
+     "r": 1,
+     "g": 0.8,
+     "b": 0.58
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h09",
+   "id": "h09-corner-1",
+   "value": {
+    "label": "h09-corner-1",
+    "position": {
+     "x": -7.637,
+     "y": 2.6,
+     "z": 7.637
+    },
+    "color": {
+     "r": 1,
+     "g": 0.8,
+     "b": 0.58
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h09",
+   "id": "h09-corner-2",
+   "value": {
+    "label": "h09-corner-2",
+    "position": {
+     "x": -7.637,
+     "y": 2.6,
+     "z": -7.637
+    },
+    "color": {
+     "r": 1,
+     "g": 0.8,
+     "b": 0.58
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h09",
+   "id": "h09-corner-3",
+   "value": {
+    "label": "h09-corner-3",
+    "position": {
+     "x": 7.637,
+     "y": 2.6,
+     "z": -7.637
+    },
+    "color": {
+     "r": 1,
+     "g": 0.8,
+     "b": 0.58
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h09",
+   "id": "h09-room-0",
+   "value": {
+    "label": "h09-room-0",
+    "position": {
+     "x": 6.2,
+     "y": 3.4,
+     "z": -3
+    },
+    "color": {
+     "r": 1,
+     "g": 0.8,
+     "b": 0.58
+    },
+    "energy": 2,
+    "range": 8,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h09",
+   "id": "h09-room-1",
+   "value": {
+    "label": "h09-room-1",
+    "position": {
+     "x": -6.2,
+     "y": 3.4,
+     "z": 3
+    },
+    "color": {
+     "r": 1,
+     "g": 0.8,
+     "b": 0.58
+    },
+    "energy": 2,
+    "range": 8,
+    "shadows": false
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h09",
+   "id": "h09-drum-0",
+   "value": {
+    "a": {
+     "x": 1.711,
+     "z": -8.6
+    },
+    "b": {
+     "x": 4.872,
+     "z": -7.291
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h09",
+   "id": "h09-drum-1",
+   "value": {
+    "a": {
+     "x": 4.872,
+     "z": -7.291
+    },
+    "b": {
+     "x": 7.291,
+     "z": -4.872
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h09",
+   "id": "h09-drum-2",
+   "value": {
+    "a": {
+     "x": 7.291,
+     "z": -4.872
+    },
+    "b": {
+     "x": 8.6,
+     "z": -1.711
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h09",
+   "id": "h09-drum-3",
+   "value": {
+    "a": {
+     "x": 8.6,
+     "z": -1.711
+    },
+    "b": {
+     "x": 8.6,
+     "z": 1.711
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h09",
+   "id": "h09-drum-4",
+   "value": {
+    "a": {
+     "x": 8.6,
+     "z": 1.711
+    },
+    "b": {
+     "x": 7.291,
+     "z": 4.872
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h09",
+   "id": "h09-drum-5",
+   "value": {
+    "a": {
+     "x": 7.291,
+     "z": 4.872
+    },
+    "b": {
+     "x": 4.872,
+     "z": 7.291
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h09",
+   "id": "h09-drum-6",
+   "value": {
+    "a": {
+     "x": 4.872,
+     "z": 7.291
+    },
+    "b": {
+     "x": 1.711,
+     "z": 8.6
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h09",
+   "id": "h09-drum-7",
+   "value": {
+    "a": {
+     "x": 1.711,
+     "z": 8.6
+    },
+    "b": {
+     "x": -1.711,
+     "z": 8.6
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h09",
+   "id": "h09-drum-8",
+   "value": {
+    "a": {
+     "x": -1.711,
+     "z": 8.6
+    },
+    "b": {
+     "x": -4.872,
+     "z": 7.291
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h09",
+   "id": "h09-drum-9",
+   "value": {
+    "a": {
+     "x": -4.872,
+     "z": 7.291
+    },
+    "b": {
+     "x": -7.291,
+     "z": 4.872
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h09",
+   "id": "h09-drum-10",
+   "value": {
+    "a": {
+     "x": -7.291,
+     "z": 4.872
+    },
+    "b": {
+     "x": -8.6,
+     "z": 1.711
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h09",
+   "id": "h09-drum-11",
+   "value": {
+    "a": {
+     "x": -8.6,
+     "z": 1.711
+    },
+    "b": {
+     "x": -8.6,
+     "z": -1.711
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h09",
+   "id": "h09-drum-12",
+   "value": {
+    "a": {
+     "x": -8.6,
+     "z": -1.711
+    },
+    "b": {
+     "x": -7.291,
+     "z": -4.872
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h09",
+   "id": "h09-drum-13",
+   "value": {
+    "a": {
+     "x": -7.291,
+     "z": -4.872
+    },
+    "b": {
+     "x": -4.872,
+     "z": -7.291
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h09",
+   "id": "h09-drum-14",
+   "value": {
+    "a": {
+     "x": -4.872,
+     "z": -7.291
+    },
+    "b": {
+     "x": -1.711,
+     "z": -8.6
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h09",
+   "id": "h09-drum-15",
+   "value": {
+    "a": {
+     "x": -1.711,
+     "z": -8.6
+    },
+    "b": {
+     "x": 1.711,
+     "z": -8.6
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h09",
+   "id": "h09-glass-0",
+   "value": {
+    "type": "window",
+    "label": "Glazing 0",
+    "wallId": "h09-drum-0",
+    "at": {
+     "x": 3.292,
+     "z": -7.945
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h09",
+   "id": "h09-door-1",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 1",
+    "wallId": "h09-drum-1",
+    "at": {
+     "x": 6.082,
+     "z": -6.081
+    },
+    "width": 2,
+    "height": 2.5,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h09",
+   "id": "h09-glass-2",
+   "value": {
+    "type": "window",
+    "label": "Glazing 2",
+    "wallId": "h09-drum-2",
+    "at": {
+     "x": 7.946,
+     "z": -3.291
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h09",
+   "id": "h09-analemma-3",
+   "value": {
+    "type": "window",
+    "label": "Analemma 3",
+    "wallId": "h09-drum-3",
+    "at": {
+     "x": 8.6,
+     "z": 0
+    },
+    "width": 1.7,
+    "height": 3.5,
+    "sill": 0.35,
+    "windowStyle": "plain",
+    "shapeId": "analemma"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h09",
+   "id": "h09-glass-4",
+   "value": {
+    "type": "window",
+    "label": "Glazing 4",
+    "wallId": "h09-drum-4",
+    "at": {
+     "x": 7.946,
+     "z": 3.292
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h09",
+   "id": "h09-door-5",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 5",
+    "wallId": "h09-drum-5",
+    "at": {
+     "x": 6.082,
+     "z": 6.082
+    },
+    "width": 2,
+    "height": 2.5,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h09",
+   "id": "h09-glass-6",
+   "value": {
+    "type": "window",
+    "label": "Glazing 6",
+    "wallId": "h09-drum-6",
+    "at": {
+     "x": 3.292,
+     "z": 7.946
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h09",
+   "id": "h09-analemma-7",
+   "value": {
+    "type": "window",
+    "label": "Analemma 7",
+    "wallId": "h09-drum-7",
+    "at": {
+     "x": 0,
+     "z": 8.6
+    },
+    "width": 1.7,
+    "height": 3.5,
+    "sill": 0.35,
+    "windowStyle": "plain",
+    "shapeId": "analemma"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h09",
+   "id": "h09-glass-8",
+   "value": {
+    "type": "window",
+    "label": "Glazing 8",
+    "wallId": "h09-drum-8",
+    "at": {
+     "x": -3.291,
+     "z": 7.946
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h09",
+   "id": "h09-door-9",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 9",
+    "wallId": "h09-drum-9",
+    "at": {
+     "x": -6.081,
+     "z": 6.082
+    },
+    "width": 2,
+    "height": 2.5,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h09",
+   "id": "h09-glass-10",
+   "value": {
+    "type": "window",
+    "label": "Glazing 10",
+    "wallId": "h09-drum-10",
+    "at": {
+     "x": -7.945,
+     "z": 3.292
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h09",
+   "id": "h09-analemma-11",
+   "value": {
+    "type": "window",
+    "label": "Analemma 11",
+    "wallId": "h09-drum-11",
+    "at": {
+     "x": -8.6,
+     "z": 0
+    },
+    "width": 1.7,
+    "height": 3.5,
+    "sill": 0.35,
+    "windowStyle": "plain",
+    "shapeId": "analemma"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h09",
+   "id": "h09-glass-12",
+   "value": {
+    "type": "window",
+    "label": "Glazing 12",
+    "wallId": "h09-drum-12",
+    "at": {
+     "x": -7.945,
+     "z": -3.291
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h09",
+   "id": "h09-door-13",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 13",
+    "wallId": "h09-drum-13",
+    "at": {
+     "x": -6.081,
+     "z": -6.081
+    },
+    "width": 2,
+    "height": 2.5,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h09",
+   "id": "h09-glass-14",
+   "value": {
+    "type": "window",
+    "label": "Glazing 14",
+    "wallId": "h09-drum-14",
+    "at": {
+     "x": -3.291,
+     "z": -7.945
+    },
+    "width": 2.7,
+    "height": 3.4,
+    "sill": 0.35,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h09",
+   "id": "h09-analemma-15",
+   "value": {
+    "type": "window",
+    "label": "Analemma 15",
+    "wallId": "h09-drum-15",
+    "at": {
+     "x": 0,
+     "z": -8.6
+    },
+    "width": 1.7,
+    "height": 3.5,
+    "sill": 0.35,
+    "windowStyle": "plain",
+    "shapeId": "analemma"
+   }
+  },
+  {
+   "op": "region.add",
+   "floorId": "h10",
+   "id": "h10-terrace",
+   "value": {
+    "label": "10:00 Sky garden terrace",
+    "kind": "porch",
+    "effect": "solid",
+    "polygon": [
+     {
+      "x": 7.92,
+      "z": 13.717
+     },
+     {
+      "x": -13.717,
+      "z": 7.92
+     },
+     {
+      "x": -7.92,
+      "z": -13.717
+     },
+     {
+      "x": 13.717,
+      "z": -7.92
+     }
+    ]
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h10",
+   "id": "h10-edge-0",
+   "value": {
+    "a": {
+     "x": 7.835,
+     "z": 13.57
+    },
+    "b": {
+     "x": -13.57,
+     "z": 7.835
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h10",
+   "id": "h10-edge-1",
+   "value": {
+    "a": {
+     "x": -13.57,
+     "z": 7.835
+    },
+    "b": {
+     "x": -7.835,
+     "z": -13.57
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h10",
+   "id": "h10-edge-2",
+   "value": {
+    "a": {
+     "x": -7.835,
+     "z": -13.57
+    },
+    "b": {
+     "x": 13.57,
+     "z": -7.835
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h10",
+   "id": "h10-edge-3",
+   "value": {
+    "a": {
+     "x": 13.57,
+     "z": -7.835
+    },
+    "b": {
+     "x": 7.835,
+     "z": 13.57
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h10",
+   "id": "h10-corner-0",
+   "value": {
+    "label": "h10-corner-0",
+    "position": {
+     "x": 5.4,
+     "y": 2.6,
+     "z": 9.353
+    },
+    "color": {
+     "r": 1,
+     "g": 0.88,
+     "b": 0.72
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h10",
+   "id": "h10-corner-1",
+   "value": {
+    "label": "h10-corner-1",
+    "position": {
+     "x": -9.353,
+     "y": 2.6,
+     "z": 5.4
+    },
+    "color": {
+     "r": 1,
+     "g": 0.88,
+     "b": 0.72
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h10",
+   "id": "h10-corner-2",
+   "value": {
+    "label": "h10-corner-2",
+    "position": {
+     "x": -5.4,
+     "y": 2.6,
+     "z": -9.353
+    },
+    "color": {
+     "r": 1,
+     "g": 0.88,
+     "b": 0.72
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h10",
+   "id": "h10-corner-3",
+   "value": {
+    "label": "h10-corner-3",
+    "position": {
+     "x": 9.353,
+     "y": 2.6,
+     "z": -5.4
+    },
+    "color": {
+     "r": 1,
+     "g": 0.88,
+     "b": 0.72
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h10",
+   "id": "h10-room-0",
+   "value": {
+    "label": "h10-room-0",
+    "position": {
+     "x": 6.2,
+     "y": 3.4,
+     "z": -3
+    },
+    "color": {
+     "r": 1,
+     "g": 0.88,
+     "b": 0.72
+    },
+    "energy": 2,
+    "range": 8,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h10",
+   "id": "h10-room-1",
+   "value": {
+    "label": "h10-room-1",
+    "position": {
+     "x": -6.2,
+     "y": 3.4,
+     "z": 3
+    },
+    "color": {
+     "r": 1,
+     "g": 0.88,
+     "b": 0.72
+    },
+    "energy": 2,
+    "range": 8,
+    "shadows": false
+   }
+  },
+  {
+   "op": "region.add",
+   "floorId": "h11",
+   "id": "h11-terrace",
+   "value": {
+    "label": "11:00 Astronomer terrace",
+    "kind": "porch",
+    "effect": "solid",
+    "polygon": [
+     {
+      "x": 3.953,
+      "z": 14.753
+     },
+     {
+      "x": -14.753,
+      "z": 3.953
+     },
+     {
+      "x": -3.953,
+      "z": -14.753
+     },
+     {
+      "x": 14.753,
+      "z": -3.953
+     }
+    ]
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h11",
+   "id": "h11-edge-0",
+   "value": {
+    "a": {
+     "x": 3.909,
+     "z": 14.589
+    },
+    "b": {
+     "x": -14.589,
+     "z": 3.909
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h11",
+   "id": "h11-edge-1",
+   "value": {
+    "a": {
+     "x": -14.589,
+     "z": 3.909
+    },
+    "b": {
+     "x": -3.909,
+     "z": -14.589
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h11",
+   "id": "h11-edge-2",
+   "value": {
+    "a": {
+     "x": -3.909,
+     "z": -14.589
+    },
+    "b": {
+     "x": 14.589,
+     "z": -3.909
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h11",
+   "id": "h11-edge-3",
+   "value": {
+    "a": {
+     "x": 14.589,
+     "z": -3.909
+    },
+    "b": {
+     "x": 3.909,
+     "z": 14.589
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h11",
+   "id": "h11-corner-0",
+   "value": {
+    "label": "h11-corner-0",
+    "position": {
+     "x": 2.795,
+     "y": 2.6,
+     "z": 10.432
+    },
+    "color": {
+     "r": 1,
+     "g": 0.94,
+     "b": 0.85
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h11",
+   "id": "h11-corner-1",
+   "value": {
+    "label": "h11-corner-1",
+    "position": {
+     "x": -10.432,
+     "y": 2.6,
+     "z": 2.795
+    },
+    "color": {
+     "r": 1,
+     "g": 0.94,
+     "b": 0.85
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h11",
+   "id": "h11-corner-2",
+   "value": {
+    "label": "h11-corner-2",
+    "position": {
+     "x": -2.795,
+     "y": 2.6,
+     "z": -10.432
+    },
+    "color": {
+     "r": 1,
+     "g": 0.94,
+     "b": 0.85
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h11",
+   "id": "h11-corner-3",
+   "value": {
+    "label": "h11-corner-3",
+    "position": {
+     "x": 10.432,
+     "y": 2.6,
+     "z": -2.795
+    },
+    "color": {
+     "r": 1,
+     "g": 0.94,
+     "b": 0.85
+    },
+    "energy": 1.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h11",
+   "id": "h11-room-0",
+   "value": {
+    "label": "h11-room-0",
+    "position": {
+     "x": 6.2,
+     "y": 3.4,
+     "z": -3
+    },
+    "color": {
+     "r": 1,
+     "g": 0.94,
+     "b": 0.85
+    },
+    "energy": 2,
+    "range": 8,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h11",
+   "id": "h11-room-1",
+   "value": {
+    "label": "h11-room-1",
+    "position": {
+     "x": -6.2,
+     "y": 3.4,
+     "z": 3
+    },
+    "color": {
+     "r": 1,
+     "g": 0.94,
+     "b": 0.85
+    },
+    "energy": 2,
+    "range": 8,
+    "shadows": false
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h11",
+   "id": "h11-drum-0",
+   "value": {
+    "a": {
+     "x": 1.711,
+     "z": -8.6
+    },
+    "b": {
+     "x": 4.872,
+     "z": -7.291
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h11",
+   "id": "h11-drum-1",
+   "value": {
+    "a": {
+     "x": 4.872,
+     "z": -7.291
+    },
+    "b": {
+     "x": 7.291,
+     "z": -4.872
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h11",
+   "id": "h11-drum-2",
+   "value": {
+    "a": {
+     "x": 7.291,
+     "z": -4.872
+    },
+    "b": {
+     "x": 8.6,
+     "z": -1.711
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h11",
+   "id": "h11-drum-3",
+   "value": {
+    "a": {
+     "x": 8.6,
+     "z": -1.711
+    },
+    "b": {
+     "x": 8.6,
+     "z": 1.711
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h11",
+   "id": "h11-drum-4",
+   "value": {
+    "a": {
+     "x": 8.6,
+     "z": 1.711
+    },
+    "b": {
+     "x": 7.291,
+     "z": 4.872
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h11",
+   "id": "h11-drum-5",
+   "value": {
+    "a": {
+     "x": 7.291,
+     "z": 4.872
+    },
+    "b": {
+     "x": 4.872,
+     "z": 7.291
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h11",
+   "id": "h11-drum-6",
+   "value": {
+    "a": {
+     "x": 4.872,
+     "z": 7.291
+    },
+    "b": {
+     "x": 1.711,
+     "z": 8.6
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h11",
+   "id": "h11-drum-7",
+   "value": {
+    "a": {
+     "x": 1.711,
+     "z": 8.6
+    },
+    "b": {
+     "x": -1.711,
+     "z": 8.6
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h11",
+   "id": "h11-drum-8",
+   "value": {
+    "a": {
+     "x": -1.711,
+     "z": 8.6
+    },
+    "b": {
+     "x": -4.872,
+     "z": 7.291
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h11",
+   "id": "h11-drum-9",
+   "value": {
+    "a": {
+     "x": -4.872,
+     "z": 7.291
+    },
+    "b": {
+     "x": -7.291,
+     "z": 4.872
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h11",
+   "id": "h11-drum-10",
+   "value": {
+    "a": {
+     "x": -7.291,
+     "z": 4.872
+    },
+    "b": {
+     "x": -8.6,
+     "z": 1.711
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h11",
+   "id": "h11-drum-11",
+   "value": {
+    "a": {
+     "x": -8.6,
+     "z": 1.711
+    },
+    "b": {
+     "x": -8.6,
+     "z": -1.711
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h11",
+   "id": "h11-drum-12",
+   "value": {
+    "a": {
+     "x": -8.6,
+     "z": -1.711
+    },
+    "b": {
+     "x": -7.291,
+     "z": -4.872
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h11",
+   "id": "h11-drum-13",
+   "value": {
+    "a": {
+     "x": -7.291,
+     "z": -4.872
+    },
+    "b": {
+     "x": -4.872,
+     "z": -7.291
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h11",
+   "id": "h11-drum-14",
+   "value": {
+    "a": {
+     "x": -4.872,
+     "z": -7.291
+    },
+    "b": {
+     "x": -1.711,
+     "z": -8.6
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h11",
+   "id": "h11-drum-15",
+   "value": {
+    "a": {
+     "x": -1.711,
+     "z": -8.6
+    },
+    "b": {
+     "x": 1.711,
+     "z": -8.6
+    },
+    "role": "exterior"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h11",
+   "id": "h11-moon-0",
+   "value": {
+    "type": "window",
+    "label": "Moon 0",
+    "wallId": "h11-drum-0",
+    "at": {
+     "x": 3.292,
+     "z": -7.945
+    },
+    "width": 0.846,
+    "height": 2,
+    "sill": 1.1,
+    "windowStyle": "plain",
+    "shapeId": "crescent"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h11",
+   "id": "h11-moon-1",
+   "value": {
+    "type": "window",
+    "label": "Moon 1",
+    "wallId": "h11-drum-1",
+    "at": {
+     "x": 6.082,
+     "z": -6.081
+    },
+    "width": 0.846,
+    "height": 2,
+    "sill": 1.1,
+    "windowStyle": "plain",
+    "shapeId": "crescent"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h11",
+   "id": "h11-door-2",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 2",
+    "wallId": "h11-drum-2",
+    "at": {
+     "x": 7.946,
+     "z": -3.291
+    },
+    "width": 2,
+    "height": 2.5,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h11",
+   "id": "h11-moon-3",
+   "value": {
+    "type": "window",
+    "label": "Moon 3",
+    "wallId": "h11-drum-3",
+    "at": {
+     "x": 8.6,
+     "z": 0
+    },
+    "width": 1,
+    "height": 2,
+    "sill": 1.1,
+    "windowStyle": "plain",
+    "shapeId": "half"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h11",
+   "id": "h11-moon-4",
+   "value": {
+    "type": "window",
+    "label": "Moon 4",
+    "wallId": "h11-drum-4",
+    "at": {
+     "x": 7.946,
+     "z": 3.292
+    },
+    "width": 1.5,
+    "height": 2,
+    "sill": 1.1,
+    "windowStyle": "plain",
+    "shapeId": "gibbous"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h11",
+   "id": "h11-moon-5",
+   "value": {
+    "type": "window",
+    "label": "Moon 5",
+    "wallId": "h11-drum-5",
+    "at": {
+     "x": 6.082,
+     "z": 6.082
+    },
+    "width": 1.5,
+    "height": 2,
+    "sill": 1.1,
+    "windowStyle": "plain",
+    "shapeId": "gibbous"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h11",
+   "id": "h11-door-6",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 6",
+    "wallId": "h11-drum-6",
+    "at": {
+     "x": 3.292,
+     "z": 7.946
+    },
+    "width": 2,
+    "height": 2.5,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h11",
+   "id": "h11-moon-7",
+   "value": {
+    "type": "window",
+    "label": "Moon 7",
+    "wallId": "h11-drum-7",
+    "at": {
+     "x": 0,
+     "z": 8.6
+    },
+    "width": 2,
+    "height": 2,
+    "sill": 1.1,
+    "windowStyle": "plain",
+    "shapeId": "full"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h11",
+   "id": "h11-moon-8",
+   "value": {
+    "type": "window",
+    "label": "Moon 8",
+    "wallId": "h11-drum-8",
+    "at": {
+     "x": -3.291,
+     "z": 7.946
+    },
+    "width": 2,
+    "height": 2,
+    "sill": 1.1,
+    "windowStyle": "plain",
+    "shapeId": "full"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h11",
+   "id": "h11-moon-9",
+   "value": {
+    "type": "window",
+    "label": "Moon 9",
+    "wallId": "h11-drum-9",
+    "at": {
+     "x": -6.081,
+     "z": 6.082
+    },
+    "width": 1.5,
+    "height": 2,
+    "sill": 1.1,
+    "windowStyle": "plain",
+    "shapeId": "gibbous-waning"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h11",
+   "id": "h11-door-10",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 10",
+    "wallId": "h11-drum-10",
+    "at": {
+     "x": -7.945,
+     "z": 3.292
+    },
+    "width": 2,
+    "height": 2.5,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h11",
+   "id": "h11-moon-11",
+   "value": {
+    "type": "window",
+    "label": "Moon 11",
+    "wallId": "h11-drum-11",
+    "at": {
+     "x": -8.6,
+     "z": 0
+    },
+    "width": 1,
+    "height": 2,
+    "sill": 1.1,
+    "windowStyle": "plain",
+    "shapeId": "half-waning"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h11",
+   "id": "h11-moon-12",
+   "value": {
+    "type": "window",
+    "label": "Moon 12",
+    "wallId": "h11-drum-12",
+    "at": {
+     "x": -7.945,
+     "z": -3.291
+    },
+    "width": 1,
+    "height": 2,
+    "sill": 1.1,
+    "windowStyle": "plain",
+    "shapeId": "half-waning"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h11",
+   "id": "h11-moon-13",
+   "value": {
+    "type": "window",
+    "label": "Moon 13",
+    "wallId": "h11-drum-13",
+    "at": {
+     "x": -6.081,
+     "z": -6.081
+    },
+    "width": 0.846,
+    "height": 2,
+    "sill": 1.1,
+    "windowStyle": "plain",
+    "shapeId": "crescent-waning"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h11",
+   "id": "h11-door-14",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 14",
+    "wallId": "h11-drum-14",
+    "at": {
+     "x": -3.291,
+     "z": -7.945
+    },
+    "width": 2,
+    "height": 2.5,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h11",
+   "id": "h11-moon-15",
+   "value": {
+    "type": "window",
+    "label": "Moon 15",
+    "wallId": "h11-drum-15",
+    "at": {
+     "x": 0,
+     "z": -8.6
+    },
+    "width": 0.846,
+    "height": 2,
+    "sill": 1.1,
+    "windowStyle": "plain",
+    "shapeId": "crescent-waning"
+   }
+  },
+  {
+   "op": "region.add",
+   "floorId": "h12",
+   "id": "h12-terrace",
+   "value": {
+    "label": "12:00 Observatory terrace",
+    "kind": "porch",
+    "effect": "solid",
+    "polygon": [
+     {
+      "x": 0,
+      "z": 14.708
+     },
+     {
+      "x": -14.708,
+      "z": 0
+     },
+     {
+      "x": 0,
+      "z": -14.708
+     },
+     {
+      "x": 14.708,
+      "z": 0
+     }
+    ]
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h12",
+   "id": "h12-edge-0",
+   "value": {
+    "a": {
+     "x": 0,
+     "z": 14.538
+    },
+    "b": {
+     "x": -14.538,
+     "z": 0
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h12",
+   "id": "h12-edge-1",
+   "value": {
+    "a": {
+     "x": -14.538,
+     "z": 0
+    },
+    "b": {
+     "x": 0,
+     "z": -14.538
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h12",
+   "id": "h12-edge-2",
+   "value": {
+    "a": {
+     "x": 0,
+     "z": -14.538
+    },
+    "b": {
+     "x": 14.538,
+     "z": 0
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h12",
+   "id": "h12-edge-3",
+   "value": {
+    "a": {
+     "x": 14.538,
+     "z": 0
+    },
+    "b": {
+     "x": 0,
+     "z": 14.538
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h12",
+   "id": "h12-corner-0",
+   "value": {
+    "label": "h12-corner-0",
+    "position": {
+     "x": 0,
+     "y": 2.6,
+     "z": 10.8
+    },
+    "color": {
+     "r": 0.86,
+     "g": 0.93,
+     "b": 1
+    },
+    "energy": 0.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h12",
+   "id": "h12-corner-1",
+   "value": {
+    "label": "h12-corner-1",
+    "position": {
+     "x": -10.8,
+     "y": 2.6,
+     "z": 0
+    },
+    "color": {
+     "r": 0.86,
+     "g": 0.93,
+     "b": 1
+    },
+    "energy": 0.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h12",
+   "id": "h12-corner-2",
+   "value": {
+    "label": "h12-corner-2",
+    "position": {
+     "x": 0,
+     "y": 2.6,
+     "z": -10.8
+    },
+    "color": {
+     "r": 0.86,
+     "g": 0.93,
+     "b": 1
+    },
+    "energy": 0.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h12",
+   "id": "h12-corner-3",
+   "value": {
+    "label": "h12-corner-3",
+    "position": {
+     "x": 10.8,
+     "y": 2.6,
+     "z": 0
+    },
+    "color": {
+     "r": 0.86,
+     "g": 0.93,
+     "b": 1
+    },
+    "energy": 0.6,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h12",
+   "id": "h12-drum-0",
+   "value": {
+    "a": {
+     "x": 1.711,
+     "z": -8.6
+    },
+    "b": {
+     "x": 4.872,
+     "z": -7.291
+    },
+    "role": "exterior",
+    "wallTypeId": "dome",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h12",
+   "id": "h12-drum-1",
+   "value": {
+    "a": {
+     "x": 4.872,
+     "z": -7.291
+    },
+    "b": {
+     "x": 7.291,
+     "z": -4.872
+    },
+    "role": "exterior",
+    "wallTypeId": "dome",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h12",
+   "id": "h12-drum-2",
+   "value": {
+    "a": {
+     "x": 7.291,
+     "z": -4.872
+    },
+    "b": {
+     "x": 8.6,
+     "z": -1.711
+    },
+    "role": "exterior",
+    "wallTypeId": "dome",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h12",
+   "id": "h12-drum-3",
+   "value": {
+    "a": {
+     "x": 8.6,
+     "z": -1.711
+    },
+    "b": {
+     "x": 8.6,
+     "z": 1.711
+    },
+    "role": "exterior",
+    "wallTypeId": "dome",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h12",
+   "id": "h12-drum-4",
+   "value": {
+    "a": {
+     "x": 8.6,
+     "z": 1.711
+    },
+    "b": {
+     "x": 7.291,
+     "z": 4.872
+    },
+    "role": "exterior",
+    "wallTypeId": "dome",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h12",
+   "id": "h12-drum-5",
+   "value": {
+    "a": {
+     "x": 7.291,
+     "z": 4.872
+    },
+    "b": {
+     "x": 4.872,
+     "z": 7.291
+    },
+    "role": "exterior",
+    "wallTypeId": "dome",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h12",
+   "id": "h12-drum-6",
+   "value": {
+    "a": {
+     "x": 4.872,
+     "z": 7.291
+    },
+    "b": {
+     "x": 1.711,
+     "z": 8.6
+    },
+    "role": "exterior",
+    "wallTypeId": "dome",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h12",
+   "id": "h12-drum-7",
+   "value": {
+    "a": {
+     "x": 1.711,
+     "z": 8.6
+    },
+    "b": {
+     "x": -1.711,
+     "z": 8.6
+    },
+    "role": "exterior",
+    "wallTypeId": "dome",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h12",
+   "id": "h12-drum-8",
+   "value": {
+    "a": {
+     "x": -1.711,
+     "z": 8.6
+    },
+    "b": {
+     "x": -4.872,
+     "z": 7.291
+    },
+    "role": "exterior",
+    "wallTypeId": "dome",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h12",
+   "id": "h12-drum-9",
+   "value": {
+    "a": {
+     "x": -4.872,
+     "z": 7.291
+    },
+    "b": {
+     "x": -7.291,
+     "z": 4.872
+    },
+    "role": "exterior",
+    "wallTypeId": "dome",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h12",
+   "id": "h12-drum-10",
+   "value": {
+    "a": {
+     "x": -7.291,
+     "z": 4.872
+    },
+    "b": {
+     "x": -8.6,
+     "z": 1.711
+    },
+    "role": "exterior",
+    "wallTypeId": "dome",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h12",
+   "id": "h12-drum-11",
+   "value": {
+    "a": {
+     "x": -8.6,
+     "z": 1.711
+    },
+    "b": {
+     "x": -8.6,
+     "z": -1.711
+    },
+    "role": "exterior",
+    "wallTypeId": "dome",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h12",
+   "id": "h12-drum-12",
+   "value": {
+    "a": {
+     "x": -8.6,
+     "z": -1.711
+    },
+    "b": {
+     "x": -7.291,
+     "z": -4.872
+    },
+    "role": "exterior",
+    "wallTypeId": "dome",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h12",
+   "id": "h12-drum-13",
+   "value": {
+    "a": {
+     "x": -7.291,
+     "z": -4.872
+    },
+    "b": {
+     "x": -4.872,
+     "z": -7.291
+    },
+    "role": "exterior",
+    "wallTypeId": "dome",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h12",
+   "id": "h12-drum-14",
+   "value": {
+    "a": {
+     "x": -4.872,
+     "z": -7.291
+    },
+    "b": {
+     "x": -1.711,
+     "z": -8.6
+    },
+    "role": "exterior",
+    "wallTypeId": "dome",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h12",
+   "id": "h12-drum-15",
+   "value": {
+    "a": {
+     "x": -1.711,
+     "z": -8.6
+    },
+    "b": {
+     "x": 1.711,
+     "z": -8.6
+    },
+    "role": "exterior",
+    "wallTypeId": "dome",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h12",
+   "id": "h12-gore-0",
+   "value": {
+    "label": "Dome glass 0",
+    "wallId": "h12-drum-0",
+    "at": {
+     "x": 3.292,
+     "z": -7.945
+    },
+    "type": "window",
+    "shapeId": "gore",
+    "sill": 0.35,
+    "height": 8.3,
+    "width": 2.941,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h12",
+   "id": "h12-gore-1",
+   "value": {
+    "label": "Dome glass 1",
+    "wallId": "h12-drum-1",
+    "at": {
+     "x": 6.082,
+     "z": -6.081
+    },
+    "type": "window",
+    "shapeId": "gore",
+    "sill": 0.35,
+    "height": 8.3,
+    "width": 2.941,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h12",
+   "id": "h12-gore-2",
+   "value": {
+    "label": "Dome glass 2",
+    "wallId": "h12-drum-2",
+    "at": {
+     "x": 7.946,
+     "z": -3.291
+    },
+    "type": "window",
+    "shapeId": "gore",
+    "sill": 0.35,
+    "height": 8.3,
+    "width": 2.941,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h12",
+   "id": "h12-gore-3",
+   "value": {
+    "label": "Dome glass 3",
+    "wallId": "h12-drum-3",
+    "at": {
+     "x": 8.6,
+     "z": 0
+    },
+    "type": "window",
+    "shapeId": "gore-high",
+    "sill": 3.1,
+    "height": 5.55,
+    "width": 2.94,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h12",
+   "id": "h12-door-3",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 3",
+    "wallId": "h12-drum-3",
+    "at": {
+     "x": 8.6,
+     "z": 0
+    },
+    "width": 2,
+    "height": 2.4,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h12",
+   "id": "h12-gore-4",
+   "value": {
+    "label": "Dome glass 4",
+    "wallId": "h12-drum-4",
+    "at": {
+     "x": 7.946,
+     "z": 3.292
+    },
+    "type": "window",
+    "shapeId": "gore",
+    "sill": 0.35,
+    "height": 8.3,
+    "width": 2.941,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h12",
+   "id": "h12-gore-5",
+   "value": {
+    "label": "Dome glass 5",
+    "wallId": "h12-drum-5",
+    "at": {
+     "x": 6.082,
+     "z": 6.082
+    },
+    "type": "window",
+    "shapeId": "gore",
+    "sill": 0.35,
+    "height": 8.3,
+    "width": 2.941,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h12",
+   "id": "h12-gore-6",
+   "value": {
+    "label": "Dome glass 6",
+    "wallId": "h12-drum-6",
+    "at": {
+     "x": 3.292,
+     "z": 7.946
+    },
+    "type": "window",
+    "shapeId": "gore",
+    "sill": 0.35,
+    "height": 8.3,
+    "width": 2.941,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h12",
+   "id": "h12-gore-7",
+   "value": {
+    "label": "Dome glass 7",
+    "wallId": "h12-drum-7",
+    "at": {
+     "x": 0,
+     "z": 8.6
+    },
+    "type": "window",
+    "shapeId": "gore-high",
+    "sill": 3.1,
+    "height": 5.55,
+    "width": 2.94,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h12",
+   "id": "h12-door-7",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 7",
+    "wallId": "h12-drum-7",
+    "at": {
+     "x": 0,
+     "z": 8.6
+    },
+    "width": 2,
+    "height": 2.4,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h12",
+   "id": "h12-gore-8",
+   "value": {
+    "label": "Dome glass 8",
+    "wallId": "h12-drum-8",
+    "at": {
+     "x": -3.291,
+     "z": 7.946
+    },
+    "type": "window",
+    "shapeId": "gore",
+    "sill": 0.35,
+    "height": 8.3,
+    "width": 2.941,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h12",
+   "id": "h12-gore-9",
+   "value": {
+    "label": "Dome glass 9",
+    "wallId": "h12-drum-9",
+    "at": {
+     "x": -6.081,
+     "z": 6.082
+    },
+    "type": "window",
+    "shapeId": "gore",
+    "sill": 0.35,
+    "height": 8.3,
+    "width": 2.941,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h12",
+   "id": "h12-gore-10",
+   "value": {
+    "label": "Dome glass 10",
+    "wallId": "h12-drum-10",
+    "at": {
+     "x": -7.945,
+     "z": 3.292
+    },
+    "type": "window",
+    "shapeId": "gore",
+    "sill": 0.35,
+    "height": 8.3,
+    "width": 2.941,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h12",
+   "id": "h12-gore-11",
+   "value": {
+    "label": "Dome glass 11",
+    "wallId": "h12-drum-11",
+    "at": {
+     "x": -8.6,
+     "z": 0
+    },
+    "type": "window",
+    "shapeId": "gore-high",
+    "sill": 3.1,
+    "height": 5.55,
+    "width": 2.94,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h12",
+   "id": "h12-door-11",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 11",
+    "wallId": "h12-drum-11",
+    "at": {
+     "x": -8.6,
+     "z": 0
+    },
+    "width": 2,
+    "height": 2.4,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h12",
+   "id": "h12-gore-12",
+   "value": {
+    "label": "Dome glass 12",
+    "wallId": "h12-drum-12",
+    "at": {
+     "x": -7.945,
+     "z": -3.291
+    },
+    "type": "window",
+    "shapeId": "gore",
+    "sill": 0.35,
+    "height": 8.3,
+    "width": 2.941,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h12",
+   "id": "h12-gore-13",
+   "value": {
+    "label": "Dome glass 13",
+    "wallId": "h12-drum-13",
+    "at": {
+     "x": -6.081,
+     "z": -6.081
+    },
+    "type": "window",
+    "shapeId": "gore",
+    "sill": 0.35,
+    "height": 8.3,
+    "width": 2.941,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h12",
+   "id": "h12-gore-14",
+   "value": {
+    "label": "Dome glass 14",
+    "wallId": "h12-drum-14",
+    "at": {
+     "x": -3.291,
+     "z": -7.945
+    },
+    "type": "window",
+    "shapeId": "gore",
+    "sill": 0.35,
+    "height": 8.3,
+    "width": 2.941,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h12",
+   "id": "h12-gore-15",
+   "value": {
+    "label": "Dome glass 15",
+    "wallId": "h12-drum-15",
+    "at": {
+     "x": 0,
+     "z": -8.6
+    },
+    "type": "window",
+    "shapeId": "gore-high",
+    "sill": 3.1,
+    "height": 5.55,
+    "width": 2.94,
+    "windowStyle": "plain"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h12",
+   "id": "h12-door-15",
+   "value": {
+    "type": "door",
+    "label": "Terrace door 15",
+    "wallId": "h12-drum-15",
+    "at": {
+     "x": 0,
+     "z": -8.6
+    },
+    "width": 2,
+    "height": 2.4,
+    "doorStyle": "sliding",
+    "leaves": 2
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "stack-2",
+   "value": {
+    "a": {
+     "x": 5.571,
+     "z": -3.722
+    },
+    "b": {
+     "x": 6.984,
+     "z": -4.667
+    },
+    "label": "Bookcase",
+    "height": 2.7
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "stack-3",
+   "value": {
+    "a": {
+     "x": 6.571,
+     "z": -1.307
+    },
+    "b": {
+     "x": 8.239,
+     "z": -1.639
+    },
+    "label": "Bookcase",
+    "height": 2.7
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "stack-6",
+   "value": {
+    "a": {
+     "x": 3.722,
+     "z": 5.571
+    },
+    "b": {
+     "x": 4.667,
+     "z": 6.984
+    },
+    "label": "Bookcase",
+    "height": 2.7
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "stack-7",
+   "value": {
+    "a": {
+     "x": 1.307,
+     "z": 6.571
+    },
+    "b": {
+     "x": 1.639,
+     "z": 8.239
+    },
+    "label": "Bookcase",
+    "height": 2.7
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "stack-10",
+   "value": {
+    "a": {
+     "x": -5.571,
+     "z": 3.722
+    },
+    "b": {
+     "x": -6.984,
+     "z": 4.667
+    },
+    "label": "Bookcase",
+    "height": 2.7
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "stack-11",
+   "value": {
+    "a": {
+     "x": -6.571,
+     "z": 1.307
+    },
+    "b": {
+     "x": -8.239,
+     "z": 1.639
+    },
+    "label": "Bookcase",
+    "height": 2.7
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "stack-14",
+   "value": {
+    "a": {
+     "x": -3.722,
+     "z": -5.571
+    },
+    "b": {
+     "x": -4.667,
+     "z": -6.984
+    },
+    "label": "Bookcase",
+    "height": 2.7
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h07",
+   "id": "stack-15",
+   "value": {
+    "a": {
+     "x": -1.307,
+     "z": -6.571
+    },
+    "b": {
+     "x": -1.639,
+     "z": -8.239
+    },
+    "label": "Bookcase",
+    "height": 2.7
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "shop-0-a",
+   "value": {
+    "a": {
+     "x": 1.9,
+     "z": -5.5
+    },
+    "b": {
+     "x": 5.5,
+     "z": -5.5
+    },
+    "label": "Workshop front"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "shop-0-b",
+   "value": {
+    "a": {
+     "x": 5.5,
+     "z": -5.5
+    },
+    "b": {
+     "x": 5.5,
+     "z": -1.9
+    },
+    "label": "Workshop front"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "shop-0-c",
+   "value": {
+    "a": {
+     "x": 1.9,
+     "z": -5.5
+    },
+    "b": {
+     "x": 1.9,
+     "z": -8.52
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "shop-0-d",
+   "value": {
+    "a": {
+     "x": 5.5,
+     "z": -1.9
+    },
+    "b": {
+     "x": 8.52,
+     "z": -1.9
+    }
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h08",
+   "id": "shop-0-door",
+   "value": {
+    "type": "door",
+    "label": "Workshop 1 door",
+    "wallId": "shop-0-a",
+    "at": {
+     "x": 3.7,
+     "z": -5.5
+    },
+    "width": 1.1,
+    "height": 2.2,
+    "doorStyle": "sliding"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "shop-1-a",
+   "value": {
+    "a": {
+     "x": 1.9,
+     "z": 5.5
+    },
+    "b": {
+     "x": 5.5,
+     "z": 5.5
+    },
+    "label": "Workshop front"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "shop-1-b",
+   "value": {
+    "a": {
+     "x": 5.5,
+     "z": 5.5
+    },
+    "b": {
+     "x": 5.5,
+     "z": 1.9
+    },
+    "label": "Workshop front"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "shop-1-c",
+   "value": {
+    "a": {
+     "x": 1.9,
+     "z": 5.5
+    },
+    "b": {
+     "x": 1.9,
+     "z": 8.52
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "shop-1-d",
+   "value": {
+    "a": {
+     "x": 5.5,
+     "z": 1.9
+    },
+    "b": {
+     "x": 8.52,
+     "z": 1.9
+    }
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h08",
+   "id": "shop-1-door",
+   "value": {
+    "type": "door",
+    "label": "Workshop 2 door",
+    "wallId": "shop-1-a",
+    "at": {
+     "x": 3.7,
+     "z": 5.5
+    },
+    "width": 1.1,
+    "height": 2.2,
+    "doorStyle": "sliding"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "shop-2-a",
+   "value": {
+    "a": {
+     "x": -1.9,
+     "z": 5.5
+    },
+    "b": {
+     "x": -5.5,
+     "z": 5.5
+    },
+    "label": "Workshop front"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "shop-2-b",
+   "value": {
+    "a": {
+     "x": -5.5,
+     "z": 5.5
+    },
+    "b": {
+     "x": -5.5,
+     "z": 1.9
+    },
+    "label": "Workshop front"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "shop-2-c",
+   "value": {
+    "a": {
+     "x": -1.9,
+     "z": 5.5
+    },
+    "b": {
+     "x": -1.9,
+     "z": 8.52
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "shop-2-d",
+   "value": {
+    "a": {
+     "x": -5.5,
+     "z": 1.9
+    },
+    "b": {
+     "x": -8.52,
+     "z": 1.9
+    }
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h08",
+   "id": "shop-2-door",
+   "value": {
+    "type": "door",
+    "label": "Workshop 3 door",
+    "wallId": "shop-2-a",
+    "at": {
+     "x": -3.7,
+     "z": 5.5
+    },
+    "width": 1.1,
+    "height": 2.2,
+    "doorStyle": "sliding"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "shop-3-a",
+   "value": {
+    "a": {
+     "x": -1.9,
+     "z": -5.5
+    },
+    "b": {
+     "x": -5.5,
+     "z": -5.5
+    },
+    "label": "Workshop front"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "shop-3-b",
+   "value": {
+    "a": {
+     "x": -5.5,
+     "z": -5.5
+    },
+    "b": {
+     "x": -5.5,
+     "z": -1.9
+    },
+    "label": "Workshop front"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "shop-3-c",
+   "value": {
+    "a": {
+     "x": -1.9,
+     "z": -5.5
+    },
+    "b": {
+     "x": -1.9,
+     "z": -8.52
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h08",
+   "id": "shop-3-d",
+   "value": {
+    "a": {
+     "x": -5.5,
+     "z": -1.9
+    },
+    "b": {
+     "x": -8.52,
+     "z": -1.9
+    }
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h08",
+   "id": "shop-3-door",
+   "value": {
+    "type": "door",
+    "label": "Workshop 4 door",
+    "wallId": "shop-3-a",
+    "at": {
+     "x": -3.7,
+     "z": -5.5
+    },
+    "width": 1.1,
+    "height": 2.2,
+    "doorStyle": "sliding"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h09",
+   "id": "screen-0",
+   "value": {
+    "a": {
+     "x": 1.053,
+     "z": -5.296
+    },
+    "b": {
+     "x": 1.697,
+     "z": -8.533
+    },
+    "label": "Gallery screen"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h09",
+   "id": "moon-0",
+   "value": {
+    "type": "door",
+    "label": "Moon gate 1",
+    "wallId": "screen-0",
+    "at": {
+     "x": 1.366,
+     "z": -6.865
+    },
+    "width": 2.3,
+    "height": 2.4,
+    "doorStyle": "empty",
+    "shapeId": "moon"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h09",
+   "id": "screen-1",
+   "value": {
+    "a": {
+     "x": 5.296,
+     "z": 1.053
+    },
+    "b": {
+     "x": 8.533,
+     "z": 1.697
+    },
+    "label": "Gallery screen"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h09",
+   "id": "moon-1",
+   "value": {
+    "type": "door",
+    "label": "Moon gate 2",
+    "wallId": "screen-1",
+    "at": {
+     "x": 6.865,
+     "z": 1.366
+    },
+    "width": 2.3,
+    "height": 2.4,
+    "doorStyle": "empty",
+    "shapeId": "moon"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h09",
+   "id": "screen-2",
+   "value": {
+    "a": {
+     "x": -1.053,
+     "z": 5.296
+    },
+    "b": {
+     "x": -1.697,
+     "z": 8.533
+    },
+    "label": "Gallery screen"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h09",
+   "id": "moon-2",
+   "value": {
+    "type": "door",
+    "label": "Moon gate 3",
+    "wallId": "screen-2",
+    "at": {
+     "x": -1.366,
+     "z": 6.865
+    },
+    "width": 2.3,
+    "height": 2.4,
+    "doorStyle": "empty",
+    "shapeId": "moon"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h09",
+   "id": "screen-3",
+   "value": {
+    "a": {
+     "x": -5.296,
+     "z": -1.053
+    },
+    "b": {
+     "x": -8.533,
+     "z": -1.697
+    },
+    "label": "Gallery screen"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "h09",
+   "id": "moon-3",
+   "value": {
+    "type": "door",
+    "label": "Moon gate 4",
+    "wallId": "screen-3",
+    "at": {
+     "x": -6.865,
+     "z": -1.366
+    },
+    "width": 2.3,
+    "height": 2.4,
+    "doorStyle": "empty",
+    "shapeId": "moon"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "pier-0",
+   "value": {
+    "a": {
+     "x": 1.405,
+     "z": -7.062
+    },
+    "b": {
+     "x": 1.717,
+     "z": -8.631
+    },
+    "label": "Pier"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "pier-1",
+   "value": {
+    "a": {
+     "x": 4,
+     "z": -5.987
+    },
+    "b": {
+     "x": 4.889,
+     "z": -7.317
+    },
+    "label": "Pier"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "pier-2",
+   "value": {
+    "a": {
+     "x": 5.987,
+     "z": -4
+    },
+    "b": {
+     "x": 7.317,
+     "z": -4.889
+    },
+    "label": "Pier"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "pier-3",
+   "value": {
+    "a": {
+     "x": 7.062,
+     "z": -1.405
+    },
+    "b": {
+     "x": 8.631,
+     "z": -1.717
+    },
+    "label": "Pier"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "pier-4",
+   "value": {
+    "a": {
+     "x": 7.062,
+     "z": 1.405
+    },
+    "b": {
+     "x": 8.631,
+     "z": 1.717
+    },
+    "label": "Pier"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "pier-5",
+   "value": {
+    "a": {
+     "x": 5.987,
+     "z": 4
+    },
+    "b": {
+     "x": 7.317,
+     "z": 4.889
+    },
+    "label": "Pier"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "pier-6",
+   "value": {
+    "a": {
+     "x": 4,
+     "z": 5.987
+    },
+    "b": {
+     "x": 4.889,
+     "z": 7.317
+    },
+    "label": "Pier"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "pier-7",
+   "value": {
+    "a": {
+     "x": 1.405,
+     "z": 7.062
+    },
+    "b": {
+     "x": 1.717,
+     "z": 8.631
+    },
+    "label": "Pier"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "pier-8",
+   "value": {
+    "a": {
+     "x": -1.405,
+     "z": 7.062
+    },
+    "b": {
+     "x": -1.717,
+     "z": 8.631
+    },
+    "label": "Pier"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "pier-9",
+   "value": {
+    "a": {
+     "x": -4,
+     "z": 5.987
+    },
+    "b": {
+     "x": -4.889,
+     "z": 7.317
+    },
+    "label": "Pier"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "pier-10",
+   "value": {
+    "a": {
+     "x": -5.987,
+     "z": 4
+    },
+    "b": {
+     "x": -7.317,
+     "z": 4.889
+    },
+    "label": "Pier"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "pier-11",
+   "value": {
+    "a": {
+     "x": -7.062,
+     "z": 1.405
+    },
+    "b": {
+     "x": -8.631,
+     "z": 1.717
+    },
+    "label": "Pier"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "pier-12",
+   "value": {
+    "a": {
+     "x": -7.062,
+     "z": -1.405
+    },
+    "b": {
+     "x": -8.631,
+     "z": -1.717
+    },
+    "label": "Pier"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "pier-13",
+   "value": {
+    "a": {
+     "x": -5.987,
+     "z": -4
+    },
+    "b": {
+     "x": -7.317,
+     "z": -4.889
+    },
+    "label": "Pier"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "pier-14",
+   "value": {
+    "a": {
+     "x": -4,
+     "z": -5.987
+    },
+    "b": {
+     "x": -4.889,
+     "z": -7.317
+    },
+    "label": "Pier"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "pier-15",
+   "value": {
+    "a": {
+     "x": -1.405,
+     "z": -7.062
+    },
+    "b": {
+     "x": -1.717,
+     "z": -8.631
+    },
+    "label": "Pier"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "planter-0-0",
+   "value": {
+    "a": {
+     "x": 10.491,
+     "z": 2.006
+    },
+    "b": {
+     "x": 12.691,
+     "z": 2.006
+    },
+    "label": "Planter",
+    "height": 0.5
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "planter-0-1",
+   "value": {
+    "a": {
+     "x": 12.691,
+     "z": 2.006
+    },
+    "b": {
+     "x": 12.691,
+     "z": 4.206
+    },
+    "label": "Planter",
+    "height": 0.5
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "planter-0-2",
+   "value": {
+    "a": {
+     "x": 12.691,
+     "z": 4.206
+    },
+    "b": {
+     "x": 10.491,
+     "z": 4.206
+    },
+    "label": "Planter",
+    "height": 0.5
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "planter-0-3",
+   "value": {
+    "a": {
+     "x": 10.491,
+     "z": 4.206
+    },
+    "b": {
+     "x": 10.491,
+     "z": 2.006
+    },
+    "label": "Planter",
+    "height": 0.5
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "planter-1-0",
+   "value": {
+    "a": {
+     "x": -4.206,
+     "z": 10.491
+    },
+    "b": {
+     "x": -2.006,
+     "z": 10.491
+    },
+    "label": "Planter",
+    "height": 0.5
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "planter-1-1",
+   "value": {
+    "a": {
+     "x": -2.006,
+     "z": 10.491
+    },
+    "b": {
+     "x": -2.006,
+     "z": 12.691
+    },
+    "label": "Planter",
+    "height": 0.5
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "planter-1-2",
+   "value": {
+    "a": {
+     "x": -2.006,
+     "z": 12.691
+    },
+    "b": {
+     "x": -4.206,
+     "z": 12.691
+    },
+    "label": "Planter",
+    "height": 0.5
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "planter-1-3",
+   "value": {
+    "a": {
+     "x": -4.206,
+     "z": 12.691
+    },
+    "b": {
+     "x": -4.206,
+     "z": 10.491
+    },
+    "label": "Planter",
+    "height": 0.5
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "planter-2-0",
+   "value": {
+    "a": {
+     "x": -12.691,
+     "z": -4.206
+    },
+    "b": {
+     "x": -10.491,
+     "z": -4.206
+    },
+    "label": "Planter",
+    "height": 0.5
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "planter-2-1",
+   "value": {
+    "a": {
+     "x": -10.491,
+     "z": -4.206
+    },
+    "b": {
+     "x": -10.491,
+     "z": -2.006
+    },
+    "label": "Planter",
+    "height": 0.5
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "planter-2-2",
+   "value": {
+    "a": {
+     "x": -10.491,
+     "z": -2.006
+    },
+    "b": {
+     "x": -12.691,
+     "z": -2.006
+    },
+    "label": "Planter",
+    "height": 0.5
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "planter-2-3",
+   "value": {
+    "a": {
+     "x": -12.691,
+     "z": -2.006
+    },
+    "b": {
+     "x": -12.691,
+     "z": -4.206
+    },
+    "label": "Planter",
+    "height": 0.5
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "planter-3-0",
+   "value": {
+    "a": {
+     "x": 2.006,
+     "z": -12.691
+    },
+    "b": {
+     "x": 4.206,
+     "z": -12.691
+    },
+    "label": "Planter",
+    "height": 0.5
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "planter-3-1",
+   "value": {
+    "a": {
+     "x": 4.206,
+     "z": -12.691
+    },
+    "b": {
+     "x": 4.206,
+     "z": -10.491
+    },
+    "label": "Planter",
+    "height": 0.5
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "planter-3-2",
+   "value": {
+    "a": {
+     "x": 4.206,
+     "z": -10.491
+    },
+    "b": {
+     "x": 2.006,
+     "z": -10.491
+    },
+    "label": "Planter",
+    "height": 0.5
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "h10",
+   "id": "planter-3-3",
+   "value": {
+    "a": {
+     "x": 2.006,
+     "z": -10.491
+    },
+    "b": {
+     "x": 2.006,
+     "z": -12.691
+    },
+    "label": "Planter",
+    "height": 0.5
+   }
+  },
+  {
+   "op": "platform.add",
+   "floorId": "h12",
+   "id": "telescope",
+   "value": {
+    "label": "Telescope stage",
+    "kind": "deck",
+    "minX": 0,
+    "maxX": 4.6,
+    "minZ": -2.3,
+    "maxZ": 2.3,
+    "height": 0.9,
+    "steps": {
+     "edge": "minZ",
+     "width": 1.6,
+     "handrail": {
+      "style": "glass",
+      "topRailSurface": true
+     }
+    }
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h12",
+   "id": "stage-w",
+   "value": {
+    "a": {
+     "x": 0.06,
+     "z": -2.24
+    },
+    "b": {
+     "x": 0.06,
+     "z": 2.24
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true,
+    "elevation": 0.9
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h12",
+   "id": "stage-s",
+   "value": {
+    "a": {
+     "x": 0.06,
+     "z": 2.24
+    },
+    "b": {
+     "x": 4.54,
+     "z": 2.24
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true,
+    "elevation": 0.9
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h12",
+   "id": "stage-e",
+   "value": {
+    "a": {
+     "x": 4.54,
+     "z": 2.24
+    },
+    "b": {
+     "x": 4.54,
+     "z": -2.24
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true,
+    "elevation": 0.9
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h12",
+   "id": "stage-n1",
+   "value": {
+    "a": {
+     "x": 0.06,
+     "z": -2.24
+    },
+    "b": {
+     "x": 1.5,
+     "z": -2.24
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true,
+    "elevation": 0.9
+   }
+  },
+  {
+   "op": "railing.add",
+   "floorId": "h12",
+   "id": "stage-n2",
+   "value": {
+    "a": {
+     "x": 3.1,
+     "z": -2.24
+    },
+    "b": {
+     "x": 4.54,
+     "z": -2.24
+    },
+    "height": 1.1,
+    "style": "glass",
+    "topRailSurface": true,
+    "elevation": 0.9
+   }
+  },
+  {
+   "op": "marker.add",
+   "floorId": "h12",
+   "id": "telescope-mount",
+   "value": {
+    "label": "Telescope mount",
+    "position": {
+     "x": 2.3,
+     "y": 0.9,
+     "z": 0
+    },
+    "details": "Stand the telescope here; the glass runs from the floor to the crown."
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h12",
+   "id": "dome-star-0",
+   "value": {
+    "label": "dome-star-0",
+    "position": {
+     "x": 2.641,
+     "y": 0.35,
+     "z": -6.375
+    },
+    "color": {
+     "r": 1,
+     "g": 0.82,
+     "b": 0.55
+    },
+    "energy": 1.1,
+    "range": 5,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h12",
+   "id": "dome-star-1",
+   "value": {
+    "label": "dome-star-1",
+    "position": {
+     "x": 6.375,
+     "y": 0.35,
+     "z": -2.641
+    },
+    "color": {
+     "r": 1,
+     "g": 0.82,
+     "b": 0.55
+    },
+    "energy": 1.1,
+    "range": 5,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h12",
+   "id": "dome-star-2",
+   "value": {
+    "label": "dome-star-2",
+    "position": {
+     "x": 6.375,
+     "y": 0.35,
+     "z": 2.641
+    },
+    "color": {
+     "r": 1,
+     "g": 0.82,
+     "b": 0.55
+    },
+    "energy": 1.1,
+    "range": 5,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h12",
+   "id": "dome-star-3",
+   "value": {
+    "label": "dome-star-3",
+    "position": {
+     "x": 2.641,
+     "y": 0.35,
+     "z": 6.375
+    },
+    "color": {
+     "r": 1,
+     "g": 0.82,
+     "b": 0.55
+    },
+    "energy": 1.1,
+    "range": 5,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h12",
+   "id": "dome-star-4",
+   "value": {
+    "label": "dome-star-4",
+    "position": {
+     "x": -2.641,
+     "y": 0.35,
+     "z": 6.375
+    },
+    "color": {
+     "r": 1,
+     "g": 0.82,
+     "b": 0.55
+    },
+    "energy": 1.1,
+    "range": 5,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h12",
+   "id": "dome-star-5",
+   "value": {
+    "label": "dome-star-5",
+    "position": {
+     "x": -6.375,
+     "y": 0.35,
+     "z": 2.641
+    },
+    "color": {
+     "r": 1,
+     "g": 0.82,
+     "b": 0.55
+    },
+    "energy": 1.1,
+    "range": 5,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h12",
+   "id": "dome-star-6",
+   "value": {
+    "label": "dome-star-6",
+    "position": {
+     "x": -6.375,
+     "y": 0.35,
+     "z": -2.641
+    },
+    "color": {
+     "r": 1,
+     "g": 0.82,
+     "b": 0.55
+    },
+    "energy": 1.1,
+    "range": 5,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "h12",
+   "id": "dome-star-7",
+   "value": {
+    "label": "dome-star-7",
+    "position": {
+     "x": -2.641,
+     "y": 0.35,
+     "z": -6.375
+    },
+    "color": {
+     "r": 1,
+     "g": 0.82,
+     "b": 0.55
+    },
+    "energy": 1.1,
+    "range": 5,
+    "shadows": false
+   }
+  },
+  {
+   "op": "stair.add",
+   "floorId": "night",
+   "id": "cistern-spiral",
+   "value": {
+    "label": "Cistern spiral",
+    "shape": "spiral",
+    "turn": "right",
+    "x": 4.8,
+    "z": 3.4,
+    "width": 3.6,
+    "direction": "north",
+    "steps": 24,
+    "style": "steps",
+    "blockBelow": false,
+    "handrail": {
+     "sides": "both",
+     "style": "cable",
+     "height": 1
+    }
+   }
+  },
+  {
+   "op": "stair.guard",
+   "floorId": "night",
+   "id": "cistern-spiral",
+   "value": {
+    "style": "cable",
+    "height": 1.1
+   }
+  },
+  {
+   "op": "platform.add",
+   "floorId": "night",
+   "id": "water-stage",
+   "value": {
+    "label": "Water stage",
+    "kind": "deck",
+    "minX": -2.4,
+    "maxX": 2.4,
+    "minZ": -9.4,
+    "maxZ": -6.4,
+    "height": 0.6,
+    "steps": {
+     "edge": "maxZ",
+     "width": 2,
+     "handrail": {
+      "style": "picket",
+      "picketSpacing": 0.12
+     }
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "pillar-0",
+   "value": {
+    "a": {
+     "x": 2.096,
+     "z": -7.824
+    },
+    "b": {
+     "x": 2.355,
+     "z": -8.79
+    },
+    "label": "Cistern pillar"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "pillar-1",
+   "value": {
+    "a": {
+     "x": 5.728,
+     "z": -5.728
+    },
+    "b": {
+     "x": 6.435,
+     "z": -6.435
+    },
+    "label": "Cistern pillar"
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "night",
+   "id": "water-1",
+   "value": {
+    "label": "water-1",
+    "position": {
+     "x": 4.3,
+     "y": 0.8,
+     "z": -7.448
+    },
+    "color": {
+     "r": 0.15,
+     "g": 0.75,
+     "b": 1
+    },
+    "energy": 2.2,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "pillar-2",
+   "value": {
+    "a": {
+     "x": 7.824,
+     "z": -2.096
+    },
+    "b": {
+     "x": 8.79,
+     "z": -2.355
+    },
+    "label": "Cistern pillar"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "pillar-3",
+   "value": {
+    "a": {
+     "x": 7.824,
+     "z": 2.096
+    },
+    "b": {
+     "x": 8.79,
+     "z": 2.355
+    },
+    "label": "Cistern pillar"
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "night",
+   "id": "water-3",
+   "value": {
+    "label": "water-3",
+    "position": {
+     "x": 8.6,
+     "y": 0.8,
+     "z": 0
+    },
+    "color": {
+     "r": 0.15,
+     "g": 0.75,
+     "b": 1
+    },
+    "energy": 2.2,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "pillar-4",
+   "value": {
+    "a": {
+     "x": 5.728,
+     "z": 5.728
+    },
+    "b": {
+     "x": 6.435,
+     "z": 6.435
+    },
+    "label": "Cistern pillar"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "pillar-5",
+   "value": {
+    "a": {
+     "x": 2.096,
+     "z": 7.824
+    },
+    "b": {
+     "x": 2.355,
+     "z": 8.79
+    },
+    "label": "Cistern pillar"
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "night",
+   "id": "water-5",
+   "value": {
+    "label": "water-5",
+    "position": {
+     "x": 4.3,
+     "y": 0.8,
+     "z": 7.448
+    },
+    "color": {
+     "r": 0.15,
+     "g": 0.75,
+     "b": 1
+    },
+    "energy": 2.2,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "pillar-6",
+   "value": {
+    "a": {
+     "x": -2.096,
+     "z": 7.824
+    },
+    "b": {
+     "x": -2.355,
+     "z": 8.79
+    },
+    "label": "Cistern pillar"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "pillar-7",
+   "value": {
+    "a": {
+     "x": -5.728,
+     "z": 5.728
+    },
+    "b": {
+     "x": -6.435,
+     "z": 6.435
+    },
+    "label": "Cistern pillar"
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "night",
+   "id": "water-7",
+   "value": {
+    "label": "water-7",
+    "position": {
+     "x": -4.3,
+     "y": 0.8,
+     "z": 7.448
+    },
+    "color": {
+     "r": 0.15,
+     "g": 0.75,
+     "b": 1
+    },
+    "energy": 2.2,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "pillar-8",
+   "value": {
+    "a": {
+     "x": -7.824,
+     "z": 2.096
+    },
+    "b": {
+     "x": -8.79,
+     "z": 2.355
+    },
+    "label": "Cistern pillar"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "pillar-9",
+   "value": {
+    "a": {
+     "x": -7.824,
+     "z": -2.096
+    },
+    "b": {
+     "x": -8.79,
+     "z": -2.355
+    },
+    "label": "Cistern pillar"
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "night",
+   "id": "water-9",
+   "value": {
+    "label": "water-9",
+    "position": {
+     "x": -8.6,
+     "y": 0.8,
+     "z": 0
+    },
+    "color": {
+     "r": 0.15,
+     "g": 0.75,
+     "b": 1
+    },
+    "energy": 2.2,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "pillar-10",
+   "value": {
+    "a": {
+     "x": -5.728,
+     "z": -5.728
+    },
+    "b": {
+     "x": -6.435,
+     "z": -6.435
+    },
+    "label": "Cistern pillar"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "pillar-11",
+   "value": {
+    "a": {
+     "x": -2.096,
+     "z": -7.824
+    },
+    "b": {
+     "x": -2.355,
+     "z": -8.79
+    },
+    "label": "Cistern pillar"
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "night",
+   "id": "water-11",
+   "value": {
+    "label": "water-11",
+    "position": {
+     "x": -4.3,
+     "y": 0.8,
+     "z": -7.448
+    },
+    "color": {
+     "r": 0.15,
+     "g": 0.75,
+     "b": 1
+    },
+    "energy": 2.2,
+    "range": 7,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "night",
+   "id": "night-0",
+   "value": {
+    "label": "night-0",
+    "position": {
+     "x": 3.536,
+     "y": 3.6,
+     "z": -3.536
+    },
+    "color": {
+     "r": 0.35,
+     "g": 0.45,
+     "b": 1
+    },
+    "energy": 1.4,
+    "range": 8,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "night",
+   "id": "night-1",
+   "value": {
+    "label": "night-1",
+    "position": {
+     "x": 3.536,
+     "y": 3.6,
+     "z": 3.536
+    },
+    "color": {
+     "r": 0.35,
+     "g": 0.45,
+     "b": 1
+    },
+    "energy": 1.4,
+    "range": 8,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "night",
+   "id": "night-2",
+   "value": {
+    "label": "night-2",
+    "position": {
+     "x": -3.536,
+     "y": 3.6,
+     "z": 3.536
+    },
+    "color": {
+     "r": 0.35,
+     "g": 0.45,
+     "b": 1
+    },
+    "energy": 1.4,
+    "range": 8,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "night",
+   "id": "night-3",
+   "value": {
+    "label": "night-3",
+    "position": {
+     "x": -3.536,
+     "y": 3.6,
+     "z": -3.536
+    },
+    "color": {
+     "r": 0.35,
+     "g": 0.45,
+     "b": 1
+    },
+    "energy": 1.4,
+    "range": 8,
+    "shadows": false
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "ring-0",
+   "value": {
+    "a": {
+     "x": 2.304,
+     "z": -8.6
+    },
+    "b": {
+     "x": 6.296,
+     "z": -6.296
+    },
+    "label": "Arcade",
+    "role": "interior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "ring-1",
+   "value": {
+    "a": {
+     "x": 6.296,
+     "z": -6.296
+    },
+    "b": {
+     "x": 8.6,
+     "z": -2.304
+    },
+    "label": "Arcade",
+    "role": "interior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "ring-2",
+   "value": {
+    "a": {
+     "x": 8.6,
+     "z": -2.304
+    },
+    "b": {
+     "x": 8.6,
+     "z": 2.304
+    },
+    "label": "Arcade",
+    "role": "interior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "ring-3",
+   "value": {
+    "a": {
+     "x": 8.6,
+     "z": 2.304
+    },
+    "b": {
+     "x": 6.296,
+     "z": 6.296
+    },
+    "label": "Arcade",
+    "role": "interior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "ring-4",
+   "value": {
+    "a": {
+     "x": 6.296,
+     "z": 6.296
+    },
+    "b": {
+     "x": 2.304,
+     "z": 8.6
+    },
+    "label": "Arcade",
+    "role": "interior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "ring-5",
+   "value": {
+    "a": {
+     "x": 2.304,
+     "z": 8.6
+    },
+    "b": {
+     "x": -2.304,
+     "z": 8.6
+    },
+    "label": "Arcade",
+    "role": "interior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "ring-6",
+   "value": {
+    "a": {
+     "x": -2.304,
+     "z": 8.6
+    },
+    "b": {
+     "x": -6.296,
+     "z": 6.296
+    },
+    "label": "Arcade",
+    "role": "interior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "ring-7",
+   "value": {
+    "a": {
+     "x": -6.296,
+     "z": 6.296
+    },
+    "b": {
+     "x": -8.6,
+     "z": 2.304
+    },
+    "label": "Arcade",
+    "role": "interior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "ring-8",
+   "value": {
+    "a": {
+     "x": -8.6,
+     "z": 2.304
+    },
+    "b": {
+     "x": -8.6,
+     "z": -2.304
+    },
+    "label": "Arcade",
+    "role": "interior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "ring-9",
+   "value": {
+    "a": {
+     "x": -8.6,
+     "z": -2.304
+    },
+    "b": {
+     "x": -6.296,
+     "z": -6.296
+    },
+    "label": "Arcade",
+    "role": "interior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "ring-10",
+   "value": {
+    "a": {
+     "x": -6.296,
+     "z": -6.296
+    },
+    "b": {
+     "x": -2.304,
+     "z": -8.6
+    },
+    "label": "Arcade",
+    "role": "interior"
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "floor_1",
+   "id": "ring-11",
+   "value": {
+    "a": {
+     "x": -2.304,
+     "z": -8.6
+    },
+    "b": {
+     "x": 2.304,
+     "z": -8.6
+    },
+    "label": "Arcade",
+    "role": "interior"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "arch-0",
+   "value": {
+    "type": "door",
+    "label": "Arcade arch 1",
+    "wallId": "ring-0",
+    "at": {
+     "x": 4.3,
+     "z": -7.448
+    },
+    "width": 2.8,
+    "height": 4.2,
+    "doorStyle": "empty",
+    "shapeId": "ogee"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "arch-1",
+   "value": {
+    "type": "door",
+    "label": "Arcade arch 2",
+    "wallId": "ring-1",
+    "at": {
+     "x": 7.448,
+     "z": -4.3
+    },
+    "width": 2.8,
+    "height": 4.2,
+    "doorStyle": "empty",
+    "shapeId": "ogee"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "arch-2",
+   "value": {
+    "type": "door",
+    "label": "Arcade arch 3",
+    "wallId": "ring-2",
+    "at": {
+     "x": 8.6,
+     "z": 0
+    },
+    "width": 2.8,
+    "height": 4.2,
+    "doorStyle": "empty",
+    "shapeId": "ogee"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "arch-3",
+   "value": {
+    "type": "door",
+    "label": "Arcade arch 4",
+    "wallId": "ring-3",
+    "at": {
+     "x": 7.448,
+     "z": 4.3
+    },
+    "width": 2.8,
+    "height": 4.2,
+    "doorStyle": "empty",
+    "shapeId": "ogee"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "arch-4",
+   "value": {
+    "type": "door",
+    "label": "Arcade arch 5",
+    "wallId": "ring-4",
+    "at": {
+     "x": 4.3,
+     "z": 7.448
+    },
+    "width": 2.8,
+    "height": 4.2,
+    "doorStyle": "empty",
+    "shapeId": "ogee"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "arch-5",
+   "value": {
+    "type": "door",
+    "label": "Arcade arch 6",
+    "wallId": "ring-5",
+    "at": {
+     "x": 0,
+     "z": 8.6
+    },
+    "width": 2.8,
+    "height": 4.2,
+    "doorStyle": "empty",
+    "shapeId": "ogee"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "arch-6",
+   "value": {
+    "type": "door",
+    "label": "Arcade arch 7",
+    "wallId": "ring-6",
+    "at": {
+     "x": -4.3,
+     "z": 7.448
+    },
+    "width": 2.8,
+    "height": 4.2,
+    "doorStyle": "empty",
+    "shapeId": "ogee"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "arch-7",
+   "value": {
+    "type": "door",
+    "label": "Arcade arch 8",
+    "wallId": "ring-7",
+    "at": {
+     "x": -7.448,
+     "z": 4.3
+    },
+    "width": 2.8,
+    "height": 4.2,
+    "doorStyle": "empty",
+    "shapeId": "ogee"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "arch-8",
+   "value": {
+    "type": "door",
+    "label": "Arcade arch 9",
+    "wallId": "ring-8",
+    "at": {
+     "x": -8.6,
+     "z": 0
+    },
+    "width": 2.8,
+    "height": 4.2,
+    "doorStyle": "empty",
+    "shapeId": "ogee"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "arch-9",
+   "value": {
+    "type": "door",
+    "label": "Arcade arch 10",
+    "wallId": "ring-9",
+    "at": {
+     "x": -7.448,
+     "z": -4.3
+    },
+    "width": 2.8,
+    "height": 4.2,
+    "doorStyle": "empty",
+    "shapeId": "ogee"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "arch-10",
+   "value": {
+    "type": "door",
+    "label": "Arcade arch 11",
+    "wallId": "ring-10",
+    "at": {
+     "x": -4.3,
+     "z": -7.448
+    },
+    "width": 2.8,
+    "height": 4.2,
+    "doorStyle": "empty",
+    "shapeId": "ogee"
+   }
+  },
+  {
+   "op": "opening.add",
+   "floorId": "floor_1",
+   "id": "arch-11",
+   "value": {
+    "type": "door",
+    "label": "Arcade arch 12",
+    "wallId": "ring-11",
+    "at": {
+     "x": 0,
+     "z": -8.6
+    },
+    "width": 2.8,
+    "height": 4.2,
+    "doorStyle": "empty",
+    "shapeId": "ogee"
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "floor_1",
+   "id": "lantern-glow-0",
+   "value": {
+    "label": "lantern-glow-0",
+    "position": {
+     "x": 3.028,
+     "y": 2.6,
+     "z": -11.301
+    },
+    "color": {
+     "r": 1,
+     "g": 0.42,
+     "b": 0.2
+    },
+    "energy": 2.4,
+    "range": 6.5,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "floor_1",
+   "id": "lantern-glow-1",
+   "value": {
+    "label": "lantern-glow-1",
+    "position": {
+     "x": 8.273,
+     "y": 2.6,
+     "z": -8.273
+    },
+    "color": {
+     "r": 1,
+     "g": 0.42,
+     "b": 0.2
+    },
+    "energy": 2.4,
+    "range": 6.5,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "floor_1",
+   "id": "lantern-glow-2",
+   "value": {
+    "label": "lantern-glow-2",
+    "position": {
+     "x": 11.301,
+     "y": 2.6,
+     "z": -3.028
+    },
+    "color": {
+     "r": 1,
+     "g": 0.42,
+     "b": 0.2
+    },
+    "energy": 2.4,
+    "range": 6.5,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "floor_1",
+   "id": "lantern-glow-3",
+   "value": {
+    "label": "lantern-glow-3",
+    "position": {
+     "x": 11.301,
+     "y": 2.6,
+     "z": 3.028
+    },
+    "color": {
+     "r": 1,
+     "g": 0.42,
+     "b": 0.2
+    },
+    "energy": 2.4,
+    "range": 6.5,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "floor_1",
+   "id": "lantern-glow-4",
+   "value": {
+    "label": "lantern-glow-4",
+    "position": {
+     "x": 8.273,
+     "y": 2.6,
+     "z": 8.273
+    },
+    "color": {
+     "r": 1,
+     "g": 0.42,
+     "b": 0.2
+    },
+    "energy": 2.4,
+    "range": 6.5,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "floor_1",
+   "id": "lantern-glow-5",
+   "value": {
+    "label": "lantern-glow-5",
+    "position": {
+     "x": 3.028,
+     "y": 2.6,
+     "z": 11.301
+    },
+    "color": {
+     "r": 1,
+     "g": 0.42,
+     "b": 0.2
+    },
+    "energy": 2.4,
+    "range": 6.5,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "floor_1",
+   "id": "lantern-glow-6",
+   "value": {
+    "label": "lantern-glow-6",
+    "position": {
+     "x": -3.028,
+     "y": 2.6,
+     "z": 11.301
+    },
+    "color": {
+     "r": 1,
+     "g": 0.42,
+     "b": 0.2
+    },
+    "energy": 2.4,
+    "range": 6.5,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "floor_1",
+   "id": "lantern-glow-7",
+   "value": {
+    "label": "lantern-glow-7",
+    "position": {
+     "x": -8.273,
+     "y": 2.6,
+     "z": 8.273
+    },
+    "color": {
+     "r": 1,
+     "g": 0.42,
+     "b": 0.2
+    },
+    "energy": 2.4,
+    "range": 6.5,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "floor_1",
+   "id": "lantern-glow-8",
+   "value": {
+    "label": "lantern-glow-8",
+    "position": {
+     "x": -11.301,
+     "y": 2.6,
+     "z": 3.028
+    },
+    "color": {
+     "r": 1,
+     "g": 0.42,
+     "b": 0.2
+    },
+    "energy": 2.4,
+    "range": 6.5,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "floor_1",
+   "id": "lantern-glow-9",
+   "value": {
+    "label": "lantern-glow-9",
+    "position": {
+     "x": -11.301,
+     "y": 2.6,
+     "z": -3.028
+    },
+    "color": {
+     "r": 1,
+     "g": 0.42,
+     "b": 0.2
+    },
+    "energy": 2.4,
+    "range": 6.5,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "floor_1",
+   "id": "lantern-glow-10",
+   "value": {
+    "label": "lantern-glow-10",
+    "position": {
+     "x": -8.273,
+     "y": 2.6,
+     "z": -8.273
+    },
+    "color": {
+     "r": 1,
+     "g": 0.42,
+     "b": 0.2
+    },
+    "energy": 2.4,
+    "range": 6.5,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "floor_1",
+   "id": "lantern-glow-11",
+   "value": {
+    "label": "lantern-glow-11",
+    "position": {
+     "x": -3.028,
+     "y": 2.6,
+     "z": -11.301
+    },
+    "color": {
+     "r": 1,
+     "g": 0.42,
+     "b": 0.2
+    },
+    "energy": 2.4,
+    "range": 6.5,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "floor_1",
+   "id": "hall-0",
+   "value": {
+    "label": "hall-0",
+    "position": {
+     "x": 4.384,
+     "y": 4,
+     "z": -4.384
+    },
+    "color": {
+     "r": 1,
+     "g": 0.62,
+     "b": 0.4
+    },
+    "energy": 1.8,
+    "range": 8,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "floor_1",
+   "id": "hall-1",
+   "value": {
+    "label": "hall-1",
+    "position": {
+     "x": 4.384,
+     "y": 4,
+     "z": 4.384
+    },
+    "color": {
+     "r": 1,
+     "g": 0.62,
+     "b": 0.4
+    },
+    "energy": 1.8,
+    "range": 8,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "floor_1",
+   "id": "hall-2",
+   "value": {
+    "label": "hall-2",
+    "position": {
+     "x": -4.384,
+     "y": 4,
+     "z": 4.384
+    },
+    "color": {
+     "r": 1,
+     "g": 0.62,
+     "b": 0.4
+    },
+    "energy": 1.8,
+    "range": 8,
+    "shadows": false
+   }
+  },
+  {
+   "op": "light.add",
+   "floorId": "floor_1",
+   "id": "hall-3",
+   "value": {
+    "label": "hall-3",
+    "position": {
+     "x": -4.384,
+     "y": 4,
+     "z": -4.384
+    },
+    "color": {
+     "r": 1,
+     "g": 0.62,
+     "b": 0.4
+    },
+    "energy": 1.8,
+    "range": 8,
+    "shadows": false
+   }
+  },
+  {
+   "op": "marker.add",
+   "floorId": "floor_1",
+   "id": "arrival",
+   "value": {
+    "label": "Arrival",
+    "position": {
+     "x": 0,
+     "y": 0,
+     "z": 12
+    },
+    "details": "Inside the south gate."
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "tank-0",
+   "value": {
+    "a": {
+     "x": 2.188,
+     "z": -11
+    },
+    "b": {
+     "x": 6.231,
+     "z": -9.325
+    },
+    "role": "exterior",
+    "wallTypeId": "buttress",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "tank-1",
+   "value": {
+    "a": {
+     "x": 6.231,
+     "z": -9.325
+    },
+    "b": {
+     "x": 9.325,
+     "z": -6.231
+    },
+    "role": "exterior",
+    "wallTypeId": "buttress",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "tank-2",
+   "value": {
+    "a": {
+     "x": 9.325,
+     "z": -6.231
+    },
+    "b": {
+     "x": 11,
+     "z": -2.188
+    },
+    "role": "exterior",
+    "wallTypeId": "buttress",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "tank-3",
+   "value": {
+    "a": {
+     "x": 11,
+     "z": -2.188
+    },
+    "b": {
+     "x": 11,
+     "z": 2.188
+    },
+    "role": "exterior",
+    "wallTypeId": "buttress",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "tank-4",
+   "value": {
+    "a": {
+     "x": 11,
+     "z": 2.188
+    },
+    "b": {
+     "x": 9.325,
+     "z": 6.231
+    },
+    "role": "exterior",
+    "wallTypeId": "buttress",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "tank-5",
+   "value": {
+    "a": {
+     "x": 9.325,
+     "z": 6.231
+    },
+    "b": {
+     "x": 6.231,
+     "z": 9.325
+    },
+    "role": "exterior",
+    "wallTypeId": "buttress",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "tank-6",
+   "value": {
+    "a": {
+     "x": 6.231,
+     "z": 9.325
+    },
+    "b": {
+     "x": 2.188,
+     "z": 11
+    },
+    "role": "exterior",
+    "wallTypeId": "buttress",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "tank-7",
+   "value": {
+    "a": {
+     "x": 2.188,
+     "z": 11
+    },
+    "b": {
+     "x": -2.188,
+     "z": 11
+    },
+    "role": "exterior",
+    "wallTypeId": "buttress",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "tank-8",
+   "value": {
+    "a": {
+     "x": -2.188,
+     "z": 11
+    },
+    "b": {
+     "x": -6.231,
+     "z": 9.325
+    },
+    "role": "exterior",
+    "wallTypeId": "buttress",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "tank-9",
+   "value": {
+    "a": {
+     "x": -6.231,
+     "z": 9.325
+    },
+    "b": {
+     "x": -9.325,
+     "z": 6.231
+    },
+    "role": "exterior",
+    "wallTypeId": "buttress",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "tank-10",
+   "value": {
+    "a": {
+     "x": -9.325,
+     "z": 6.231
+    },
+    "b": {
+     "x": -11,
+     "z": 2.188
+    },
+    "role": "exterior",
+    "wallTypeId": "buttress",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "tank-11",
+   "value": {
+    "a": {
+     "x": -11,
+     "z": 2.188
+    },
+    "b": {
+     "x": -11,
+     "z": -2.188
+    },
+    "role": "exterior",
+    "wallTypeId": "buttress",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "tank-12",
+   "value": {
+    "a": {
+     "x": -11,
+     "z": -2.188
+    },
+    "b": {
+     "x": -9.325,
+     "z": -6.231
+    },
+    "role": "exterior",
+    "wallTypeId": "buttress",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "tank-13",
+   "value": {
+    "a": {
+     "x": -9.325,
+     "z": -6.231
+    },
+    "b": {
+     "x": -6.231,
+     "z": -9.325
+    },
+    "role": "exterior",
+    "wallTypeId": "buttress",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "tank-14",
+   "value": {
+    "a": {
+     "x": -6.231,
+     "z": -9.325
+    },
+    "b": {
+     "x": -2.188,
+     "z": -11
+    },
+    "role": "exterior",
+    "wallTypeId": "buttress",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  },
+  {
+   "op": "wall.add",
+   "floorId": "night",
+   "id": "tank-15",
+   "value": {
+    "a": {
+     "x": -2.188,
+     "z": -11
+    },
+    "b": {
+     "x": 2.188,
+     "z": -11
+    },
+    "role": "exterior",
+    "wallTypeId": "buttress",
+    "inwardToward": {
+     "x": 0,
+     "z": 0
+    }
+   }
+  }
+ ]
+}

@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {openingShapeFixture} from '../qa/opening-shape-fixture.mjs';
+import {curvedWindowFixture,DOME} from '../qa/curved-window-fixture.mjs';
 import {openingOutline} from '../src/opening-shapes.js';
 import {pointInRegion,regionInteriorClearance} from '../src/regions.js';
 import {sampleWallType} from '../src/wall-types.js';
@@ -31,8 +32,18 @@ try{
   const panel=openingShapeFixture({style:'room'});
   write('closed_panel',panel,[ray([0,1,-4],[0,1,-2],[0,1,-3.0225]),ray([1.45,1,-4],[1.45,1,-2],[1.45,1,-3.07]),ray([1.4,.1,-4],[1.4,.1,-2],[1.4,.1,-3.09])]);
   write('open_panel',panel,[ray([0,1,-4],[0,1,-2]),ray([1.45,1,-4],[1.45,1,-2],[1.45,1,-3.07]),ray([0,4,-4],[0,4,-2],[0,4,-3.0225])],true);
+  // Windows on a dome: solid where the frame and glass lean in, at every bend.
+  for(const reversed of [false,true]){
+    const b=curvedWindowFixture({angle:.3,reversed}),rays=[],stations=b.wallTypes[0].stations;
+    for(const [k,width,sill,height] of [[0,1,.5,2.4],[2,1.7,.5,3],[4,1.2,1,1.2],[6,1,.5,2.4]])for(let y=sill+.17;y<sill+height-.1;y+=.21){
+      const angle=(k+1)*Math.PI*2/DOME.sides+.3,i=stations.findIndex((s,n)=>n&&s.height*4>=y),p=stations[i-1],q=stations[i],offset=p.offset+(q.offset-p.offset)*(y/4-p.height)/(q.height-p.height);
+      const at=r=>[r*Math.cos(angle),y,r*Math.sin(angle)];
+      rays.push(ray(at(7),at(1.2),at(DOME.radius-offset+.06)));
+    }
+    write(`dome_${reversed}`,b,rays);
+  }
   fs.writeFileSync(path.join(temp,'cases.json'),JSON.stringify(cases));fs.copyFileSync(new URL('../qa/validate-opening-shapes.gd',import.meta.url),path.join(temp,'check.gd'));
   fs.writeFileSync(path.join(temp,'project.godot'),'config_version=5\n[application]\nconfig/name="Doorway outline checks"\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n[debug]\ngdscript/warnings/treat_warnings_as_errors=true\n');
   const r=spawnSync(process.env.GODOT_BIN,['--headless','--path',temp,'--script','check.gd'],{encoding:'utf8',timeout:90000,maxBuffer:4000000});
-  assert.equal(r.status,0,r.stdout+r.stderr);assert.doesNotMatch(r.stderr,/SCRIPT ERROR|ERROR:/);assert.match(r.stdout,/DOORWAY SHAPE CHECK: 14 cases; \d+ physics rays; 0 failures/);console.log(r.stdout.trim());
+  assert.equal(r.status,0,r.stdout+r.stderr);assert.doesNotMatch(r.stderr,/SCRIPT ERROR|ERROR:/);assert.match(r.stdout,/DOORWAY SHAPE CHECK: 16 cases; \d+ physics rays; 0 failures/);console.log(r.stdout.trim());
 }finally{fs.rmSync(temp,{recursive:true,force:true});}

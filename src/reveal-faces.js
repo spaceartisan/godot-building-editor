@@ -27,9 +27,9 @@ function openingCells(building){
     const wall=building.walls.find(w=>w.id===raw.wallId),L=wall?wallLength(wall):0;if(L<1e-6)return [];
     const o=constrainedOpening(building,raw),d={x:(wall.b.x-wall.a.x)/L,z:(wall.b.z-wall.a.z)/L},n={x:-d.z,y:0,z:d.x},across=n.x*wall.a.x+n.z*wall.a.z;
     const reach=Math.max(building.wallThickness/2,...(wallTypeFor(building,wall)?.stations||[]).map(s=>Math.abs(s.offset)+(s.thickness??building.wallThickness)/2))+1e-3;
-    const band=[{n,d:across+reach},{n:{x:-n.x,y:0,z:-n.z},d:-across+reach}],sill=o.type==='window'?Number(o.sill)||0:0;
+    const band=[{n,d:across+reach},{n:{x:-n.x,y:0,z:-n.z},d:-across+reach}];
     return openingCutters(building,o,L,d,wall.a).map(planes=>({band,
-      planes:planes.map(p=>({n:p.n,d:p.d+p.n.y*sill})),
+      planes,
       // A door has no sill: whatever lies under it is floor, not a reveal.
       lined:p=>o.type==='window'||p.n.y>-1+1e-6}));
   });

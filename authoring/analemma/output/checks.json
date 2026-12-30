@@ -1,0 +1,110 @@
+{
+  "kind": "building-check-report",
+  "formatVersion": 1,
+  "policy": {
+    "warningsAsErrors": true
+  },
+  "ok": true,
+  "counts": {
+    "documents": 1,
+    "errors": 0,
+    "warnings": 0
+  },
+  "results": [
+    {
+      "file": "analemma.building.json",
+      "building": {
+        "name": "Analemma",
+        "schemaVersion": 10
+      },
+      "validationStage": "prepared-document",
+      "normalized": false,
+      "ok": true,
+      "counts": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "errors": [],
+      "warnings": [],
+      "routeCheck": {
+        "ok": true,
+        "from": [
+          "open ground outside the ground floor",
+          "route start (0, 12) on floor_1"
+        ],
+        "starts": [
+          {
+            "x": 0,
+            "z": 12,
+            "floorId": "floor_1",
+            "ok": true
+          }
+        ],
+        "settings": {
+          "cell": 0.1,
+          "radius": 0.25,
+          "minArea": 1,
+          "bodyHeight": 1.8,
+          "stepHeight": 0.25
+        },
+        "floors": [
+          {
+            "floorId": "night",
+            "walkableArea": 290.83,
+            "reachedArea": 290.83
+          },
+          {
+            "floorId": "floor_1",
+            "walkableArea": 593.3,
+            "reachedArea": 593.3
+          },
+          {
+            "floorId": "h06",
+            "walkableArea": 555.69,
+            "reachedArea": 555.69
+          },
+          {
+            "floorId": "h07",
+            "walkableArea": 474.48,
+            "reachedArea": 474.48
+          },
+          {
+            "floorId": "h08",
+            "walkableArea": 414.53,
+            "reachedArea": 414.52
+          },
+          {
+            "floorId": "h09",
+            "walkableArea": 408.01,
+            "reachedArea": 408.01
+          },
+          {
+            "floorId": "h10",
+            "walkableArea": 383.75,
+            "reachedArea": 383.75
+          },
+          {
+            "floorId": "h11",
+            "walkableArea": 342.09,
+            "reachedArea": 342.09
+          },
+          {
+            "floorId": "h12",
+            "walkableArea": 333.96,
+            "reachedArea": 333.96
+          }
+        ],
+        "unreachableAreas": 0,
+        "stairIssues": 0,
+        "note": "Static connectivity from open ground (and any route start points) through doors, empty passages, stairs, platform steps and elevators; walls/railings are inflated by the walker radius, shaped walls by their profile up to body height. Not a physics, headroom or door-swing check (godot-check --walk and unreal-check --walk are)."
+      }
+    }
+  ],
+  "verification": {
+    "scope": "Authoring validation only. A clear report does not certify geometry, collision clearance or playability.",
+    "godot": "not-run",
+    "collisionClearance": "not-verified",
+    "routeCheck": "static-check-run"
+  },
+  "usage": "Diagnostic snapshot, not a building file. Save the building JSON separately to reproduce or edit it."
+}

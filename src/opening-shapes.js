@@ -6,6 +6,8 @@ import {cleanPolygon,wallPolygonAreas,areaPoints,areaSize,subtractPolygonAreas} 
 export const openingShapeFor=(building,opening)=>(building.openingShapes||[]).find(s=>s.id===opening.shapeId)||null;
 export function openingShapePreset(kind){
   if(kind==='clipped')return [[.16,0],[.84,0],[1,.2],[1,.8],[.88,1],[.12,1],[0,.8],[0,.2]].map(([x,y])=>({x,y}));
+  if(kind==='round')return Array.from({length:24},(_,i)=>({x:.5+.5*Math.cos(i*Math.PI/12),y:.5+.5*Math.sin(i*Math.PI/12)}));
+  if(kind==='taper')return [{x:0,y:0},{x:1,y:0},{x:.75,y:1},{x:.25,y:1}];
   if(kind==='arch')return [{x:0,y:0},{x:1,y:0},...Array.from({length:13},(_,i)=>({x:.5+.5*Math.cos(i*Math.PI/12),y:.65+.35*Math.sin(i*Math.PI/12)}))];
   return [{x:0,y:0},{x:1,y:0},{x:1,y:1},{x:0,y:1}];
 }
@@ -18,19 +20,30 @@ export function openingShapeProblem(shape){
   const problem=regionPolygonProblem(p.map(q=>({x:q.x,z:q.y})));
   if(problem)return problem.replaceAll('Region','Outline').replaceAll('region','outline');
   for(const k of ['x','y'])if(Math.min(...p.map(q=>q[k]))>1e-7||Math.max(...p.map(q=>q[k]))<1-1e-7)return 'Outline must reach all four bounds (0% and 100%); use Fit to bounds.';
-  if(!p.some((q,i)=>q.y===0&&p[(i+1)%p.length].y===0&&Math.abs(q.x-p[(i+1)%p.length].x)>.01))return 'A doorway needs a flat bottom edge at floor level.';
   return null;
 }
+// Doors stand on the floor; windows may use any outline, such as a circle.
+export const hasFlatBottom=shape=>shape.points.some((q,i,p)=>q.y===0&&p[(i+1)%p.length].y===0&&Math.abs(q.x-p[(i+1)%p.length].x)>.01);
 export function openingOutline(building,opening){
   return (openingShapeFor(building,opening)?.points||openingShapePreset('rectangle')).map(p=>({x:(p.x-.5)*opening.width,z:p.y*opening.height}));
 }
-export const outlineCells=points=>wallPolygonAreas(points.map((a,i)=>({a,b:points[(i+1)%points.length]})));
+// How far the outline reaches from its middle towards the wall's A or B end, at a
+// height of the opening (both as fractions of its size).
+export function outlineReach(points,height,end){
+  const at=points.flatMap((a,i)=>{
+    const b=points[(i+1)%points.length],low=Math.min(a.y,b.y),high=Math.max(a.y,b.y);
+    if(height<low-1e-9||height>high+1e-9)return [];
+    return high-low<1e-9?[a.x,b.x]:[a.x+(b.x-a.x)*(height-a.y)/(b.y-a.y)];
+  });
+  return at.length?end==='a'?.5-Math.min(...at):Math.max(...at)-.5:0;
+}
+export const outlineCells=(points,merge=true)=>wallPolygonAreas(points.map((a,i)=>({a,b:points[(i+1)%points.length]})),merge);
 
-// Parallel edge inset with an unraised bottom edge, so no frame threshold is
-// added across the walking route. Reject narrow/reentrant shapes whose inset
+// Parallel edge inset. A door keeps an unraised bottom edge, so no frame
+// threshold is added across the walking route; a window is framed all round. Reject narrow/reentrant shapes whose inset
 // folds over instead of silently substituting a rectangular panel.
-function insetOutline(points,distance){
-  const p=cleanPolygon(points),planes=p.map((a,i)=>{const b=p[(i+1)%p.length],l=Math.hypot(b.x-a.x,b.z-a.z),n={x:(b.z-a.z)/l,z:(a.x-b.x)/l};return {n,d:n.x*a.x+n.z*a.z-(a.z===0&&b.z===0?0:distance)};});
+export function insetOutline(points,distance,openBottom=true){
+  const p=cleanPolygon(points),planes=p.map((a,i)=>{const b=p[(i+1)%p.length],l=Math.hypot(b.x-a.x,b.z-a.z),n={x:(b.z-a.z)/l,z:(a.x-b.x)/l};return {n,d:n.x*a.x+n.z*a.z-(openBottom&&a.z===0&&b.z===0?0:distance)};});
   const out=planes.map((b,i)=>{const a=planes[(i+planes.length-1)%planes.length],det=a.n.x*b.n.z-a.n.z*b.n.x;return {x:(a.d*b.n.z-a.n.z*b.d)/det,z:(a.n.x*b.d-a.d*b.n.x)/det};});
   if(regionPolygonProblem(out)||out.some(q=>!pointInRegion({polygon:p},q)))throw new Error('This outline is too narrow or sharply notched for the frame width. Reduce frame width, simplify the outline, or use an empty opening.');
   // Vertices inside alone do not catch an inset edge crossing a concave notch.
@@ -80,18 +93,27 @@ export function rollupDoorProblem(opening){
 }
 export function shapedOpeningProblem(building,opening){
   if(!opening.shapeId)return null;
-  if(opening.type!=='door')return 'Custom doorway outlines are supported on doors and empty passages only.';
-  if(!openingShapeFor(building,opening))return 'Opening references a missing doorway shape.';
+  const shape=openingShapeFor(building,opening);if(!shape)return 'Opening references a missing doorway shape.';
+  if(opening.type==='window'){
+    if(opening.windowStyle==='empty'||building.windowMesh?.enabled===false)return null;
+    const frame=Math.min(Math.max(.02,Number(building.windowMesh?.frameWidth)||.08),opening.width*.45,opening.height*.45);
+    try{insetOutline(cleanPolygon(openingOutline(building,opening)),frame,false);}catch(e){return e.message;}return null;
+  }
+  if(!hasFlatBottom(shape))return `A doorway needs a flat bottom edge at floor level; outline ${shape.label} suits windows only.`;
   if(opening.doorStyle==='empty'||building.doorMesh?.enabled===false)return null;
   if(opening.doorStyle==='closet')return 'Custom outlines use a single panel. Choose Room, Exterior, or Empty opening.';
   try{shapedDoorLayout(building,opening);}catch(e){return e.message;}return null;
 }
 
 export function openingCutters(building,opening,length,direction,origin){
-  const center=opening.t*length;
-  return outlineCells(openingOutline(building,opening)).map(cell=>{
+  const center=opening.t*length,sill=opening.type==='window'?Number(opening.sill)||0:0;
+  // A shaped window is cut in level bands, top and bottom first: its slanted
+  // sides then cut the wall beside them only, not in slivers all the way up.
+  const banded=opening.type==='window'&&!!openingShapeFor(building,opening);
+  return outlineCells(openingOutline(building,opening),!banded).map(cell=>{
     const p=areaPoints(cell);
-    return p.map((a,i)=>{const b=p[(i+1)%p.length],len=Math.hypot(b.x-a.x,b.z-a.z),nx=(b.z-a.z)/len,ny=(a.x-b.x)/len;
-      return {n:{x:nx*direction.x,y:ny,z:nx*direction.z},d:nx*(origin.x*direction.x+origin.z*direction.z+center+a.x)+ny*a.z};});
+    const planes=p.map((a,i)=>{const b=p[(i+1)%p.length],len=Math.hypot(b.x-a.x,b.z-a.z),nx=(b.z-a.z)/len,ny=(a.x-b.x)/len;
+      return {n:{x:nx*direction.x,y:ny,z:nx*direction.z},d:nx*(origin.x*direction.x+origin.z*direction.z+center+a.x)+ny*a.z+ny*sill};});
+    return banded?planes.sort((u,v)=>Math.abs(v.n.y)-Math.abs(u.n.y)):planes;
   });
 }

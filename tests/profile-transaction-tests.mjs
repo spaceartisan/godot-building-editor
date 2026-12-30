@@ -57,7 +57,8 @@ const room=[[-4,-3],[4,-3],[4,3],[-4,3]].map((p,i,a)=>({op:'wall.add',floorId:'f
   assert.equal(b.version,10,'doorway shapes are schema 10');assert.equal(b.floors[0].openings[0].shapeId,'hatch');
   const removed=ok([{op:'openingShape.remove',id:'hatch'}],b);
   assert.equal(removed.openingShapes,undefined);assert.equal(removed.floors[0].openings[0].shapeId,undefined);assert.equal(removed.version,9,'last shape removed: schema 9, as in the web editor');
-  rejects([{op:'openingShape.add',id:'s',value:{label:'Floating',points:[{x:0,y:.1},{x:1,y:0},{x:1,y:1},{x:0,y:1}]}}],/flat bottom edge/);
+  // An outline without a flat bottom suits windows; a door cannot use it (tests/window-frame-tests.mjs).
+  rejects([{op:'openingShape.add',id:'s',value:{label:'Floating',points:[{x:0,y:.1},{x:1,y:0},{x:1,y:.9},{x:0,y:.9}]}}],/all four bounds/);
   rejects([{op:'openingShape.add',id:'s',value:{label:'Small',points:[{x:0,y:0},{x:.5,y:0},{x:.5,y:.5}]}}],/reach all four bounds/);
   assert.deepEqual(ok([{op:'openingShape.update',id:'hatch',value:{label:'Octagon hatch'}}],b).openingShapes[0].points,hatch.points);
   console.log('PASS doorway shapes: add/update/remove, schema version, rectangular fallback, shared validation');

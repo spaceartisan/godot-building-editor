@@ -53,7 +53,9 @@ export function profileWallSolids(building,outsideSign,isExterior){
         const extension=4*Math.max(...[s,...neighbors].flatMap(q=>(q.type?.stations||[{offset:0,thickness:building.wallThickness}]).map(p=>Math.abs(p.offset)+p.thickness)))+1;
         const ends={a:seg.start,b:seg.end},planes=[];
         for(const end of ['a','b']){
-          if(end==='a'&&seg.start>EPS||end==='b'&&seg.end<s.length-EPS)continue;
+          // A stretch over an opening stops short of the wall's ends, yet a wall that
+          // leans in grows narrower with height: it still ends at the mitre below.
+          const short=end==='a'?seg.start>EPS:seg.end<s.length-EPS;if(short&&fitted[end])continue;
           if(fitted[end]){
             const q=fitted[end],ss=end==='a'?1:-1,origin=s.wall[end],alignment=q.n.x*s.d.x+q.n.z*s.d.z;
             if(Math.abs(q.n.x*s.n.x+q.n.z*s.n.z)<1e-5){
@@ -74,7 +76,7 @@ export function profileWallSolids(building,outsideSign,isExterior){
           const centerAt=y=>{const a=sample(s,y).offset,b=sample(q,y).offset,det=s.n.x*q.n.z-s.n.z*q.n.x;if(Math.abs(det)<1e-5)return {x:origin.x,z:origin.z};return {x:origin.x+(a*q.n.z-s.n.z*b)/det,z:origin.z+(s.n.x*b-a*q.n.x)/det};};
           const c0=centerAt(y0),c1=centerAt(y1),slope=(nx*(c1.x-c0.x)+nz*(c1.z-c0.z))/(y1-y0),n={x:-nx,y:slope,z:-nz},l=Math.hypot(n.x,n.y,n.z);
           planes.push({n:{x:n.x/l,y:n.y/l,z:n.z/l},d:(-nx*c0.x-nz*c0.z+slope*y0)/l});
-          ends[end]+=ss===1?-extension:extension;
+          if(!short)ends[end]+=ss===1?-extension:extension;
         }
         const vertices=[];
         for(const [y,p] of [[y0,lo],[y1,hi]])for(const along of [ends.a,ends.b])for(const side of [-1,1]){const offset=p.offset+side*p.thickness/2;vertices.push({x:s.wall.a.x+s.d.x*along+s.n.x*offset,y,z:s.wall.a.z+s.d.z*along+s.n.z*offset});}

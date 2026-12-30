@@ -20,7 +20,7 @@ A recipe is plain JSON: `{"version": 1, "operations": [...]}`. For example, `roo
 
 - **Shipped game:** the buildings of GET PROBED (about 15 across five maps: one to three storeys, gable, hip and flat roofs, double doors) were authored with the CLI on **Windows 10 with Node 20+** and used in **Godot 4.7** (Compatibility renderer): exported scenes, doors, collision and lighting shells.
 - **Release gates** run on Linux with Godot 4.5.1 ([RELEASE_CHECKS.md](RELEASE_CHECKS.md)). That is where every check is automated, not the only place the tool works.
-- **Stress tests:** a castle, a starship interior, an 11-level mixed-use complex and a five-storey hotel with two lifts were built through the CLI alone ([authoring/](authoring/)), with findings fixed and recorded.
+- **Stress tests:** a castle, a starship interior, an 11-level mixed-use complex, a five-storey hotel with two lifts and [Analemma](authoring/analemma/README.md), a turning solar observatory under a curved glass dome, were built through the CLI alone ([authoring/](authoring/)), with findings fixed and recorded.
 
 ## Scope: what the tool makes, and what stays in Godot
 

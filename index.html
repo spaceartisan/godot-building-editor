@@ -111,7 +111,7 @@
               </div>
               <div class="tool-default-group" data-tools="door">
                 <label>Doorway shape<select id="new-opening-shape"><option value="">Rectangle</option></select></label>
-                <button id="opening-shapes-btn" type="button">Edit doorway shapes…</button>
+                <button id="opening-shapes-btn" type="button">Edit doorway and window shapes…</button>
               </div>
               <div class="tool-default-group" data-tools="window">
                 <label>Window style
@@ -486,12 +486,12 @@
   <div class="wall-profile-actions"><button id="wall-type-cancel" type="button">Cancel</button><button id="wall-type-delete" type="button">Delete type · reset its walls</button><button id="wall-type-save" type="button">Save wall type</button></div>
 </dialog>
 <dialog id="opening-shape-dialog" class="wall-type-dialog" hidden aria-labelledby="opening-shape-title">
-  <h2 id="opening-shape-title">Doorway shape editor</h2>
-  <p class="muted">Draw the front outline of a doorway. Use it for an empty passage or a matching framed panel. Each doorway keeps its own width and height. Shapes may have clipped corners, arches, or concave notches. Use Undo/Redo for draft edits, or Ctrl/Cmd+Z while the canvas is focused.</p>
+  <h2 id="opening-shape-title">Doorway and window shape editor</h2>
+  <p class="muted">Draw the front outline of a doorway or window. Use it for an empty passage, a matching framed panel, or a framed window. Each opening keeps its own width and height. Shapes may have clipped corners, arches, or concave notches. Use Undo/Redo for draft edits, or Ctrl/Cmd+Z while the canvas is focused.</p>
   <div class="wall-profile-layout"><div>
     <label>Saved shape<select id="opening-shape-choice"></select></label>
     <label>Shape name<input id="opening-shape-name" maxlength="120" /></label>
-    <label>Start from preset<select id="opening-shape-preset"><option value="">Choose a preset…</option><option value="rectangle">Rectangle</option><option value="clipped">Clipped corners · airlock</option><option value="arch">Faceted arch</option></select></label>
+    <label>Start from preset<select id="opening-shape-preset"><option value="">Choose a preset…</option><option value="rectangle">Rectangle</option><option value="clipped">Clipped corners · airlock</option><option value="arch">Faceted arch</option><option value="taper">Tapered</option><option value="round">Round · window</option></select></label>
     <div class="opening-preview-size"><label>Preview width (m)<input id="opening-preview-width" type="number" min="0.1" step="0.1" value="3" /></label><label>Preview height (m)<input id="opening-preview-height" type="number" min="0.1" step="0.1" value="2.4" /></label></div>
     <canvas id="opening-shape-preview" tabindex="0" width="600" height="380" aria-label="Front doorway outline with draggable corners"></canvas>
     <div class="wall-profile-actions"><button id="opening-shape-undo" type="button">Undo shape edit</button><button id="opening-shape-redo" type="button">Redo shape edit</button></div>
@@ -500,7 +500,7 @@
     <label class="checkbox"><input id="opening-shape-snap" type="checkbox" checked /> Snap corners to 1%</label>
     <div class="wall-profile-actions"><button id="opening-shape-draw" type="button">Draw new outline</button><button id="opening-shape-back" type="button" hidden>Undo last corner</button><button id="opening-shape-finish" type="button" hidden>Finish drawing</button><button id="opening-shape-fit" type="button">Fit to bounds</button></div>
     <p id="opening-shape-usage" class="muted"></p>
-    <p class="muted">Keep a flat edge at floor level. Framed panels need room for the frame inset; use an empty opening for very narrow notches. Custom panels export a movable Panel node; configure movement in Godot.</p>
+    <p class="muted">Doorways need a flat edge at floor level; windows do not. Framed panels need room for the frame inset; use an empty opening for very narrow notches. Custom panels export a movable Panel node; configure movement in Godot.</p>
   </div><div><div id="opening-shape-points"></div><div class="wall-profile-actions"><button id="opening-shape-add" type="button">Add corner</button><button id="opening-shape-remove" type="button">Remove selected corner</button></div></div></div>
   <p id="opening-shape-message" role="status" aria-live="polite"></p>
   <div class="wall-profile-actions"><button id="opening-shape-cancel" type="button">Cancel</button><button id="opening-shape-delete" type="button">Delete shape · reset its openings</button><button id="opening-shape-copy" type="button">Save as new shape</button><button id="opening-shape-save" type="button">Save doorway shape</button></div>

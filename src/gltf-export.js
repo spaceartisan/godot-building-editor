@@ -24,7 +24,8 @@
 //   <carrier>_NN for a piece UBX_<carrier>_NN (UE would take that node first).
 // - OmniLight3D becomes a KHR_lights_punctual point light (placeholders, as
 //   in Godot: intensity is the Godot energy).
-import { exportGodotFiles, decodeOctNormal, decodeOctTangent, sharedShapePart } from './exporter.js';
+import { exportGodotFiles, decodeOctNormal, decodeOctTangent, profileWallPieces, sharedShapePart } from './exporter.js';
+import { floorView } from './model.js';
 
 export const GLB_PRISM_THICKNESS=0.02;
 
@@ -347,7 +348,7 @@ export function buildGlb(sceneFiles,rootFile,options={}){
     return found;
   };
   const namedCarrier=shape=>{
-    const want=/^(.+)_Collision$/.exec(shape.name)?.[1];if(!want)return null;
+    const want=/^(.+)_Collision(?:_\d+)?$/.exec(shape.name)?.[1];if(!want)return null;
     // Nearest first: search each ancestor's subtree, so a floor's shape finds that floor's mesh.
     for(let p=parentOf.get(shape);p;p=parentOf.get(p)){const queue=[p];while(queue.length){const n=queue.shift();if(isMesh(n)&&n.name===want)return n;queue.push(...n.children);}}
     return null;
@@ -371,7 +372,7 @@ export function buildGlb(sceneFiles,rootFile,options={}){
       const bodyCarrier=carrierFor(body);if(!bodyCarrier)throw new Error(`No mesh to carry the collision of ${body.name}`);
       for(const shape of shapes){
         const res=shape.sub[shape.props.shape?.args[0]];if(!res)continue;
-        // A shape named "<mesh>_Collision" (windows, posts, roof slabs, ...) rides on that mesh,
+        // A shape named "<mesh>_Collision" or "<mesh>_Collision_2" (windows, posts, roof slabs, ...) rides on that mesh,
         // so its collision, groups and lifetime follow it; wall, floor, ceiling and gable shapes ride on
         // a mesh of their part; anything else rides on the body's carrier.
         const carrier=namedCarrier(shape)||partCarrier(body,shape)||bodyCarrier;
@@ -383,6 +384,9 @@ export function buildGlb(sceneFiles,rootFile,options={}){
         if(res.type==='BoxShape3D'){const [x,y,z]=nums(res.size).map(v=>v/2);list.push({kind:'UBX',points:[[-x,-y,-z],[x,-y,-z],[-x,y,-z],[x,y,-z],[-x,-y,z],[x,-y,z],[-x,y,z],[x,y,z]].map(p=>xform(m,p))});stats.boxCollision++;}
         else if(res.type==='ConvexPolygonShape3D'){const a=nums(res.points);const pts=[];for(let i=0;i<a.length;i+=3)pts.push(xform(m,[a[i],a[i+1],a[i+2]]));list.push({kind:'UCX',points:pts});stats.convexCollision++;}
         else if(res.type==='ConcavePolygonShape3D'){
+          // Shaped walls come as the solids they are built from: far fewer pieces than their surface, and no hollow inside.
+          const solids=shape.name==='ShapedWallCollision'&&options.wallSolids?.[parentOf.get(body)?.name];
+          if(solids?.length){for(const points of solids)list.push({kind:'UCX',points:points.map(p=>xform(m,[p.x,p.y,p.z]))});stats.concaveCollision+=solids.length;continue;}
           const a=nums(res.data),tris=[];
           for(let i=0;i+8<a.length;i+=9)tris.push([0,3,6].map(o=>xform(m,[a[i+o],a[i+o+1],a[i+o+2]])));
           for(const piece of coplanarConvexPieces(tris)){
@@ -464,6 +468,7 @@ export function exportGltfFiles(building,options={}){
   if(options.gameLayer)throw new Error('A game layer is applied in Unreal by unreal/building_studio_setup.py, not at glTF export.');
   const f=exportGodotFiles(building,{...options,placeholderMaterials:!!options.placeholderMaterials,gameLayer:undefined});
   const sceneFiles=[{name:f.tscnName,text:f.tscn},...f.doors.map(d=>({name:d.filename,text:d.tscn}))];
-  const {bytes,stats}=buildGlb(sceneFiles,f.tscnName,options);
+  const wallSolids=Object.fromEntries(options.collision===false?[]:building.floors.map((floor,i)=>[`Floor_${String(i+1).padStart(2,'0')}`,profileWallPieces(floorView(building,floor,i===building.floors.length-1))]));
+  const {bytes,stats}=buildGlb(sceneFiles,f.tscnName,{...options,wallSolids});
   return {base:f.base,glbName:`${f.base}.glb`,glb:bytes,stats,warnings:f.warnings};
 }

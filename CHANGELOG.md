@@ -24,6 +24,10 @@ An AI rebuilt a fast-food restaurant, a log cabin and a diner with a service gar
 
 ### Also in 1.5.0
 
+- **Curved and shaped windows** (from the new [Analemma](authoring/analemma/README.md) showcase). A framed window in a shaped wall now follows its bends: frame, glazing bars, glass and collision. Windows also take the shared outlines that doors had, tapered, arched or round (`shapeId`; web: **Window shape** in the window's panel, new **Tapered** and **Round** presets).
+- **Solid shaped walls in the `.glb`.** Their collision is now the convex solids they are built from, not plates on the surface: a quarter of the pieces on Analemma. Exports of buildings without shaped walls or outlines are unchanged; `.tscn` files of existing buildings are unchanged.
+- **Renders show every light.** `godot-check --render` raises Godot's Compatibility limits of 32 lights and 8 per mesh.
+- **Analemma**, a nine-level solar observatory whose storeys turn 15° each, joins the showcases in `authoring/`.
 - **Test files moved** from the root to `tests/`: `node tests/stair-engine-tests.mjs` instead of `node stair-engine-tests.mjs`. `npm test`, `cli.mjs test` and the npm scripts work as before. Older entries here name them without the folder.
 - **License.** Building Studio is now under the [MIT License](LICENSE). Buildings you export are yours to use in any project, commercial games included.
 - **Fixed: walking test and stairs beside doors** (GeminiGame). A walk through a door no longer ends inside the filled space under a stair, in its flight or across its handrail when there is room to stop before it. A stair that really blocks a door still fails.

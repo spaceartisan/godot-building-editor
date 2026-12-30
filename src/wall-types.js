@@ -21,11 +21,12 @@ export function sampleWallType(type,fraction,defaultThickness=.18){
   return {offset:a.offset+(b.offset-a.offset)*t,thickness:a.thickness+(b.thickness-a.thickness)*t};
 }
 export function wallTypeOpeningProblem(type,height,opening,thickness,building={}){
-  if(opening.type==='door'&&building.doorMesh?.enabled===false||opening.type==='window'&&building.windowMesh?.enabled===false)return null;
-  if(!type||opening.doorStyle==='empty'||opening.windowStyle==='empty')return null;
-  const low=opening.type==='window'?(opening.sill||0):0,high=low+opening.height;
+  if(opening.type==='door'&&building.doorMesh?.enabled===false)return null;
+  // Window frames and glass follow the wall; a door leaf has to stay flat.
+  if(!type||opening.type==='window'||opening.doorStyle==='empty')return null;
+  const low=0,high=opening.height;
   const samples=[low,high,...type.stations.map(p=>p.height*height).filter(y=>y>low&&y<high)].map(y=>sampleWallType(type,y/height,thickness)),first=samples[0];
-  if(samples.some(s=>Math.abs(s.offset-first.offset)>1e-5||Math.abs(s.thickness-first.thickness)>1e-5))return 'Door/window frames need a straight, constant-thickness profile across their height. Use a Standard wall section or an empty passage/window opening across a bend.';
+  if(samples.some(s=>Math.abs(s.offset-first.offset)>1e-5||Math.abs(s.thickness-first.thickness)>1e-5))return 'Door frames need a straight, constant-thickness profile across their height. Use a Standard wall section or an empty passage across a bend; window frames and glass follow bends.';
   return null;
 }
 export function wallTypePreset(name,thickness=.18){

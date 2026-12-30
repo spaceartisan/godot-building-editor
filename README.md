@@ -264,3 +264,9 @@ Optional browser checks: install Playwright and Chromium locally, then run `npm 
 `qa/previews/` contains actual editor-canvas renders. Regenerate them with `CANVAS_MODULE=/path/to/@napi-rs/canvas node qa/render-preview.mjs qa/previews`. This optional rendering dependency is not needed to run the editor.
 
 The dependency-free `node editor-tests.mjs` executes the actual editor handlers with a small DOM adapter. It verifies interaction state and forms, not browser layout. `CANVAS_MODULE=/path/to/@napi-rs/canvas PLAN_SCREENSHOT=output.png node editor-tests.mjs` optionally captures the actual plan canvas. `qa/previews/courtyard_plan.png` is such a capture.
+
+## License
+
+Building Studio is released under the [MIT License](LICENSE).
+
+Buildings you make with it are yours. You may use the building files and everything exported from them (`.tscn`, `.glb`, images) in any project, commercial games included, without including the license text or giving credit.

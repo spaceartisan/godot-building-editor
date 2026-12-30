@@ -24,6 +24,7 @@ An AI rebuilt a fast-food restaurant, a log cabin and a diner with a service gar
 
 ### Also in 1.5.0
 
+- **License.** Building Studio is now under the [MIT License](LICENSE). Buildings you export are yours to use in any project, commercial games included.
 - **Fixed: walking test and stairs beside doors** (GeminiGame). A walk through a door no longer ends inside the filled space under a stair, in its flight or across its handrail when there is room to stop before it. A stair that really blocks a door still fails.
 - **Handrails apart from guards in game layers** (MedievalPubg). `"part": "handrail"` in `collision`, `nodeMaterials`, `layers`, `groups` and the `unreal` block selects only the handrails of stairs and platform steps. `railing` still takes both.
 - **Changed in the `.glb`:** a handrail's collision now rides on `Handrail`, and that of the fill beneath a stair on `UnderStairBlockerMesh`. Both rode on the stair's `Steps`, so in Unreal no collision rule could tell them apart. Reimport to get it; nothing moves.

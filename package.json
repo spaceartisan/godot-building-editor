@@ -1,6 +1,7 @@
 {
   "name": "building-studio",
   "version": "1.5.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "bin": { "building-studio": "./cli.mjs" },

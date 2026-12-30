@@ -381,19 +381,6 @@ function addLocalRotatedBoxXToMesh(writer,size,center={x:0,y:0,z:0},rotationX=0)
   face([corners.nbl,corners.fbl,corners.fbr,corners.nbr],{x:0,y:-1,z:0});
 }
 
-function addUnderStairWedgeToMesh(writer,width,run,rise){
-  const hw=width/2,hr=run/2;
-  const lf={x:-hw,y:0,z:hr},rf={x:hw,y:0,z:hr};
-  const lb={x:-hw,y:0,z:-hr},rb={x:hw,y:0,z:-hr};
-  const lt={x:-hw,y:rise,z:-hr},rt={x:hw,y:rise,z:-hr};
-  const uv=(u,v)=>({u,v});
-  writer.face([lf,rf,rt,lt],[uv(-hw,0),uv(hw,0),uv(hw,run),uv(-hw,run)],{x:0,y:run,z:rise});
-  writer.face([lf,lb,rb,rf],[uv(-hw,0),uv(-hw,run),uv(hw,run),uv(hw,0)],{x:0,y:-1,z:0});
-  writer.face([lf,lt,lb],[uv(0,0),uv(run,rise),uv(run,0)],{x:-1,y:0,z:0});
-  writer.face([rf,rb,rt],[uv(0,0),uv(run,0),uv(run,rise)],{x:1,y:0,z:0});
-  writer.face([lb,lt,rt,rb],[uv(-hw,0),uv(-hw,rise),uv(hw,rise),uv(hw,0)],{x:0,y:0,z:-1});
-}
-
 // How the wall's profile carries a window in and out over its height, or null.
 function openingBend(building,opening){
   const wall=building.walls?findWall(building,opening.wallId):null,type=wall&&wallTypeFor(building,wall);if(!type)return null;
@@ -1350,39 +1337,20 @@ export function buildStairMeshData(building, stair, above=[]) {
   if(!isStraightFlight(stair)){
     // Turning stairs, spirals and ladders come as convex solids (stair-layouts.js).
     const thickness=Math.max(.06,Math.min(.18,Number(building.floorThickness)||.18)),solids=stairSolids(stair,rise,thickness,above);
-    return {mesh:solidsMesh(solids.visual),blockerMesh:solids.blocker.length?solidsMesh(solids.blocker):null,solids,rise,style:isLadder(stair)?'ladder':style,shape:stairShape(stair),steps,blockBelow:solids.blocker.length>0};
+    return {mesh:solidsMesh(solids.visual),blockerMesh:solids.fill.length?solidsMesh(solids.fill):null,solids,rise,style:isLadder(stair)?'ladder':style,shape:stairShape(stair),steps,blockBelow:solids.blocker.length>0};
   }
   const rampThickness=Math.max(.06,Math.min(.18,Number(building.floorThickness)||.18));
   const slope=Math.hypot(run,rise),angle=Math.atan2(rise,run),c=Math.cos(angle),s=Math.sin(angle);
   const rampCenter={x:0,y:rise/2-rampThickness*c/2,z:-rampThickness*s/2};
 
-  if(style==='steps'){
-    // Treads + risers form the visible staircase while the collision remains a
-    // smooth inclined box. The underside is genuinely open unless blockBelow
-    // adds the separate triangular fill volume.
-    const tread=run/steps,stepRise=rise/steps;
-    const treadThickness=Math.max(.035,Math.min(.08,stepRise*.28));
-    const riserDepth=Math.max(.025,Math.min(.055,tread*.18));
-    for(let i=0;i<steps;i++){
-      const top=rise*(i+1)/steps;
-      const z=run/2-tread*(i+.5);
-      addLocalBoxToMesh(writer,{x:width,y:treadThickness,z:tread+.006},{x:0,y:top-treadThickness/2,z});
-      const boundary=run/2-tread*(i+1);
-      addLocalBoxToMesh(writer,{x:width,y:stepRise,z:riserDepth},{x:0,y:top-stepRise/2,z:boundary+riserDepth/2});
-    }
-  }else{
-    // A thin ramp slab. Closing the triangular space below it is controlled by
-    // blockBelow rather than being baked into the ramp itself.
-    addLocalRotatedBoxXToMesh(writer,{x:width,y:rampThickness,z:slope},rampCenter,angle);
-  }
-
-  let blockerMesh=null,blockerRise=0;
-  if(blockBelow){
-    blockerMesh=meshWriter();
-    const clearance=Math.max(.035,rampThickness*.65);
-    blockerRise=Math.max(.05,rise-clearance);
-    addUnderStairWedgeToMesh(blockerMesh,width,run,blockerRise);
-  }
+  // What is seen comes from stair-layouts.js, like the turning stairs, but a
+  // ramp stays a thin inclined slab. The collision is a smooth ramp either way,
+  // and the underside is open unless blockBelow fills it.
+  const solids=stairSolids(stair,rise,rampThickness,above);
+  if(style==='steps')solidsMesh(solids.visual,writer);
+  else addLocalRotatedBoxXToMesh(writer,{x:width,y:rampThickness,z:slope},rampCenter,angle);
+  const blockerMesh=solids.fill.length?solidsMesh(solids.fill):null;
+  const blockerRise=blockBelow?Math.max(.05,rise-Math.max(.035,rampThickness*.65)):0;
   return {mesh:writer,blockerMesh,width,run,rise,style,steps,blockBelow,rampThickness,slope,angle,rampCenter,blockerRise};
 }
 

@@ -215,7 +215,7 @@ The included `qa/previews/cli_east_deck.png` is a software-rendered CLI comparis
 
 ### Stair updates (0.17)
 
-`stair.update` accepts a nonempty `label` up to 1,024 characters, center `x`/`z` within ±1,000,000 m, `width` from 0.5–10,000 m, `run` from 1–10,000 m, `direction` (`north`, `south`, `east`, `west`), `style` (`ramp`, `steps`), integer `steps` from 2–512, and boolean `blockBelow`. North ascends toward −Z, south +Z, east +X, west −X. Omitted fields retain their values; null and numeric strings are rejected. Step count is retained while using ramp style so a later style change restores that authored count.
+`stair.update` accepts a nonempty `label` up to 1,024 characters, center `x`/`z` within ±1,000,000 m, `width` from 0.5–10,000 m, `run` from 1–10,000 m, `direction` (`north`, `south`, `east`, `west`), `style` (`ramp`, `steps`), integer `steps` from 2–512, and boolean `blockBelow` (closes the space beneath: a visible fill, surface `UnderStairFill`, that fits the underside of the steps or slab, and a smooth collision wedge). North ascends toward −Z, south +Z, east +X, west −X. Omitted fields retain their values; null and numeric strings are rejected. Step count is retained while using ramp style so a later style change restores that authored count.
 
 The stair must exist in the named `floorId` and that floor must have an adjacent upper floor. It cannot be transferred, renamed by ID, created or removed by this operation. Rise always comes from the two connected floors. Updates use the shared preview/export model and its smooth `WalkableRamp` collision for both visual styles. `blockBelow:false` removes the separate visible/collidable underside fill; it retains the walkable ramp collision.
 

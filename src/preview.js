@@ -5,7 +5,7 @@ import { boundsOfBuilding, boundsOfStructuralFloor, constrainedOpening, floorEle
 
 import { stairOpenings, platformStepBoxes } from './model.js';
 import { handrailSolids, platformStepRails, railingInfill } from './stair-handrails.js';
-import { PICKET_SPACING, RAILING_STYLES, isStraightFlight, outward, stairSolids } from './stair-layouts.js';
+import { PICKET_SPACING, RAILING_STYLES, outward, stairSolids } from './stair-layouts.js';
 import { elevatorLayout, elevatorYaw, elevatorFloorRange, elevatorProblem } from './elevators.js';
 import { buildExteriorMeshData, buildProfileMeshData, hasProfileWalls, openingAnchor, floorRectanglesForView, buildDoorMeshData, buildWindowMeshData, storyCeilingRectangles } from './exporter.js';
 import {openingShapeFor,doorLeafCount,isGlazedDoor} from './opening-shapes.js';
@@ -329,35 +329,8 @@ export class Preview3D{
       for(const {points,faces} of rails?.visual||[])addObj(objs,{x:.1,y:.1,z:.1},{x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},{x:0,y:stairYaw(stair.direction),z:0},'#d8c7a1',{vertices:points,faces:faces.map(f=>f.indices),strokeAlpha:.2});
       for(const {points,faces} of rails?.top||[])addObj(objs,{x:.1,y:.1,z:.1},{x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},{x:0,y:stairYaw(stair.direction),z:0},TOP_RAIL_COLOUR,{vertices:points,faces:faces.map(f=>f.indices),strokeAlpha:.2});
       for(const {points,faces} of rails?.glass||[])addObj(objs,{x:.1,y:.1,z:.1},{x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},{x:0,y:stairYaw(stair.direction),z:0},GLASS_LOOK.color,{vertices:points,faces:faces.map(f=>f.indices),...GLASS_LOOK});
-      if(!isStraightFlight(stair)){
-        const yaw=stairYaw(stair.direction),pos={x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},solids=stairSolids(stair,storyHeight(view),Math.max(.06,Math.min(.18,Number(view.floorThickness)||.18)),this.building?.floors[floorIndex+1]?.stairs);
-        for(const [list,color,strokeAlpha] of [[solids.blocker,'#554432',.3],[solids.visual,'#765e43',.42]])list.forEach(({points,faces},i)=>addObj(objs,{x:.1,y:.1,z:.1},pos,{x:0,y:yaw,z:0},color,{vertices:points,faces:faces.map(f=>f.indices),strokeAlpha,variation:.97+(i%2)*.035}));
-        continue;
-      }
-      const width=Math.max(.5,Number(stair.width)||2.4),run=Math.max(1,Number(stair.run)||6.5),rise=storyHeight(view),yaw=stairYaw(stair.direction),style=stair.style==='steps'?'steps':'ramp',blockBelow=stair.blockBelow!==false;
-      const rampThickness=Math.max(.06,Math.min(.18,Number(view.floorThickness)||.18)),slope=Math.hypot(run,rise),angle=Math.atan2(rise,run),c=Math.cos(angle),sn=Math.sin(angle);
-      const rampCenter={x:0,y:rise/2-rampThickness*c/2,z:-rampThickness*sn/2};
-      if(style==='steps'){
-        const steps=Math.max(2,Math.round(Number(stair.steps)||12)),tread=run/steps,stepRise=rise/steps,treadThickness=Math.max(.035,Math.min(.08,stepRise*.28)),riserDepth=Math.max(.025,Math.min(.055,tread*.18));
-        for(let i=0;i<steps;i++){
-          const top=rise*(i+1)/steps,zLocal=run/2-tread*(i+.5),q=applyYaw(0,zLocal,yaw);
-          addObj(objs,{x:width,y:treadThickness,z:tread+.006},{x:(Number(stair.x)||0)+q.x,y:elevation+top-treadThickness/2,z:(Number(stair.z)||0)+q.z},{x:0,y:yaw,z:0},'#765e43',{strokeAlpha:.44,variation:.96+((i%2)*.035)});
-          const boundary=run/2-tread*(i+1),rq=applyYaw(0,boundary+riserDepth/2,yaw);
-          addObj(objs,{x:width,y:stepRise,z:riserDepth},{x:(Number(stair.x)||0)+rq.x,y:elevation+top-stepRise/2,z:(Number(stair.z)||0)+rq.z},{x:0,y:yaw,z:0},'#6e573e',{strokeAlpha:.38});
-        }
-      }else{
-        const q=applyYaw(rampCenter.x,rampCenter.z,yaw);
-        addObj(objs,{x:width,y:rampThickness,z:slope},{x:(Number(stair.x)||0)+q.x,y:elevation+rampCenter.y,z:(Number(stair.z)||0)+q.z},{x:angle,y:yaw,z:0},'#715a40',{strokeAlpha:.48});
-      }
-      if(blockBelow){
-        const clearance=Math.max(.035,rampThickness*.65),blockerRise=Math.max(.05,rise-clearance),hw=width/2,hr=run/2;
-        addObj(objs,{x:width,y:blockerRise,z:run},{x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},{x:0,y:yaw,z:0},'#554432',{
-          vertices:[
-            {x:-hw,y:0,z:hr},{x:hw,y:0,z:hr},{x:-hw,y:0,z:-hr},{x:hw,y:0,z:-hr},{x:-hw,y:blockerRise,z:-hr},{x:hw,y:blockerRise,z:-hr}
-          ],
-          faces:[[0,1,5,4],[0,2,3,1],[0,4,2],[1,3,5],[2,4,5,3]],strokeAlpha:.42
-        });
-      }
+      const yaw=stairYaw(stair.direction),pos={x:Number(stair.x)||0,y:elevation,z:Number(stair.z)||0},solids=stairSolids(stair,storyHeight(view),Math.max(.06,Math.min(.18,Number(view.floorThickness)||.18)),this.building?.floors[floorIndex+1]?.stairs);
+      for(const [list,color,strokeAlpha] of [[solids.fill,'#554432',.3],[solids.visual,'#765e43',.42]])list.forEach(({points,faces},i)=>addObj(objs,{x:.1,y:.1,z:.1},pos,{x:0,y:yaw,z:0},color,{vertices:points,faces:faces.map(f=>f.indices),strokeAlpha,variation:.97+(i%2)*.035}));
     }
 
     for(const r of view.railings||[]) pushRailingPreview(objs,r,elevation+(Number(r.elevation)||0));

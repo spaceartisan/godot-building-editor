@@ -144,14 +144,14 @@ blend_shape_mode = 0
 
 [sub_resource type="ArrayMesh" id="F01_UnderStairMesh_001"]
 _surfaces = [{
-"aabb": AABB(-0.6, 0, -2, 1.2, 2.863, 4),
-"attribute_data": PackedByteArray("mpkZvwAAAACamRk/AACAQJqZGT8AAAAAmpkZvwAAAACamRm/AACAQJqZGT8AAIBAmpkZvwAAAACamRk/AACAQJqZGb8AAIBAmpkZvwAAAACamRk/AAAAAJqZGT8AAIBAAAAAAAAAAAAAAIBAAAAAAAAAgEBkOzdAAAAAAAAAAAAAAIBAZDs3QAAAgEAAAAAAmpkZvwAAAACamRk/ZDs3QJqZGb9kOzdAmpkZvwAAAACamRk/AAAAAJqZGT9kOzdA"),
+"aabb": AABB(-0.6, 0, -2, 1.2, 2.75554, 3.69871),
+"attribute_data": PackedByteArray("mpkZvwAAAMCamRk/U2/ZP5qZGT8AAADAmpkZvwAAAMCamRm/U2/ZP5qZGT9Tb9k/mpkZv1Nv2T+amRk/AAAAwJqZGT9Tb9k/mpkZv1Nv2T+amRm/AAAAwJqZGT8AAADAU2/ZPwAAAAAAAADAwFowQAAAAMAAAAAAmpkZPwAAAACamRm/wFowQJqZGb8AAAAAmpkZPwAAAACamRk/wFowQJqZGb/AWjBAAAAAQAAAAAAAAABAwFowQFNv2b8AAAAA"),
 "format": 34359738391,
 "name": "UnderStairFill",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
-"vertex_data": PackedByteArray("mpkZvwAAAAAAAABAmpkZP2Q7N0AAAADAmpkZPwAAAAAAAABAmpkZvwAAAAAAAABAmpkZv2Q7N0AAAADAmpkZP2Q7N0AAAADAmpkZvwAAAAAAAABAmpkZPwAAAAAAAADAmpkZvwAAAAAAAADAmpkZvwAAAAAAAABAmpkZPwAAAAAAAABAmpkZPwAAAAAAAADAmpkZvwAAAAAAAABAmpkZvwAAAAAAAADAmpkZv2Q7N0AAAADAmpkZPwAAAAAAAABAmpkZP2Q7N0AAAADAmpkZPwAAAAAAAADAmpkZvwAAAAAAAADAmpkZP2Q7N0AAAADAmpkZv2Q7N0AAAADAmpkZvwAAAAAAAADAmpkZPwAAAAAAAADAmpkZP2Q7N0AAAADA/3+Zyv//AED/f5nK//8AQP9/mcr//wBA/3+Zyv//AED/f5nK//8AQP9/mcr//wBA/38AAP///7//fwAA////v/9/AAD///+//38AAP///7//fwAA////v/9/AAD///+/AAD/f/////8AAP9//////wAA/3//////////f///AAD///9///8AAP///3///wAA/////////7//////////v/////////+//////////7//////////v/////////+/")
+"vertex_data": PackedByteArray("mpkZvwAAAAAAAADAmpkZPwAAAABTb9k/mpkZPwAAAAAAAADAmpkZvwAAAAAAAADAmpkZvwAAAABTb9k/mpkZPwAAAABTb9k/mpkZvwAAAABTb9k/mpkZP8BaMEAAAADAmpkZPwAAAABTb9k/mpkZvwAAAABTb9k/mpkZv8BaMEAAAADAmpkZP8BaMEAAAADAmpkZPwAAAABTb9k/mpkZP8BaMEAAAADAmpkZPwAAAAAAAADAmpkZPwAAAAAAAADAmpkZv8BaMEAAAADAmpkZvwAAAAAAAADAmpkZPwAAAAAAAADAmpkZP8BaMEAAAADAmpkZv8BaMEAAAADAmpkZvwAAAAAAAADAmpkZv8BaMEAAAADAmpkZvwAAAABTb9k//38AAP//AED/fwAA//8AQP9/AAD//wBA/38AAP//AED/fwAA//8AQP9/AAD//wBA/39Zyf///7//f1nJ////v/9/Wcn///+//39Zyf///7//f1nJ////v/9/Wcn///+/////f/9//7////9//3//v////3//f/+//////////7//////////v/////////+//////////7//////////v/////////+/AAD/f/////8AAP9//////wAA/3//////")
 } ]
 blend_shape_mode = 0
 

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { buildExteriorMeshData, buildProfileMeshData } from '../src/exporter.js';
+import { buildExteriorMeshData, buildInteriorSplitMeshData, buildProfileMeshData } from '../src/exporter.js';
 import { floorView, makeEmptyBuilding, makeFloor } from '../src/model.js';
 import { prepareDocument } from '../src/diagnostics.js';
 
@@ -56,6 +56,31 @@ const near=(a,b,tol=1e-6)=>Math.abs(a-b)<=tol;
   for(const key of ['exteriorEdges','interiorEdges'])assert.equal(sum(m[key],underside),0,`${key}: no skirt underside at y = -${skirt}`);
   assert.ok(sum(m.outside,t=>t.every(p=>p.y<=1e-9))>0,'skirt band siding is still emitted');
   console.log('PASS shaped story skirt: no underside coplanar with the lower ceiling');
+}
+{
+  // A cellar under half of a house, beside a yard paved with a thick manual floor
+  // at ground level (VR mansion). The paving made every ground-floor wall reach
+  // 0.5 m down: over the cellar walls that drew two faces in one place, which
+  // flickered, and partitions hung through the cellar ceiling.
+  const flare={id:'flat',label:'Flat',stations:[{height:0,offset:0,thickness:.2},{height:1,offset:0,thickness:.2}]};
+  for(const shaped of [false,true]){
+    const kind=shaped?{wallTypeId:'flat'}:{},upper=[...loop('g',-6,0,6,4),wall('over',[0,0],[0,4],{role:'interior'}),wall('free',[3,0],[3,4],{role:'interior'}),wall('yard',[-3,4],[-3,8],{role:'interior'})].map(w=>w.role==='interior'?w:{...w,...kind});
+    const b=building([loop('c',0,0,6,4).map(w=>({...w,...kind})),upper],.2,{wallTypes:[flare],manualFloors:[{id:'m',label:'Paving',minX:-5.9,maxX:6,minZ:4,maxZ:8,topY:2.98,thickness:.5}]});
+    const v=floorView(b,1),wallsOf=view=>{const e=buildExteriorMeshData(view),i=buildInteriorSplitMeshData(view);return [e.outside,e.inside,e.edges,i.sideA,i.sideB,i.edges].flatMap(triangles);};
+    const low=(keep)=>Math.min(...wallsOf(v).filter(t=>t.some(keep)).map(t=>Math.min(...t.map(p=>p.y))));
+    const cellar=p=>p.x>-.1+1e-6&&p.z<4.1+1e-6,name=shaped?'shaped':'standard';
+    assert.ok(near(low(cellar),-v.floorThickness),`${name}: walls over the cellar stop on its walls and ceiling (${low(cellar)})`);
+    assert.ok(near(low(p=>p.x<-.1+1e-6&&p.z>3.9-1e-6),-.5),`${name}: walls beside the paving still cover its edge`);
+    // No point of the ground-floor walls lies on a cellar wall face that looks the same way.
+    const flat=ts=>ts.map(t=>{const u=[0,1,2].map(i=>{const k='xyz'[i];return Math.max(...t.map(p=>p[k]))-Math.min(...t.map(p=>p[k]));});return {t,axis:'xyz'[u.findIndex(d=>d<1e-6)]};}).filter(q=>q.axis&&q.axis!=='y');
+    const side=({t,axis})=>{const [a,b,c]=t,o=axis==='x'?['y','z']:['z','y'];return Math.sign((b[o[0]]-a[o[0]])*(c[o[1]]-a[o[1]])-(b[o[1]]-a[o[1]])*(c[o[0]]-a[o[0]]));};
+    const lower=flat(wallsOf(floorView(b,0))),lifted=view=>flat(wallsOf(view)).map(q=>({...q,t:q.t.map(p=>({...p,y:p.y+2.98}))}));
+    const box=(q,k)=>[Math.min(...q.t.map(p=>p[k])),Math.max(...q.t.map(p=>p[k]))],meet=(q,r,k)=>Math.min(box(q,k)[1],box(r,k)[1])-Math.max(box(q,k)[0],box(r,k)[0])>1e-6;
+    const doubled=view=>lifted(view).filter(q=>lower.some(r=>r.axis===q.axis&&near(r.t[0][r.axis],q.t[0][q.axis])&&side(r)===side(q)&&meet(q,r,'y')&&meet(q,r,q.axis==='x'?'z':'x')));
+    assert.ok(doubled({...v,storySkirts:null,storyFloorSkirt:.5}).length>0,`${name}: the check sees walls that all reach 0.5 m down`);
+    assert.equal(doubled(v).length,0,`${name}: no wall face is drawn twice between the cellar and the ground floor`);
+  }
+  console.log('PASS story skirt over a cellar: stops on the lower walls beside a thick manual floor');
 }
 {
   // Non-right-angle junctions (Standard walls): ends are mitered against their

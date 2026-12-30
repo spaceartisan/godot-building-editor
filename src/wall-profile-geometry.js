@@ -1,5 +1,5 @@
 import {wallTypeFor,sampleWallType} from './wall-types.js';
-import {splitWallIntoSolidSegments,wallLength,wallHeightFor} from './model.js';
+import {splitWallIntoSolidSegments,wallLength,wallHeightFor,wallSkirt} from './model.js';
 import {clippedSolid} from './roof-geometry.js';
 import {standardProfileJunction} from './profile-junctions.js';
 import {openingShapeFor,openingCutters} from './opening-shapes.js';
@@ -44,8 +44,8 @@ export function profileWallSolids(building,outsideSign,isExterior){
     const levels=[0,s.height,...neighbors.map(q=>q.height),...[s,...neighbors].flatMap(q=>(q.type?.stations||[]).map(p=>p.height*q.height))];
     const shaped=(building.openings||[]).filter(o=>o.wallId===s.wall.id&&openingShapeFor(building,o));
     const cutters=shaped.flatMap(o=>openingCutters(building,constrainedOpening(building,o),s.length,s.d,s.wall.a));
-    const segments=splitWallIntoSolidSegments(shaped.length?{...building,openings:building.openings.filter(o=>!shaped.includes(o))}:building,s.wall),skirt=Number(building.storyFloorSkirt??building.exteriorFloorSkirt)||0;
-    if(skirt>0)segments.push({start:0,end:s.length,bottom:-skirt,top:0});
+    const segments=splitWallIntoSolidSegments(shaped.length?{...building,openings:building.openings.filter(o=>!shaped.includes(o))}:building,s.wall);
+    for(const q of wallSkirt(building,s.wall))segments.push({start:q.start,end:q.end,bottom:-q.depth,top:0});
     for(const seg of segments){
       const cuts=[seg.bottom,...levels.filter(y=>y>seg.bottom+EPS&&y<seg.top-EPS),seg.top].sort((a,b)=>a-b).filter((v,i,a)=>!i||v-a[i-1]>EPS);
       for(let k=0;k<cuts.length-1;k++){

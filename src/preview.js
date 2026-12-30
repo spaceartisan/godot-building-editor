@@ -3,7 +3,7 @@ import { coveredPlatformSupports, leanToRoof } from './platform-roof.js';
 import { roofBoxParts, roofWithSupport, roofInteriorBlockers, roofAttachmentBlockers, trimRoofBox, trimmedGableEnds } from './roof-geometry.js';
 import { boundsOfBuilding, boundsOfStructuralFloor, constrainedOpening, floorElevation, floorView, findWall, manualCeilingRectanglesAtLevel, manualFloorRectanglesAtLevel, pointOnWall, rectValid, roofSectionsForFloor, stairFootprint, storyHeight, structuralFloorRectangles, subtractRectAreas, splitWallIntoSolidSegments, wallLength } from './model.js';
 
-import { stairOpenings, platformStepBoxes } from './model.js';
+import { stairOpenings, platformStepBoxes, wallSkirt } from './model.js';
 import { handrailSolids, platformStepRails, railingInfill } from './stair-handrails.js';
 import { PICKET_SPACING, RAILING_STYLES, outward, stairSolids } from './stair-layouts.js';
 import { elevatorLayout, elevatorYaw, elevatorFloorRange, elevatorProblem } from './elevators.js';
@@ -13,7 +13,7 @@ import {openingShapeFor,doorLeafCount,isGlazedDoor} from './opening-shapes.js';
 // part, so reuse them while a floor's content (ignoring labels) is unchanged.
 const profileMeshCache=new Map();
 function cachedProfileMeshData(view){
-  const key=JSON.stringify(view,(k,v)=>k==='label'?undefined:v);
+  const key=JSON.stringify(view,(k,v)=>k==='label'?undefined:v instanceof Map?[...v.values()]:v);
   let data=profileMeshCache.get(key);
   if(!data){data=buildProfileMeshData(view);if(profileMeshCache.size>=32)profileMeshCache.delete(profileMeshCache.keys().next().value);profileMeshCache.set(key,data);}
   return data;
@@ -222,9 +222,9 @@ export class Preview3D{
           addObj(objs,{x:Math.max(0.08,len),y:capH,z:view.wallThickness+0.03},{x:pos.x,y:elevation+s.top-capH/2,z:pos.z},{x:0,y:ry,z:0},trimColor,{strokeAlpha:.3});
         }
       }
-      if(floorIndex>0){
-        const tol=Math.max(.05,(Number(view.floorThickness)||.18)*.6),manualT=Math.max(0,...(view.manualFloors||[]).filter(r=>rectValid(r)&&Math.abs((Number(r.topY)||0)-elevation)<=tol).map(r=>Math.max(.01,Number(r.thickness)||0))),skirtH=Math.max(Number(view.floorThickness)||.18,manualT);
-        if(skirtH>0)addObj(objs,{x:L,y:skirtH,z:view.wallThickness},{x:(wall.a.x+wall.b.x)/2,y:elevation-skirtH/2,z:(wall.a.z+wall.b.z)/2},{x:0,y:ry,z:0},isExterior?wallExterior:wallInterior,{strokeAlpha:0,castShadow:false});
+      for(const {start,end,depth} of wallSkirt(view,wall)){
+        const m=(start+end)/2/L;
+        addObj(objs,{x:end-start,y:depth,z:view.wallThickness},{x:wall.a.x+(wall.b.x-wall.a.x)*m,y:elevation-depth/2,z:wall.a.z+(wall.b.z-wall.a.z)*m},{x:0,y:ry,z:0},isExterior?wallExterior:wallInterior,{strokeAlpha:0,castShadow:false});
       }
     }
 

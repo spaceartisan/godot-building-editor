@@ -138,6 +138,9 @@ func probe(plan: Dictionary, result: Dictionary) -> void:
 		var place: Array = plan.probes[index]
 		var at: Vector3 = Vector3(place[0], place[1], place[2])
 		var floor_hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(at + Vector3.UP * 0.4, at + Vector3.DOWN * 0.06, ALL))
+		if floor_hit.is_empty(): # a ray can slip between two floor pieces that touch; no walker can
+			var beside: Vector3 = at + Vector3(0.02, 0, 0.02)
+			floor_hit = space.intersect_ray(PhysicsRayQueryParameters3D.create(beside + Vector3.UP * 0.4, beside + Vector3.DOWN * 0.06, ALL))
 		if floor_hit.is_empty():
 			result.missing.append(index)
 			continue

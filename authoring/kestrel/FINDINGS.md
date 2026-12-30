@@ -10,8 +10,8 @@ These findings come from authoring the [Kestrel](README.md) with the CLI workflo
 | K4 Route check inside sealed vessels | **Fixed:** `--from` and the web **Route start** field |
 | K5 Route check ignores profiles | **Fixed:** shaped walls block by their profile's reach up to body height |
 | K6 Shaped wall ends need Standard stubs | Open (deferred) |
-| K7 Doorway shapes door-only | Accepted limit |
-| K8 No ladders/lifts | Accepted limit |
+| K7 Doorway shapes door-only | **Fixed** in 1.5.0: windows take shapes too, and follow shaped walls |
+| K8 No ladders/lifts | **Fixed** in 1.5.0: ladders, spiral stairs and elevators |
 | K9 `inwardSide` hard to author | **Fixed:** `inwardToward` and `inspect --entities` `profileInward` |
 | K10 Eye-level views inside objects | **Fixed:** cameras use the first collision-free candidate point |
 | K11 Absolute profile station thickness | **Fixed:** stations at the building thickness follow it |
@@ -107,7 +107,7 @@ This breaks the rule that every capability is available in both web and CLI. Als
 
 The automatic ceiling in exposed areas spans `wallHeight − ceiling.thickness … wallHeight`. The upper floor's slab starts at `wallHeight`. Wherever an upper story is smaller than the one below, the room's ceiling drops 0.12 m, with an edge band at the boundary.
 
-- **Kestrel:** visible in the cargo bay, engineering, the airlock, life support and the whole sensor bay (`godot-renders/sensor-bay.png`).
+- **Kestrel:** visible in the cargo bay, engineering, the airlock, life support and the whole sensor bay (renders of the first version).
 - **Other buildings:** affects any building with an upper-story setback, not just ships.
 
 **Next step:** make exposed ceilings flush with the slab underside, for example by keeping the ceiling bottom at wall top. This changes exported scenes for setback buildings, so it needs a deliberate decision and fixture review.
@@ -163,11 +163,15 @@ Shapes need a flat bottom edge at y = 0 and apply only to doors. Round or hexago
 
 **Next step:** allow shapes on windows, with the shape normalized between sill and head.
 
+**Status: fixed.** Windows take `shapeId`, round ones included, and their frames and glass follow shaped walls. The ship now has portholes, viewports and a slanted canopy.
+
 ### K8. No vertical circulation besides stair flights
 
 The Kestrel's 3.38 m deck rise needs a 5 m run and a 7.7 m² slab opening, a large share of a small ship. Ships, towers and bunkers usually use ladders, deck hatches or lifts.
 
 **Next step:** a steep ladder stair style with a small opening. Alternatively, a vertical shaft or lift marker that exports a floor opening plus a traversal link, which the route check and navmesh probe treat as connected.
+
+**Status: fixed.** `stair.add` takes `style: "ladder"` with a small hatch and climb markers, which the route check counts as a way up. The ship has two. Elevators exist as well.
 
 ### K9. `inwardSide` is hard to author blind
 

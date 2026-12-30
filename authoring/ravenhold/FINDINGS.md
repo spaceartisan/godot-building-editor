@@ -143,3 +143,9 @@ Causes:
 - Every dry run matched its save. Strict mode caught nothing unexpected: the 91 openings and 14 stairs were right first time, with fit, junction clearance and landings all checked.
 - A full rebuild from recipes was byte-identical, and web-loaded exports matched the CLI exactly.
 - Separate exterior and interior shells, per-story nodes and empty materials were preserved automatically across 34 scenes (873 collision shapes in the first version, 865 in the rebuild).
+
+## The 1.5.0 rebuild
+
+- **Battered walls warned.** A wall wider at its base was reported as changing the floor edge. On the lowest story it still covers the band the floor joins, so that is now accepted.
+- **A false "no floor" in Unreal.** `unreal-check --walk` reported 1.8 m² of missing floor in the keep: a probe fell exactly on the seam between two floor pieces, and Unreal's ray slipped between them. The walk test now looks again 2 cm away, in both engines.
+- **Handrails need room at the foot of a stair.** With rails on it, the keep's second flight could only be entered from its end, 0.75 m from a wall. A player managed; the navmesh probe did not. The stair now starts 1.65 m from the wall.

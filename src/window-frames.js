@@ -66,5 +66,7 @@ export function extrudeFront(cells,height,depth,bend=null){
 }
 // Convex pieces that make the whole window solid, one or more per bend.
 export function windowSolids(layout,height,depth,bend=null){
-  return bands(layout.solid,height,bend?.cuts||[]).flatMap(b=>b.cells.map(cell=>areaPoints(cell).flatMap(p=>[-1,1].map(s=>({x:p.x,y:p.z-height/2,z:s*depth/2+(bend?.depthAt(p.z)||0)})))));
+  // A bend within a rounding error of the sill or head leaves a sliver: too thin
+  // to stop anything, and Unreal drops it. The pieces beside it close up to 5 mm.
+  return bands(layout.solid,height,bend?.cuts||[]).filter(b=>b.high-b.low>.005).flatMap(b=>b.cells.map(cell=>areaPoints(cell).flatMap(p=>[-1,1].map(s=>({x:p.x,y:p.z-height/2,z:s*depth/2+(bend?.depthAt(p.z)||0)})))));
 }

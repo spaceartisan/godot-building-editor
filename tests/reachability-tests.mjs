@@ -51,13 +51,15 @@ const sealed=build(room('floor_1','w'));
   const r=analyzeReachability(castle);
   assert.deepEqual(r.floors.map(f=>f.reachedArea>0),[true,false,false,false]);
   assert.ok(r.unreachable.some(u=>u.floorIndex===2&&u.regionLabels.includes('Wall walk')));
-  // Ravenhold: every labelled room and roof is reached; only four ~1.3 m² dead corners
-  // behind the tower roof-stair tops remain (documented in authoring/ravenhold).
+  // Ravenhold: every labelled room, walk and roof is reached, up its tower spirals too.
   const raven=prepareDocument(JSON.parse(fs.readFileSync(path.join(root,'authoring/ravenhold/output/ravenhold_castle.building.json'),'utf8'))).building;
   const rr=analyzeReachability(raven);
-  assert.equal(rr.unreachable.length,4);assert.ok(rr.unreachable.every(u=>u.floorIndex===2&&u.area<1.5&&u.regionLabels.some(l=>/tower$/.test(l))));
+  assert.deepEqual(rr.unreachable,[]);
+  // Without its spirals each tower top is cut off, and so is nothing else.
+  const flat=structuredClone(raven);for(const f of flat.floors)f.stairs=f.stairs.filter(s=>s.shape!=='spiral');
+  const cut=analyzeReachability(flat).unreachable;assert.equal(cut.length,4);assert.ok(cut.every(u=>u.regionLabels.some(l=>/tower top$/.test(l))),JSON.stringify(cut));
   assert.deepEqual(rr.stairIssues,[]);
-  console.log('PASS castles: stairless fixture flags every upper level; Ravenhold reaches all rooms (4 small dead corners)');
+  console.log('PASS castles: stairless fixture flags every upper level; Ravenhold reaches every room, and no tower top without its spirals');
 }
 {
   const temp=fs.mkdtempSync(path.join(os.tmpdir(),'building-reach-'));

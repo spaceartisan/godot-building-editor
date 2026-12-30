@@ -1,5 +1,5 @@
 {
-  "engine": "4.5.1.stable.official.f62fdbde1",
+  "engine": "4.7.stable.official.5b4e0cb0f",
   "agent": {
     "height": 1.8,
     "max_climb": 0.3,
@@ -10,20 +10,20 @@
   "iteration": 2,
   "mapRegions": 1,
   "navBounds": [
-    -17.3500156402588,
-    0.0699999928474426,
-    -17.3500022888184,
-    17.449987411499,
-    11.6199998855591,
-    19.7499961853027
+    -17.4499988555908,
+    0.0653799921274185,
+    -17.4499988555908,
+    17.4500026702881,
+    13.3153800964355,
+    19.7500019073486
   ],
-  "navPolygons": 837,
+  "navPolygons": 881,
   "results": [
     {
       "end": [
         1.19209289550781e-7,
-        0.0699999928474426,
-        6.00000095367432
+        0.0653799921274185,
+        6
       ],
       "floorCovered": true,
       "maxLength": null,
@@ -32,10 +32,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 10.9999990463257,
+      "pathLength": 11,
       "snap": [
         0,
-        0.0699999928474426,
+        0.0653799921274185,
         6
       ],
       "targetSnapDistance": 0,
@@ -43,8 +43,8 @@
     },
     {
       "end": [
-        -2.16066837310791e-7,
-        0.0699999928474426,
+        -2.5331974029541e-7,
+        0.0653799921274185,
         -13
       ],
       "floorCovered": true,
@@ -54,10 +54,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 34.0607503138017,
+      "pathLength": 34.0461293137632,
       "snap": [
         0,
-        0.0699999928474426,
+        0.0653799921274185,
         -13
       ],
       "targetSnapDistance": 0,
@@ -65,8 +65,8 @@
     },
     {
       "end": [
-        13.0000009536743,
-        0.0699999928474426,
+        12.9999980926514,
+        0.0653799921274185,
         -5
       ],
       "floorCovered": true,
@@ -76,10 +76,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 27.4892545293551,
+      "pathLength": 27.4477682090364,
       "snap": [
         13,
-        0.0699999928474426,
+        0.0653799921274185,
         -5
       ],
       "targetSnapDistance": 0,
@@ -88,7 +88,7 @@
     {
       "end": [
         13,
-        0.0699999928474426,
+        0.0653799921274185,
         5
       ],
       "floorCovered": true,
@@ -98,10 +98,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 21.6326810733881,
+      "pathLength": 22.3732799380086,
       "snap": [
         13,
-        0.0699999928474426,
+        0.0653799921274185,
         5
       ],
       "targetSnapDistance": 0,
@@ -109,8 +109,8 @@
     },
     {
       "end": [
-        -13,
-        0.0699999928474426,
+        -12.9999990463257,
+        0.0653799921274185,
         -5
       ],
       "floorCovered": true,
@@ -120,10 +120,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 27.4199327360839,
+      "pathLength": 27.4199428893626,
       "snap": [
         -13,
-        0.0699999928474426,
+        0.0653799921274185,
         -5
       ],
       "targetSnapDistance": 0,
@@ -132,8 +132,8 @@
     {
       "end": [
         -13,
-        0.0699999928474426,
-        4.99999952316284
+        0.0653799921274185,
+        5
       ],
       "floorCovered": true,
       "maxLength": null,
@@ -142,10 +142,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 21.4827672550455,
+      "pathLength": 22.0431839898229,
       "snap": [
         -13,
-        0.0699999928474426,
+        0.0653799921274185,
         5
       ],
       "targetSnapDistance": 0,
@@ -153,8 +153,8 @@
     },
     {
       "end": [
-        -3.99999976158142,
-        0.0699999928474426,
+        -4,
+        0.0653799921274185,
         15
       ],
       "floorCovered": true,
@@ -164,10 +164,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 4.81983068585396,
+      "pathLength": 4.81983727216721,
       "snap": [
         -4,
-        0.0699999928474426,
+        0.0653799921274185,
         15
       ],
       "targetSnapDistance": 0,
@@ -176,8 +176,8 @@
     {
       "end": [
         3.99999952316284,
-        0.0699999928474426,
-        15
+        0.0653799921274185,
+        14.9999980926514
       ],
       "floorCovered": true,
       "maxLength": null,
@@ -186,10 +186,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 4.7848087400198,
+      "pathLength": 4.78480368852615,
       "snap": [
         4,
-        0.0699999928474426,
+        0.0653799921274185,
         15
       ],
       "targetSnapDistance": 0,
@@ -198,8 +198,8 @@
     {
       "end": [
         -8,
-        0.0699999928474426,
-        12.9999990463257
+        0.0653799921274185,
+        13
       ],
       "floorCovered": true,
       "maxLength": null,
@@ -208,10 +208,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 9.29196778684855,
+      "pathLength": 9.29197307676077,
       "snap": [
         -8,
-        0.0699999928474426,
+        0.0653799921274185,
         13
       ],
       "targetSnapDistance": 0,
@@ -220,7 +220,7 @@
     {
       "end": [
         8,
-        0.0699999928474426,
+        0.0653799921274185,
         13
       ],
       "floorCovered": true,
@@ -230,10 +230,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 9.25694604218006,
+      "pathLength": 9.25693997740746,
       "snap": [
         8,
-        0.0699999928474426,
+        0.0653799921274185,
         13
       ],
       "targetSnapDistance": 0,
@@ -241,9 +241,9 @@
     },
     {
       "end": [
-        1.00000071525574,
-        0.0699999928474426,
-        -1.99999940395355
+        1.00000023841858,
+        0.0653799921274185,
+        -2
       ],
       "floorCovered": true,
       "maxLength": null,
@@ -252,10 +252,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 19.0439472477883,
+      "pathLength": 19.0559250209481,
       "snap": [
         1,
-        0.0699999928474426,
+        0.0653799921274185,
         -2
       ],
       "targetSnapDistance": 0,
@@ -264,7 +264,7 @@
     {
       "end": [
         -13,
-        0.0699999928474426,
+        0.0653799921274185,
         -13
       ],
       "floorCovered": true,
@@ -274,10 +274,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 33.3731560502201,
+      "pathLength": 33.3731542639434,
       "snap": [
         -13,
-        0.0699999928474426,
+        0.0653799921274185,
         -13
       ],
       "targetSnapDistance": 0,
@@ -286,8 +286,8 @@
     {
       "end": [
         13,
-        0.0699999928474426,
-        -13
+        0.0653799921274185,
+        -12.9999990463257
       ],
       "floorCovered": true,
       "maxLength": null,
@@ -296,10 +296,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 33.4196405455004,
+      "pathLength": 33.4238041243516,
       "snap": [
         13,
-        0.0699999928474426,
+        0.0653799921274185,
         -13
       ],
       "targetSnapDistance": 0,
@@ -308,7 +308,7 @@
     {
       "end": [
         13,
-        0.0699999928474426,
+        0.0653799921274185,
         13
       ],
       "floorCovered": true,
@@ -318,10 +318,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 27.5579961889889,
+      "pathLength": 28.2986086024903,
       "snap": [
         13,
-        0.0699999928474426,
+        0.0653799921274185,
         13
       ],
       "targetSnapDistance": 0,
@@ -330,7 +330,7 @@
     {
       "end": [
         -13,
-        0.0699999928474426,
+        0.0653799921274185,
         13
       ],
       "floorCovered": true,
@@ -340,10 +340,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 27.4004852818325,
+      "pathLength": 28.1759459581226,
       "snap": [
         -13,
-        0.0699999928474426,
+        0.0653799921274185,
         13
       ],
       "targetSnapDistance": 0,
@@ -351,9 +351,9 @@
     },
     {
       "end": [
-        -0.00000131130218505859,
-        4.26999998092651,
-        -14.75
+        0.00000303983688354492,
+        4.26538038253784,
+        -14.7500009536743
       ],
       "floorCovered": true,
       "maxLength": null,
@@ -362,10 +362,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 61.8613361425232,
+      "pathLength": 59.4146010018885,
       "snap": [
         0,
-        4.26999998092651,
+        4.26538038253784,
         -14.75
       ],
       "targetSnapDistance": 0,
@@ -374,7 +374,7 @@
     {
       "end": [
         14.75,
-        4.26999998092651,
+        4.26538038253784,
         0.00000104308128356934
       ],
       "floorCovered": true,
@@ -384,10 +384,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 41.8521246251184,
+      "pathLength": 43.0289308796637,
       "snap": [
         14.75,
-        4.26999998092651,
+        4.26538038253784,
         0
       ],
       "targetSnapDistance": 0,
@@ -395,9 +395,9 @@
     },
     {
       "end": [
-        -14.7500066757202,
-        4.26999998092651,
-        -0.0000517368316650391
+        -14.7500019073486,
+        4.26538038253784,
+        -0.0000646114349365234
       ],
       "floorCovered": true,
       "maxLength": null,
@@ -406,10 +406,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 41.8982494189404,
+      "pathLength": 43.057118661236,
       "snap": [
         -14.75,
-        4.26999998092651,
+        4.26538038253784,
         0
       ],
       "targetSnapDistance": 0,
@@ -417,8 +417,8 @@
     },
     {
       "end": [
-        -7.99999952316284,
-        4.26999998092651,
+        -8,
+        4.26538038253784,
         13
       ],
       "floorCovered": true,
@@ -428,10 +428,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 25.7914519654587,
+      "pathLength": 26.939302360639,
       "snap": [
         -8,
-        4.26999998092651,
+        4.26538038253784,
         13
       ],
       "targetSnapDistance": 0,
@@ -440,7 +440,7 @@
     {
       "end": [
         8,
-        4.26999998092651,
+        4.26538038253784,
         13
       ],
       "floorCovered": true,
@@ -450,10 +450,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 25.788746552309,
+      "pathLength": 26.9393020584248,
       "snap": [
         8,
-        4.26999998092651,
+        4.26538038253784,
         13
       ],
       "targetSnapDistance": 0,
@@ -461,8 +461,8 @@
     },
     {
       "end": [
-        -5.00000381469727,
-        4.26999998092651,
+        -4.99999904632568,
+        4.26538038253784,
         -11.75
       ],
       "floorCovered": true,
@@ -472,10 +472,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 58.8452515881509,
+      "pathLength": 56.4934380613267,
       "snap": [
         -5,
-        4.26999998092651,
+        4.26538038253784,
         -11.75
       ],
       "targetSnapDistance": 0,
@@ -484,8 +484,8 @@
     {
       "end": [
         5.00000143051147,
-        4.26999998092651,
-        -11.7499990463257
+        4.26538038253784,
+        -11.75
       ],
       "floorCovered": true,
       "maxLength": null,
@@ -494,10 +494,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 58.8773938051891,
+      "pathLength": 56.5382687277161,
       "snap": [
         5,
-        4.26999998092651,
+        4.26538038253784,
         -11.75
       ],
       "targetSnapDistance": 0,
@@ -505,9 +505,9 @@
     },
     {
       "end": [
-        11.7500057220459,
-        4.26999998092651,
-        -0.0000281333923339844
+        11.7499980926514,
+        4.26538038253784,
+        -0.0000147819519042969
       ],
       "floorCovered": true,
       "maxLength": null,
@@ -516,10 +516,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 42.7103093189653,
+      "pathLength": 43.8871079995297,
       "snap": [
         11.75,
-        4.26999998092651,
+        4.26538038253784,
         0
       ],
       "targetSnapDistance": 0,
@@ -527,9 +527,9 @@
     },
     {
       "end": [
-        -11.75,
-        4.26999998092651,
-        8.94069671630859e-7
+        -11.7499980926514,
+        4.26538038253784,
+        -1.78813934326172e-7
       ],
       "floorCovered": true,
       "maxLength": null,
@@ -538,10 +538,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 42.688685500063,
+      "pathLength": 43.915217699483,
       "snap": [
         -11.75,
-        4.26999998092651,
+        4.26538038253784,
         0
       ],
       "targetSnapDistance": 0,
@@ -550,8 +550,8 @@
     {
       "end": [
         3,
-        4.26999998092651,
-        14
+        4.26538038253784,
+        14.0000009536743
       ],
       "floorCovered": true,
       "maxLength": null,
@@ -560,10 +560,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 29.4606715494301,
+      "pathLength": 30.6495464905165,
       "snap": [
         3,
-        4.26999998092651,
+        4.26538038253784,
         14
       ],
       "targetSnapDistance": 0,
@@ -571,9 +571,9 @@
     },
     {
       "end": [
-        1,
-        4.26999998092651,
-        -2.00000047683716
+        1.00000023841858,
+        4.26538038253784,
+        -1.99999976158142
       ],
       "floorCovered": true,
       "maxLength": null,
@@ -582,10 +582,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 30.5043366253376,
+      "pathLength": 31.3904793597758,
       "snap": [
         1,
-        4.26999998092651,
+        4.26538038253784,
         -2
       ],
       "targetSnapDistance": 0,
@@ -594,7 +594,7 @@
     {
       "end": [
         -13,
-        4.26999998092651,
+        4.26538038253784,
         -13
       ],
       "floorCovered": true,
@@ -604,10 +604,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 48.4488613139838,
+      "pathLength": 46.9464304856956,
       "snap": [
         -13,
-        4.26999998092651,
+        4.26538038253784,
         -13
       ],
       "targetSnapDistance": 0,
@@ -615,9 +615,9 @@
     },
     {
       "end": [
-        12.9999990463257,
-        4.26999998092651,
-        -13.0000009536743
+        13,
+        4.26538038253784,
+        -13
       ],
       "floorCovered": true,
       "maxLength": null,
@@ -626,10 +626,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 48.467638292117,
+      "pathLength": 46.9914258620702,
       "snap": [
         13,
-        4.26999998092651,
+        4.26538038253784,
         -13
       ],
       "targetSnapDistance": 0,
@@ -637,8 +637,8 @@
     },
     {
       "end": [
-        13,
-        4.26999998092651,
+        12.9999990463257,
+        4.26538038253784,
         13
       ],
       "floorCovered": true,
@@ -648,10 +648,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 29.2831033912953,
+      "pathLength": 30.4332106090151,
       "snap": [
         13,
-        4.26999998092651,
+        4.26538038253784,
         13
       ],
       "targetSnapDistance": 0,
@@ -659,8 +659,8 @@
     },
     {
       "end": [
-        -13,
-        4.26999998092651,
+        -13.0000009536743,
+        4.26538038253784,
         13
       ],
       "floorCovered": true,
@@ -670,10 +670,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 29.3407881194726,
+      "pathLength": 30.4932670164853,
       "snap": [
         -13,
-        4.26999998092651,
+        4.26538038253784,
         13
       ],
       "targetSnapDistance": 0,
@@ -682,7 +682,7 @@
     {
       "end": [
         -14,
-        7.92000007629395,
+        7.91538047790527,
         -13
       ],
       "floorCovered": true,
@@ -692,10 +692,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 62.0435557886958,
+      "pathLength": 53.2336941175163,
       "snap": [
         -14,
-        7.92000007629395,
+        7.91538047790527,
         -13
       ],
       "targetSnapDistance": 0,
@@ -704,7 +704,7 @@
     {
       "end": [
         14,
-        7.92000007629395,
+        7.91538047790527,
         -13
       ],
       "floorCovered": true,
@@ -714,10 +714,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 62.1378334767651,
+      "pathLength": 53.2786895013414,
       "snap": [
         14,
-        7.92000007629395,
+        7.91538047790527,
         -13
       ],
       "targetSnapDistance": 0,
@@ -726,7 +726,7 @@
     {
       "end": [
         14,
-        7.92000007629395,
+        7.91538047790527,
         13
       ],
       "floorCovered": true,
@@ -736,10 +736,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 40.5630934594665,
+      "pathLength": 41.8490551128052,
       "snap": [
         14,
-        7.92000007629395,
+        7.91538047790527,
         13
       ],
       "targetSnapDistance": 0,
@@ -748,7 +748,7 @@
     {
       "end": [
         -14,
-        7.92000007629395,
+        7.91538047790527,
         13
       ],
       "floorCovered": true,
@@ -758,10 +758,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 40.4751727292314,
+      "pathLength": 41.8349576611072,
       "snap": [
         -14,
-        7.92000007629395,
+        7.91538047790527,
         13
       ],
       "targetSnapDistance": 0,
@@ -769,8 +769,8 @@
     },
     {
       "end": [
-        -2.38418579101562e-7,
-        7.92000007629395,
+        4.76837158203125e-7,
+        7.91538047790527,
         14
       ],
       "floorCovered": true,
@@ -780,10 +780,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 44.2984302127734,
+      "pathLength": 46.0748181920499,
       "snap": [
         0,
-        7.92000007629395,
+        7.91538047790527,
         14
       ],
       "targetSnapDistance": 0,
@@ -791,9 +791,9 @@
     },
     {
       "end": [
-        2.38418579101562e-7,
-        7.92000007629395,
-        -2
+        4.76837158203125e-7,
+        7.91538047790527,
+        -2.00000047683716
       ],
       "floorCovered": true,
       "maxLength": null,
@@ -802,10 +802,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 42.3057550340891,
+      "pathLength": 44.6299523003399,
       "snap": [
         0,
-        7.92000007629395,
+        7.91538047790527,
         -2
       ],
       "targetSnapDistance": 0,
@@ -814,8 +814,8 @@
     {
       "end": [
         0.999999761581421,
-        11.6199998855591,
-        -2.00000023841858
+        11.6153802871704,
+        -2
       ],
       "floorCovered": true,
       "maxLength": null,
@@ -824,10 +824,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 56.5919024050236,
+      "pathLength": 59.2199081331491,
       "snap": [
         1,
-        11.6199998855591,
+        11.6153802871704,
         -2
       ],
       "targetSnapDistance": 0,
@@ -836,7 +836,7 @@
     {
       "end": [
         -14,
-        7.92000007629395,
+        7.91538047790527,
         -13
       ],
       "floorCovered": true,
@@ -846,10 +846,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 14.6128995269537,
+      "pathLength": 12.1102298982441,
       "snap": [
         -14,
-        7.92000007629395,
+        7.91538047790527,
         -13
       ],
       "targetSnapDistance": 0,
@@ -858,7 +858,7 @@
     {
       "end": [
         -13,
-        0.0699999928474426,
+        0.0653799921274185,
         -13
       ],
       "floorCovered": true,
@@ -868,10 +868,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 15.5025182068348,
+      "pathLength": 13.7707931995392,
       "snap": [
         -13,
-        0.0699999928474426,
+        0.0653799921274185,
         -13
       ],
       "targetSnapDistance": 0,
@@ -880,7 +880,7 @@
     {
       "end": [
         14,
-        7.92000007629395,
+        7.91538047790527,
         -13
       ],
       "floorCovered": true,
@@ -890,10 +890,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 13.9646242726594,
+      "pathLength": 12.1102317953482,
       "snap": [
         14,
-        7.92000007629395,
+        7.91538047790527,
         -13
       ],
       "targetSnapDistance": 0,
@@ -902,8 +902,8 @@
     {
       "end": [
         13,
-        0.0699999928474426,
-        -13
+        0.0653799921274185,
+        -12.9999990463257
       ],
       "floorCovered": true,
       "maxLength": 20,
@@ -912,10 +912,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 15.4747921526432,
+      "pathLength": 13.7636207975447,
       "snap": [
         13,
-        0.0699999928474426,
+        0.0653799921274185,
         -13
       ],
       "targetSnapDistance": 0,
@@ -924,7 +924,7 @@
     {
       "end": [
         14,
-        7.92000007629395,
+        7.91538047790527,
         13
       ],
       "floorCovered": true,
@@ -934,10 +934,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 13.9535646997392,
+      "pathLength": 12.1212510715704,
       "snap": [
         14,
-        7.92000007629395,
+        7.91538047790527,
         13
       ],
       "targetSnapDistance": 0,
@@ -946,7 +946,7 @@
     {
       "end": [
         13,
-        0.0699999928474426,
+        0.0653799921274185,
         13
       ],
       "floorCovered": true,
@@ -956,10 +956,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 15.7100991308689,
+      "pathLength": 13.7638568739058,
       "snap": [
         13,
-        0.0699999928474426,
+        0.0653799921274185,
         13
       ],
       "targetSnapDistance": 0,
@@ -968,7 +968,7 @@
     {
       "end": [
         -14,
-        7.92000007629395,
+        7.91538047790527,
         13
       ],
       "floorCovered": true,
@@ -978,10 +978,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 13.8800995834172,
+      "pathLength": 12.1102313287556,
       "snap": [
         -14,
-        7.92000007629395,
+        7.91538047790527,
         13
       ],
       "targetSnapDistance": 0,
@@ -990,7 +990,7 @@
     {
       "end": [
         -13,
-        0.0699999928474426,
+        0.0653799921274185,
         13
       ],
       "floorCovered": true,
@@ -1000,10 +1000,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 15.5018794983625,
+      "pathLength": 13.8237468376756,
       "snap": [
         -13,
-        0.0699999928474426,
+        0.0653799921274185,
         13
       ],
       "targetSnapDistance": 0,
@@ -1011,8 +1011,8 @@
     },
     {
       "end": [
-        -2.38418579101562e-7,
-        7.92000007629395,
+        4.76837158203125e-7,
+        7.91538047790527,
         14
       ],
       "floorCovered": true,
@@ -1022,10 +1022,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 18.0666973292828,
+      "pathLength": 19.2932381033897,
       "snap": [
         0,
-        7.92000007629395,
+        7.91538047790527,
         14
       ],
       "targetSnapDistance": 0,
@@ -1034,8 +1034,8 @@
     {
       "end": [
         0.999999761581421,
-        11.6199998855591,
-        -2.00000023841858
+        11.6153802871704,
+        -2
       ],
       "floorCovered": true,
       "maxLength": 50,
@@ -1044,10 +1044,10 @@
       "originCovered": true,
       "originSnapDistance": 0,
       "pathArrives": true,
-      "pathLength": 43.2891100794077,
+      "pathLength": 46.2068266738206,
       "snap": [
         1,
-        11.6199998855591,
+        11.6153802871704,
         -2
       ],
       "targetSnapDistance": 0,
@@ -1062,7 +1062,7 @@
   "startCovered": true,
   "startSnap": [
     0,
-    0.0699999928474426,
+    0.0653799921274185,
     17
   ],
   "startSnapDistance": 0,

@@ -74,6 +74,17 @@ export function mainEntranceProblem(opening){
   if(typeof opening.mainEntrance!=='boolean')return 'mainEntrance must be true or false.';
   return opening.mainEntrance&&opening.type!=='door'?'Only doors can be the main entrance.':null;
 }
+// Glazed doors: the leaves are a frame of stiles and rails round a pane of glass.
+export function glazedDoorProblem(opening){
+  if(opening?.glazed===undefined)return null;
+  if(typeof opening.glazed!=='boolean')return 'glazed must be true or false.';
+  if(!opening.glazed)return null;
+  if(opening.type!=='door')return 'Only doors can be glazed; a window has glass already.';
+  if(!DOOR_LEAF_STYLES.includes(opening.doorStyle||'room'))return 'Exterior, room and sliding doors can be glazed; choose one of them or clear glazed.';
+  if(opening.shapeId)return 'Glazed doors use a rectangular opening; choose Rectangle or clear glazed.';
+  return null;
+}
+export const isGlazedDoor=opening=>opening?.glazed===true&&!glazedDoorProblem(opening);
 export function doorLeavesProblem(opening){
   if(opening?.leaves===undefined)return null;
   if(opening.type!=='door')return 'Only doors have leaves.';

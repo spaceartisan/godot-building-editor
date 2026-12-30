@@ -1,0 +1,14 @@
+{"views": [
+ {"name": "01-southeast-aerial", "eye": [62, 46, 70], "look": [0, 10, 2], "fov": 45},
+ {"name": "02-entrance-bay", "eye": [13, 3, 43], "look": [0, 5, 20], "fov": 58},
+ {"name": "03-atrium-skylight", "eye": [-6.2, 6.5, 14.2], "look": [2, 9.4, 1], "fov": 88},
+ {"name": "04-skylight-terrace", "eye": [-11.5, 11, 17.5], "look": [3, 11, 0], "fov": 72},
+ {"name": "05-sky-bridge", "eye": [-13, 21.3, 0.6], "look": [14, 21, -0.2], "fov": 72},
+ {"name": "06-bridge-outside", "eye": [2, 13.5, 27], "look": [0, 20.5, 0], "fov": 62},
+ {"name": "07-lift-lobby", "eye": [-24.5, 14.3, 3.4], "look": [-27.5, 13.8, -1.5], "fov": 85},
+ {"name": "08-concourse-shops", "eye": [-20, 1.7, 14], "look": [4, 2, -12], "fov": 68},
+ {"name": "09-stair-core", "eye": [-29.8, 14.3, -5.4], "look": [-32, 11.8, 2], "fov": 78},
+ {"name": "10-penthouse", "eye": [-15.5, 32, 11], "look": [-20, 30.6, -11], "fov": 72},
+ {"name": "11-parking-lifts", "eye": [17, -5.3, 7], "look": [28, -5.8, -1], "fov": 72},
+ {"name": "12-rotunda", "eye": [0, 1.6, 10.8], "look": [0, 4.5, -4], "fov": 85}
+]}

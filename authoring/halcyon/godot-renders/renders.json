@@ -1,7 +1,7 @@
 {
-  "engineVersion": "4.5.1.stable.official.f62fdbde1",
+  "engineVersion": "4.7.stable.official.5b4e0cb0f",
   "colorMode": "materials",
-  "renderer": "4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)",
+  "renderer": "3.3.0 NVIDIA 582.66 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1080",
   "virtualDisplay": false,
   "scenes": [
     "halcyon_twin_towers.tscn"
@@ -9,151 +9,121 @@
   "views": [
     {
       "eye": [
-        78,
-        52,
-        82
+        62,
+        46,
+        70
       ],
-      "file": "southeast-aerial.png",
-      "fov": 45,
-      "look": [
-        0,
-        8,
-        0
-      ],
-      "scene": "assets/halcyon_twin_towers.tscn"
-    },
-    {
-      "eye": [
-        -80,
-        30,
-        -70
-      ],
-      "file": "northwest-quarter.png",
+      "file": "01-southeast-aerial.png",
       "fov": 45,
       "look": [
         0,
         10,
-        0
+        2
       ],
       "scene": "assets/halcyon_twin_towers.tscn"
     },
     {
       "eye": [
-        14,
+        13,
         3,
-        42
+        43
       ],
-      "file": "entrance-bay.png",
-      "fov": 55,
+      "file": "02-entrance-bay.png",
+      "fov": 58,
       "look": [
         0,
-        4,
+        5,
         20
       ],
       "scene": "assets/halcyon_twin_towers.tscn"
     },
     {
       "eye": [
-        0,
-        1.6,
-        10.8
+        -6.2,
+        6.5,
+        14.2
       ],
-      "file": "rotunda-interior.png",
-      "fov": 70,
+      "file": "03-atrium-skylight.png",
+      "fov": 88,
       "look": [
-        0,
-        3,
-        -4
-      ],
-      "scene": "assets/halcyon_twin_towers.tscn"
-    },
-    {
-      "eye": [
-        -22,
-        1.7,
-        16
-      ],
-      "file": "concourse-shopfronts.png",
-      "fov": 65,
-      "look": [
-        6,
         2,
-        -12
+        9.4,
+        1
       ],
       "scene": "assets/halcyon_twin_towers.tscn"
     },
     {
       "eye": [
-        -5,
-        6.6,
-        15
+        -11.5,
+        11,
+        17.5
       ],
-      "file": "atrium-from-l2.png",
-      "fov": 65,
+      "file": "04-skylight-terrace.png",
+      "fov": 72,
       "look": [
-        0,
-        0.5,
-        4
-      ],
-      "scene": "assets/halcyon_twin_towers.tscn"
-    },
-    {
-      "eye": [
-        -37,
-        -5.4,
-        -17
-      ],
-      "file": "parking-b2.png",
-      "fov": 65,
-      "look": [
-        10,
-        -6,
-        8
-      ],
-      "scene": "assets/halcyon_twin_towers.tscn"
-    },
-    {
-      "eye": [
-        6,
-        -1.6,
-        -6
-      ],
-      "file": "car-ramp-b1.png",
-      "fov": 65,
-      "look": [
-        22,
-        -4.5,
+        3,
+        11,
         0
       ],
       "scene": "assets/halcyon_twin_towers.tscn"
     },
     {
       "eye": [
-        0,
-        10.8,
-        -18
-      ],
-      "file": "terrace-and-bridge.png",
-      "fov": 65,
-      "look": [
-        0,
-        19,
-        0
-      ],
-      "scene": "assets/halcyon_twin_towers.tscn"
-    },
-    {
-      "eye": [
-        -12.5,
+        -13,
         21.3,
-        0
+        0.6
       ],
-      "file": "sky-bridge-interior.png",
-      "fov": 65,
+      "file": "05-sky-bridge.png",
+      "fov": 72,
       "look": [
         14,
         21,
+        -0.2
+      ],
+      "scene": "assets/halcyon_twin_towers.tscn"
+    },
+    {
+      "eye": [
+        2,
+        13.5,
+        27
+      ],
+      "file": "06-bridge-outside.png",
+      "fov": 62,
+      "look": [
+        0,
+        20.5,
         0
+      ],
+      "scene": "assets/halcyon_twin_towers.tscn"
+    },
+    {
+      "eye": [
+        -24.5,
+        14.3,
+        3.4
+      ],
+      "file": "07-lift-lobby.png",
+      "fov": 85,
+      "look": [
+        -27.5,
+        13.8,
+        -1.5
+      ],
+      "scene": "assets/halcyon_twin_towers.tscn"
+    },
+    {
+      "eye": [
+        -20,
+        1.7,
+        14
+      ],
+      "file": "08-concourse-shops.png",
+      "fov": 68,
+      "look": [
+        4,
+        2,
+        -12
       ],
       "scene": "assets/halcyon_twin_towers.tscn"
     },
@@ -163,57 +133,57 @@
         14.3,
         -5.4
       ],
-      "file": "west-stair-core.png",
-      "fov": 75,
+      "file": "09-stair-core.png",
+      "fov": 78,
       "look": [
         -32,
-        11.5,
+        11.8,
         2
       ],
       "scene": "assets/halcyon_twin_towers.tscn"
     },
     {
       "eye": [
-        16,
-        28.3,
-        10.5
+        -15.5,
+        32,
+        11
       ],
-      "file": "east-roof-deck.png",
-      "fov": 65,
+      "file": "10-penthouse.png",
+      "fov": 72,
       "look": [
-        30,
-        27.5,
-        -8
+        -20,
+        30.6,
+        -11
       ],
       "scene": "assets/halcyon_twin_towers.tscn"
     },
     {
       "eye": [
-        -15,
-        31.8,
-        10.5
+        17,
+        -5.3,
+        7
       ],
-      "file": "penthouse-l9.png",
-      "fov": 70,
+      "file": "11-parking-lifts.png",
+      "fov": 72,
       "look": [
-        -30,
-        31.3,
-        -10
+        28,
+        -5.8,
+        -1
       ],
       "scene": "assets/halcyon_twin_towers.tscn"
     },
     {
       "eye": [
-        -23,
-        14.3,
-        0
+        0,
+        1.6,
+        10.8
       ],
-      "file": "office-corridor-l4.png",
-      "fov": 65,
+      "file": "12-rotunda.png",
+      "fov": 85,
       "look": [
-        -14,
-        14,
-        0
+        0,
+        4.5,
+        -4
       ],
       "scene": "assets/halcyon_twin_towers.tscn"
     }

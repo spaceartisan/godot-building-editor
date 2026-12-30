@@ -73,13 +73,13 @@ export function prepareAssetDirectory(input,{project:projectInput=null}={}){
     else if(/^\[ext_resource [^\n]*path="res:\/\//m.test(scene.text))error('this is a game-layer export: it refers to the game\'s own resources (res://). Pass --project GODOT_PROJECT_DIR to check them against the project, or check a plain export');
     const text=scene.text;
     if(!/^\[gd_scene\b/.test(text))error('expected a text Godot scene header');
-    const outsideStrings=text.replace(/"(?:\\.|[^"\\])*"/g,'""');
+    const outsideStrings=text.replace(/"[^"\\]*(?:\\.[^"\\]*)*"/g,'""');
     if(/\b(?:Object|Resource)\s*\(/.test(outsideStrings)||/^\s*(?:script|"script"|&"script")\s*=/m.test(text))error('scripts/object constructors are not accepted');
     const ext=new Map(),subs=new Set();let sceneHeaders=0,nodeHeaders=0;
     for(const line of text.split('\n'))if(/^\s*\[\s*[A-Za-z_]/.test(line)&&!/^\s*\[[A-Za-z_]\w*\b[^\n]*\]\s*$/.test(line))error('multiline/noncanonical scene headers are not accepted');
     for(const match of text.matchAll(/^\s*\[([A-Za-z_]\w*)\b([^\n]*)\]\s*$/gm)){
       const kind=match[1],body=match[2];if(!Object.hasOwn(keys,kind))error(`unsupported scene section: ${kind}`);
-      const attributes=[...body.replace(/"(?:\\.|[^"\\])*"/g,'""').matchAll(/([A-Za-z_]\w*)\s*=/g)].map(m=>m[1]);
+      const attributes=[...body.replace(/"[^"\\]*(?:\\.[^"\\]*)*"/g,'""').matchAll(/([A-Za-z_]\w*)\s*=/g)].map(m=>m[1]);
       if(new Set(attributes).size!==attributes.length||attributes.some(a=>!keys[kind].includes(a)))error(`unsupported/duplicate ${kind} attributes`);
       const get=key=>new RegExp(`\\b${key}\\s*=\\s*"([^"\\\\]*)"`).exec(body)?.[1];
       const type=get('type'),id=get('id');

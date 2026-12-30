@@ -309,12 +309,12 @@
         },
         {
           "label": "Cargo bay blast door",
-          "doorStyle": "empty",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "d1_cargo_bulkhead",
           "width": 2,
           "height": 2.6,
-          "shapeId": "blast",
+          "leaves": 2,
           "t": 0.5,
           "id": "o_cargo_corridor"
         },
@@ -396,81 +396,122 @@
           "id": "o_life"
         },
         {
-          "label": "Sensor bay hatch",
-          "doorStyle": "room",
+          "label": "Sensor bay door",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "d1_bow_bulkhead",
-          "width": 1.4,
+          "width": 1.2,
           "height": 2.3,
-          "shapeId": "hatch",
           "t": 0.5,
           "id": "o_sensor"
         },
         {
-          "label": "Cargo bay port porthole",
-          "sill": 0.7,
+          "label": "Cargo bay port aft porthole",
+          "sill": 1,
           "windowStyle": "plain",
           "type": "window",
           "wallId": "d1_hull1",
-          "width": 1.2,
-          "height": 1,
-          "t": 0.2,
+          "width": 1.1,
+          "height": 1.1,
+          "shapeId": "porthole",
+          "t": 0.116666667,
           "id": "w_port_01"
         },
         {
-          "label": "Engineering porthole",
-          "sill": 0.7,
+          "label": "Cargo bay port porthole",
+          "sill": 1,
           "windowStyle": "plain",
           "type": "window",
           "wallId": "d1_hull1",
-          "width": 1.2,
-          "height": 1,
-          "t": 0.55,
+          "width": 1.1,
+          "height": 1.1,
+          "shapeId": "porthole",
+          "t": 0.283333333,
           "id": "w_port_02"
         },
         {
-          "label": "Reactor room porthole",
-          "sill": 0.7,
+          "label": "Engineering aft porthole",
+          "sill": 1,
           "windowStyle": "plain",
           "type": "window",
           "wallId": "d1_hull1",
-          "width": 1.2,
-          "height": 1,
-          "t": 0.816666667,
+          "width": 1.1,
+          "height": 1.1,
+          "shapeId": "porthole",
+          "t": 0.5,
           "id": "w_port_03"
         },
         {
-          "label": "Cargo bay starboard porthole",
-          "sill": 0.7,
+          "label": "Engineering porthole",
+          "sill": 1,
           "windowStyle": "plain",
           "type": "window",
-          "wallId": "d1_hull5",
-          "width": 1.2,
-          "height": 1,
-          "t": 0.8,
+          "wallId": "d1_hull1",
+          "width": 1.1,
+          "height": 1.1,
+          "shapeId": "porthole",
+          "t": 0.6,
           "id": "w_port_04"
         },
         {
-          "label": "Storage porthole",
-          "sill": 0.7,
+          "label": "Reactor room porthole",
+          "sill": 1,
           "windowStyle": "plain",
           "type": "window",
-          "wallId": "d1_hull5",
-          "width": 1.2,
-          "height": 1,
-          "t": 0.483333333,
+          "wallId": "d1_hull1",
+          "width": 1.1,
+          "height": 1.1,
+          "shapeId": "porthole",
+          "t": 0.816666667,
           "id": "w_port_05"
         },
         {
-          "label": "Life support porthole",
-          "sill": 0.7,
+          "label": "Cargo bay starboard aft porthole",
+          "sill": 1,
           "windowStyle": "plain",
           "type": "window",
           "wallId": "d1_hull5",
-          "width": 1.2,
-          "height": 1,
-          "t": 0.15,
+          "width": 1.1,
+          "height": 1.1,
+          "shapeId": "porthole",
+          "t": 0.883333333,
           "id": "w_port_06"
+        },
+        {
+          "label": "Cargo bay starboard porthole",
+          "sill": 1,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "d1_hull5",
+          "width": 1.1,
+          "height": 1.1,
+          "shapeId": "porthole",
+          "t": 0.716666667,
+          "id": "w_port_07"
+        },
+        {
+          "label": "Storage porthole",
+          "sill": 1,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "d1_hull5",
+          "width": 1.1,
+          "height": 1.1,
+          "shapeId": "porthole",
+          "t": 0.483333333,
+          "id": "w_port_08"
+        },
+        {
+          "label": "Life support porthole",
+          "sill": 1,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "d1_hull5",
+          "width": 1.1,
+          "height": 1.1,
+          "shapeId": "porthole",
+          "t": 0.15,
+          "id": "w_port_09"
         }
       ],
       "lights": [
@@ -521,9 +562,9 @@
           },
           "color": {
             "a": 1,
-            "r": 0.82,
-            "g": 0.9,
-            "b": 1
+            "r": 1,
+            "g": 0.72,
+            "b": 0.4
           },
           "energy": 1.1,
           "range": 7.2,
@@ -540,9 +581,9 @@
           },
           "color": {
             "a": 1,
-            "r": 0.82,
-            "g": 0.9,
-            "b": 1
+            "r": 0.35,
+            "g": 0.95,
+            "b": 0.85
           },
           "energy": 1.1,
           "range": 7.2,
@@ -616,9 +657,9 @@
           },
           "color": {
             "a": 1,
-            "r": 0.82,
-            "g": 0.9,
-            "b": 1
+            "r": 1,
+            "g": 0.3,
+            "b": 0.22
           },
           "energy": 1.1,
           "range": 5.6,
@@ -690,12 +731,30 @@
           "label": "Main companionway",
           "x": -11,
           "z": -4.2,
-          "width": 1.4,
+          "width": 1.5,
           "run": 5,
           "direction": "east",
           "style": "steps",
           "steps": 20,
-          "blockBelow": true
+          "blockBelow": false,
+          "handrail": {
+            "sides": "both",
+            "height": 1.05,
+            "style": "glass",
+            "topRailSurface": true
+          }
+        },
+        {
+          "id": "ld_bridge",
+          "label": "Bridge escape ladder",
+          "x": 10.9,
+          "z": 2.7,
+          "width": 0.8,
+          "run": 0.9,
+          "direction": "west",
+          "style": "ladder",
+          "steps": 12,
+          "blockBelow": false
         }
       ],
       "slabs": [],
@@ -819,6 +878,7 @@
             "x": 16,
             "z": -1.5
           },
+          "wallTypeId": "canopy",
           "id": "d2_hull2"
         },
         {
@@ -833,6 +893,7 @@
             "x": 16,
             "z": 1.5
           },
+          "wallTypeId": "canopy",
           "id": "d2_hull3"
         },
         {
@@ -847,6 +908,7 @@
             "x": 10,
             "z": 5.5
           },
+          "wallTypeId": "canopy",
           "id": "d2_hull4"
         },
         {
@@ -876,6 +938,7 @@
             "x": -14,
             "z": -5.5
           },
+          "wallTypeId": "hull",
           "id": "d2_hull6"
         },
         {
@@ -1040,12 +1103,12 @@
       "openings": [
         {
           "label": "Lounge blast door",
-          "doorStyle": "empty",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "d2_lounge_bulkhead",
           "width": 2,
           "height": 2.5,
-          "shapeId": "blast",
+          "leaves": 2,
           "t": 0.5,
           "id": "o_lounge_corridor"
         },
@@ -1116,136 +1179,156 @@
           "id": "o_med"
         },
         {
-          "label": "Bridge hatch",
-          "doorStyle": "room",
+          "label": "Bridge door",
+          "doorStyle": "sliding",
           "type": "door",
           "wallId": "d2_bridge_bulkhead",
-          "width": 1.4,
+          "width": 1.6,
           "height": 2.3,
-          "shapeId": "hatch",
+          "leaves": 2,
           "t": 0.5,
           "id": "o_bridge"
         },
         {
           "label": "Observation window",
-          "sill": 0.8,
-          "windowStyle": "plain",
+          "sill": 0.55,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "d2_hull6",
-          "width": 6,
-          "height": 1.4,
+          "width": 8.5,
+          "height": 1.95,
+          "shapeId": "viewport",
           "t": 0.5,
           "id": "w_lounge_aft"
         },
         {
           "label": "Bridge port canopy",
-          "sill": 1,
+          "sill": 0.62,
           "windowStyle": "plain",
           "type": "window",
           "wallId": "d2_hull2",
-          "width": 4,
-          "height": 1.2,
+          "width": 6.1,
+          "height": 1.95,
           "t": 0.5,
           "id": "w_bridge_port"
         },
         {
           "label": "Bridge bow canopy",
-          "sill": 1,
+          "sill": 0.62,
           "windowStyle": "plain",
           "type": "window",
           "wallId": "d2_hull3",
           "width": 2.4,
-          "height": 1.2,
+          "height": 1.95,
           "t": 0.5,
           "id": "w_bridge_bow"
         },
         {
           "label": "Bridge starboard canopy",
-          "sill": 1,
+          "sill": 0.62,
           "windowStyle": "plain",
           "type": "window",
           "wallId": "d2_hull4",
-          "width": 4,
-          "height": 1.2,
+          "width": 6.1,
+          "height": 1.95,
           "t": 0.5,
           "id": "w_bridge_stbd"
         },
         {
-          "label": "Lounge port porthole",
-          "sill": 0.65,
-          "windowStyle": "plain",
+          "label": "Lounge port viewport",
+          "sill": 0.8,
+          "windowStyle": "four_pane",
           "type": "window",
           "wallId": "d2_hull1",
-          "width": 1.2,
-          "height": 0.95,
-          "t": 0.166666667,
-          "id": "w_port_07"
+          "width": 4.2,
+          "height": 1.5,
+          "shapeId": "viewport",
+          "t": 0.145833333,
+          "id": "w_lounge_port"
+        },
+        {
+          "label": "Lounge starboard viewport",
+          "sill": 0.8,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "d2_hull5",
+          "width": 4.2,
+          "height": 1.5,
+          "shapeId": "viewport",
+          "t": 0.854166667,
+          "id": "w_lounge_stbd"
+        },
+        {
+          "label": "Mess viewport",
+          "sill": 0.8,
+          "windowStyle": "four_pane",
+          "type": "window",
+          "wallId": "d2_hull5",
+          "width": 4.2,
+          "height": 1.5,
+          "shapeId": "viewport",
+          "t": 0.5,
+          "id": "w_mess"
         },
         {
           "label": "Quarters 1 porthole",
-          "sill": 0.65,
+          "sill": 1,
           "windowStyle": "plain",
           "type": "window",
           "wallId": "d2_hull1",
-          "width": 1.2,
-          "height": 0.95,
+          "width": 1.1,
+          "height": 1.1,
+          "shapeId": "porthole",
           "t": 0.42708333299999995,
-          "id": "w_port_08"
-        },
-        {
-          "label": "Quarters 2 porthole",
-          "sill": 0.65,
-          "windowStyle": "plain",
-          "type": "window",
-          "wallId": "d2_hull1",
-          "width": 1.2,
-          "height": 0.95,
-          "t": 0.629166667,
-          "id": "w_port_09"
-        },
-        {
-          "label": "Captain's quarters porthole",
-          "sill": 0.65,
-          "windowStyle": "plain",
-          "type": "window",
-          "wallId": "d2_hull1",
-          "width": 1.2,
-          "height": 0.95,
-          "t": 0.85,
           "id": "w_port_10"
         },
         {
-          "label": "Lounge starboard porthole",
-          "sill": 0.65,
+          "label": "Quarters 2 porthole",
+          "sill": 1,
           "windowStyle": "plain",
           "type": "window",
-          "wallId": "d2_hull5",
-          "width": 1.2,
-          "height": 0.95,
-          "t": 0.833333333,
+          "wallId": "d2_hull1",
+          "width": 1.1,
+          "height": 1.1,
+          "shapeId": "porthole",
+          "t": 0.629166667,
           "id": "w_port_11"
         },
         {
-          "label": "Mess porthole",
-          "sill": 0.65,
+          "label": "Captain's quarters porthole",
+          "sill": 1,
           "windowStyle": "plain",
           "type": "window",
-          "wallId": "d2_hull5",
-          "width": 1.2,
-          "height": 0.95,
-          "t": 0.5,
+          "wallId": "d2_hull1",
+          "width": 1.1,
+          "height": 1.1,
+          "shapeId": "porthole",
+          "t": 0.85,
           "id": "w_port_12"
         },
         {
-          "label": "Med bay porthole",
-          "sill": 0.65,
+          "label": "Med bay aft porthole",
+          "sill": 1,
           "windowStyle": "plain",
           "type": "window",
           "wallId": "d2_hull5",
-          "width": 1.2,
-          "height": 0.95,
-          "t": 0.1875,
+          "width": 1.1,
+          "height": 1.1,
+          "shapeId": "porthole",
+          "t": 0.24166666699999997,
           "id": "w_port_13"
+        },
+        {
+          "label": "Med bay porthole",
+          "sill": 1,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "d2_hull5",
+          "width": 1.1,
+          "height": 1.1,
+          "shapeId": "porthole",
+          "t": 0.133333333,
+          "id": "w_port_14"
         }
       ],
       "lights": [
@@ -1258,9 +1341,9 @@
           },
           "color": {
             "a": 1,
-            "r": 0.82,
-            "g": 0.9,
-            "b": 1
+            "r": 1,
+            "g": 0.86,
+            "b": 0.68
           },
           "energy": 1.1,
           "range": 10.4,
@@ -1277,9 +1360,9 @@
           },
           "color": {
             "a": 1,
-            "r": 0.82,
-            "g": 0.9,
-            "b": 1
+            "r": 1,
+            "g": 0.86,
+            "b": 0.68
           },
           "energy": 1.1,
           "range": 10.4,
@@ -1334,9 +1417,9 @@
           },
           "color": {
             "a": 1,
-            "r": 0.82,
-            "g": 0.9,
-            "b": 1
+            "r": 1,
+            "g": 0.86,
+            "b": 0.7
           },
           "energy": 1.1,
           "range": 5,
@@ -1353,9 +1436,9 @@
           },
           "color": {
             "a": 1,
-            "r": 0.82,
-            "g": 0.9,
-            "b": 1
+            "r": 1,
+            "g": 0.86,
+            "b": 0.7
           },
           "energy": 1.1,
           "range": 5.4,
@@ -1372,9 +1455,9 @@
           },
           "color": {
             "a": 1,
-            "r": 0.82,
-            "g": 0.9,
-            "b": 1
+            "r": 1,
+            "g": 0.86,
+            "b": 0.7
           },
           "energy": 1.1,
           "range": 5.4,
@@ -1391,9 +1474,9 @@
           },
           "color": {
             "a": 1,
-            "r": 0.82,
-            "g": 0.9,
-            "b": 1
+            "r": 1,
+            "g": 0.84,
+            "b": 0.64
           },
           "energy": 1.1,
           "range": 6.6,
@@ -1429,8 +1512,8 @@
           },
           "color": {
             "a": 1,
-            "r": 0.82,
-            "g": 0.9,
+            "r": 0.55,
+            "g": 0.72,
             "b": 1
           },
           "energy": 1.1,
@@ -1448,8 +1531,8 @@
           },
           "color": {
             "a": 1,
-            "r": 0.82,
-            "g": 0.9,
+            "r": 0.55,
+            "g": 0.72,
             "b": 1
           },
           "energy": 1.1,
@@ -1459,7 +1542,20 @@
           "id": "light_bridge_2"
         }
       ],
-      "stairs": [],
+      "stairs": [
+        {
+          "id": "ld_blister",
+          "label": "Blister ladder",
+          "x": -9.299999999999999,
+          "z": 1.6,
+          "width": 0.8,
+          "run": 0.9,
+          "direction": "west",
+          "style": "ladder",
+          "steps": 12,
+          "blockBelow": false
+        }
+      ],
       "slabs": [],
       "regions": [
         {
@@ -1546,37 +1642,385 @@
       "platforms": [],
       "railings": [
         {
-          "label": "Companionway rail inboard",
+          "id": "st_main-guard-west",
+          "label": "Main companionway guard west",
           "a": {
-            "x": -13.5,
-            "z": -3.5
+            "x": -13.56,
+            "z": -5.01
+          },
+          "b": {
+            "x": -13.56,
+            "z": -3.39
+          },
+          "height": 1.05,
+          "style": "glass",
+          "topRailSurface": true
+        },
+        {
+          "id": "st_main-guard-north",
+          "label": "Main companionway guard north",
+          "a": {
+            "x": -13.56,
+            "z": -5.01
           },
           "b": {
             "x": -8.5,
-            "z": -3.5
+            "z": -5.01
           },
-          "height": 1,
-          "style": "two_rail",
-          "id": "rail_stair_inboard"
+          "height": 1.05,
+          "style": "glass",
+          "topRailSurface": true
         },
         {
-          "label": "Companionway rail aft",
+          "id": "st_main-guard-south",
+          "label": "Main companionway guard south",
           "a": {
-            "x": -13.5,
-            "z": -4.9
+            "x": -13.56,
+            "z": -3.39
           },
           "b": {
-            "x": -13.5,
-            "z": -3.5
+            "x": -8.5,
+            "z": -3.39
+          },
+          "height": 1.05,
+          "style": "glass",
+          "topRailSurface": true
+        },
+        {
+          "id": "ld_bridge-guard-south",
+          "label": "Bridge escape ladder guard south",
+          "a": {
+            "x": 10.450000000000001,
+            "z": 3.16
+          },
+          "b": {
+            "x": 11.41,
+            "z": 3.16
           },
           "height": 1,
-          "style": "two_rail",
-          "id": "rail_stair_aft"
+          "style": "two_rail"
+        },
+        {
+          "id": "ld_bridge-guard-east",
+          "label": "Bridge escape ladder guard east",
+          "a": {
+            "x": 11.41,
+            "z": 3.16
+          },
+          "b": {
+            "x": 11.41,
+            "z": 2.24
+          },
+          "height": 1,
+          "style": "two_rail"
+        },
+        {
+          "id": "ld_bridge-guard-north",
+          "label": "Bridge escape ladder guard north",
+          "a": {
+            "x": 11.41,
+            "z": 2.24
+          },
+          "b": {
+            "x": 10.450000000000001,
+            "z": 2.24
+          },
+          "height": 1,
+          "style": "two_rail"
         }
       ],
       "roofSections": [],
       "autoFloor": true,
-      "autoCeiling": true
+      "autoCeiling": true,
+      "markers": [
+        {
+          "label": "Helm",
+          "details": "Pilot position, facing the canopy (+X).",
+          "position": {
+            "x": 13.6,
+            "y": 0,
+            "z": 0
+          },
+          "id": "mk_helm"
+        }
+      ]
+    },
+    {
+      "id": "deck_3",
+      "label": "Deck 3: observation blister",
+      "walls": [
+        {
+          "label": "Blister 1",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -8.029,
+            "z": 2.499
+          },
+          "b": {
+            "x": -9.301,
+            "z": 3.771
+          },
+          "wallTypeId": "blister",
+          "id": "d3_cupola1"
+        },
+        {
+          "label": "Blister 2",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -9.301,
+            "z": 3.771
+          },
+          "b": {
+            "x": -11.099,
+            "z": 3.771
+          },
+          "wallTypeId": "blister",
+          "id": "d3_cupola2"
+        },
+        {
+          "label": "Blister 3",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -11.099,
+            "z": 3.771
+          },
+          "b": {
+            "x": -12.371,
+            "z": 2.499
+          },
+          "wallTypeId": "blister",
+          "id": "d3_cupola3"
+        },
+        {
+          "label": "Blister 4",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -12.371,
+            "z": 2.499
+          },
+          "b": {
+            "x": -12.371,
+            "z": 0.701
+          },
+          "wallTypeId": "blister",
+          "id": "d3_cupola4"
+        },
+        {
+          "label": "Blister 5",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -12.371,
+            "z": 0.701
+          },
+          "b": {
+            "x": -11.099,
+            "z": -0.571
+          },
+          "wallTypeId": "blister",
+          "id": "d3_cupola5"
+        },
+        {
+          "label": "Blister 6",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -11.099,
+            "z": -0.571
+          },
+          "b": {
+            "x": -9.301,
+            "z": -0.571
+          },
+          "wallTypeId": "blister",
+          "id": "d3_cupola6"
+        },
+        {
+          "label": "Blister 7",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -9.301,
+            "z": -0.571
+          },
+          "b": {
+            "x": -8.029,
+            "z": 0.701
+          },
+          "wallTypeId": "blister",
+          "id": "d3_cupola7"
+        },
+        {
+          "label": "Blister 8",
+          "role": "exterior",
+          "height": null,
+          "a": {
+            "x": -8.029,
+            "z": 0.701
+          },
+          "b": {
+            "x": -8.029,
+            "z": 2.499
+          },
+          "wallTypeId": "blister",
+          "id": "d3_cupola8"
+        }
+      ],
+      "openings": [
+        {
+          "label": "Blister pane 1",
+          "sill": 0.45,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "d3_cupola1",
+          "width": 1.4,
+          "height": 1.6,
+          "shapeId": "pane",
+          "t": 0.5,
+          "id": "w_cupola_1"
+        },
+        {
+          "label": "Blister pane 2",
+          "sill": 0.45,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "d3_cupola2",
+          "width": 1.4,
+          "height": 1.6,
+          "shapeId": "pane",
+          "t": 0.5,
+          "id": "w_cupola_2"
+        },
+        {
+          "label": "Blister pane 3",
+          "sill": 0.45,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "d3_cupola3",
+          "width": 1.4,
+          "height": 1.6,
+          "shapeId": "pane",
+          "t": 0.5,
+          "id": "w_cupola_3"
+        },
+        {
+          "label": "Blister pane 4",
+          "sill": 0.45,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "d3_cupola4",
+          "width": 1.4,
+          "height": 1.6,
+          "shapeId": "pane",
+          "t": 0.5,
+          "id": "w_cupola_4"
+        },
+        {
+          "label": "Blister pane 5",
+          "sill": 0.45,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "d3_cupola5",
+          "width": 1.4,
+          "height": 1.6,
+          "shapeId": "pane",
+          "t": 0.5,
+          "id": "w_cupola_5"
+        },
+        {
+          "label": "Blister pane 6",
+          "sill": 0.45,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "d3_cupola6",
+          "width": 1.4,
+          "height": 1.6,
+          "shapeId": "pane",
+          "t": 0.5,
+          "id": "w_cupola_6"
+        },
+        {
+          "label": "Blister pane 7",
+          "sill": 0.45,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "d3_cupola7",
+          "width": 1.4,
+          "height": 1.6,
+          "shapeId": "pane",
+          "t": 0.5,
+          "id": "w_cupola_7"
+        },
+        {
+          "label": "Blister pane 8",
+          "sill": 0.45,
+          "windowStyle": "plain",
+          "type": "window",
+          "wallId": "d3_cupola8",
+          "width": 1.4,
+          "height": 1.6,
+          "shapeId": "pane",
+          "t": 0.5,
+          "id": "w_cupola_8"
+        }
+      ],
+      "lights": [
+        {
+          "label": "Observation blister light",
+          "position": {
+            "x": -10.2,
+            "y": 2.1,
+            "z": 1.6
+          },
+          "color": {
+            "a": 1,
+            "r": 0.6,
+            "g": 0.75,
+            "b": 1
+          },
+          "energy": 1.1,
+          "range": 4.5,
+          "shadows": false,
+          "group": "building_lights",
+          "id": "light_blister"
+        }
+      ],
+      "stairs": [],
+      "slabs": [],
+      "regions": [
+        {
+          "id": "r_blister",
+          "label": "Observation blister",
+          "minX": -12.2,
+          "maxX": -8.2,
+          "minZ": -0.3999999999999999,
+          "maxZ": 3.6,
+          "kind": "room",
+          "effect": "label"
+        }
+      ],
+      "platforms": [],
+      "railings": [],
+      "roofSections": [],
+      "autoFloor": true,
+      "autoCeiling": true,
+      "wallHeight": 2.4,
+      "markers": [
+        {
+          "label": "Lookout",
+          "details": "All-round view.",
+          "position": {
+            "x": -10.2,
+            "y": 0,
+            "z": 1.6
+          },
+          "id": "mk_lookout"
+        }
+      ]
     }
   ],
   "wallTypes": [
@@ -1605,6 +2049,63 @@
         }
       ],
       "id": "hull"
+    },
+    {
+      "label": "Raked canopy",
+      "stations": [
+        {
+          "height": 0,
+          "offset": 0,
+          "thickness": 0.25
+        },
+        {
+          "height": 0.18,
+          "offset": -0.35,
+          "thickness": 0.25
+        },
+        {
+          "height": 0.3,
+          "offset": -0.35,
+          "thickness": 0.25
+        },
+        {
+          "height": 1,
+          "offset": 0,
+          "thickness": 0.25
+        }
+      ],
+      "id": "canopy"
+    },
+    {
+      "label": "Observation blister",
+      "stations": [
+        {
+          "height": 0,
+          "offset": 0,
+          "thickness": 0.25
+        },
+        {
+          "height": 0.2,
+          "offset": -0.28,
+          "thickness": 0.25
+        },
+        {
+          "height": 0.55,
+          "offset": -0.34,
+          "thickness": 0.25
+        },
+        {
+          "height": 0.82,
+          "offset": -0.2,
+          "thickness": 0.25
+        },
+        {
+          "height": 1,
+          "offset": 0,
+          "thickness": 0.25
+        }
+      ],
+      "id": "blister"
     },
     {
       "label": "Hex corridor",
@@ -1739,6 +2240,136 @@
         }
       ],
       "id": "blast"
+    },
+    {
+      "label": "Porthole",
+      "points": [
+        {
+          "x": 1,
+          "y": 0.5995
+        },
+        {
+          "x": 0.9239,
+          "y": 0.7832
+        },
+        {
+          "x": 0.7832,
+          "y": 0.9239
+        },
+        {
+          "x": 0.5995,
+          "y": 1
+        },
+        {
+          "x": 0.4005,
+          "y": 1
+        },
+        {
+          "x": 0.2168,
+          "y": 0.9239
+        },
+        {
+          "x": 0.0761,
+          "y": 0.7832
+        },
+        {
+          "x": 0,
+          "y": 0.5995
+        },
+        {
+          "x": 0,
+          "y": 0.4005
+        },
+        {
+          "x": 0.0761,
+          "y": 0.2168
+        },
+        {
+          "x": 0.2168,
+          "y": 0.0761
+        },
+        {
+          "x": 0.4005,
+          "y": 0
+        },
+        {
+          "x": 0.5995,
+          "y": 0
+        },
+        {
+          "x": 0.7832,
+          "y": 0.0761
+        },
+        {
+          "x": 0.9239,
+          "y": 0.2168
+        },
+        {
+          "x": 1,
+          "y": 0.4005
+        }
+      ],
+      "id": "porthole"
+    },
+    {
+      "label": "Long viewport",
+      "points": [
+        {
+          "x": 0.05,
+          "y": 0
+        },
+        {
+          "x": 0.95,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0.3
+        },
+        {
+          "x": 0.95,
+          "y": 1
+        },
+        {
+          "x": 0.05,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 0.3
+        }
+      ],
+      "id": "viewport"
+    },
+    {
+      "label": "Blister pane",
+      "points": [
+        {
+          "x": 0.04,
+          "y": 0
+        },
+        {
+          "x": 0.96,
+          "y": 0
+        },
+        {
+          "x": 1,
+          "y": 0.35
+        },
+        {
+          "x": 0.86,
+          "y": 1
+        },
+        {
+          "x": 0.14,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 0.35
+        }
+      ],
+      "id": "pane"
     }
   ]
 }

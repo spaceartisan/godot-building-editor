@@ -10,7 +10,10 @@ import { spawn } from 'node:child_process';
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const shots=process.env.SCREENSHOT_DIR||fs.mkdtempSync(path.join(os.tmpdir(),'building-browser-parity-'));fs.mkdirSync(shots,{recursive:true});
-const castle=path.resolve('authoring/ravenhold/output/ravenhold_castle.building.json');
+// Ravenhold without its tower spirals: exactly the four tower tops are cut off.
+const castle=path.join(shots,'castle.building.json'),castleData=JSON.parse(fs.readFileSync('authoring/ravenhold/output/ravenhold_castle.building.json','utf8'));
+for(const f of castleData.floors)f.stairs=(f.stairs||[]).filter(s=>s.shape!=='spiral');
+fs.writeFileSync(castle,JSON.stringify(castleData));
 const server=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:'0'},stdio:['ignore','pipe','pipe']});
 const browser=await chromium.launch({headless:true});
 try{

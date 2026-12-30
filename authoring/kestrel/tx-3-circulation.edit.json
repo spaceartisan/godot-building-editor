@@ -9,45 +9,84 @@
         "label": "Main companionway",
         "x": -11,
         "z": -4.2,
-        "width": 1.4,
+        "width": 1.5,
         "run": 5,
         "direction": "east",
         "style": "steps",
-        "steps": 20
+        "steps": 20,
+        "blockBelow": false,
+        "handrail": {
+          "sides": "both",
+          "style": "glass",
+          "height": 1.05,
+          "topRailSurface": true
+        }
       }
     },
     {
-      "op": "railing.add",
-      "floorId": "deck_2",
-      "id": "rail_stair_inboard",
+      "op": "stair.guard",
+      "floorId": "floor_1",
+      "id": "st_main"
+    },
+    {
+      "op": "stair.add",
+      "floorId": "floor_1",
+      "id": "ld_bridge",
       "value": {
-        "label": "Companionway rail inboard",
-        "a": {
-          "x": -13.5,
-          "z": -3.5
-        },
-        "b": {
-          "x": -8.5,
-          "z": -3.5
-        },
-        "style": "two_rail"
+        "label": "Bridge escape ladder",
+        "style": "ladder",
+        "x": 10.9,
+        "z": 2.7,
+        "direction": "west"
       }
     },
     {
-      "op": "railing.add",
-      "floorId": "deck_2",
-      "id": "rail_stair_aft",
+      "op": "stair.guard",
+      "floorId": "floor_1",
+      "id": "ld_bridge",
       "value": {
-        "label": "Companionway rail aft",
-        "a": {
-          "x": -13.5,
-          "z": -4.9
+        "style": "two_rail",
+        "height": 1
+      }
+    },
+    {
+      "op": "stair.add",
+      "floorId": "deck_2",
+      "id": "ld_blister",
+      "value": {
+        "label": "Blister ladder",
+        "style": "ladder",
+        "x": -9.299999999999999,
+        "z": 1.6,
+        "direction": "west"
+      }
+    },
+    {
+      "op": "marker.add",
+      "floorId": "deck_2",
+      "id": "mk_helm",
+      "value": {
+        "label": "Helm",
+        "position": {
+          "x": 13.6,
+          "y": 0,
+          "z": 0
         },
-        "b": {
-          "x": -13.5,
-          "z": -3.5
+        "details": "Pilot position, facing the canopy (+X)."
+      }
+    },
+    {
+      "op": "marker.add",
+      "floorId": "deck_3",
+      "id": "mk_lookout",
+      "value": {
+        "label": "Lookout",
+        "position": {
+          "x": -10.2,
+          "y": 0,
+          "z": 1.6
         },
-        "style": "two_rail"
+        "details": "All-round view."
       }
     }
   ]

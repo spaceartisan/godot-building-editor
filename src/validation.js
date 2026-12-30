@@ -4,21 +4,51 @@ import { leanToProblem } from './platform-roof.js';
 import {roofWallDiagnostics} from './roof-wall-diagnostics.js';
 import {profileWallState} from './wall-profile-geometry.js';
 import {standardProfileJunction} from './profile-junctions.js';
-import {exteriorWallOutsideSign,isExteriorWall} from './exporter.js';
+import {exteriorWallOutsideSign,isExteriorWall,storyCeilingRectangles,floorRectanglesForView} from './exporter.js';
 import {wallTypeProblem,wallTypeFor,wallTypeOpeningProblem,sampleWallType} from './wall-types.js';
 import { regionPolygonProblem, regionBounds } from './regions.js';
-import { containsArea } from './polygon-areas.js';
+import { areaPoints, containsArea } from './polygon-areas.js';
 import { manualRoofOutlineProblem, roofPolygonBounds } from './roof-outline.js';
-import { REGION_KINDS, REGION_EFFECTS, sceneNameProblem, platformStepsProblem, floorElevation, floorWallHeight, floorSlabThickness, floorView, structuralFloorRectangles, exteriorFootprintIssue, stairAreas, stairOpenings, wallLength, wallHeightFor, projectToWall, validateOpeningLayout, openingInterval, rectValid } from './model.js';
+import { roofSectionsForFloor, REGION_KINDS, REGION_EFFECTS, sceneNameProblem, platformStepsProblem, floorElevation, floorWallHeight, floorSlabThickness, floorView, structuralFloorRectangles, exteriorFootprintIssue, stairAreas, stairOpenings, wallLength, wallHeightFor, projectToWall, validateOpeningLayout, openingInterval, rectValid } from './model.js';
 import { roofAttachmentDiagnostics, attachmentWarnings } from './roof-diagnostics.js';
 import {markerProblem} from './markers.js';
-import {openingShapeFor,outlineReach,openingShapeProblem,shapedOpeningProblem,doorLeavesProblem,rollupDoorProblem,mainEntranceProblem} from './opening-shapes.js';
+import {openingShapeFor,outlineReach,openingShapeProblem,shapedOpeningProblem,doorLeavesProblem,rollupDoorProblem,mainEntranceProblem,glazedDoorProblem} from './opening-shapes.js';
 
 // Non-mutating validation shared by JSON import, the editor and direct export.
 // Warnings leave incomplete/custom architecture editable; errors protect output.
 // Half the horizontal thickness of a wall (its wall type's thickest level, else the building's).
 const wallHalfThickness=(building,wall)=>{const type=wallTypeFor(building,wall);return (type?Math.max(...type.stations.map(s=>s.thickness)):Math.max(0,Number(building.wallThickness)||.18))/2;};
 
+// Only this story's own automatic roof can hang over its voids; one with floors
+// above it (a double-height lobby) has none there.
+function eavesReachVoid(building,index,floor){
+  const over=Number(building.roof?.overhang)||0;if(over<=0||building.roof.type==='none')return false;
+  const voids=floor.regions.filter(r=>r.effect==='void');
+  return roofSectionsForFloor(building,index).some(r=>voids.some(v=>r.minX-over<v.maxX&&r.maxX+over>v.minX&&r.minZ-over<v.maxZ&&r.maxZ+over>v.minZ));
+}
+// On the lowest story a wall may stand on a wider foot (a battered castle wall):
+// it still covers the band the floor joins, and only the ground is under it.
+const wideFoot=(type,view,index)=>{const q=type.stations.find(s=>s.height===0),half=view.wallThickness/2;return index===0&&!!q&&q.offset+q.thickness/2>=half-1e-5&&q.offset-q.thickness/2<=-half+1e-5;};
+// Is there nothing automatic over this shaped wall's top edge (a skylight or an
+// open-topped dome, on any story)? Then its top may leave the plan line: no
+// automatic roof, ceiling, upper floor or upper wall joins it there. Independent
+// roofs are placed by their author and do not count.
+function openAbove(building,index,view,wall){
+  if((building.roof?.type||'none')!=='none')return false;
+  const state=profileWallState(view,wall,exteriorWallOutsideSign,isExteriorWall),shift=sampleWallType(state.type,1).offset,upper=building.floors[index+1];
+  const upperView=upper&&floorView(building,upper,index+2===building.floors.length);
+  const areas=[...(view.autoCeiling!==false?storyCeilingRectangles(building,index):[]),...(upperView&&upperView.autoFloor!==false?floorRectanglesForView(upperView,view.stairs||[]):[])].map(areaPoints);
+  // Clearly inside, not merely on an edge the wall shares with a floor or void.
+  const inside=(p,points)=>{let hit=false;for(let i=0,j=points.length-1;i<points.length;j=i++){
+    const a=points[i],b=points[j],dx=b.x-a.x,dz=b.z-a.z,t=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/(dx*dx+dz*dz||1)));
+    if(Math.hypot(p.x-a.x-t*dx,p.z-a.z-t*dz)<1e-3)return false;
+    if((a.z>p.z)!==(b.z>p.z)&&p.x<(b.x-a.x)*(p.z-a.z)/(b.z-a.z)+a.x)hit=!hit;}return hit;};
+  for(const t of [.07,.29,.51,.73,.93])for(const s of [0,.5,1]){
+    const p={x:wall.a.x+(wall.b.x-wall.a.x)*t+state.n.x*shift*s,z:wall.a.z+(wall.b.z-wall.a.z)*t+state.n.z*shift*s};
+    if(areas.some(points=>inside(p,points))||(upperView?.walls||[]).some(w=>projectToWall(w,p).distance<upperView.wallThickness))return false;
+  }
+  return true;
+}
 export function validateBuilding(building,{roofDiagnostics=false}={}){
   const errors=[],warnings=[];
   const error=(path,message,targets)=>errors.push({path,message:`${path}: ${message}`,...(targets?{targets}: {})});
@@ -222,9 +252,8 @@ export function validateBuilding(building,{roofDiagnostics=false}={}){
         for(const q of view.walls.filter(q=>q!==wall)){const hit=projectToWall(q,wall[end]);if(hit.distance<1e-5&&hit.t>1e-5&&hit.t<1-1e-5)error(p,'Shaped wall ends cannot terminate midway along another wall; use a Standard junction section.');}
       }
       for(const q of view.walls.filter(q=>q!==wall))for(const end of ['a','b']){const hit=projectToWall(wall,q[end]);if(hit.distance<1e-5&&hit.t>1e-5&&hit.t<1-1e-5){const link=junction(q,end);if(!link||link.reason)error(p,`${q.label||q.id}: ${link?.reason||'a shaped branch cannot terminate midway along another shaped wall; use a Standard wall meeting the host at 30 degrees or more'}.`);}}
-      // Under open sky (top story, no ceiling, no roof) nothing joins the top edge.
-      const openTop=i===floors.length-1&&f.autoCeiling===false&&(building.roof?.type||'none')==='none'&&!(building.roofSections||[]).length&&!(building.manualCeilings||[]).length;
-      if(type.stations.filter(q=>q.height===0||q.height===1&&!openTop).some(q=>Math.abs(q.offset)>1e-5||Math.abs(q.thickness-view.wallThickness)>1e-5))warn(p,`${wall.label||wall.id}: profile changes the floor/top edge; review floor, ceiling, gable and story joins, which still use the plan footprint.`);
+      const moved=height=>type.stations.some(q=>q.height===height&&(Math.abs(q.offset)>1e-5||Math.abs(q.thickness-view.wallThickness)>1e-5));
+      if(moved(0)&&!wideFoot(type,view,i)||moved(1)&&!openAbove(building,i,view,wall))warn(p,`${wall.label||wall.id}: profile changes the floor/top edge; review floor, ceiling, gable and story joins, which still use the plan footprint.`);
     }
     // Fitting both ends must not reverse or collapse a short partition.
     for(const wall of view.walls.filter(w=>!wallTypeFor(view,w))){
@@ -274,7 +303,7 @@ export function validateBuilding(building,{roofDiagnostics=false}={}){
       if(deck&&(Number(rail.elevation)||0)<(Number(deck.height)||0)-.05)warn(p,`railing ${rail.label||rail.id} lies on raised platform ${deck.label||deck.id} but stands on the floor; set its elevation to ${Number(deck.height)} m`,[{type:'railing',id:rail.id,floorId:f.id}]);
     }
     for(const issue of validateOpeningLayout(view))if(['overlap','missing_wall'].includes(issue.type))error(p,issue.message,[issue.opening,issue.other].filter(Boolean).map(q=>({type:'opening',id:q.id,floorId:f.id})));
-    for(const o of f.openings||[]){const problem=mainEntranceProblem(o);if(problem)error(p,`${o.label||o.type} ${o.id}: ${problem}`,[{type:'opening',id:o.id,floorId:f.id}]);}
+    for(const o of f.openings||[])for(const problem of [mainEntranceProblem(o),glazedDoorProblem(o)]){if(problem)error(p,`${o.label||o.type} ${o.id}: ${problem}`,[{type:'opening',id:o.id,floorId:f.id}]);}
     // An opening across a T-junction: another wall ends on its host wall inside the opening's span,
     // so that wall's end stands in the hole (MegaCorp: a window over a partition's end).
     for(const o of f.openings||[]){
@@ -331,7 +360,7 @@ export function validateBuilding(building,{roofDiagnostics=false}={}){
     if(exterior.length&&footprintIssue&&!(f.slabs?.length)&&!f.regions?.some(r=>r.effect==='solid'))warn(p,`automatic footprint uses rectangular bounds here. ${f.boundaryMode==='intentional_open'?'The intentional opening needs explicit coverage.':footprintIssue} Use Floor Footprint to define the intended coverage.`);
     if(f.slabs?.length&&f.regions?.some(r=>r.effect==='solid'))warn(p,'Floor Footprints take precedence over solid regions; void regions still cut automatic surfaces');
     if(f.regions?.some(r=>r.effect==='void')){
-      if(building.roof?.type!=='none'&&(building.roof?.overhang||0)>0)warn(p,'roof eaves can overhang region cutouts; use zero overhang to keep their exact outline clear');
+      if(eavesReachVoid(building,i,f))warn(p,'roof eaves can overhang region cutouts; use zero overhang to keep their exact outline clear');
       // Only independent pieces that overlap a void in plan, within this
       // story's height (its slab up to the next floor), can fill or cover it.
       const voids=f.regions.filter(r=>r.effect==='void'&&rectValid(r)),margin=r=>Math.max(0,Number(r.overhang)||0);

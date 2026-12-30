@@ -31,6 +31,15 @@
       }
     },
     {
+      "op": "floor.add-top",
+      "id": "deck_3",
+      "aboveFloorId": "deck_2",
+      "value": {
+        "label": "Deck 3: observation blister",
+        "wallHeight": 2.4
+      }
+    },
+    {
       "op": "wallType.add",
       "id": "hull",
       "value": {
@@ -49,6 +58,69 @@
           {
             "height": 0.55,
             "offset": -0.35,
+            "thickness": 0.25
+          },
+          {
+            "height": 1,
+            "offset": 0,
+            "thickness": 0.25
+          }
+        ]
+      }
+    },
+    {
+      "op": "wallType.add",
+      "id": "canopy",
+      "value": {
+        "label": "Raked canopy",
+        "stations": [
+          {
+            "height": 0,
+            "offset": 0,
+            "thickness": 0.25
+          },
+          {
+            "height": 0.18,
+            "offset": -0.35,
+            "thickness": 0.25
+          },
+          {
+            "height": 0.3,
+            "offset": -0.35,
+            "thickness": 0.25
+          },
+          {
+            "height": 1,
+            "offset": 0,
+            "thickness": 0.25
+          }
+        ]
+      }
+    },
+    {
+      "op": "wallType.add",
+      "id": "blister",
+      "value": {
+        "label": "Observation blister",
+        "stations": [
+          {
+            "height": 0,
+            "offset": 0,
+            "thickness": 0.25
+          },
+          {
+            "height": 0.2,
+            "offset": -0.28,
+            "thickness": 0.25
+          },
+          {
+            "height": 0.55,
+            "offset": -0.34,
+            "thickness": 0.25
+          },
+          {
+            "height": 0.82,
+            "offset": -0.2,
             "thickness": 0.25
           },
           {
@@ -199,6 +271,145 @@
           {
             "x": 0,
             "y": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "op": "openingShape.add",
+      "id": "porthole",
+      "value": {
+        "label": "Porthole",
+        "points": [
+          {
+            "x": 1,
+            "y": 0.5995
+          },
+          {
+            "x": 0.9239,
+            "y": 0.7832
+          },
+          {
+            "x": 0.7832,
+            "y": 0.9239
+          },
+          {
+            "x": 0.5995,
+            "y": 1
+          },
+          {
+            "x": 0.4005,
+            "y": 1
+          },
+          {
+            "x": 0.2168,
+            "y": 0.9239
+          },
+          {
+            "x": 0.0761,
+            "y": 0.7832
+          },
+          {
+            "x": 0,
+            "y": 0.5995
+          },
+          {
+            "x": 0,
+            "y": 0.4005
+          },
+          {
+            "x": 0.0761,
+            "y": 0.2168
+          },
+          {
+            "x": 0.2168,
+            "y": 0.0761
+          },
+          {
+            "x": 0.4005,
+            "y": 0
+          },
+          {
+            "x": 0.5995,
+            "y": 0
+          },
+          {
+            "x": 0.7832,
+            "y": 0.0761
+          },
+          {
+            "x": 0.9239,
+            "y": 0.2168
+          },
+          {
+            "x": 1,
+            "y": 0.4005
+          }
+        ]
+      }
+    },
+    {
+      "op": "openingShape.add",
+      "id": "viewport",
+      "value": {
+        "label": "Long viewport",
+        "points": [
+          {
+            "x": 0.05,
+            "y": 0
+          },
+          {
+            "x": 0.95,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0.3
+          },
+          {
+            "x": 0.95,
+            "y": 1
+          },
+          {
+            "x": 0.05,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 0.3
+          }
+        ]
+      }
+    },
+    {
+      "op": "openingShape.add",
+      "id": "pane",
+      "value": {
+        "label": "Blister pane",
+        "points": [
+          {
+            "x": 0.04,
+            "y": 0
+          },
+          {
+            "x": 0.96,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 0.35
+          },
+          {
+            "x": 0.86,
+            "y": 1
+          },
+          {
+            "x": 0.14,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 0.35
           }
         ]
       }
@@ -540,7 +751,8 @@
           "z": -1.5
         },
         "role": "exterior",
-        "label": "Deck 2 hull 2"
+        "label": "Deck 2 hull 2",
+        "wallTypeId": "canopy"
       }
     },
     {
@@ -557,7 +769,8 @@
           "z": 1.5
         },
         "role": "exterior",
-        "label": "Deck 2 hull 3"
+        "label": "Deck 2 hull 3",
+        "wallTypeId": "canopy"
       }
     },
     {
@@ -574,7 +787,8 @@
           "z": 5.5
         },
         "role": "exterior",
-        "label": "Deck 2 hull 4"
+        "label": "Deck 2 hull 4",
+        "wallTypeId": "canopy"
       }
     },
     {
@@ -609,7 +823,152 @@
           "z": -5.5
         },
         "role": "exterior",
-        "label": "Deck 2 hull 6"
+        "label": "Deck 2 hull 6",
+        "wallTypeId": "hull"
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "deck_3",
+      "id": "d3_cupola1",
+      "value": {
+        "a": {
+          "x": -8.029,
+          "z": 2.499
+        },
+        "b": {
+          "x": -9.301,
+          "z": 3.771
+        },
+        "role": "exterior",
+        "label": "Blister 1",
+        "wallTypeId": "blister"
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "deck_3",
+      "id": "d3_cupola2",
+      "value": {
+        "a": {
+          "x": -9.301,
+          "z": 3.771
+        },
+        "b": {
+          "x": -11.099,
+          "z": 3.771
+        },
+        "role": "exterior",
+        "label": "Blister 2",
+        "wallTypeId": "blister"
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "deck_3",
+      "id": "d3_cupola3",
+      "value": {
+        "a": {
+          "x": -11.099,
+          "z": 3.771
+        },
+        "b": {
+          "x": -12.371,
+          "z": 2.499
+        },
+        "role": "exterior",
+        "label": "Blister 3",
+        "wallTypeId": "blister"
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "deck_3",
+      "id": "d3_cupola4",
+      "value": {
+        "a": {
+          "x": -12.371,
+          "z": 2.499
+        },
+        "b": {
+          "x": -12.371,
+          "z": 0.701
+        },
+        "role": "exterior",
+        "label": "Blister 4",
+        "wallTypeId": "blister"
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "deck_3",
+      "id": "d3_cupola5",
+      "value": {
+        "a": {
+          "x": -12.371,
+          "z": 0.701
+        },
+        "b": {
+          "x": -11.099,
+          "z": -0.571
+        },
+        "role": "exterior",
+        "label": "Blister 5",
+        "wallTypeId": "blister"
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "deck_3",
+      "id": "d3_cupola6",
+      "value": {
+        "a": {
+          "x": -11.099,
+          "z": -0.571
+        },
+        "b": {
+          "x": -9.301,
+          "z": -0.571
+        },
+        "role": "exterior",
+        "label": "Blister 6",
+        "wallTypeId": "blister"
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "deck_3",
+      "id": "d3_cupola7",
+      "value": {
+        "a": {
+          "x": -9.301,
+          "z": -0.571
+        },
+        "b": {
+          "x": -8.029,
+          "z": 0.701
+        },
+        "role": "exterior",
+        "label": "Blister 7",
+        "wallTypeId": "blister"
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "deck_3",
+      "id": "d3_cupola8",
+      "value": {
+        "a": {
+          "x": -8.029,
+          "z": 0.701
+        },
+        "b": {
+          "x": -8.029,
+          "z": 2.499
+        },
+        "role": "exterior",
+        "label": "Blister 8",
+        "wallTypeId": "blister"
       }
     },
     {
@@ -999,6 +1358,18 @@
         "maxX": 16,
         "minZ": -5.5,
         "maxZ": 5.5
+      }
+    },
+    {
+      "op": "region.add",
+      "floorId": "deck_3",
+      "id": "r_blister",
+      "value": {
+        "label": "Observation blister",
+        "minX": -12.2,
+        "maxX": -8.2,
+        "minZ": -0.3999999999999999,
+        "maxZ": 3.6
       }
     }
   ]

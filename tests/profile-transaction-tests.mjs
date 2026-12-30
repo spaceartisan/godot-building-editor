@@ -69,7 +69,7 @@ const room=[[-4,-3],[4,-3],[4,3],[-4,3]].map((p,i,a)=>({op:'wall.add',floorId:'f
   const r=spawnSync(process.execPath,['cli.mjs','inspect','authoring/kestrel/output/kestrel.building.json','--entities','--json'],{encoding:'utf8'});
   assert.equal(r.status,0,r.stderr);
   const e=JSON.parse(r.stdout).results[0].entities;
-  assert.deepEqual(e.wallTypes.map(t=>t.id),['hull','corridor']);assert.deepEqual(e.openingShapes.map(s=>s.id),['hatch','airlock','blast']);
+  assert.deepEqual(e.wallTypes.map(t=>t.id),['hull','canopy','blister','corridor']);assert.deepEqual(e.openingShapes.map(s=>s.id),['hatch','airlock','blast','porthole','viewport','pane']);
   const inward=Object.fromEntries(e.floors[0].profileInward.map(q=>[q.wallId,q]));
   assert.deepEqual(inward.d1_hull1.inward,{x:0,z:1},'port hull faces into the ship');
   assert.deepEqual(inward.d1_corr_port.inward,{x:0,z:1},'port corridor wall faces the corridor');

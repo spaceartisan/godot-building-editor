@@ -216,9 +216,11 @@ try{
   assert.ok(await page.locator('#plan-canvas').isVisible()&&await page.locator('#preview-canvas').isVisible(),'side by side');
   await page.screenshot({path:path.join(screenshots,'workspace_windows.png')});
   await page.reload();assert.ok(Math.abs((await rect()).width-sized.width)<2,'windows are remembered');
-  await page.setViewportSize({width:800,height:600});const small=await rect();assert.ok(small.x>=0&&small.x+small.width<=800&&small.y+small.height<=600,'windows stay on screen');
-  await page.setViewportSize({width:390,height:844});assert.equal(await win.evaluate(e=>e.classList.contains('floating')),false,'no floating windows on a phone');
-  await page.setViewportSize({width:1440,height:900});await win.locator('[data-panel-toggle]').click();assert.equal(await win.evaluate(e=>e.classList.contains('floating')),false);
+  // The page handles a resize an event later, so wait for the outcome, for up to 5 s.
+  const settles=async(test,message)=>{const end=Date.now()+5000;while(!await test()){assert.ok(Date.now()<end,message);await page.waitForTimeout(25);}};
+  await page.setViewportSize({width:800,height:600});await settles(async()=>{const small=await rect();return small.x>=0&&small.x+small.width<=800&&small.y+small.height<=600;},'windows stay on screen');
+  await page.setViewportSize({width:390,height:844});await settles(()=>win.evaluate(e=>!e.classList.contains('floating')),'no floating windows on a phone');
+  await page.setViewportSize({width:1440,height:900});await settles(()=>win.evaluate(e=>e.classList.contains('floating')),'the window floats again on a wide screen');await win.locator('[data-panel-toggle]').click();assert.equal(await win.evaluate(e=>e.classList.contains('floating')),false);
   const wide=await page.locator('#plan-canvas').boundingBox();await page.locator('#tab-checks').click();await page.locator('#toggle-tools-btn').click();
   assert.ok((await page.locator('#plan-canvas').boundingBox()).width>wide.width+400,'folding both sidebars gives the plan their room');
   await page.locator('#help-btn').click();assert.ok(await page.locator('#panel-help').isVisible());

@@ -44,68 +44,69 @@
           "cell": 0.1,
           "radius": 0.25,
           "minArea": 1,
-          "bodyHeight": 1.8
+          "bodyHeight": 1.8,
+          "stepHeight": 0.25
         },
         "floors": [
           {
             "floorId": "b2",
-            "walkableArea": 2928.27,
-            "reachedArea": 2928.27
+            "walkableArea": 2907.47,
+            "reachedArea": 2907.47
           },
           {
             "floorId": "b1",
-            "walkableArea": 2864.93,
-            "reachedArea": 2864.93
+            "walkableArea": 2844.13,
+            "reachedArea": 2844.13
           },
           {
             "floorId": "floor_1",
-            "walkableArea": 2955,
-            "reachedArea": 2955
+            "walkableArea": 2934.2,
+            "reachedArea": 2934.2
           },
           {
             "floorId": "l2",
-            "walkableArea": 2803.19,
-            "reachedArea": 2803.19
+            "walkableArea": 2782.39,
+            "reachedArea": 2782.39
           },
           {
             "floorId": "l3",
-            "walkableArea": 2799.15,
-            "reachedArea": 2799.15
+            "walkableArea": 2551.95,
+            "reachedArea": 2551.95
           },
           {
             "floorId": "l4",
-            "walkableArea": 705.53,
-            "reachedArea": 705.53
+            "walkableArea": 684.73,
+            "reachedArea": 684.73
           },
           {
             "floorId": "l5",
-            "walkableArea": 700.47,
-            "reachedArea": 700.47
+            "walkableArea": 679.67,
+            "reachedArea": 679.67
           },
           {
             "floorId": "l6",
-            "walkableArea": 794.33,
-            "reachedArea": 794.33
+            "walkableArea": 773.53,
+            "reachedArea": 773.53
           },
           {
             "floorId": "l7",
-            "walkableArea": 700.47,
-            "reachedArea": 700.47
+            "walkableArea": 679.67,
+            "reachedArea": 679.67
           },
           {
             "floorId": "l8",
-            "walkableArea": 792.32,
-            "reachedArea": 792.32
+            "walkableArea": 769.96,
+            "reachedArea": 769.96
           },
           {
             "floorId": "l9",
-            "walkableArea": 359.83,
-            "reachedArea": 359.83
+            "walkableArea": 349.43,
+            "reachedArea": 349.43
           }
         ],
         "unreachableAreas": 0,
         "stairIssues": 0,
-        "note": "Static connectivity from open ground (and any route start points) through doors, empty passages and stairs; walls/railings are inflated by the walker radius, shaped walls by their profile up to body height. Not a physics, headroom or door-swing check."
+        "note": "Static connectivity from open ground (and any route start points) through doors, empty passages, stairs, platform steps and elevators; walls/railings are inflated by the walker radius, shaped walls by their profile up to body height. Not a physics, headroom or door-swing check (godot-check --walk and unreal-check --walk are)."
       }
     }
   ],

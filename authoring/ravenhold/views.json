@@ -1,0 +1,14 @@
+{"views": [
+ {"name": "01-gatehouse", "eye": [16, 4, 44], "look": [0, 5, 14], "fov": 58},
+ {"name": "02-aerial", "eye": [36, 34, 42], "look": [0, 3, 0], "fov": 50},
+ {"name": "03-battered-tower", "eye": [-31, 2, 27], "look": [-15, 5, 14], "fov": 60},
+ {"name": "04-gate-tunnel", "eye": [0.4, 1.7, 19.2], "look": [0, 2, 6], "fov": 72},
+ {"name": "05-courtyard", "eye": [-8.5, 5.9, 11], "look": [3, 4.5, -8], "fov": 74},
+ {"name": "06-great-hall", "eye": [-9, 1.8, -10.8], "look": [6, 2, -14], "fov": 74},
+ {"name": "07-chapel-rose", "eye": [8.6, 5.9, -13], "look": [4.2, 6.1, -10], "fov": 88},
+ {"name": "08-tower-spiral", "eye": [-10.9, 2.2, -10.9], "look": [-16.5, 1.9, -16.5], "fov": 72},
+ {"name": "09-tower-stair-top", "eye": [11, 10, 11], "look": [16.5, 8.4, 16.5], "fov": 72},
+ {"name": "10-great-chamber", "eye": [4, 5.9, 1.2], "look": [-4, 5.6, -4], "fov": 78},
+ {"name": "11-wall-walk", "eye": [14.8, 6, 9], "look": [14.6, 5.4, -10], "fov": 68},
+ {"name": "12-keep-front", "eye": [3.5, 1.7, 9.2], "look": [-1, 5, 1], "fov": 78}
+]}

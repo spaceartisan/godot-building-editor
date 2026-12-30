@@ -12,7 +12,7 @@ import {proposeFloorStackEdit,keepFloorContacts} from './floor-stack.js';
 import {markerProblem} from './markers.js';
 import {proposeGroupMove} from './group-edit.js';
 import {wallTypeProblem,followWallThickness} from './wall-types.js';
-import {openingShapeProblem,doorLeavesProblem,rollupDoorProblem,mainEntranceProblem} from './opening-shapes.js';
+import {openingShapeProblem,doorLeavesProblem,rollupDoorProblem,mainEntranceProblem,glazedDoorProblem} from './opening-shapes.js';
 import {MANUAL_ROOF_TYPES,manualRoofOutlineProblem} from './roof-outline.js';
 
 // Versioned authoring commands, not arbitrary JSON patches. All work is done on
@@ -52,7 +52,7 @@ const fields={
   // Independent building-level slabs with absolute top heights (web Manual Floor/Ceiling).
   manualFloor:['label',...rectKeys,'topY','thickness'],
   manualCeiling:['label',...rectKeys,'topY','thickness'],
-  opening:['label','type','wallId','t','at','width','height','sill','doorStyle','windowStyle','shapeId','leaves','openFraction','mainEntrance'],
+  opening:['label','type','wallId','t','at','width','height','sill','doorStyle','windowStyle','shapeId','leaves','openFraction','mainEntrance','glazed'],
   roof:['label',...rectKeys,'polygon','type','direction','baseY','pitch','overhang','gableEnds','hostRoofId','edgeModes','flatTopHeight'],
   region:['label',...rectKeys,'kind','effect','polygon'],
   // Not an operation family: wall.crenellate value fields.
@@ -158,7 +158,7 @@ function checkValue(kind,value,action,where){
     else if(key==='doorStyle')choice(v,['exterior','room','closet','sliding','rollup','empty'],p);
     else if(key==='openFraction'){if(v!==null)number(v,p,0,1);}
     else if(key==='leaves')choice(v,[1,2],p);
-    else if(key==='mainEntrance'){if(typeof v!=='boolean')fail('Expected a boolean',p);}
+    else if(key==='mainEntrance'||(key==='glazed'&&kind==='opening')){if(typeof v!=='boolean')fail('Expected a boolean',p);}
     else if(key==='windowStyle')choice(v,['plain','double_hung','four_pane','empty'],p);
     else if(key==='wallId')text(v,p);
     else if(key==='hostRoofId'||key==='shapeId'){if(v!==null)text(v,p);}
@@ -568,11 +568,12 @@ function applyOperation(building,op,index,later=[]){
   if(kind==='opening'){
     if(updated.shapeId===null)delete updated.shapeId;
     if(updated.type==='door'&&('sill' in value||'windowStyle' in value))fail('Door edits cannot set window fields',p);
-    if(updated.type==='window'&&('doorStyle' in value||'leaves' in value||'openFraction' in value||'mainEntrance' in value))fail('Window edits cannot set door fields',p);
+    if(updated.type==='window'&&('doorStyle' in value||'leaves' in value||'openFraction' in value||'mainEntrance' in value||'glazed' in value))fail('Window edits cannot set door fields',p);
     if(!updated.openFraction)delete updated.openFraction;
-    {const problem=doorLeavesProblem(updated)||rollupDoorProblem(updated)||mainEntranceProblem(updated);if(problem)fail(problem,p);}
+    {const problem=doorLeavesProblem(updated)||rollupDoorProblem(updated)||mainEntranceProblem(updated)||glazedDoorProblem(updated);if(problem)fail(problem,p);}
     if(updated.leaves===1)delete updated.leaves;
     if(updated.mainEntrance===false)delete updated.mainEntrance;
+    if(updated.glazed===false)delete updated.glazed;
   }
 }
 

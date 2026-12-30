@@ -8,7 +8,7 @@ import { handrailSolids, platformStepRails, railingInfill } from './stair-handra
 import { PICKET_SPACING, RAILING_STYLES, isStraightFlight, outward, stairSolids } from './stair-layouts.js';
 import { elevatorLayout, elevatorYaw, elevatorFloorRange, elevatorProblem } from './elevators.js';
 import { buildExteriorMeshData, buildProfileMeshData, hasProfileWalls, openingAnchor, floorRectanglesForView, buildDoorMeshData, buildWindowMeshData, storyCeilingRectangles } from './exporter.js';
-import {openingShapeFor,doorLeafCount} from './opening-shapes.js';
+import {openingShapeFor,doorLeafCount,isGlazedDoor} from './opening-shapes.js';
 // Every edit rebuilds the whole preview; shaped-wall meshes are the slowest
 // part, so reuse them while a floor's content (ignoring labels) is unchanged.
 const profileMeshCache=new Map();
@@ -249,6 +249,12 @@ export class Preview3D{
           for(const sx of [-1,1])put({x:.08,y:r.height,z:.12},sx*(r.width-.08)/2,r.height/2,0,'#5c5f63');
           if(r.closed>.01)put({x:r.innerWidth,y:r.closed,z:r.curtainThickness},0,r.height-r.closed/2,0,'#9aa1a8');
           put(r.housing,r.housingPos.x,r.housingPos.y,r.housingPos.z,'#5c5f63');
+          continue;
+        }
+        if(isGlazedDoor(o)){
+          // The exported leaf itself: its frame, pulls and pane of glass.
+          const data=buildDoorMeshData(view,o);
+          for(const [key,look] of [['frame',{color:o.doorStyle==='exterior'?'#574033':'#6f6250',strokeAlpha:0,uniformFog:true}],['panel',{color:o.doorStyle==='exterior'?'#74442b':'#937a58',strokeAlpha:0,uniformFog:true}],['hardware',{color:'#8a8f94',strokeAlpha:0,uniformFog:true,castShadow:false}],['glass',{...GLASS_LOOK,strokeAlpha:0}]]){const vertices=data[key].vertices.map(q=>({x:p.x+dx*q.x+nx*q.z,y:elevation+o.height/2+q.y,z:p.z+dz*q.x+nz*q.z})),faces=[];for(let i=0;i<vertices.length;i+=3)faces.push([i,i+2,i+1]);objs.push({mesh:{vertices,faces},...look});}
           continue;
         }
         const t=Math.max(.025,view.doorMesh?.panelThickness||.045), fw=Math.max(.05,view.doorMesh?.frameWidth||.09), inner=Math.max(.05,o.width-fw*2);

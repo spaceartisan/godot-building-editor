@@ -8,7 +8,7 @@
   {"op": "floor.update", "floorId": "floor_1", "value": {"elevation": 0.54, "wallHeight": 4.2}},
   {"op": "room.add", "floorId": "floor_1", "id": "shop", "value": {"label": "Shop", "minX": -6, "maxX": 6, "minZ": -5, "maxZ": 5}},
   {"op": "wall.add", "floorId": "floor_1", "id": "office-wall", "value": {"a": {"x": -6, "z": 0}, "b": {"x": 6, "z": 0}, "role": "interior", "label": "Office wall"}},
-  {"op": "opening.add", "floorId": "floor_1", "id": "front", "value": {"type": "door", "wallId": "shop-south", "at": "frontDoor", "width": 1.8, "height": 2.3, "doorStyle": "sliding", "leaves": 2, "label": "Front doors", "mainEntrance": true}},
+  {"op": "opening.add", "floorId": "floor_1", "id": "front", "value": {"type": "door", "wallId": "shop-south", "at": "frontDoor", "width": 1.8, "height": 2.3, "doorStyle": "sliding", "leaves": 2, "glazed": true, "label": "Front doors", "mainEntrance": true}},
   {"op": "opening.add", "floorId": "floor_1", "id": "transom-west", "value": {"type": "window", "wallId": "shop-south", "at": {"x": -0.55, "z": 5}, "width": 0.9, "height": 0.8, "sill": 2.9, "label": "Transom west"}},
   {"op": "opening.add", "floorId": "floor_1", "id": "transom-east", "value": {"type": "window", "wallId": "shop-south", "at": {"x": 0.55, "z": 5}, "width": 0.9, "height": 0.8, "sill": 2.9, "label": "Transom east"}},
   {"op": "opening.add", "floorId": "floor_1", "id": "display-west", "value": {"type": "window", "wallId": "shop-south", "at": {"x": -3.5, "z": 5}, "width": 3, "height": 2.2, "sill": 0.5, "label": "Display window west"}},

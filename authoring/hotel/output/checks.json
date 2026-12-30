@@ -30,12 +30,12 @@
         "ok": true,
         "from": [
           "open ground outside the ground floor",
-          "route start (0, 9) on floor_1"
+          "route start (0, 13) on floor_1"
         ],
         "starts": [
           {
             "x": 0,
-            "z": 9,
+            "z": 13,
             "floorId": "floor_1",
             "ok": true
           }
@@ -44,18 +44,19 @@
           "cell": 0.1,
           "radius": 0.25,
           "minArea": 1,
-          "bodyHeight": 1.8
+          "bodyHeight": 1.8,
+          "stepHeight": 0.25
         },
         "floors": [
           {
             "floorId": "floor_1",
-            "walkableArea": 512.88,
-            "reachedArea": 512.88
+            "walkableArea": 550.9,
+            "reachedArea": 550.9
           },
           {
             "floorId": "l2",
-            "walkableArea": 388.97,
-            "reachedArea": 388.97
+            "walkableArea": 342.11,
+            "reachedArea": 342.11
           },
           {
             "floorId": "l3",
@@ -75,7 +76,7 @@
         ],
         "unreachableAreas": 0,
         "stairIssues": 0,
-        "note": "Static connectivity from open ground (and any route start points) through doors, empty passages, stairs and elevators; walls/railings are inflated by the walker radius, shaped walls by their profile up to body height. Not a physics, headroom or door-swing check."
+        "note": "Static connectivity from open ground (and any route start points) through doors, empty passages, stairs, platform steps and elevators; walls/railings are inflated by the walker radius, shaped walls by their profile up to body height. Not a physics, headroom or door-swing check (godot-check --walk and unreal-check --walk are)."
       }
     }
   ],

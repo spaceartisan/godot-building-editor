@@ -6,14 +6,20 @@
       "floorId": "floor_1",
       "id": "st_nw_1",
       "value": {
-        "label": "NW tower stair (ground)",
-        "x": -16.9,
-        "z": -14,
-        "width": 1.2,
-        "run": 5,
-        "direction": "south",
+        "label": "NW tower spiral (ground)",
+        "shape": "spiral",
+        "turn": "left",
+        "direction": "north",
+        "x": -16.05,
+        "z": -16.05,
+        "width": 3.2,
         "style": "steps",
-        "steps": 24
+        "steps": 24,
+        "handrail": {
+          "sides": "auto",
+          "style": "picket",
+          "height": 0.95
+        }
       }
     },
     {
@@ -21,14 +27,20 @@
       "floorId": "f2_ramparts",
       "id": "st_nw_2",
       "value": {
-        "label": "NW tower stair (roof)",
-        "x": -13.75,
-        "z": -16.9,
-        "width": 1.2,
-        "run": 4.5,
-        "direction": "west",
+        "label": "NW tower spiral (roof)",
+        "shape": "spiral",
+        "turn": "left",
+        "direction": "north",
+        "x": -16.05,
+        "z": -16.05,
+        "width": 3.2,
         "style": "steps",
-        "steps": 21
+        "steps": 21,
+        "handrail": {
+          "sides": "auto",
+          "style": "picket",
+          "height": 0.95
+        }
       }
     },
     {
@@ -36,14 +48,20 @@
       "floorId": "floor_1",
       "id": "st_ne_1",
       "value": {
-        "label": "NE tower stair (ground)",
-        "x": 16.9,
-        "z": -14,
-        "width": 1.2,
-        "run": 5,
-        "direction": "south",
+        "label": "NE tower spiral (ground)",
+        "shape": "spiral",
+        "turn": "right",
+        "direction": "north",
+        "x": 16.05,
+        "z": -16.05,
+        "width": 3.2,
         "style": "steps",
-        "steps": 24
+        "steps": 24,
+        "handrail": {
+          "sides": "auto",
+          "style": "picket",
+          "height": 0.95
+        }
       }
     },
     {
@@ -51,14 +69,20 @@
       "floorId": "f2_ramparts",
       "id": "st_ne_2",
       "value": {
-        "label": "NE tower stair (roof)",
-        "x": 13.75,
-        "z": -16.9,
-        "width": 1.2,
-        "run": 4.5,
-        "direction": "east",
+        "label": "NE tower spiral (roof)",
+        "shape": "spiral",
+        "turn": "right",
+        "direction": "north",
+        "x": 16.05,
+        "z": -16.05,
+        "width": 3.2,
         "style": "steps",
-        "steps": 21
+        "steps": 21,
+        "handrail": {
+          "sides": "auto",
+          "style": "picket",
+          "height": 0.95
+        }
       }
     },
     {
@@ -66,14 +90,20 @@
       "floorId": "floor_1",
       "id": "st_se_1",
       "value": {
-        "label": "SE tower stair (ground)",
-        "x": 16.9,
-        "z": 14,
-        "width": 1.2,
-        "run": 5,
-        "direction": "north",
+        "label": "SE tower spiral (ground)",
+        "shape": "spiral",
+        "turn": "left",
+        "direction": "south",
+        "x": 16.05,
+        "z": 16.05,
+        "width": 3.2,
         "style": "steps",
-        "steps": 24
+        "steps": 24,
+        "handrail": {
+          "sides": "auto",
+          "style": "picket",
+          "height": 0.95
+        }
       }
     },
     {
@@ -81,14 +111,20 @@
       "floorId": "f2_ramparts",
       "id": "st_se_2",
       "value": {
-        "label": "SE tower stair (roof)",
-        "x": 13.75,
-        "z": 16.9,
-        "width": 1.2,
-        "run": 4.5,
-        "direction": "east",
+        "label": "SE tower spiral (roof)",
+        "shape": "spiral",
+        "turn": "left",
+        "direction": "south",
+        "x": 16.05,
+        "z": 16.05,
+        "width": 3.2,
         "style": "steps",
-        "steps": 21
+        "steps": 21,
+        "handrail": {
+          "sides": "auto",
+          "style": "picket",
+          "height": 0.95
+        }
       }
     },
     {
@@ -96,14 +132,20 @@
       "floorId": "floor_1",
       "id": "st_sw_1",
       "value": {
-        "label": "SW tower stair (ground)",
-        "x": -16.9,
-        "z": 14,
-        "width": 1.2,
-        "run": 5,
-        "direction": "north",
+        "label": "SW tower spiral (ground)",
+        "shape": "spiral",
+        "turn": "right",
+        "direction": "south",
+        "x": -16.05,
+        "z": 16.05,
+        "width": 3.2,
         "style": "steps",
-        "steps": 24
+        "steps": 24,
+        "handrail": {
+          "sides": "auto",
+          "style": "picket",
+          "height": 0.95
+        }
       }
     },
     {
@@ -111,14 +153,20 @@
       "floorId": "f2_ramparts",
       "id": "st_sw_2",
       "value": {
-        "label": "SW tower stair (roof)",
-        "x": -13.75,
-        "z": 16.9,
-        "width": 1.2,
-        "run": 4.5,
-        "direction": "west",
+        "label": "SW tower spiral (roof)",
+        "shape": "spiral",
+        "turn": "right",
+        "direction": "south",
+        "x": -16.05,
+        "z": 16.05,
+        "width": 3.2,
         "style": "steps",
-        "steps": 21
+        "steps": 21,
+        "handrail": {
+          "sides": "auto",
+          "style": "picket",
+          "height": 0.95
+        }
       }
     },
     {
@@ -133,7 +181,13 @@
         "run": 6,
         "direction": "south",
         "style": "steps",
-        "steps": 24
+        "steps": 24,
+        "handrail": {
+          "sides": "auto",
+          "style": "picket",
+          "height": 0.95,
+          "wallRail": true
+        }
       }
     },
     {
@@ -148,7 +202,13 @@
         "run": 6,
         "direction": "south",
         "style": "steps",
-        "steps": 24
+        "steps": 24,
+        "handrail": {
+          "sides": "auto",
+          "style": "picket",
+          "height": 0.95,
+          "wallRail": true
+        }
       }
     },
     {
@@ -163,7 +223,13 @@
         "run": 4.5,
         "direction": "east",
         "style": "steps",
-        "steps": 21
+        "steps": 21,
+        "handrail": {
+          "sides": "auto",
+          "style": "picket",
+          "height": 0.95,
+          "wallRail": true
+        }
       }
     },
     {
@@ -178,7 +244,13 @@
         "run": 5,
         "direction": "north",
         "style": "steps",
-        "steps": 24
+        "steps": 24,
+        "handrail": {
+          "sides": "auto",
+          "style": "picket",
+          "height": 0.95,
+          "wallRail": true
+        }
       }
     },
     {
@@ -188,12 +260,18 @@
       "value": {
         "label": "Keep stair (great chamber)",
         "x": 4,
-        "z": -2.75,
+        "z": -1.85,
         "width": 1.2,
         "run": 4.5,
         "direction": "south",
         "style": "steps",
-        "steps": 21
+        "steps": 21,
+        "handrail": {
+          "sides": "auto",
+          "style": "picket",
+          "height": 0.95,
+          "wallRail": true
+        }
       }
     },
     {
@@ -208,223 +286,85 @@
         "run": 4.5,
         "direction": "north",
         "style": "steps",
-        "steps": 21
+        "steps": 21,
+        "handrail": {
+          "sides": "auto",
+          "style": "picket",
+          "height": 0.95,
+          "wallRail": true
+        }
       }
     },
     {
-      "op": "railing.add",
+      "op": "stair.guard",
+      "floorId": "floor_1",
+      "id": "st_nw_1",
+      "value": {
+        "style": "picket",
+        "height": 1
+      }
+    },
+    {
+      "op": "stair.guard",
       "floorId": "f2_ramparts",
-      "id": "rl_nw_hole1",
+      "id": "st_nw_2",
       "value": {
-        "a": {
-          "x": -16.1,
-          "z": -11.5
-        },
-        "b": {
-          "x": -16.1,
-          "z": -16.2
-        },
-        "label": "NW stair-hole railing",
-        "height": 1,
-        "style": "picket"
+        "style": "picket",
+        "height": 1
       }
     },
     {
-      "op": "railing.add",
-      "floorId": "f3_towertops",
-      "id": "rl_nw_hole2_inner",
+      "op": "stair.guard",
+      "floorId": "floor_1",
+      "id": "st_ne_1",
       "value": {
-        "a": {
-          "x": -16,
-          "z": -16.1
-        },
-        "b": {
-          "x": -11.3,
-          "z": -16.1
-        },
-        "label": "NW stair-hole railing",
-        "height": 1,
-        "style": "picket"
+        "style": "picket",
+        "height": 1
       }
     },
     {
-      "op": "railing.add",
-      "floorId": "f3_towertops",
-      "id": "rl_nw_hole2_end",
-      "value": {
-        "a": {
-          "x": -11.3,
-          "z": -16.1
-        },
-        "b": {
-          "x": -11.3,
-          "z": -17.7
-        },
-        "label": "NW stair-hole railing",
-        "height": 1,
-        "style": "picket"
-      }
-    },
-    {
-      "op": "railing.add",
+      "op": "stair.guard",
       "floorId": "f2_ramparts",
-      "id": "rl_ne_hole1",
+      "id": "st_ne_2",
       "value": {
-        "a": {
-          "x": 16.1,
-          "z": -11.5
-        },
-        "b": {
-          "x": 16.1,
-          "z": -16.2
-        },
-        "label": "NE stair-hole railing",
-        "height": 1,
-        "style": "picket"
+        "style": "picket",
+        "height": 1
       }
     },
     {
-      "op": "railing.add",
-      "floorId": "f3_towertops",
-      "id": "rl_ne_hole2_inner",
+      "op": "stair.guard",
+      "floorId": "floor_1",
+      "id": "st_se_1",
       "value": {
-        "a": {
-          "x": 16,
-          "z": -16.1
-        },
-        "b": {
-          "x": 11.3,
-          "z": -16.1
-        },
-        "label": "NE stair-hole railing",
-        "height": 1,
-        "style": "picket"
+        "style": "picket",
+        "height": 1
       }
     },
     {
-      "op": "railing.add",
-      "floorId": "f3_towertops",
-      "id": "rl_ne_hole2_end",
-      "value": {
-        "a": {
-          "x": 11.3,
-          "z": -16.1
-        },
-        "b": {
-          "x": 11.3,
-          "z": -17.7
-        },
-        "label": "NE stair-hole railing",
-        "height": 1,
-        "style": "picket"
-      }
-    },
-    {
-      "op": "railing.add",
+      "op": "stair.guard",
       "floorId": "f2_ramparts",
-      "id": "rl_se_hole1",
+      "id": "st_se_2",
       "value": {
-        "a": {
-          "x": 16.1,
-          "z": 11.5
-        },
-        "b": {
-          "x": 16.1,
-          "z": 16.2
-        },
-        "label": "SE stair-hole railing",
-        "height": 1,
-        "style": "picket"
+        "style": "picket",
+        "height": 1
       }
     },
     {
-      "op": "railing.add",
-      "floorId": "f3_towertops",
-      "id": "rl_se_hole2_inner",
+      "op": "stair.guard",
+      "floorId": "floor_1",
+      "id": "st_sw_1",
       "value": {
-        "a": {
-          "x": 16,
-          "z": 16.1
-        },
-        "b": {
-          "x": 11.3,
-          "z": 16.1
-        },
-        "label": "SE stair-hole railing",
-        "height": 1,
-        "style": "picket"
+        "style": "picket",
+        "height": 1
       }
     },
     {
-      "op": "railing.add",
-      "floorId": "f3_towertops",
-      "id": "rl_se_hole2_end",
-      "value": {
-        "a": {
-          "x": 11.3,
-          "z": 16.1
-        },
-        "b": {
-          "x": 11.3,
-          "z": 17.7
-        },
-        "label": "SE stair-hole railing",
-        "height": 1,
-        "style": "picket"
-      }
-    },
-    {
-      "op": "railing.add",
+      "op": "stair.guard",
       "floorId": "f2_ramparts",
-      "id": "rl_sw_hole1",
+      "id": "st_sw_2",
       "value": {
-        "a": {
-          "x": -16.1,
-          "z": 11.5
-        },
-        "b": {
-          "x": -16.1,
-          "z": 16.2
-        },
-        "label": "SW stair-hole railing",
-        "height": 1,
-        "style": "picket"
-      }
-    },
-    {
-      "op": "railing.add",
-      "floorId": "f3_towertops",
-      "id": "rl_sw_hole2_inner",
-      "value": {
-        "a": {
-          "x": -16,
-          "z": 16.1
-        },
-        "b": {
-          "x": -11.3,
-          "z": 16.1
-        },
-        "label": "SW stair-hole railing",
-        "height": 1,
-        "style": "picket"
-      }
-    },
-    {
-      "op": "railing.add",
-      "floorId": "f3_towertops",
-      "id": "rl_sw_hole2_end",
-      "value": {
-        "a": {
-          "x": -11.3,
-          "z": 16.1
-        },
-        "b": {
-          "x": -11.3,
-          "z": 17.7
-        },
-        "label": "SW stair-hole railing",
-        "height": 1,
-        "style": "picket"
+        "style": "picket",
+        "height": 1
       }
     },
     {
@@ -506,11 +446,11 @@
       "value": {
         "a": {
           "x": 3.2,
-          "z": -0.5
+          "z": 0.4
         },
         "b": {
           "x": 3.2,
-          "z": -5.2
+          "z": -4.3
         },
         "label": "Keep stair-hole railing",
         "height": 1,
@@ -524,11 +464,11 @@
       "value": {
         "a": {
           "x": 3.2,
-          "z": -5.2
+          "z": -4.3
         },
         "b": {
           "x": 4.7,
-          "z": -5.2
+          "z": -4.3
         },
         "label": "Keep stair-hole railing",
         "height": 1,
@@ -641,6 +581,1077 @@
         "label": "South walk courtyard railing",
         "height": 1,
         "style": "picket"
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_hall_-7",
+      "value": {
+        "label": "Great hall torch",
+        "position": {
+          "x": -7,
+          "y": 2.6,
+          "z": -15.3
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 2,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_hall_0",
+      "value": {
+        "label": "Great hall torch",
+        "position": {
+          "x": 0,
+          "y": 2.6,
+          "z": -15.3
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 2,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_hall_7",
+      "value": {
+        "label": "Great hall torch",
+        "position": {
+          "x": 7,
+          "y": 2.6,
+          "z": -15.3
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 2,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_barracks_-7",
+      "value": {
+        "label": "Barracks torch",
+        "position": {
+          "x": 15.3,
+          "y": 2.4,
+          "z": -7
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 7,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_west_-7",
+      "value": {
+        "label": "Stores and stables torch",
+        "position": {
+          "x": -15.3,
+          "y": 2.4,
+          "z": -7
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 7,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_barracks_-2",
+      "value": {
+        "label": "Barracks torch",
+        "position": {
+          "x": 15.3,
+          "y": 2.4,
+          "z": -2
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 7,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_west_-2",
+      "value": {
+        "label": "Stores and stables torch",
+        "position": {
+          "x": -15.3,
+          "y": 2.4,
+          "z": -2
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 7,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_barracks_3",
+      "value": {
+        "label": "Barracks torch",
+        "position": {
+          "x": 15.3,
+          "y": 2.4,
+          "z": 3
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 7,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_west_3",
+      "value": {
+        "label": "Stores and stables torch",
+        "position": {
+          "x": -15.3,
+          "y": 2.4,
+          "z": 3
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 7,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_barracks_8",
+      "value": {
+        "label": "Barracks torch",
+        "position": {
+          "x": 15.3,
+          "y": 2.4,
+          "z": 8
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 7,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_west_8",
+      "value": {
+        "label": "Stores and stables torch",
+        "position": {
+          "x": -15.3,
+          "y": 2.4,
+          "z": 8
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 7,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_tunnel_-1.5_12",
+      "value": {
+        "label": "Gate tunnel torch",
+        "position": {
+          "x": -1.5,
+          "y": 2.4,
+          "z": 12
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 5,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_tunnel_1.5_12",
+      "value": {
+        "label": "Gate tunnel torch",
+        "position": {
+          "x": 1.5,
+          "y": 2.4,
+          "z": 12
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 5,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_tunnel_-1.5_18",
+      "value": {
+        "label": "Gate tunnel torch",
+        "position": {
+          "x": -1.5,
+          "y": 2.4,
+          "z": 18
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 5,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_tunnel_1.5_18",
+      "value": {
+        "label": "Gate tunnel torch",
+        "position": {
+          "x": 1.5,
+          "y": 2.4,
+          "z": 18
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 5,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_guard_-4",
+      "value": {
+        "label": "Guard room torch",
+        "position": {
+          "x": -4,
+          "y": 2.4,
+          "z": 11
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 6,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_gatefront_-4",
+      "value": {
+        "label": "Gatehouse front torch",
+        "position": {
+          "x": -2.6,
+          "y": 2.8,
+          "z": 21.4
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 2,
+        "range": 7,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_keep_-4",
+      "value": {
+        "label": "Undercroft torch",
+        "position": {
+          "x": -4,
+          "y": 2.4,
+          "z": 1.3
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 7,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_store_-4",
+      "value": {
+        "label": "South store torch",
+        "position": {
+          "x": -8,
+          "y": 2.4,
+          "z": 15.3
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 7,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_guard_4",
+      "value": {
+        "label": "Guard room torch",
+        "position": {
+          "x": 4,
+          "y": 2.4,
+          "z": 11
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 6,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_gatefront_4",
+      "value": {
+        "label": "Gatehouse front torch",
+        "position": {
+          "x": 2.6,
+          "y": 2.8,
+          "z": 21.4
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 2,
+        "range": 7,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_keep_4",
+      "value": {
+        "label": "Undercroft torch",
+        "position": {
+          "x": 4,
+          "y": 2.4,
+          "z": 1.3
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 7,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_store_4",
+      "value": {
+        "label": "South store torch",
+        "position": {
+          "x": 8,
+          "y": 2.4,
+          "z": 15.3
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 7,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_court_-9.3_-9.3",
+      "value": {
+        "label": "Courtyard torch",
+        "position": {
+          "x": -9.3,
+          "y": 2.8,
+          "z": -9.3
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 2,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_court_-9.3_0",
+      "value": {
+        "label": "Courtyard torch",
+        "position": {
+          "x": -9.3,
+          "y": 2.8,
+          "z": 0
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 2,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_court_9.3_-9.3",
+      "value": {
+        "label": "Courtyard torch",
+        "position": {
+          "x": 9.3,
+          "y": 2.8,
+          "z": -9.3
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 2,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_court_9.3_0",
+      "value": {
+        "label": "Courtyard torch",
+        "position": {
+          "x": 9.3,
+          "y": 2.8,
+          "z": 0
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 2,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_nw_1",
+      "value": {
+        "label": "NW tower torch",
+        "position": {
+          "x": -10.8,
+          "y": 2.5,
+          "z": -17.2
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 2,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "f2_ramparts",
+      "id": "torch_nw_2",
+      "value": {
+        "label": "NW tower torch",
+        "position": {
+          "x": -10.8,
+          "y": 2.5,
+          "z": -17.2
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 2,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_ne_1",
+      "value": {
+        "label": "NE tower torch",
+        "position": {
+          "x": 10.8,
+          "y": 2.5,
+          "z": -17.2
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 2,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "f2_ramparts",
+      "id": "torch_ne_2",
+      "value": {
+        "label": "NE tower torch",
+        "position": {
+          "x": 10.8,
+          "y": 2.5,
+          "z": -17.2
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 2,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_se_1",
+      "value": {
+        "label": "SE tower torch",
+        "position": {
+          "x": 10.8,
+          "y": 2.5,
+          "z": 17.2
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 2,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "f2_ramparts",
+      "id": "torch_se_2",
+      "value": {
+        "label": "SE tower torch",
+        "position": {
+          "x": 10.8,
+          "y": 2.5,
+          "z": 17.2
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 2,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "torch_sw_1",
+      "value": {
+        "label": "SW tower torch",
+        "position": {
+          "x": -10.8,
+          "y": 2.5,
+          "z": 17.2
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 2,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "f2_ramparts",
+      "id": "torch_sw_2",
+      "value": {
+        "label": "SW tower torch",
+        "position": {
+          "x": -10.8,
+          "y": 2.5,
+          "z": 17.2
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 2,
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "f2_ramparts",
+      "id": "torch_north_-7.5",
+      "value": {
+        "label": "Guest chamber torch",
+        "position": {
+          "x": -7.5,
+          "y": 2.4,
+          "z": -13
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 6,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "f2_ramparts",
+      "id": "torch_north_-2.5",
+      "value": {
+        "label": "Guest chamber torch",
+        "position": {
+          "x": -2.5,
+          "y": 2.4,
+          "z": -13
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 6,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "f2_ramparts",
+      "id": "torch_north_2.5",
+      "value": {
+        "label": "Chapel torch",
+        "position": {
+          "x": 2.5,
+          "y": 2.4,
+          "z": -13
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 6,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "f2_ramparts",
+      "id": "torch_north_7.5",
+      "value": {
+        "label": "Chapel torch",
+        "position": {
+          "x": 7.5,
+          "y": 2.4,
+          "z": -13
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 6,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "f2_ramparts",
+      "id": "torch_range_-13_-7.5",
+      "value": {
+        "label": "Garrison torch",
+        "position": {
+          "x": -13,
+          "y": 2.4,
+          "z": -7.5
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 6,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "f2_ramparts",
+      "id": "torch_range_-13_0",
+      "value": {
+        "label": "Garrison torch",
+        "position": {
+          "x": -13,
+          "y": 2.4,
+          "z": 0
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 6,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "f2_ramparts",
+      "id": "torch_range_-13_7.5",
+      "value": {
+        "label": "Garrison torch",
+        "position": {
+          "x": -13,
+          "y": 2.4,
+          "z": 7.5
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 6,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "f2_ramparts",
+      "id": "torch_range_13_-7.5",
+      "value": {
+        "label": "Armory torch",
+        "position": {
+          "x": 13,
+          "y": 2.4,
+          "z": -7.5
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 6,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "f2_ramparts",
+      "id": "torch_range_13_0",
+      "value": {
+        "label": "Armory torch",
+        "position": {
+          "x": 13,
+          "y": 2.4,
+          "z": 0
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 6,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "f2_ramparts",
+      "id": "torch_range_13_7.5",
+      "value": {
+        "label": "Armory torch",
+        "position": {
+          "x": 13,
+          "y": 2.4,
+          "z": 7.5
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 6,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "f2_ramparts",
+      "id": "torch_winch_-5.3",
+      "value": {
+        "label": "Winch room torch",
+        "position": {
+          "x": -5.3,
+          "y": 2.4,
+          "z": 16
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 7,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "f2_ramparts",
+      "id": "torch_winch_5.3",
+      "value": {
+        "label": "Winch room torch",
+        "position": {
+          "x": 5.3,
+          "y": 2.4,
+          "z": 16
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 7,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "f2_ramparts",
+      "id": "torch_chamber_f2_ramparts_-1.8",
+      "value": {
+        "label": "Great chamber torch",
+        "position": {
+          "x": -1.8,
+          "y": 2.4,
+          "z": 1.3
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 7,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "f2_ramparts",
+      "id": "torch_chamber_f2_ramparts_1.8",
+      "value": {
+        "label": "Great chamber torch",
+        "position": {
+          "x": 1.8,
+          "y": 2.4,
+          "z": 1.3
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 7,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "f3_towertops",
+      "id": "torch_chamber_f3_towertops_-1.8",
+      "value": {
+        "label": "Lord's chamber torch",
+        "position": {
+          "x": -1.8,
+          "y": 2.4,
+          "z": 1.3
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 7,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "f3_towertops",
+      "id": "torch_chamber_f3_towertops_1.8",
+      "value": {
+        "label": "Lord's chamber torch",
+        "position": {
+          "x": 1.8,
+          "y": 2.4,
+          "z": 1.3
+        },
+        "color": {
+          "r": 1,
+          "g": 0.62,
+          "b": 0.28
+        },
+        "energy": 1.6,
+        "range": 7,
+        "shadows": false
       }
     }
   ]

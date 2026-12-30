@@ -67,6 +67,8 @@ All sections are optional.
 
 **Reveals.** The wall `EdgeFaces` mesh has two slots: `EdgeFaces` (wall tops and free ends) and `RevealFaces` (the sides, top and sill of door and window openings, arches included). Give `RevealFaces` a trim or plaster material and stone or timber wall tops no longer show as a frame round every window: `"materials": {"EdgeFaces": "res://materials/stone.tres", "RevealFaces": "res://materials/trim.tres"}`. Where a layer does not name `RevealFaces`, it takes whatever `EdgeFaces` gets (in `materials` and in `nodeMaterials` rules with a `surface`), so older layers look the same. The `unreal` block works the same way. Game code that sets slot 0 of these meshes itself must also set slot 1.
 
+**Glass doors.** The panes of a `glazed` door are a `Glass` surface, so the material you give `Glass` for windows covers them too.
+
 **Door filters.** `nodeMaterials` rules and `doorChildren` entries (and the same fields in the `unreal` block) take an optional `door` object: `leaves` (1 or 2), `style` (`exterior`, `room`, `closet`, `sliding`, `rollup`, `custom`, or a list of them) and `minWidth`/`maxWidth` (metres, inclusive), all optional but at least one. It matches the door scene's root metadata `door_leaves`, `door_style` and `door_width`, so it applies only in door scenes. Door panel UVs follow the panel's size, so one material looks stretched differently on a 0.95 m door and a 1.5 m double door; a width filter gives each size its own material.
 
 Paths are `res://` project paths, or paths relative to the exported scene (no `..`). Unknown fields, a wrong version, invalid names or paths, and out-of-range layer masks are errors. The CLI exits with code 2 before writing anything, and the web editor refuses the file with the same message.

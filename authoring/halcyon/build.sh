@@ -16,4 +16,5 @@ node cli.mjs validate "$work/halcyon.building.json" --warnings-as-errors --reach
 node cli.mjs export "$work/halcyon.building.json" --out "$work/assets" --warnings-as-errors --quiet
 if [ -n "$godot" ]; then
   node cli.mjs godot-check --assets "$work/assets" --godot "$godot" --require-collision
+  node cli.mjs godot-check "$work/halcyon.building.json" --godot "$godot" --walk
 fi

@@ -15,6 +15,50 @@
       }
     },
     {
+      "op": "wallType.add",
+      "id": "bow",
+      "value": {
+        "label": "Curved lobby glass",
+        "stations": [
+          {
+            "height": 0,
+            "offset": 0,
+            "thickness": 0.2
+          },
+          {
+            "height": 0.12,
+            "offset": -0.24,
+            "thickness": 0.2
+          },
+          {
+            "height": 0.3,
+            "offset": -0.45,
+            "thickness": 0.2
+          },
+          {
+            "height": 0.5,
+            "offset": -0.52,
+            "thickness": 0.2
+          },
+          {
+            "height": 0.7,
+            "offset": -0.45,
+            "thickness": 0.2
+          },
+          {
+            "height": 0.88,
+            "offset": -0.24,
+            "thickness": 0.2
+          },
+          {
+            "height": 1,
+            "offset": 0,
+            "thickness": 0.2
+          }
+        ]
+      }
+    },
+    {
       "op": "floor.update",
       "id": "floor_1",
       "value": {
@@ -66,11 +110,133 @@
           "z": 8
         },
         "b": {
+          "x": 7,
+          "z": 8
+        },
+        "role": "exterior",
+        "label": "South facade, lounge"
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "floor_1",
+      "id": "floor_1-bow-1",
+      "value": {
+        "a": {
+          "x": 7,
+          "z": 8
+        },
+        "b": {
+          "x": 5.4,
+          "z": 10
+        },
+        "role": "exterior",
+        "label": "Lobby bow",
+        "wallTypeId": "bow",
+        "inwardToward": {
+          "x": 0,
+          "z": 4
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "floor_1",
+      "id": "floor_1-bow-2",
+      "value": {
+        "a": {
+          "x": 5.4,
+          "z": 10
+        },
+        "b": {
+          "x": 2.4,
+          "z": 11
+        },
+        "role": "exterior",
+        "label": "Lobby bow",
+        "wallTypeId": "bow",
+        "inwardToward": {
+          "x": 0,
+          "z": 4
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "floor_1",
+      "id": "floor_1-bow-3",
+      "value": {
+        "a": {
+          "x": 2.4,
+          "z": 11
+        },
+        "b": {
+          "x": -2.4,
+          "z": 11
+        },
+        "role": "exterior",
+        "label": "Lobby entrance wall"
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "floor_1",
+      "id": "floor_1-bow-4",
+      "value": {
+        "a": {
+          "x": -2.4,
+          "z": 11
+        },
+        "b": {
+          "x": -5.4,
+          "z": 10
+        },
+        "role": "exterior",
+        "label": "Lobby bow",
+        "wallTypeId": "bow",
+        "inwardToward": {
+          "x": 0,
+          "z": 4
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "floor_1",
+      "id": "floor_1-bow-5",
+      "value": {
+        "a": {
+          "x": -5.4,
+          "z": 10
+        },
+        "b": {
+          "x": -7,
+          "z": 8
+        },
+        "role": "exterior",
+        "label": "Lobby bow",
+        "wallTypeId": "bow",
+        "inwardToward": {
+          "x": 0,
+          "z": 4
+        }
+      }
+    },
+    {
+      "op": "wall.add",
+      "floorId": "floor_1",
+      "id": "floor_1-ext-sw",
+      "value": {
+        "a": {
+          "x": -7,
+          "z": 8
+        },
+        "b": {
           "x": -20,
           "z": 8
         },
         "role": "exterior",
-        "label": "South facade"
+        "label": "South facade, restaurant"
       }
     },
     {
@@ -353,7 +519,8 @@
           "x": 0,
           "y": 2.4,
           "z": 0
-        }
+        },
+        "energy": 0.8
       }
     },
     {
@@ -366,7 +533,8 @@
           "x": 0,
           "y": 2.4,
           "z": -5.7
-        }
+        },
+        "energy": 0.8
       }
     },
     {
@@ -379,7 +547,8 @@
           "x": -16.25,
           "y": 2.4,
           "z": -1.6
-        }
+        },
+        "energy": 0.8
       }
     },
     {
@@ -392,7 +561,8 @@
           "x": 16.25,
           "y": 2.4,
           "z": -1.6
-        }
+        },
+        "energy": 0.8
       }
     },
     {
@@ -628,16 +798,143 @@
       "id": "floor_1-d-entrance",
       "value": {
         "type": "door",
-        "wallId": "floor_1-ext-s",
+        "wallId": "floor_1-bow-3",
         "at": {
           "x": 0,
-          "z": 8
+          "z": 11
         },
         "label": "Main entrance",
-        "width": 2,
+        "width": 2.4,
         "height": 2.5,
-        "doorStyle": "exterior",
-        "leaves": 2
+        "doorStyle": "sliding",
+        "leaves": 2,
+        "glazed": true,
+        "mainEntrance": true
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "floor_1",
+      "id": "floor_1-w-entrance-w",
+      "value": {
+        "type": "window",
+        "wallId": "floor_1-bow-3",
+        "at": {
+          "x": -1.8,
+          "z": 11
+        },
+        "label": "Entrance side light",
+        "width": 0.7,
+        "height": 2.5,
+        "sill": 0.1,
+        "windowStyle": "plain"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "floor_1",
+      "id": "floor_1-w-entrance-e",
+      "value": {
+        "type": "window",
+        "wallId": "floor_1-bow-3",
+        "at": {
+          "x": 1.8,
+          "z": 11
+        },
+        "label": "Entrance side light",
+        "width": 0.7,
+        "height": 2.5,
+        "sill": 0.1,
+        "windowStyle": "plain"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "floor_1",
+      "id": "floor_1-w-bow-1",
+      "value": {
+        "type": "window",
+        "wallId": "floor_1-bow-1",
+        "at": {
+          "x": 6.2,
+          "z": 9
+        },
+        "label": "Lobby bow window",
+        "width": 1.8,
+        "height": 2.9,
+        "sill": 0.3,
+        "windowStyle": "four_pane"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "floor_1",
+      "id": "floor_1-w-bow-2",
+      "value": {
+        "type": "window",
+        "wallId": "floor_1-bow-2",
+        "at": {
+          "x": 3.9,
+          "z": 10.5
+        },
+        "label": "Lobby bow window",
+        "width": 2.4,
+        "height": 2.9,
+        "sill": 0.3,
+        "windowStyle": "four_pane"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "floor_1",
+      "id": "floor_1-w-bow-4",
+      "value": {
+        "type": "window",
+        "wallId": "floor_1-bow-4",
+        "at": {
+          "x": -3.9,
+          "z": 10.5
+        },
+        "label": "Lobby bow window",
+        "width": 2.4,
+        "height": 2.9,
+        "sill": 0.3,
+        "windowStyle": "four_pane"
+      }
+    },
+    {
+      "op": "opening.add",
+      "floorId": "floor_1",
+      "id": "floor_1-w-bow-5",
+      "value": {
+        "type": "window",
+        "wallId": "floor_1-bow-5",
+        "at": {
+          "x": -6.2,
+          "z": 9
+        },
+        "label": "Lobby bow window",
+        "width": 1.8,
+        "height": 2.9,
+        "sill": 0.3,
+        "windowStyle": "four_pane"
+      }
+    },
+    {
+      "op": "platform.add",
+      "floorId": "floor_1",
+      "id": "floor_1-canopy",
+      "value": {
+        "label": "Entrance canopy",
+        "kind": "porch",
+        "minX": -3.4,
+        "maxX": 3.4,
+        "minZ": 11.1,
+        "maxZ": 14,
+        "height": 0,
+        "covered": true,
+        "roofStyle": "lean-to",
+        "roofPitch": 5
       }
     },
     {
@@ -646,16 +943,16 @@
       "id": "floor_1-w-s-17",
       "value": {
         "type": "window",
-        "wallId": "floor_1-ext-s",
+        "wallId": "floor_1-ext-sw",
         "at": {
           "x": -17,
           "z": 8
         },
         "label": "Restaurant window",
-        "width": 1.8,
-        "height": 2,
-        "sill": 0.5,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 2.6,
+        "sill": 0.3,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -664,16 +961,16 @@
       "id": "floor_1-w-s-13.5",
       "value": {
         "type": "window",
-        "wallId": "floor_1-ext-s",
+        "wallId": "floor_1-ext-sw",
         "at": {
           "x": -13.5,
           "z": 8
         },
         "label": "Restaurant window",
-        "width": 1.8,
-        "height": 2,
-        "sill": 0.5,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 2.6,
+        "sill": 0.3,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -682,52 +979,16 @@
       "id": "floor_1-w-s-10.5",
       "value": {
         "type": "window",
-        "wallId": "floor_1-ext-s",
+        "wallId": "floor_1-ext-sw",
         "at": {
           "x": -10.5,
           "z": 8
         },
         "label": "Restaurant window",
-        "width": 1.8,
-        "height": 2,
-        "sill": 0.5,
-        "windowStyle": "plain"
-      }
-    },
-    {
-      "op": "opening.add",
-      "floorId": "floor_1",
-      "id": "floor_1-w-s-4.5",
-      "value": {
-        "type": "window",
-        "wallId": "floor_1-ext-s",
-        "at": {
-          "x": -4.5,
-          "z": 8
-        },
-        "label": "Lobby window",
-        "width": 1.8,
-        "height": 2,
-        "sill": 0.5,
-        "windowStyle": "plain"
-      }
-    },
-    {
-      "op": "opening.add",
-      "floorId": "floor_1",
-      "id": "floor_1-w-s4.5",
-      "value": {
-        "type": "window",
-        "wallId": "floor_1-ext-s",
-        "at": {
-          "x": 4.5,
-          "z": 8
-        },
-        "label": "Lobby window",
-        "width": 1.8,
-        "height": 2,
-        "sill": 0.5,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 2.6,
+        "sill": 0.3,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -742,10 +1003,10 @@
           "z": 8
         },
         "label": "Lounge window",
-        "width": 1.8,
-        "height": 2,
-        "sill": 0.5,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 2.6,
+        "sill": 0.3,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -760,10 +1021,10 @@
           "z": 8
         },
         "label": "Lounge window",
-        "width": 1.8,
-        "height": 2,
-        "sill": 0.5,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 2.6,
+        "sill": 0.3,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -778,10 +1039,10 @@
           "z": 8
         },
         "label": "Lounge window",
-        "width": 1.8,
-        "height": 2,
-        "sill": 0.5,
-        "windowStyle": "plain"
+        "width": 2.4,
+        "height": 2.6,
+        "sill": 0.3,
+        "windowStyle": "four_pane"
       }
     },
     {
@@ -802,10 +1063,48 @@
       "id": "floor_1-r-lobby",
       "value": {
         "label": "Lobby",
-        "minX": -8,
-        "maxX": 8,
-        "minZ": 1,
-        "maxZ": 8
+        "polygon": [
+          {
+            "x": -8,
+            "z": 1
+          },
+          {
+            "x": 8,
+            "z": 1
+          },
+          {
+            "x": 8,
+            "z": 8
+          },
+          {
+            "x": 7,
+            "z": 8
+          },
+          {
+            "x": 5.4,
+            "z": 10
+          },
+          {
+            "x": 2.4,
+            "z": 11
+          },
+          {
+            "x": -2.4,
+            "z": 11
+          },
+          {
+            "x": -5.4,
+            "z": 10
+          },
+          {
+            "x": -7,
+            "z": 8
+          },
+          {
+            "x": -8,
+            "z": 8
+          }
+        ]
       }
     },
     {
@@ -828,9 +1127,9 @@
         "label": "Reception",
         "details": "Front desk position (furniture is the game's)",
         "position": {
-          "x": 0,
+          "x": -5,
           "y": 0,
-          "z": 5
+          "z": 4.5
         }
       }
     },
@@ -844,7 +1143,7 @@
         "position": {
           "x": 0,
           "y": 0,
-          "z": 10
+          "z": 15
         }
       }
     },
@@ -858,7 +1157,8 @@
           "x": -14,
           "y": 3,
           "z": 3.5
-        }
+        },
+        "energy": 0.8
       }
     },
     {
@@ -871,7 +1171,8 @@
           "x": -14,
           "y": 3,
           "z": -4.5
-        }
+        },
+        "energy": 0.8
       }
     },
     {
@@ -884,7 +1185,8 @@
           "x": -4,
           "y": 3,
           "z": 4.5
-        }
+        },
+        "energy": 0.8
       }
     },
     {
@@ -897,7 +1199,8 @@
           "x": 4,
           "y": 3,
           "z": 4.5
-        }
+        },
+        "energy": 0.8
       }
     },
     {
@@ -910,7 +1213,8 @@
           "x": 14,
           "y": 3,
           "z": 3.5
-        }
+        },
+        "energy": 0.8
       }
     },
     {
@@ -923,7 +1227,8 @@
           "x": 5.6,
           "y": 3,
           "z": -4.5
-        }
+        },
+        "energy": 0.8
       }
     },
     {
@@ -936,7 +1241,71 @@
           "x": 11.25,
           "y": 3,
           "z": -4.5
-        }
+        },
+        "energy": 0.8
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "floor_1-lt-bow-4",
+      "value": {
+        "label": "Lobby glow",
+        "position": {
+          "x": -4,
+          "y": 3,
+          "z": 9
+        },
+        "energy": 0.7,
+        "color": {
+          "r": 1,
+          "g": 0.78,
+          "b": 0.5
+        },
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "floor_1-lt-bow4",
+      "value": {
+        "label": "Lobby glow",
+        "position": {
+          "x": 4,
+          "y": 3,
+          "z": 9
+        },
+        "energy": 0.7,
+        "color": {
+          "r": 1,
+          "g": 0.78,
+          "b": 0.5
+        },
+        "range": 8,
+        "shadows": false
+      }
+    },
+    {
+      "op": "light.add",
+      "floorId": "floor_1",
+      "id": "floor_1-lt-canopy",
+      "value": {
+        "label": "Canopy light",
+        "position": {
+          "x": 0,
+          "y": 2.5,
+          "z": 12.6
+        },
+        "energy": 0.7,
+        "color": {
+          "r": 1,
+          "g": 0.78,
+          "b": 0.5
+        },
+        "range": 8,
+        "shadows": false
       }
     }
   ]

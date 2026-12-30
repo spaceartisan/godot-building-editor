@@ -24,19 +24,27 @@ const BAY = { x0: -3.75, x1: 3.75 }, LIFT_Z = -2.2, LIFT = 2.6, LIFT_DEPTH = 2.4
 // Lift B runs express past floor 2 (skipFloorIds): no landing or stop there.
 const LIFTS = [{ id: 'lift_a', label: 'Lift A', x: -1.3 }, { id: 'lift_b', label: 'Lift B', x: 1.3, skip: ['l2'] }];
 const PASSAGE_DOOR = 3.175;
+// Lobby: a bowed glass front, and floor 2 open above it behind a gallery.
+const BOW = [[7, Z1], [5.4, 10], [2.4, 11], [-2.4, 11], [-5.4, 10], [-7, Z1]], GALLERY = 2.8;
+const WARM = { color: { r: 1, g: 0.78, b: 0.5 }, energy: 0.7, range: 8, shadows: false };
+const GLASS = { style: 'glass', topRailSurface: true };
 
 let ops = [];
-const wall = (floorId, id, a, b, role = 'interior', label = '') => ops.push({ op: 'wall.add', floorId, id, value: { a: P(...a), b: P(...b), role, label } });
+const wall = (floorId, id, a, b, role = 'interior', label = '', extra = {}) => ops.push({ op: 'wall.add', floorId, id, value: { a: P(...a), b: P(...b), role, label, ...extra } });
 const region = (floorId, id, label, [minX, maxX, minZ, maxZ], extra = {}) => ops.push({ op: 'region.add', floorId, id, value: { label, minX, maxX, minZ, maxZ, ...extra } });
 const door = (floorId, id, wallId, at, label, width = 0.9, height = 2.1, extra = {}) => ops.push({ op: 'opening.add', floorId, id, value: { type: 'door', wallId, at: P(...at), label, width, height, doorStyle: 'room', ...extra } });
-const win = (floorId, id, wallId, at, label, width = 1.6, height = 1.5, sill = 0.9) => ops.push({ op: 'opening.add', floorId, id, value: { type: 'window', wallId, at: P(...at), label, width, height, sill, windowStyle: 'plain' } });
-const light = (floorId, id, x, z, label, y = 2.4) => ops.push({ op: 'light.add', floorId, id, value: { label, position: { x, y, z } } });
+const win = (floorId, id, wallId, at, label, width = 1.6, height = 1.5, sill = 0.9, extra = {}) => ops.push({ op: 'opening.add', floorId, id, value: { type: 'window', wallId, at: P(...at), label, width, height, sill, windowStyle: 'plain', ...extra } });
+const light = (floorId, id, x, z, label, y = 2.4, extra = {}) => ops.push({ op: 'light.add', floorId, id, value: { label, position: { x, y, z }, energy: 0.8, ...extra } });
 
 // Shared by every floor: outline, cores, corridor walls, lift bay and linen room.
 function frame(f, ground) {
   wall(f, `${f}-ext-n`, [X0, Z0], [X1, Z0], 'exterior', 'North facade');
   wall(f, `${f}-ext-e`, [X1, Z0], [X1, Z1], 'exterior', 'East facade');
-  wall(f, `${f}-ext-s`, [X1, Z1], [X0, Z1], 'exterior', 'South facade');
+  if (ground) {
+    wall(f, `${f}-ext-s`, [X1, Z1], BOW[0], 'exterior', 'South facade, lounge');
+    BOW.slice(1).forEach((b, i) => wall(f, `${f}-bow-${i + 1}`, BOW[i], b, 'exterior', i === 2 ? 'Lobby entrance wall' : 'Lobby bow', i === 2 ? {} : { wallTypeId: 'bow', inwardToward: P(0, 4) }));
+    wall(f, `${f}-ext-sw`, BOW.at(-1), [X0, Z1], 'exterior', 'South facade, restaurant');
+  } else wall(f, `${f}-ext-s`, [X1, Z1], [X0, Z1], 'exterior', 'South facade');
   wall(f, `${f}-ext-w`, [X0, Z1], [X0, Z0], 'exterior', 'West facade');
   // North corridor wall: west part (cores and rooms) and east part; the ice
   // alcove and the lift shafts sit between them.
@@ -65,6 +73,7 @@ function frame(f, ground) {
 // ================================================================== tx-1 ground floor
 ops = [];
 ops.push({ op: 'building.update', value: { name: 'Meridian Hotel', wallThickness: 0.2, wallHeight: GUEST_H, floorThickness: SLAB, roof: { type: 'flat' }, slabsByRoom: true } });
+ops.push({ op: 'wallType.add', id: 'bow', value: { label: 'Curved lobby glass', stations: [[0, 0], [0.12, -0.24], [0.3, -0.45], [0.5, -0.52], [0.7, -0.45], [0.88, -0.24], [1, 0]].map(([height, offset]) => ({ height, offset, thickness: 0.2 })) } });
 ops.push({ op: 'floor.update', id: 'floor_1', value: { label: 'Ground floor', wallHeight: GROUND_H } });
 {
   const f = 'floor_1';
@@ -84,14 +93,19 @@ ops.push({ op: 'floor.update', id: 'floor_1', value: { label: 'Ground floor', wa
   wall(f, `${f}-lobby-lounge`, [8, CN], [8, Z1], 'interior', 'Lobby/lounge');
   door(f, `${f}-d-restaurant`, `${f}-rest-lobby`, [-8, 3.5], 'Restaurant entrance', 3.0, 2.6, { doorStyle: 'empty' });
   door(f, `${f}-d-lounge`, `${f}-lobby-lounge`, [8, 3.5], 'Lounge entrance', 3.0, 2.6, { doorStyle: 'empty' });
-  door(f, `${f}-d-entrance`, `${f}-ext-s`, [0, Z1], 'Main entrance', 2.0, 2.5, { doorStyle: 'exterior', leaves: 2 });
-  for (const x of [-17, -13.5, -10.5, -4.5, 4.5, 10.5, 13.5, 17]) win(f, `${f}-w-s${x}`, `${f}-ext-s`, [x, Z1], x < -8 ? 'Restaurant window' : x > 8 ? 'Lounge window' : 'Lobby window', 1.8, 2.0, 0.5);
+  door(f, `${f}-d-entrance`, `${f}-bow-3`, [0, 11], 'Main entrance', 2.4, 2.5, { doorStyle: 'sliding', leaves: 2, glazed: true, mainEntrance: true });
+  for (const x of [-1.8, 1.8]) win(f, `${f}-w-entrance-${x < 0 ? 'w' : 'e'}`, `${f}-bow-3`, [x, 11], 'Entrance side light', 0.7, 2.5, 0.1);
+  for (const [i, width] of [[1, 1.8], [2, 2.4], [4, 2.4], [5, 1.8]]) win(f, `${f}-w-bow-${i}`, `${f}-bow-${i}`, [(BOW[i - 1][0] + BOW[i][0]) / 2, (BOW[i - 1][1] + BOW[i][1]) / 2], 'Lobby bow window', width, 2.9, 0.3, { windowStyle: 'four_pane' });
+  ops.push({ op: 'platform.add', floorId: f, id: `${f}-canopy`, value: { label: 'Entrance canopy', kind: 'porch', minX: -3.4, maxX: 3.4, minZ: 11.1, maxZ: 14, height: 0, covered: true, roofStyle: 'lean-to', roofPitch: 5 } });
+  for (const x of [-17, -13.5, -10.5, 10.5, 13.5, 17]) win(f, `${f}-w-s${x}`, x < 0 ? `${f}-ext-sw` : `${f}-ext-s`, [x, Z1], x < 0 ? 'Restaurant window' : 'Lounge window', 2.4, 2.6, 0.3, { windowStyle: 'four_pane' });
   region(f, `${f}-r-restaurant`, 'Restaurant', [X0, -8, CN, Z1]);
-  region(f, `${f}-r-lobby`, 'Lobby', [-8, 8, CS, Z1]);
+  ops.push({ op: 'region.add', floorId: f, id: `${f}-r-lobby`, value: { label: 'Lobby', polygon: [[-8, CS], [8, CS], [8, Z1], ...BOW, [-8, Z1]].map(p => P(...p)) } });
   region(f, `${f}-r-lounge`, 'Lounge', [8, X1, CN, Z1]);
-  ops.push({ op: 'marker.add', floorId: f, id: `${f}-mk-reception`, value: { label: 'Reception', details: 'Front desk position (furniture is the game\'s)', position: { x: 0, y: 0, z: 5 } } });
-  ops.push({ op: 'marker.add', floorId: f, id: `${f}-mk-arrival`, value: { label: 'Arrival', details: 'Outside the main entrance', position: { x: 0, y: 0, z: 10 } } });
+  ops.push({ op: 'marker.add', floorId: f, id: `${f}-mk-reception`, value: { label: 'Reception', details: 'Front desk position (furniture is the game\'s)', position: { x: -5, y: 0, z: 4.5 } } });
+  ops.push({ op: 'marker.add', floorId: f, id: `${f}-mk-arrival`, value: { label: 'Arrival', details: 'Outside the main entrance', position: { x: 0, y: 0, z: 15 } } });
   for (const [x, z, l] of [[-14, 3.5, 'Restaurant'], [-14, -4.5, 'Kitchen'], [-4, 4.5, 'Lobby west'], [4, 4.5, 'Lobby east'], [14, 3.5, 'Lounge'], [5.6, -4.5, 'Restrooms'], [11.25, -4.5, 'Back office']]) light(f, `${f}-lt-${l.toLowerCase().replace(/ /g, '-')}`, x, z, l, 3.0);
+  for (const x of [-4, 4]) light(f, `${f}-lt-bow${x}`, x, 9, 'Lobby glow', 3.0, WARM);
+  light(f, `${f}-lt-canopy`, 0, 12.6, 'Canopy light', 2.5, WARM);
 }
 tx('tx-1-ground.edit.json', ops);
 
@@ -100,18 +114,28 @@ tx('tx-1-ground.edit.json', ops);
 // south band. Each has an entry door, a bathroom by the corridor and a window.
 function guestFloor(f, level) {
   frame(f, false);
-  wall(f, `${f}-cor-s`, [X0, CS], [X1, CS], 'interior', 'Corridor south');
+  const open = level === 2; // four south rooms give way to the lobby below
+  if (open) {
+    wall(f, `${f}-cor-s`, [X0, CS], [-8, CS], 'interior', 'Corridor south west');
+    wall(f, `${f}-cor-se`, [8, CS], [X1, CS], 'interior', 'Corridor south east');
+    wall(f, `${f}-gallery-e`, [8, CS], [8, Z1], 'interior', 'Gallery east');
+    region(f, `${f}-r-gallery`, 'Mezzanine gallery', [-8, 8, CS, GALLERY]);
+    region(f, `${f}-r-lobby-void`, 'Lobby void', [-7.9, 7.9, GALLERY, 7.9], { effect: 'void' });
+    for (const s of [-1, 1]) ops.push({ op: 'railing.add', floorId: f, id: `${f}-rl-gallery-${s < 0 ? 'w' : 'e'}`, value: { a: P(s * 7.85, GALLERY - 0.06), b: P(s * 1.25, GALLERY - 0.06), label: 'Gallery rail', height: 1.1, ...GLASS } });
+    for (const x of [-6, -2, 2, 6]) win(f, `${f}-w-gallery${x}`, `${f}-ext-s`, [x, Z1], 'Lobby high window', 3.2, 2.2, 0.4, { windowStyle: 'four_pane' });
+    for (const x of [-5, 0, 5]) light(f, `${f}-lt-gallery${x}`, x, 4.6, 'Lobby pendant', 1.6, WARM);
+  } else wall(f, `${f}-cor-s`, [X0, CS], [X1, CS], 'interior', 'Corridor south');
   const rooms = [];
   const north = [[-15, -11.25], [-11.25, -7.5], [-7.5, BAY.x0], [BAY.x1, 7.5], [7.5, 11.25], [11.25, 15]];
   const south = Array.from({ length: 10 }, (_, i) => [X0 + 4 * i, X0 + 4 * (i + 1)]);
   north.forEach(([a, b]) => rooms.push({ a, b, side: 'n' }));
-  south.forEach(([a, b]) => rooms.push({ a, b, side: 's' }));
+  south.forEach(([a, b]) => rooms.push({ a, b, side: 's', lobby: open && a >= -8 && b <= 8 }));
   // Numbered west to east along the corridor: odd numbers south, even north.
   for (const side of ['s', 'n']) rooms.filter(r => r.side === side).forEach((r, i) => { r.number = side === 's' ? 2 * i + 1 : 2 * i + 2; });
   rooms.sort((p, q) => p.number - q.number);
-  rooms.forEach(r => {
+  rooms.filter(r => !r.lobby).forEach(r => {
     const n = `${level}${String(r.number).padStart(2, '0')}`, id = `${f}-rm${n}`, s = r.side === 's';
-    const zc = s ? CS : CN, zf = s ? Z1 : Z0, dz = s ? 1 : -1, corridor = s ? `${f}-cor-s` : r.a < 0 ? `${f}-cor-nw` : `${f}-cor-ne`;
+    const zc = s ? CS : CN, zf = s ? Z1 : Z0, dz = s ? 1 : -1, corridor = s ? (open && r.a > 0 ? `${f}-cor-se` : `${f}-cor-s`) : r.a < 0 ? `${f}-cor-nw` : `${f}-cor-ne`;
     // Partition on the room's east side, except where a core, bay or facade closes it.
     const closed = [15, BAY.x0, X1].includes(r.b);
     if (!closed) wall(f, `${id}-part`, [r.b, zc], [r.b, zf], 'interior', `Room ${n} partition`);
@@ -148,9 +172,11 @@ const rise = i => (i === 0 ? GROUND_H : GUEST_H) + SLAB;
 for (const [side, c] of Object.entries(CORES)) {
   for (let i = 0; i < FLOORS.length - 1; i++) {
     const f = FLOORS[i], up = FLOORS[i + 1], north = i % 2 === 0, steps = Math.round(rise(i) / 0.175);
-    ops.push({ op: 'stair.add', floorId: f, id: `st-${side}-${f}`, value: { label: `${side === 'w' ? 'West' : 'East'} stair ${i + 1}-${i + 2}`, x: c.lanes[i % 2], z: -4.5, width: 1.5, run: i === 0 ? 5.0 : 4.6, direction: north ? 'north' : 'south', style: 'steps', steps } });
+    ops.push({ op: 'stair.add', floorId: f, id: `st-${side}-${f}`, value: { label: `${side === 'w' ? 'West' : 'East'} stair ${i + 1}-${i + 2}`, x: c.lanes[i % 2], z: -4.5, width: 1.5, run: i === 0 ? 5.0 : 4.6, direction: north ? 'north' : 'south', style: 'steps', steps, handrail: { wallRail: true } } });
     ops.push({ op: 'stair.guard', floorId: f, id: `st-${side}-${f}` });
   }
 }
+// Grand stair from the lobby to the gallery, through the opening above it.
+ops.push({ op: 'stair.add', floorId: 'floor_1', id: 'st-grand', value: { label: 'Grand stair', x: 0, z: GALLERY + 2.5, width: 2.4, run: 5, direction: 'north', style: 'steps', steps: 24, handrail: { sides: 'both', ...GLASS } } });
 for (const l of LIFTS) ops.push({ op: 'elevator.add', id: l.id, value: { label: l.label, x: l.x, z: LIFT_Z, width: LIFT, depth: LIFT_DEPTH, doorSide: 'maxZ', doorWidth: 0.9, doorHeight: 2.2, bottomFloorId: FLOORS[0], topFloorId: FLOORS.at(-1), ...(l.skip ? { skipFloorIds: l.skip } : {}) } });
 tx('tx-4-circulation.edit.json', ops);

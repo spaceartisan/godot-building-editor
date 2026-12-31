@@ -9,7 +9,7 @@ import { areaPoints, areaSize, polygonArea, unionPolygonAreas, subtractPolygonAr
 import { regionAreaCells } from './regions.js';
 import { coveredPlatformSupports, leanToRoof } from './platform-roof.js';
 import { roofBoxParts, roofWithSupport, roofInteriorBlockers, roofAttachmentBlockers, trimRoofBox, trimmedGableEnds } from './roof-geometry.js';
-import { higherFloorBlockerRectangles, exteriorFootprintRectangles, unionRectAreas, automaticRoofRectangles, automaticRoofSections, boundsOfAutomaticRoof, boundsOfBuilding, boundsOfStructuralFloor, constrainedOpening, floorElevation, floorView, findWall, manualCeilingRectanglesAtLevel, manualFloorRectanglesAtLevel, pointOnWall, rectValid, roofSectionsForFloor, stairFootprint, storyHeight, structuralFloorRectangles, subtractRectAreas, splitWallIntoSolidSegments, validateOpeningLayout, wallLength } from './model.js';
+import { higherFloorBlockerRectangles, exteriorFootprintRectangles, unionRectAreas, automaticRoofRectangles, automaticRoofSections, boundsOfAutomaticRoof, boundsOfBuilding, boundsOfStructuralFloor, constrainedOpening, floorElevation, floorView, findWall, manualCeilingRectanglesAtLevel, manualFloorRectanglesAtLevel, pointOnWall, rectValid, roofSectionsForFloor, stairFootprint, storyHeight, structuralFloorRectangles, subtractRectAreas, splitWallIntoSolidSegments, validateOpeningLayout, wallLength, wallSkirt, isExteriorWall } from './model.js';
 import { splitRevealFaces } from './reveal-faces.js';
 import { extrudeFront, windowBend, windowLayout, windowSolids } from './window-frames.js';
 import { wallSolidPlanes, unionFaceWriter, junctionMiters } from './wall-union.js';
@@ -47,22 +47,7 @@ const partMeta = part => `\nmetadata/building_part = "${part}"`;
 const openingMeta = o => `${o?.id?`\nmetadata/building_opening_id = ${JSON.stringify(String(o.id))}`:''}${o?.label?`\nmetadata/building_opening_label = ${JSON.stringify(String(o.label))}`:''}${o?.type==='door'&&o.mainEntrance===true?'\nmetadata/main_entrance = true':''}`;
 const fileSlug = name => (name || 'door').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'').toLowerCase() || 'door';
 
-export function isExteriorWall(building, wall) {
-  if (wall.role === 'exterior') return true;
-  if (wall.role === 'interior') return false;
-  if (/\bexterior\b/i.test(wall.label || '')) return true;
-
-  // Backwards compatibility for building JSON created before wall roles existed.
-  // Walls lying directly on the old rectangular footprint bounds are treated as exterior.
-  const b = boundsOfBuilding(building);
-  const near = (a,bv) => Math.abs(a-bv) <= JOIN_EPS;
-  return (
-    (near(wall.a.x,b.minX) && near(wall.b.x,b.minX)) ||
-    (near(wall.a.x,b.maxX) && near(wall.b.x,b.maxX)) ||
-    (near(wall.a.z,b.minZ) && near(wall.b.z,b.minZ)) ||
-    (near(wall.a.z,b.maxZ) && near(wall.b.z,b.maxZ))
-  );
-}
+export {isExteriorWall};
 
 // Mesh-only junction miters (see junctionMiters); collision keeps the box
 // extension below.
@@ -185,8 +170,7 @@ export function buildMergedWallCollisionBoxes(building) {
     const normal = { x: -axis.z, z: axis.x };
     const exterior = isExteriorWall(building, wall);
     const segments = splitWallIntoSolidSegments(building, wall);
-    const skirt=Math.max(0,Number(building.storyFloorSkirt ?? building.exteriorFloorSkirt)||0);
-    if(skirt>EPS)segments.push({start:0,end:L,bottom:-skirt,top:0});
+    for(const s of wallSkirt(building,wall))segments.push({start:s.start,end:s.end,bottom:-s.depth,top:0});
     for (const raw of segments) {
       const seg = adjustedSegment(building, wall, raw);
       const len = seg.end - seg.start;
@@ -801,8 +785,8 @@ function addExteriorWallBoxToMeshes(outsideWriter, insideWriter, edgeWriter, bui
   }
 }
 
-function addExteriorStorySkirt(outsideWriter, insideWriter, building, wall, depth) {
-  const skirt=Math.max(0,Number(depth)||0);
+function addExteriorStorySkirt(outsideWriter, insideWriter, edgeWriter, building, wall, span) {
+  const skirt=span.depth;
   const L=wallLength(wall);
   if(skirt<=EPS||L<EPS)return;
   const d={x:(wall.b.x-wall.a.x)/L,z:(wall.b.z-wall.a.z)/L};
@@ -810,8 +794,8 @@ function addExteriorStorySkirt(outsideWriter, insideWriter, building, wall, dept
   const ht=building.wallThickness/2;
   // Match the normal wall corner/T-junction extension rules so the cover meets
   // cleanly at exterior corners without changing the actual wall collision.
-  const s0=endpointJoinOffset(building,wall,true,true);
-  const s1=L+endpointJoinOffset(building,wall,false,true);
+  const s0=span.start<EPS?endpointJoinOffset(building,wall,true,true):span.start;
+  const s1=span.end>L-EPS?L+endpointJoinOffset(building,wall,false,true):span.end;
   if(s1-s0<EPS)return;
   const centerAt=s=>({x:wall.a.x+d.x*s,z:wall.a.z+d.z*s});
   const a=centerAt(s0),b=centerAt(s1);
@@ -836,10 +820,23 @@ function addExteriorStorySkirt(outsideWriter, insideWriter, building, wall, dept
     faceAtSide(-outsideSide),uv,
     {x:-n.x*outsideSide,y:0,z:-n.z*outsideSide},'side'
   );
+  addSkirtEnds(edgeWriter,building,wall,span,d,n,ht);
 }
 
-function addInteriorStorySkirt(sideAWriter, sideBWriter, building, wall, depth) {
-  const skirt=Math.max(0,Number(depth)||0);
+// Close a skirt where it steps up part-way along its wall.
+function addSkirtEnds(writer, building, wall, span, d, n, ht) {
+  const spans=wallSkirt(building,wall),L=wallLength(wall);
+  for(const [s,out] of [[span.start,-1],[span.end,1]]){
+    if(s<EPS||s>L-EPS)continue;
+    const next=spans.find(o=>o!==span&&Math.abs((out<0?o.end:o.start)-s)<EPS)?.depth||0;if(next>span.depth-EPS)continue;
+    const p=(side,y)=>({x:wall.a.x+d.x*s+n.x*ht*side,y,z:wall.a.z+d.z*s+n.z*ht*side}),y0=-span.depth,y1=-next,uv=(side,y)=>({u:ht*side,v:y});
+    const order=out>0?[[-1,y0],[1,y0],[1,y1],[-1,y1]]:[[-1,y0],[-1,y1],[1,y1],[1,y0]];
+    writer.face(order.map(q=>p(...q)),order.map(q=>uv(...q)),{x:d.x*out,y:0,z:d.z*out},'end');
+  }
+}
+
+function addInteriorStorySkirt(sideAWriter, sideBWriter, edgeWriter, building, wall, span) {
+  const skirt=span.depth;
   const L=wallLength(wall);
   if(skirt<=EPS||L<EPS)return;
   const d={x:(wall.b.x-wall.a.x)/L,z:(wall.b.z-wall.a.z)/L};
@@ -847,8 +844,8 @@ function addInteriorStorySkirt(sideAWriter, sideBWriter, building, wall, depth) 
   const ht=building.wallThickness/2;
   // Use the same endpoint extension/trim rules as the wall above so the seam
   // filler does not introduce little gaps at corners or T-junctions.
-  const s0=endpointJoinOffset(building,wall,true,true);
-  const s1=L+endpointJoinOffset(building,wall,false,true);
+  const s0=span.start<EPS?endpointJoinOffset(building,wall,true,true):span.start;
+  const s1=span.end>L-EPS?L+endpointJoinOffset(building,wall,false,true):span.end;
   if(s1-s0<EPS)return;
   const centerAt=s=>({x:wall.a.x+d.x*s,z:wall.a.z+d.z*s});
   const a=centerAt(s0),b=centerAt(s1),y0=-skirt,y1=0;
@@ -857,6 +854,7 @@ function addInteriorStorySkirt(sideAWriter, sideBWriter, building, wall, depth) 
   const a0p=p(a,1,y0),b0p=p(b,1,y0),a1p=p(a,1,y1),b1p=p(b,1,y1);
   sideAWriter.face([a0m,b0m,b1m,a1m],[{u:s0,v:y0},{u:s1,v:y0},{u:s1,v:y1},{u:s0,v:y1}],{x:-n.x,y:0,z:-n.z},'side');
   sideBWriter.face([a0p,a1p,b1p,b0p],[{u:s0,v:y0},{u:s0,v:y1},{u:s1,v:y1},{u:s1,v:y0}],{x:n.x,y:0,z:n.z},'side');
+  addSkirtEnds(edgeWriter,building,wall,span,d,n,ht);
 }
 
 function addGablePrismToMesh(writer, orient, fixedCoord, spanMin, spanMax, center, wallY, ridgeY, thickness) {
@@ -963,8 +961,8 @@ export function buildProfileMeshData(building){
   // The story-seam skirt's underside lies exactly on the lower story's slab
   // underside, so it would z-fight with that ceiling. The Standard wall path
   // never emits it; skip it here too (collision is unaffected).
-  const skirt=Number(building.storyFloorSkirt??building.exteriorFloorSkirt)||0;
-  const skirtUnderside=face=>skirt>EPS&&face.normal.y<-1+1e-6&&face.points.every(p=>Math.abs(p.y+skirt)<1e-6);
+  const depths=[...new Set(building.walls.flatMap(w=>wallSkirt(building,w).map(s=>s.depth)))];
+  const skirtUnderside=face=>face.normal.y<-1+1e-6&&depths.some(depth=>face.points.every(p=>Math.abs(p.y+depth)<1e-6));
   for(const solid of solids){
     const wall=building.walls[solid.wallIndex],length=wallLength(wall),raw={x:-(wall.b.z-wall.a.z)/length,z:(wall.b.x-wall.a.x)/length},sign=exteriorWallOutsideSign(building,wall);
     for(const face of solid.faces){
@@ -980,8 +978,7 @@ export function buildProfileMeshData(building){
 function wallUnionSolids(building) {
   return building.walls.flatMap((wall,ownerIndex)=>{
     const segments=splitWallIntoSolidSegments(building,wall);
-    const skirt=Number(building.storyFloorSkirt ?? building.exteriorFloorSkirt)||0;
-    if(skirt>EPS)segments.push({start:0,end:wallLength(wall),bottom:-skirt,top:0});
+    for(const s of wallSkirt(building,wall))segments.push({start:s.start,end:s.end,bottom:-s.depth,top:0});
     const miters=ownMiterPlanes(building,wall);
     return segments.map(raw=>({ownerIndex,planes:[...wallSolidPlanes(wall,adjustedSegment(building,wall,raw,true),building.wallThickness),...miters]}));
   });
@@ -1001,7 +998,6 @@ export function buildExteriorMeshData(building) {
   const inside=profiled?.inside||meshWriter();
   const edges=profiled?.exteriorEdges||meshWriter();
   const exteriorWalls=building.walls.filter(w=>isExteriorWall(building,w));
-  const storySkirt=Math.max(0,Number(building.storyFloorSkirt ?? building.exteriorFloorSkirt)||0);
   const solids=profiled?[]:wallUnionSolids(building);
   for(const wall of profiled?[]:exteriorWalls) {
     const clipped=[outside,inside,edges].map(w=>unionFaceWriter(w,building.walls.indexOf(wall),solids,ownMiterPlanes(building,wall)));
@@ -1010,7 +1006,7 @@ export function buildExteriorMeshData(building) {
       addExteriorWallBoxToMeshes(...clipped,building,wall,seg);
       writeMiterFaces(clipped[2],building,wall,raw);
     }
-    if(storySkirt>EPS) addExteriorStorySkirt(clipped[0],clipped[1],building,wall,storySkirt);
+    for(const span of wallSkirt(building,wall)) addExteriorStorySkirt(...clipped,building,wall,span);
   }
 
   if(exteriorWalls.length && building.roof?.type !== 'none') {
@@ -1066,12 +1062,11 @@ function addInteriorWallBoxToMeshes(sideAWriter, sideBWriter, edgeWriter, buildi
 export function buildInteriorSplitMeshData(building) {
   if(hasProfileWalls(building)){const m=buildProfileMeshData(building),out={sideA:m.sideA,sideB:m.sideB,edges:m.interiorEdges};for(const mesh of Object.values(out))offsetWallUvs(mesh,building);return out;}
   const sideA=meshWriter(),sideB=meshWriter(),edges=meshWriter();
-  const storySkirt=Math.max(0,Number(building.storyFloorSkirt ?? building.exteriorFloorSkirt)||0);
   const solids=wallUnionSolids(building);
   for(const wall of building.walls.filter(w=>!isExteriorWall(building,w))){
     const clipped=[sideA,sideB,edges].map(w=>unionFaceWriter(w,building.walls.indexOf(wall),solids,ownMiterPlanes(building,wall)));
     for(const raw of splitWallIntoSolidSegments(building,wall)){addInteriorWallBoxToMeshes(...clipped,building,wall,adjustedSegment(building,wall,raw,true));writeMiterFaces(clipped[2],building,wall,raw);}
-    if(storySkirt>EPS)addInteriorStorySkirt(clipped[0],clipped[1],building,wall,storySkirt);
+    for(const span of wallSkirt(building,wall))addInteriorStorySkirt(...clipped,building,wall,span);
   }
   for(const mesh of [sideA,sideB,edges])offsetWallUvs(mesh,building);
   return {sideA,sideB,edges};
@@ -2045,16 +2040,6 @@ export function exportGodotTscn(building, options={collision:true, markers:true}
     const floorRoofSections=building.roof?.type!=='none'?roofSectionsForFloor(building,fi):[];
     const view=floorView(building,floor,floorRoofSections.length>0);
     view.roofSections=floorRoofSections;
-    // Floor nodes are spaced by wall height + the default slab thickness. On
-    // upper floors, cover the visible slab edge with exterior facade. If this
-    // story uses a thicker manual floor at the same elevation, extend the skirt
-    // far enough to cover that manual slab too.
-    const storyTopY=floorElevation(building,fi),surfaceTol=Math.max(.05,(Number(view.floorThickness)||.18)*.6);
-    const manualStoryFloorThickness=Math.max(0,...(building.manualFloors||[]).filter(r=>rectValid(r)&&Math.abs((Number(r.topY)||0)-storyTopY)<=surfaceTol).map(r=>Math.max(.01,Number(r.thickness)||0)));
-    const automaticStoryFloorThickness=view.autoFloor!==false?Math.max(.01,Number(view.floorThickness)||.18):0;
-    view.storyFloorSkirt=fi>0?Math.max(Number(view.floorThickness)||.18,automaticStoryFloorThickness,manualStoryFloorThickness):0;
-    // Keep the old name as a compatibility alias for older helper code/tests.
-    view.exteriorFloorSkirt=view.storyFloorSkirt;
     const exposedCeilingRects=storyCeilingRectangles(building,fi);
     const fn=String(fi+1).padStart(2,'0');
     const prefix=`F${fn}_`;

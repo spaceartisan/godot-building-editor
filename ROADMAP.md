@@ -2,6 +2,7 @@
 
 ## Current direction: cleanup
 
+- [x] No flicker between a cellar and the ground floor beside thick paving (from a VR mansion): upper-story walls stop on the walls below them, for Godot, Unreal, the `.glb` and the preview.
 - [x] Handrails on stair flights and landings (`handrail`), joined to the guard above, for Godot and Unreal; narrow floor strips beside stair openings are no longer dropped.
 - [x] Handrails on the walls beside a stair (`wallRail`) and on platform steps (`steps.handrail`), for Godot and Unreal.
 - [x] Glass, solid and cable styles for railings and handrails, for Godot and Unreal.

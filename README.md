@@ -141,7 +141,7 @@ For geometry that should not be owned by a story, use **Manual Floor** or **Manu
 
 When an automatic floor or ceiling is enabled, any manual surface at the same height subtracts its footprint from the automatic surface before export, preventing duplicate coplanar geometry. Turning the automatic surface off allows the story surface to be authored entirely from manual pieces.
 
-Manual slab thickness extends downward from **Top height Y**, matching the convention used by automatic floors and ceilings. Manual floors use the normal floor top/bottom/edge material surfaces; manual ceilings use room/top/edge surfaces and may include collision when collision export is enabled.
+Manual slab thickness extends downward from **Top height Y**, matching the convention used by automatic floors and ceilings. Manual floors use the normal floor top/bottom/edge material surfaces; manual ceilings use room/top/edge surfaces and may include collision when collision export is enabled. The walls of an upper story also reach down over the edge of a thicker manual floor at their level, but never over a wall of the story below: there they stop on top of it.
 
 ## Independent manual roofs
 

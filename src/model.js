@@ -62,12 +62,84 @@ export function floorView(building, floorOrIndex = 0, includeRoof = true) {
     autoCeiling: floor.autoCeiling !== false,
     // Wall continuity is tied to story spacing, not to whether a slab exists.
     storyFloorSkirt: floors.indexOf(floor)>0 ? floorSlabThickness(building, floors.indexOf(floor)) : 0,
+    storySkirts: storySkirts(building, floors.indexOf(floor)),
     boundaryMode: floor.boundaryMode || 'closed',
     // Elevator shafts cut the automatic floor of every served floor above the bottom stop.
     elevatorHoles: elevatorFloorHoles(building, index),
     wallUvElevation: floorElevation(building, Math.max(0, floors.indexOf(floor))),
     roof: includeRoof ? building.roof : { ...(building.roof || {}), type: 'none' }
   };
+}
+
+export function isExteriorWall(building, wall) {
+  if (wall.role === 'exterior') return true;
+  if (wall.role === 'interior') return false;
+  if (/\bexterior\b/i.test(wall.label || '')) return true;
+
+  // Backwards compatibility for building JSON created before wall roles existed.
+  // Walls lying directly on the old rectangular footprint bounds are treated as exterior.
+  const b = boundsOfBuilding(building);
+  const near = (a,bv) => Math.abs(a-bv) <= 1e-4;
+  return (
+    (near(wall.a.x,b.minX) && near(wall.b.x,b.minX)) ||
+    (near(wall.a.x,b.maxX) && near(wall.b.x,b.maxX)) ||
+    (near(wall.a.z,b.minZ) && near(wall.b.z,b.minZ)) ||
+    (near(wall.a.z,b.maxZ) && near(wall.b.z,b.maxZ))
+  );
+}
+
+// Story skirts: an upper story's walls go on below their floor to cover the edge
+// of its slab, down to the walls of the story below. Where a manual floor at the
+// same level is thicker, walls with nothing below them cover that one too:
+// exterior walls all along, partitions only beside it, or they would hang
+// through the ceiling below. Over a wall of the lower story they always stop on
+// top of it, or both walls would share the same faces and flicker.
+// Returns the spans along each wall and their depths, or null when every wall
+// has the plain slab depth all along.
+export function storySkirts(building, index) {
+  const floors=building.floors||[],floor=floors[index];if(!(index>0)||!floor)return null;
+  const near=1e-6,base=Math.max(.01,Number(floorSlabThickness(building,index))||.18),top=floorElevation(building,index),tolerance=Math.max(.05,base*.6),half=(Number(building.wallThickness)||.18)/2;
+  const slabs=(building.manualFloors||[]).filter(r=>rectValid(r)&&Number(r.thickness)>base+near&&Math.abs((Number(r.topY)||0)-top)<=tolerance);
+  const lowerHeight=floorWallHeight(building,index-1),covered=Math.max(0,Math.min(base,top-floorElevation(building,index-1)-lowerHeight));
+  if(!slabs.length&&base-covered<near)return null;
+  const deepest=Math.max(base,...slabs.map(r=>Number(r.thickness))),view={...building,walls:floor.walls||[],regions:floor.regions||[]},lower=(floors[index-1].walls||[]).filter(w=>wallLength(w)>near),out=new Map();
+  const touches=(p,w)=>{const L=wallLength(w),x=(w.b.x-w.a.x)/L,z=(w.b.z-w.a.z)/L,t=(p.x-w.a.x)*x+(p.z-w.a.z)*z;return t>-.01&&t<L+.01&&Math.abs((p.x-w.a.x)*z-(p.z-w.a.z)*x)<.01;};
+  for(const wall of view.walls){
+    const L=wallLength(wall);if(L<near)continue;
+    const d={x:(wall.b.x-wall.a.x)/L,z:(wall.b.z-wall.a.z)/L},along=p=>(p.x-wall.a.x)*d.x+(p.z-wall.a.z)*d.z,off=p=>Math.abs((p.x-wall.a.x)*d.z-(p.z-wall.a.z)*d.x);
+    // Lower walls on the same line that reach the full height; a wall that meets
+    // another one at its end runs on for half a thickness there.
+    const below=lower.filter(w=>off(w.a)<.01&&off(w.b)<.01&&(w.height==null||Number(w.height)>=lowerHeight-near)).map(w=>{
+      const [p,q]=along(w.a)<=along(w.b)?[w.a,w.b]:[w.b,w.a],joined=e=>lower.some(o=>o!==w&&touches(e,o))?half:0;return [along(p)-joined(p),along(q)+joined(q)];
+    });
+    const beside=isExteriorWall(view,wall)?[{depth:deepest,span:[0,L]}]:slabs.map(r=>({depth:Number(r.thickness),span:slabSpan(r,wall.a,d,L,half+.05)})).filter(s=>s.span);
+    const cuts=[0,L,...below.flat(),...beside.flatMap(s=>s.span)].filter(t=>t>=0&&t<=L).sort((a,b)=>a-b).filter((t,i,a)=>!i||t-a[i-1]>near),spans=[];
+    for(let i=1;i<cuts.length;i++){
+      const start=cuts[i-1],end=cuts[i],m=(start+end)/2,on=([a,b])=>m>a&&m<b;
+      const depth=below.some(on)?covered:Math.max(base,...beside.filter(s=>on(s.span)).map(s=>s.depth)),last=spans.at(-1);
+      if(last&&Math.abs(last.depth-depth)<near)last.end=end;else spans.push({start,end,depth});
+    }
+    if(spans.length)spans.at(-1).end=L;
+    out.set(wall,spans.filter(s=>s.depth>near));
+  }
+  return out;
+}
+// Where the line a + t d runs along a rectangle, at most `reach` beside it, for t
+// in 0..L. A line that only ends at the rectangle does not count.
+function slabSpan(r,a,d,L,reach){
+  let lo=0,hi=L;
+  for(const [p,v,min,max] of [[a.x,d.x,Number(r.minX)-reach,Number(r.maxX)+reach],[a.z,d.z,Number(r.minZ)-reach,Number(r.maxZ)+reach]]){
+    if(Math.abs(v)<1e-9){if(p<min||p>max)return null;continue;}
+    const t=[(min-p)/v,(max-p)/v].sort((x,y)=>x-y);lo=Math.max(lo,t[0]);hi=Math.min(hi,t[1]);
+  }
+  if(lo>0)lo+=reach;if(hi<L)hi-=reach;
+  return hi-lo>1e-6?[lo,hi]:null;
+}
+// The skirt of one wall of a view: its own spans (storySkirts), or one depth all along.
+export function wallSkirt(view, wall) {
+  const own=view.storySkirts?.get(wall);if(own)return own;
+  const depth=Math.max(0,Number(view.storyFloorSkirt??view.exteriorFloorSkirt)||0),end=Math.hypot(wall.b.x-wall.a.x,wall.b.z-wall.a.z);
+  return depth>1e-6?[{start:0,end,depth}]:[];
 }
 
 export function storyHeight(building) {
